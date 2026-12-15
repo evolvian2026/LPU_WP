@@ -124,38 +124,49 @@ def fill(queues, quotas, strand_kinds):
     return weeks
 
 
-def phase1(t):
+def p1_strands(t):
+    """Phase 1 strands in teaching order: core (Placement Core, or the deeper DSA block), ai, track."""
     mods = t["p1"]
     ai = mod_items(next(m for m in mods if m["kind"] == "ai"), t)
     if t["code"] == "T7":
         lang, dsa, sqlcs = (mod_items(m, t) for m in mods[:3])
         core = lang + dsa[:4] + sqlcs + dsa[4:]
         track = [x for m in mods[4:] for x in mod_items(m, t)]
-        quotas = P1_T7
     elif t["code"] == "T10":
         core = mod_items(mods[0], t) + mod_items(mods[1], t)
         track = mod_items(mods[2], t) + mod_items(mods[3], t)
-        quotas = P1_T10
     else:
         core = core_items(t)
         track = [x for m in mods if m["kind"] == "fnd" for x in mod_items(m, t)]
-        quotas = P1_STD
-    weeks = fill({"core": core, "ai": ai, "track": track}, quotas, ["core", "ai", "track"])
-    weeks[-1].append(dict(topic="", h=0, kind="", module="", ms="Phase-gate assessment: AI-off coding test, SQL test, track test"))
+    return {"core": core, "ai": ai, "track": track}
+
+
+def p2_strands(t, mods):
+    """Phase 2 strands in teaching order: spc (specialisation and cloud), ai, cap, int."""
+    spc_mods = [m for m in mods if m["kind"] in ("spc", "cld")]
+    if t["code"] == "T7":  # advanced DSA and mock coding rounds move to the end of the stream, nearer the drives
+        spc_mods = spc_mods[1:] + spc_mods[:1]
+    return {"spc": [x for m in spc_mods for x in mod_items(m, t)],
+            "ai": mod_items(next(m for m in mods if m["kind"] == "ai"), t),
+            "cap": mod_items(next(m for m in mods if m["kind"] == "cap"), t),
+            "int": mod_items(next(m for m in mods if m["kind"] == "int"), t)}
+
+
+GATE = "Phase-gate assessment: AI-off coding test, SQL test, track test"
+P2_END = "Phase 2 ends: the final-year drive season starts"
+
+
+def phase1(t):
+    quotas = {"T7": P1_T7, "T10": P1_T10}.get(t["code"], P1_STD)
+    weeks = fill(p1_strands(t), quotas, ["core", "ai", "track"])
+    weeks[-1].append(dict(topic="", h=0, kind="", module="", ms=GATE))
     return weeks
 
 
 def phase2(t, mods):
-    spc_mods = [m for m in mods if m["kind"] in ("spc", "cld")]
-    if t["code"] == "T7":  # advanced DSA and mock coding rounds move to the end of the stream, nearer the drives
-        spc_mods = spc_mods[1:] + spc_mods[:1]
-    spc = [x for m in spc_mods for x in mod_items(m, t)]
-    ai = mod_items(next(m for m in mods if m["kind"] == "ai"), t)
-    cap = mod_items(next(m for m in mods if m["kind"] == "cap"), t)
-    itv = mod_items(next(m for m in mods if m["kind"] == "int"), t)
     quotas = P2_T10 if t["code"] == "T10" else P2_STD
-    weeks = fill({"spc": spc, "ai": ai, "cap": cap, "int": itv}, quotas, ["spc", "ai", "cap", "int"])
-    weeks[-1].append(dict(topic="", h=0, kind="", module="", ms="Phase 2 ends: the final-year drive season starts"))
+    weeks = fill(p2_strands(t, mods), quotas, ["spc", "ai", "cap", "int"])
+    weeks[-1].append(dict(topic="", h=0, kind="", module="", ms=P2_END))
     return weeks
 
 
