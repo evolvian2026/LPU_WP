@@ -27,3 +27,6 @@ for f, t in [("LPU_Track_Review.pdf", "LPU Technical Training Mandate: Track Rev
     w.write(f)
     print(f, len(w.pages), "pages")
 PY
+
+# Combined edition: cover + all three documents in one PDF
+python3 scripts/combine-pdfs.py

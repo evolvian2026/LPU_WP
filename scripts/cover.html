@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LPU technical training review: combined edition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Figtree,system-ui,sans-serif;color:#111;background:#fff}
+.pg{width:210mm;height:296mm;overflow:hidden;padding:16mm 18mm 13mm;display:flex;flex-direction:column}
+.meta{color:#555b66;font-weight:600;margin:0}
+h1{font-size:33px;line-height:1.1;font-weight:800;margin:10px 0 10px;letter-spacing:-.01em}
+.lede{font-size:15px;color:#333;margin:0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 4px;border-top:2px solid #111;padding-top:12px}
+.figs b{display:block;font-size:22px;white-space:nowrap;font-weight:800;line-height:1.1}
+.figs span{color:#555b66;font-size:12px;line-height:1.35;display:block}
+.lines{display:grid;grid-template-columns:1.3fr 1.1fr 1fr;gap:16px;margin:16px 0 0}
+.ln{border-left:8px solid var(--c);padding:2px 0 2px 12px}
+.ln h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
+.ln p{margin:0 0 2px;font-size:12.5px;line-height:1.4}
+.core{background:#111;color:#fff;border-radius:10px;padding:9px 14px;margin-top:16px;font-size:12.5px}
+.core b{margin-right:10px}
+h2{font-size:18px;margin:20px 0 4px;font-weight:800}
+ol{list-style:none;padding:0;margin:0;counter-reset:p}
+li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid #e3e5e9}
+li::before{counter-increment:p;content:counter(p);width:32px;height:32px;border-radius:50%;background:#111;color:#fff;font-weight:800;display:grid;place-items:center}
+li h3{margin:0;font-size:15px}
+li p{margin:2px 0 0;color:#555b66;font-size:12.5px}
+li .pp{font-weight:800;white-space:nowrap;font-size:14px}
+.foot{margin-top:auto;color:#777;font-size:12px;border-top:1px solid #e3e5e9;padding-top:10px}
+</style>
+</head>
+<body>
+<div class="pg">
+  <p class="meta">Hitbullseye × Lovely Professional University · December 2026 · Combined edition</p>
+  <h1>LPU technical training tracks: review, 340&#8209;hour feasibility and cloud&nbsp;scope</h1>
+  <p class="lede">The three documents in one file. They recommend organising LPU's tracks by job lane: a mandatory Placement Core plus 11 tracks in three tiers. Each track fits exactly 340 hours, and its cloud content covers deployment only, on Azure or AWS.</p>
+  <div class="figs">
+    <div><b>1 + 11</b><span>Placement Core plus tracks, in three tiers</span></div>
+    <div><b>200 + 140</b><span>Hours in Phase 1 and Phase 2 of every track</span></div>
+    <div><b>11 of 11</b><span>Revised tracks that fit 340&nbsp;h, against 2 of the 10 proposed</span></div>
+    <div><b>Azure or AWS</b><span>One cloud per batch, deployment and hosting only</span></div>
+  </div>
+  <div class="core"><b>Placement Core · mandatory</b>aptitude · DSA fundamentals · SQL · CS fundamentals · Git &amp; Linux · communication · AI fluency</div>
+  <div class="lines">
+    <div class="ln" style="--c:#e6261f"><h3>Tier 1 · Volume</h3><p>T1 Java Full Stack</p><p>T2 .NET Full Stack</p><p>T3 JavaScript Full Stack</p><p>T4 Software Testing &amp; SDET with AI</p><p>T5 Data Analytics &amp; Engineering</p><p>T6 Enterprise Platforms &amp; Solutions</p></div>
+    <div class="ln" style="--c:#0a5cff"><h3>Tier 2 · Specialist</h3><p>T7 DSA, DevOps &amp; Cloud</p><p>T8 Cybersecurity &amp; Secure Cloud</p><p>T9 Python Backend &amp; AI Applications</p></div>
+    <div class="ln" style="--c:#b37e00"><h3>Tier 3 · Premium</h3><p>T10 Product Engineering</p><p>T11 Applied GenAI &amp; Agentic AI</p><p style="color:#555b66">Entry by assessment</p></div>
+  </div>
+  <h2>Contents</h2>
+  <ol>
+    <li><div><h3>Track review</h3><p>Verdict on each of the 10 proposed tracks, structural fixes, new tracks, the recommended portfolio and cohort mix.</p></div><span class="pp">pages {{P1}}</span></li>
+    <li><div><h3>340-hour delivery scope &amp; track feasibility</h3><p>Hours each original track needs, the phase template, hour plans for all 11 tracks, and the original-vs-revised comparison.</p></div><span class="pp">pages {{P2}}</span></li>
+    <li><div><h3>Addendum: cloud scope, Azure or AWS</h3><p>Deployment-only scope, the Azure ↔ AWS service map, the default cloud for each track, the 30-hour module and the capstone deployment standard.</p></div><span class="pp">pages {{P3}}</span></li>
+  </ol>
+  <p class="foot">Prepared by Hitbullseye for Lovely Professional University. Page numbers in each part's footer count within that part; the contents above give positions in this combined file.</p>
+</div>
+</body>
+</html>
