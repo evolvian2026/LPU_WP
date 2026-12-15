@@ -98,7 +98,7 @@ For each track, the hours were estimated for a student starting at the typical L
 
 **T5 Data Analytics & Engineering (two lanes, shared Phase 1)**: *Volume*
 - **Phase 1 (200):** Core 70 · Python for data 40 · advanced SQL 30 · statistics 20 · Excel & Power BI 40
-- **Phase 2, Analyst lane (140):** Power BI/DAX depth 30 · analytics cases & storytelling 20 · Python analytics 25 · ML for analysts 15 · cloud data sources 5 · capstone 30 · PL-300/interview 15
+- **Phase 2, Analyst lane (140):** Power BI/DAX depth 35 · analytics cases & storytelling 20 · Python analytics 25 · ML for analysts 15 · capstone 30 · PL-300/interview 15
 - **Phase 2, Engineer lane (140):** data modelling & warehousing 20 · Spark/PySpark 35 · Databricks with a cloud data lake 20 · cloud for data pipelines 10 · Airflow/dbt 10 · capstone 30 · Databricks/interview 15
 
 **T6 Enterprise Platforms & Solutions Consulting** *(new)*: *Volume*

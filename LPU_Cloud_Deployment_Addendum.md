@@ -15,9 +15,9 @@
 In practice:
 
 1. **A 30 h "Cloud Deployment Essentials" module** runs in the four development tracks (T1 Java, T2 .NET, T3 JavaScript, T9 Python), on the chosen cloud. **T2 .NET Full Stack uses AWS**, as specified for that track. It replaces the earlier 20 h "Cloud-Native Delivery" module. The extra 10 h comes out of each track's Phase 2, so every track still totals **340 h**.
-2. **Four other tracks get a shorter, role-specific cloud block inside their existing hours:** T4 SDET, T5 Data, T8 Cybersecurity and T11 GenAI.
+2. **Four other tracks get a shorter, role-specific cloud block inside their existing hours:** T4 SDET, T5 Data (engineer lane only), T8 Cybersecurity and T11 GenAI.
 3. **T7 is "DSA, DevOps & Cloud", the original #3 rescoped to fit 340 h.** Alongside 100 h of DSA it teaches deployment pipelines on the chosen cloud (~75 h). API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations are out.
-4. **T6 and T10 have no cloud module.** Their job lanes don't need one.
+4. **T6, T10 and the T5 analyst lane have no cloud module.** Their job lanes don't need one.
 5. **Every development capstone must be live on the chosen cloud** and meet one deployment standard (§7).
 
 ### How to choose the cloud
@@ -30,6 +30,22 @@ In practice:
 | **Demand is comparable** | 2026 job postings show Azure at 19.2% and AWS at 17.1% (PrepNPlaced). Neither choice disadvantages students. |
 | **Check lab access and trainers** | Confirm student lab accounts (§8) and certified trainers for the chosen cloud before the batch starts. |
 | **Hand out the equivalence table** | Every student gets the §2 table, so they can name the matching service on the other cloud in interviews. Deployment skills transfer well. |
+
+### Default cloud by track
+
+A starting point, not a rule: switch a batch to the other cloud when its target recruiters point that way, and confirm with DCS data on where each track's offers come from. In short, the Tier 1 volume tracks default to Azure and the specialist and premium tracks to AWS. The T5 analyst lane, T6 and T10 have no cloud module, so they need no choice.
+
+| Track | Default cloud | Why |
+|---|---|---|
+| T1 Java Full Stack | **Azure** | Most batches aim at the mass recruiters, whose Microsoft practices are large. Use AWS for a batch aimed at product companies or GCCs. |
+| T2 .NET Full Stack | **AWS (fixed)** | Specified for the track. |
+| T3 JavaScript Full Stack | **Azure** | Same reasoning as T1: mostly mass-recruiter batches. |
+| T4 Software Testing & SDET | **Azure** | Aimed at the mass recruiters' testing practices. |
+| T5 Data, engineer lane | **Azure** | Pairs with Power BI and Azure Databricks, the stack used by the services firms' data practices and the Big 4. |
+| T7 DSA, DevOps & Cloud | **AWS** | Aimed at product companies, startups and GCCs, many of which run on AWS. |
+| T8 Cybersecurity | **Either** | Match the batch's target employers: Big 4 and Microsoft-heavy clients point to Azure; product firms and GCCs point to AWS. |
+| T9 Python Backend & AI | **AWS** | Aimed at product companies, startups and GCCs. |
+| T11 Applied GenAI & Agentic AI | **AWS** | Same target employers as T9. |
 
 ---
 
@@ -107,18 +123,17 @@ Used in **T1 Java Full Stack, T2 .NET Full Stack (on AWS), T3 JavaScript Full St
 | T4 Software Testing & SDET | **15** | ◐ | ◐ | ◐ | | | ◐ | | ◐ |
 | T5 Data, engineer lane | **10** + storage inside Databricks block | ◐ | | ● | ◐ | | | ◐ | ◐ |
 | T11 Applied GenAI & Agentic AI | **10** | ◐ | | ◐ | | ◐ | | ● | ◐ |
-| T5 Data, analyst lane | **5** | ◐ | | ◐ | ◐ | | | | |
 | T6 Enterprise Platforms | 0 | | | | | | | | |
+| T5 Data, analyst lane | 0 | | | | | | | | |
 | T10 Product Engineering | 0 | | | | | | | | |
 
 ### What the shorter blocks cover
 
 - **T4 SDET: "CI/CD & cloud test environments" (15 h).** Docker basics 3 · GitHub Actions test pipelines 4 · deploying the app under test to a VM or the app platform 3 · test reports to object storage 1 · reading logs to triage failures 2 · identity for CI 2.
 - **T5 engineer lane (10 h + storage within the Databricks block).** Object storage as the data lake and the managed database as a source system, serverless functions for event-triggered ingestion, identities for pipelines, alerts for pipeline failures. Databricks runs on both clouds (Databricks on AWS / Azure Databricks). Each cloud's data warehouse and ETL services stay out of scope.
-- **T5 analyst lane (5 h).** Object storage and the managed database as reporting data sources, with read-only access.
 - **T8 Cybersecurity: "Securing cloud deployments" (25 h).** Identity & least privilege 6 · network security groups and exposure 4 · storage security & encryption 4 · database access & encryption 3 · securing container and serverless deployments (secrets, registry image scanning) 4 · logging and alerts for detection 4. *Audit logging uses CloudTrail on AWS or the Activity Log on Azure, the one addition to the eight capabilities. Security work needs it.*
 - **T11 GenAI: "Deploying AI applications" (10 h).** A RAG or agent app packaged as a container or serverless function, documents in object storage, scoped identity, and monitoring for latency, errors and usage.
-- **T6, T10.** No module. Enterprise platforms are hosted SaaS. T10's focus is interviews and system design; its students may deploy their capstone on the managed app platform using the T1 lab guides, self-paced.
+- **T5 analyst lane, T6, T10.** No module. Analyst recruiters screen on SQL, Excel and Power BI, so the analyst lane spends those hours on Power BI/DAX instead. Enterprise platforms are hosted SaaS. T10's focus is interviews and system design; its students may deploy their capstone on the managed app platform using the T1 lab guides, self-paced.
 
 ---
 
@@ -134,7 +149,7 @@ Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**. These hours 
 | **T9 Python Backend & AI** | REST/auth/ORM 25 · LLM & RAG 35 · async & testing 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | LLM −5, async −5, cloud +10 |
 | **T4 SDET** | … CI/CD & Docker 15 … | … **CI/CD & cloud test environments 15** … | Same hours, now on the chosen cloud |
 | **T5 Data, engineer** | modelling 20 · Spark 35 · ADF/Databricks 30 · Airflow/dbt 10 · capstone 30 · cert 15 | modelling 20 · Spark 35 · **Databricks with cloud data lake 20** · **cloud for data pipelines 10** · Airflow/dbt 10 · capstone 30 · cert 15 | Data Factory removed; same total |
-| **T5 Data, analyst** | Power BI 30 · cases 25 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | Power BI 30 · cases 20 · Python analytics 25 · ML 15 · **cloud data sources 5** · capstone 30 · cert 15 | Cases −5, cloud +5 |
+| **T5 Data, analyst** | Power BI 30 · cases 25 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | **Power BI/DAX 35** · cases 20 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | Cases −5, Power BI +5; no cloud block |
 | **T8 Cybersecurity** | VAPT 50 · cloud security 25 · GRC & IR 20 · capstone 30 · cert 15 | VAPT 50 · **Securing cloud deployments 25** · GRC & IR 20 · capstone 30 · cert 15 | Same hours, scoped to deployments |
 | **T11 GenAI** | LLM APIs 15 · RAG 30 · agents 25 · evals & LLMOps 15 · FDE 10 · capstone 30 · interview 15 | LLM APIs 15 · RAG 25 · agents 25 · evals 10 · FDE 10 · **cloud deployment 10** · capstone 30 · interview 15 | RAG −5, evals −5, cloud +10 |
 
