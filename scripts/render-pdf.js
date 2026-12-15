@@ -1,5 +1,6 @@
 // Render a review page to an A4 PDF.
 // Usage: node scripts/render-pdf.js <page.html> <out.pdf> "<footer text>" "<#ids that start a new page>" ["<extra print CSS>"]
+// Footer text "-" renders no footer (same margins), for PDFs whose footer is stamped afterwards.
 const {chromium}=require('playwright');
 const path=require('path');
 const [src,out,foot,breaks,extra]=process.argv.slice(2);
@@ -22,7 +23,7 @@ ${extra||''}
 `});
 await p.evaluate(()=>document.fonts.ready);
 await p.pdf({path:path.resolve(out),format:'A4',printBackground:true,scale:0.8,
- displayHeaderFooter:true,headerTemplate:'<span></span>',
+ displayHeaderFooter:foot!=='-',headerTemplate:'<span></span>',
  footerTemplate:`<div style="font:8px Figtree,sans-serif;color:#777;width:100%;padding:0 13mm;display:flex;justify-content:space-between"><span>${foot||''}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
  margin:{top:'14mm',bottom:'16mm',left:'13mm',right:'13mm'}});
 await b.close();})();
