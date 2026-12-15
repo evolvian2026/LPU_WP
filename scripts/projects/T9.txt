@@ -1,0 +1,340 @@
+# T9 Python Backend & AI Applications: 20 projects
+@ Command-line task manager
+m: Phase 1 · Python | Foundation | 6–8 h | Solo
+p: Build a command-line task manager with projects, due dates, priorities and search, saved to a JSON file. It is small, but it should be written as a professional Python package with a clear structure, type hints and tests.
+s: Python 3.12, argparse or Typer, json, datetime, pytest, ruff
+g: Separate the storage, the domain logic and the command-line layer.
+g: Use dataclasses and type hints throughout.
+g: Write the file atomically (temporary file, then rename) so a crash cannot corrupt it.
+- Design commands: add, list, done, delete, search, due-today.
+- Write the Task dataclass and a TaskStore class with load and save.
+- Implement each command with clear output and exit codes.
+- Validate dates and priorities with helpful errors.
+- Add filters (project, priority, overdue) and sorting.
+- Write pytest tests with a temporary directory fixture.
+- Package it with pyproject.toml so it installs as a command.
+d: Repository, tests and a README with example commands.
+x: Add recurring tasks (daily, weekly).
+
+@ Price tracker with web scraping and SQLite
+m: Phase 1 · Python | Foundation | 8–10 h | Solo
+p: Students want to know when a book or gadget drops in price. Build a tracker that collects prices from a practice scraping site, stores the history in SQLite and reports price drops, scraping politely and robustly.
+s: Python, requests, BeautifulSoup, sqlite3, pytest, a practice site such as books.toscrape.com
+g: Respect robots.txt, identify your client and pause between requests.
+g: Separate fetching, parsing and storing so parsing can be tested on saved HTML.
+g: Handle missing elements and network errors without crashing.
+- Inspect the site's HTML and choose selectors.
+- Write the fetcher with timeouts, retries and a delay.
+- Write the parser and test it on saved HTML files.
+- Design the SQLite schema for products and price history.
+- Store each run and detect price changes.
+- Print a report of drops above 10%.
+- Schedule daily runs with cron or Task Scheduler.
+d: Repository, tests, the database schema and a sample report.
+x: Send the report by email or to a Telegram bot.
+
+@ Inventory system with dataclasses, ABCs and type checking
+m: Phase 1 · Advanced Python and OOP | Intermediate | 8–10 h | Solo
+p: Write a small but well-designed inventory system for a college lab (equipment, consumables, issue and return) that shows command of Python's object model: abstract base classes, dataclasses, properties, dunder methods and static type checking.
+s: Python 3.12, abc, dataclasses, enum, typing (Protocol, Generic), mypy (strict), pytest
+g: Use an abstract base class for items with different rules for equipment and consumables.
+g: Use properties for validated attributes and __repr__ and __eq__ where they help.
+g: Pass mypy in strict mode.
+- Design the class hierarchy and draw it.
+- Implement the Item ABC and the Equipment and Consumable classes.
+- Implement the Inventory with issue, return and stock checks.
+- Use a Protocol for the repository and write an in-memory implementation.
+- Add custom exceptions and meaningful messages.
+- Write pytest tests, including parametrised tests.
+- Run mypy strict and fix every error.
+d: Repository, class diagram, tests and a clean mypy run.
+x: Add JSON serialisation with a registry of item types.
+
+@ Async website health checker
+m: Phase 1 · Advanced Python and OOP | Intermediate | 8–10 h | Solo
+p: A department runs 200 internal and public web pages and wants to know quickly which are down or slow. Build an asynchronous checker that tests many URLs at once, measures response times and reports problems.
+s: Python asyncio, httpx (async), asyncio.Semaphore, pytest-asyncio, rich (optional)
+g: Limit concurrency with a semaphore and set timeouts on every request.
+g: Use one AsyncClient for all requests.
+g: Compare run times with a synchronous version and explain the difference.
+- Read URLs from a file.
+- Write the async check for one URL: status, time, redirect, error.
+- Run all checks concurrently with a limit of 20.
+- Retry failures once after a short delay.
+- Print a summary table and write a JSON report.
+- Write a synchronous version and compare timings.
+- Test with a mocked transport in pytest-asyncio.
+d: Repository, tests and a timing comparison.
+x: Add a watch mode that re-checks every 5 minutes and reports changes.
+
+@ Log-processing pipeline with generators and decorators
+m: Phase 1 · Advanced Python and OOP | Intermediate | 8–10 h | Solo
+p: A web server's log files are several gigabytes and do not fit in memory. Build a streaming pipeline with generators that parses, filters and aggregates logs lazily, with decorators for timing and retries and context managers for resources.
+s: Python generators, itertools, functools (wraps, lru_cache), contextlib, gzip, pytest
+g: Process one line at a time; never read whole files into memory.
+g: Write small composable generator stages (read, parse, filter, aggregate).
+g: Write decorators with functools.wraps and test them.
+- Generate a 1-million-line sample log, gzipped.
+- Write a reader generator that handles gzip and plain files.
+- Write the parse, filter and aggregate stages.
+- Write a @timed decorator and a @retry decorator.
+- Write a context manager that opens multiple files safely.
+- Measure memory use and compare with a list-based version.
+- Test each stage and decorator.
+d: Repository, tests and a memory comparison.
+x: Add a command-line interface that composes stages from options.
+
+@ Notes API with FastAPI
+m: Phase 1 · FastAPI and Django | Foundation | 8–10 h | Solo
+p: Build your first production-style API: a notes service with create, read, update, delete, tags and search, using FastAPI with Pydantic validation, dependency injection and automatic documentation.
+s: FastAPI, Pydantic v2, SQLModel or SQLAlchemy with SQLite, Uvicorn, pytest with TestClient
+g: Separate request and response schemas from database models.
+g: Use dependencies for the database session and for pagination.
+g: Return correct status codes and consistent error bodies.
+- Set up the project with a virtual environment and dependencies.
+- Define schemas and the database model.
+- Implement the CRUD endpoints with validation.
+- Add tag filtering and text search.
+- Add pagination with a dependency.
+- Write tests with TestClient for success and error cases.
+- Review the generated OpenAPI documentation.
+d: Repository, tests and a screenshot of the API documentation.
+x: Add ETag headers and conditional GET.
+
+@ Club events site with Django
+m: Phase 1 · FastAPI and Django | Foundation | 8–10 h | Solo
+p: Student clubs announce events on scattered groups. Build a Django site where clubs post events, students register and organisers see attendee lists, using Django's models, admin, authentication, forms and templates.
+s: Django, Django ORM, Django admin, Django forms, templates, SQLite, pytest-django
+g: Use Django's built-in authentication and permissions; do not build your own.
+g: Keep business rules in models or services, not in views.
+g: Protect forms with CSRF (Django does this by default) and validate on the server.
+- Create the project and an events app.
+- Define Club, Event and Registration models with constraints (no double registration, capacity).
+- Register models in the admin with list filters.
+- Build event list and detail pages with templates.
+- Build registration with a form and capacity checks.
+- Build the organiser view with an attendee CSV export.
+- Write tests for the models and views.
+d: Repository, tests and screenshots.
+x: Add email confirmations using the console email back end.
+
+@ Front end for the notes API
+m: Phase 1 · Web basics | Foundation | 6–8 h | Solo
+p: Back-end developers must understand how browsers call their APIs. Build a simple HTML and JavaScript front end for the FastAPI notes service, and handle CORS, errors and authentication headers correctly.
+s: HTML, CSS, JavaScript (fetch), the FastAPI notes API, FastAPI CORSMiddleware
+g: Configure CORS on the API for the front end's origin only.
+g: Handle network errors and API error bodies in the UI.
+g: Keep the API base URL in one place.
+- Build pages for the note list, a note form and search.
+- Call the API with fetch and render results.
+- Configure CORS on the API and explain the preflight request.
+- Show validation errors returned by FastAPI next to fields.
+- Add loading and empty states.
+- Use the browser DevTools Network tab to inspect requests.
+- Serve the front end with a simple static server.
+d: Repository and a short note on CORS.
+x: Add login with a token stored in memory, and explain why not in localStorage.
+
+@ Library API with Django REST Framework
+m: Phase 2 · REST, authentication and ORM in depth | Intermediate | 12–15 h | Solo
+p: Build a library management API with Django REST Framework: books, members, loans and reservations, with token authentication, object-level permissions, filtering, pagination and throttling.
+s: Django, Django REST Framework, django-filter, PostgreSQL, drf-spectacular, pytest-django
+g: Use serializers for validation and viewsets with routers for consistency.
+g: Write custom permission classes for object-level rules.
+g: Avoid N+1 queries with select_related and prefetch_related.
+- Design models and migrations with PostgreSQL.
+- Write serializers with validation (loan limits, availability).
+- Write viewsets and register routes.
+- Add token or JWT authentication and role permissions.
+- Add filtering, search, ordering and pagination.
+- Add throttling for anonymous users.
+- Check queries with the Django debug toolbar and write tests.
+d: Repository, OpenAPI schema, tests and a query-optimisation note.
+x: Add a reservation queue with notifications when a book is returned.
+
+@ Expense tracker API with SQLAlchemy, Alembic and JWT
+m: Phase 2 · REST, authentication and ORM in depth | Intermediate | 12–15 h | Solo
+p: Build a multi-user expense tracker API on FastAPI with PostgreSQL, SQLAlchemy 2.0, Alembic migrations and JWT authentication, where users can only ever see their own data.
+s: FastAPI, SQLAlchemy 2.0 (typed ORM), Alembic, PostgreSQL in Docker, passlib or argon2, python-jose or PyJWT, pytest
+g: Scope every query by the current user through a dependency.
+g: Manage the schema only with Alembic migrations.
+g: Hash passwords and keep the JWT secret in environment variables.
+- Set up PostgreSQL in Docker and the project structure.
+- Define models and create the first Alembic migration.
+- Implement sign-up and login with JWT.
+- Implement expenses, categories and budgets with ownership checks.
+- Add monthly summaries with SQL aggregation.
+- Add a migration that changes the schema without losing data.
+- Write tests that prove one user cannot read another's data.
+d: Repository, migrations, tests and an API guide.
+x: Add CSV import of bank statements with validation.
+
+@ LLM-powered summarise-and-classify service
+m: Phase 2 · LLM API integration and RAG basics | Intermediate | 12–15 h | Solo
+p: A support team receives hundreds of feedback messages a day. Build an API endpoint that uses an LLM to summarise each message, classify its topic and sentiment into fixed categories and return structured JSON, with retries, cost tracking and an evaluation set.
+s: FastAPI, an LLM API (Claude, OpenAI or Gemini) through its official Python SDK, Pydantic for structured output, tenacity for retries, pytest
+g: Ask for structured output and validate it with Pydantic; handle invalid responses.
+g: Keep prompts in versioned files and the API key in environment variables.
+g: Measure accuracy on a labelled set before trusting the output.
+- Write 60 sample messages and label them yourself.
+- Write the prompt with category definitions and examples.
+- Implement the endpoint with the SDK and structured output.
+- Add retries with back-off for rate limits and timeouts.
+- Log token usage and cost per request.
+- Evaluate accuracy on the labelled set; improve the prompt and re-evaluate.
+- Mock the LLM in unit tests.
+d: Repository, prompt files, the evaluation report and tests.
+x: Add a batch endpoint and compare cost with single requests.
+
+@ RAG question answering over a college handbook
+m: Phase 2 · LLM API integration and RAG basics | Advanced | 15–18 h | Solo
+p: Students cannot find answers in a 200-page academic handbook. Build a retrieval-augmented generation (RAG) service that answers questions from the handbook with citations to the sections used, and says "I don't know" when the answer is not there.
+s: FastAPI, an embeddings model and LLM API, pgvector on PostgreSQL or Chroma, pypdf, pytest
+g: Chunk by document structure (headings) with some overlap, and store section metadata.
+g: Instruct the model to answer only from the retrieved context and to cite it.
+g: Evaluate retrieval and answers on a question set.
+- Extract text from a public handbook PDF (or a trainer-provided one).
+- Chunk it, embed the chunks and store them with metadata.
+- Implement retrieval of the top-k chunks for a question.
+- Implement answer generation with citations and a refusal rule.
+- Build 30 test questions with expected sections.
+- Measure retrieval hit rate and answer correctness; tune chunk size and k.
+- Expose /ask with the answer and its sources.
+d: Repository, the evaluation set and results, and a demo.
+x: Add hybrid search (keyword plus vector) and compare results.
+
+@ Background jobs with Celery and Redis
+m: Phase 2 · Async tasks and testing | Intermediate | 12–15 h | Solo
+p: Generating monthly PDF reports blocks the API for a minute. Move slow work to background workers: the API accepts a job and returns at once, Celery workers generate the report and send an email, and the client can check job status.
+s: Celery, Redis, FastAPI or Django, ReportLab or WeasyPrint, Flower, Docker Compose
+g: Make tasks idempotent and pass ids, not large objects, to tasks.
+g: Set time limits and retries with back-off.
+g: Expose job status through the API.
+- Run Redis and a worker with Docker Compose.
+- Write the report task and call it from an endpoint that returns a job id.
+- Implement the status endpoint.
+- Add an email task chained after the report task.
+- Add retries, time limits and failure handling.
+- Add a scheduled task with Celery beat.
+- Monitor with Flower and test tasks in eager mode.
+d: Repository, compose file, tests and screenshots.
+x: Add progress reporting for long tasks.
+
+@ Testing and CI for a Python service
+m: Phase 2 · Async tasks and testing | Intermediate | 10–12 h | Solo
+p: Bring the expense tracker (or your own service) to professional standards: thorough pytest suites with fixtures and factories, tests against a real database, mocked external APIs including the LLM, coverage targets and a CI pipeline with linting and type checks.
+s: pytest, pytest-cov, factory_boy, Testcontainers or a Docker Postgres service, respx or unittest.mock, ruff, mypy, GitHub Actions, pre-commit
+g: Use fixtures for set-up and factories for test data.
+g: Test against real PostgreSQL, not SQLite, when the code uses PostgreSQL features.
+g: Mock only external services, never your own code under test.
+- Restructure tests into unit and integration folders.
+- Add fixtures for the app, database and authenticated client.
+- Add factories for users and expenses.
+- Mock the LLM and external HTTP calls.
+- Add a coverage threshold of 80% on the service layer.
+- Add ruff, mypy and pre-commit hooks.
+- Run everything in GitHub Actions with a Postgres service.
+d: Repository, CI run and coverage report.
+x: Add property-based tests with Hypothesis for the budget calculations.
+
+@ Deploy a Python API on AWS with CI/CD
+m: Phase 2 · Cloud Deployment Essentials (AWS default) | Advanced | 15–18 h | Solo
+p: Put the RAG or expense service on AWS: a container image in ECR, running on ECS Fargate or Elastic Beanstalk, with RDS PostgreSQL, files in S3, secrets in Secrets Manager, logs in CloudWatch and deployment from GitHub Actions.
+s: Docker, Amazon ECR, Amazon ECS (Fargate) or Elastic Beanstalk, Amazon RDS for PostgreSQL (pgvector is supported), Amazon S3, AWS Secrets Manager, CloudWatch, GitHub Actions with OpenID Connect
+g: Set a budget alert and use the smallest sizes.
+g: Keep the LLM API key and database password in Secrets Manager.
+g: Run migrations as a separate step in the pipeline.
+- Write a production Dockerfile with Gunicorn and Uvicorn workers, as a non-root user.
+- Create RDS, the S3 bucket and secrets.
+- Push the image to ECR and deploy the service.
+- Configure health checks and CloudWatch logs.
+- Write the GitHub Actions workflow with OIDC: test, build, push, migrate, deploy.
+- Deploy a change end to end.
+- Record costs and clean up.
+d: Live URL, workflow, architecture diagram and cost note.
+x: Add a CloudWatch alarm on error rate and LLM cost per day.
+
+@ MCP server for your API, built with an AI coding agent
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Intermediate | 10–12 h | Solo
+p: AI assistants can use tools through the Model Context Protocol (MCP). Use an AI coding agent to build an MCP server that exposes your expense or library API as tools, connect it to an assistant, and review the agent's code and the tools' safety as you go.
+s: Claude Code, Codex or Google Antigravity; the official MCP Python SDK; your FastAPI service; an MCP-capable client (for example Claude Desktop)
+g: Expose read tools first; require confirmation for any tool that changes data.
+g: Describe tools precisely so the model uses them correctly.
+g: Keep an AI log and review every generated change.
+- Ask the agent to explain MCP from the official documentation; check its summary.
+- Design the tools (for example list_expenses, monthly_summary, add_expense) with schemas.
+- Have the agent scaffold the server; review and run it.
+- Connect it to an MCP client and test real conversations.
+- Add authentication to the API calls and confirmation for writes.
+- Test misuse: vague requests, wrong arguments, prompt injection in data.
+- Write a reflection on the agent's help and the safety measures.
+d: Repository, AI log, test conversations and the reflection.
+x: Add an MCP resource that exposes the API's documentation.
+
+@ AI-powered support desk
+m: Capstone · Python Backend & AI | Capstone | 50–60 h | Team of 3–4
+p: A software company's support team answers the same questions daily. Build a support desk where customers raise tickets, an AI assistant suggests answers from help articles with citations, agents approve or edit them, and managers see resolution metrics.
+s: FastAPI or Django REST Framework, PostgreSQL with pgvector, an LLM API, Celery and Redis, a simple React or HTMX front end, AWS (ECS or Elastic Beanstalk, RDS, S3), GitHub Actions
+g: Keep a human in the loop: AI drafts, agents decide.
+g: Evaluate suggestion quality on a labelled set and track it over time.
+g: Log prompts, sources and costs for every suggestion.
+- Write stories for customer, agent and manager.
+- Build ticketing: create, assign, status and comments.
+- Build the knowledge base and RAG pipeline over help articles.
+- Generate suggested replies asynchronously with citations.
+- Build the agent screen to approve, edit or reject suggestions.
+- Build metrics: resolution time, suggestion acceptance and cost per ticket.
+- Evaluate, deploy to AWS and demo.
+d: Live demo, repository, evaluation report, architecture diagram and presentation.
+x: Add automatic ticket classification and routing.
+
+@ Document intelligence service
+m: Capstone · Python Backend & AI | Capstone | 50–60 h | Team of 3–4
+p: Offices handle stacks of PDFs (invoices, offer letters, circulars). Build a service where users upload documents, the system extracts structured fields, makes the documents searchable and answers questions or summarises them, with an accuracy report.
+s: FastAPI, pypdf or pdfplumber, an LLM API with structured output, pgvector, Celery, Amazon S3, AWS, GitHub Actions
+g: Define extraction schemas per document type and validate the output.
+g: Process documents asynchronously and show status.
+g: Measure extraction accuracy per field on a labelled set.
+- Choose three document types and create a labelled set of 20 each (synthetic).
+- Build upload, storage in S3 and asynchronous processing.
+- Build extraction with schemas and validation.
+- Build semantic search and question answering over documents.
+- Build summaries and a review screen for extracted fields.
+- Measure field-level accuracy and improve prompts.
+- Deploy and demo.
+d: Live demo, repository, the accuracy report and presentation.
+x: Add a table-extraction step for invoices with line items.
+
+@ Recruitment assistant: job and resume matching
+m: Capstone · Python Backend & AI | Capstone | 50–60 h | Team of 3–4
+p: Recruiters at a placement cell read hundreds of resumes per drive. Build an assistant that parses resumes and job descriptions, ranks candidates with explanations, flags missing requirements and gives recruiters a review dashboard, designed to avoid unfair bias.
+s: FastAPI or Django, an LLM API, embeddings with pgvector, PostgreSQL, a review front end, AWS, GitHub Actions
+g: Exclude protected attributes (gender, religion, caste, age, photos) from scoring.
+g: Explain every score with evidence from the resume.
+g: Keep the final decision with the recruiter, and log overrides.
+- Write stories for recruiter and placement officer.
+- Build resume and job-description parsing into structured profiles.
+- Build matching: hard requirements as rules, skills by embeddings and the LLM.
+- Generate explanations with evidence and gaps.
+- Build the review dashboard with shortlisting and overrides.
+- Test fairness by swapping names and genders on identical resumes and comparing scores.
+- Deploy and demo with synthetic resumes.
+d: Live demo, repository, the fairness test report and presentation.
+x: Add interview-question generation based on each candidate's gaps.
+
+@ Feedback analytics platform for multiple organisations
+m: Capstone · Python Backend & AI | Capstone | 40–50 h | Team of 3–4
+p: Departments collect course and event feedback but rarely read it all. Build a multi-tenant platform where each department uploads or collects feedback, the system analyses sentiment and themes, and heads get a dashboard with representative quotes.
+s: Django or FastAPI, PostgreSQL with row-level tenant isolation, an LLM API or Hugging Face models, Celery, Plotly or Chart.js, AWS, GitHub Actions
+g: Isolate tenants strictly: every query is filtered by tenant, and tests prove it.
+g: Use batch processing to control LLM cost; cache results.
+g: Show quotes as evidence for every theme.
+- Design the tenant model and authentication.
+- Build feedback forms and CSV upload.
+- Build batch analysis for sentiment and theme clustering.
+- Build summaries per course or event with quotes.
+- Build dashboards with trends over time.
+- Write tenant-isolation tests and cost reports.
+- Deploy and demo with two departments.
+d: Live demo, repository, isolation tests, cost report and presentation.
+x: Add alerts when negative sentiment for a course rises.

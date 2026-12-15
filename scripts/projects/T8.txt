@@ -1,0 +1,341 @@
+# T8 Cybersecurity & Secure Cloud: 20 projects
+n: Every offensive technique in these projects is practised only on lab machines the student owns or is given (for example Metasploitable, DVWA, OWASP Juice Shop or a cyber range), never on college, public or third-party systems. Students sign a rules-of-engagement form before Phase 2. Cloud projects use Azure or AWS, whichever the batch chose.
+@ Protocol analysis with Wireshark
+m: Phase 1 · Networking | Foundation | 6–8 h | Solo
+p: Security analysts must read network traffic fluently. Capture and analyse your own lab traffic for DNS, HTTP, HTTPS (TLS handshake), DHCP and ARP, and explain what an attacker on the same network could and could not see.
+s: Wireshark, tcpdump, a lab VM network, curl, dig
+g: Capture only traffic on your own lab machines.
+g: Use display filters (dns, http, tls.handshake, arp) and follow streams.
+g: Explain each protocol at the packet level, mapped to the OSI and TCP/IP models.
+- Set up two lab VMs on an isolated network.
+- Capture a DHCP lease and an ARP exchange and explain each packet.
+- Capture DNS lookups and identify query types and responses.
+- Capture an HTTP login on a lab site and show the credentials in clear text.
+- Capture the same login over HTTPS and explain the TLS handshake and what remains visible (SNI, IP addresses, sizes).
+- Simulate ARP spoofing in the lab and show it in the capture.
+- Write a report with annotated screenshots.
+d: Capture files (lab only) and an annotated report.
+x: Write Wireshark display filters for 5 suspicious patterns.
+
+@ Network reconnaissance report with Nmap
+m: Phase 1 · Networking | Foundation | 6–8 h | Solo
+p: Before defending a network you must know what is on it. Scan a lab network with Nmap, identify hosts, open ports, services and versions, and write a short report that a system administrator could act on.
+s: Nmap, Zenmap (optional), Metasploitable 2 or 3, other lab VMs, Kali Linux
+g: Scan only lab networks, and record the scope and time of each scan.
+g: Compare scan types (SYN, TCP connect, UDP, version detection) and their noise.
+g: Prioritise findings by risk, not by count.
+- Define the scope and rules of engagement for the lab network.
+- Run host discovery and list live hosts.
+- Run port scans and version detection; save output in XML.
+- Run selected NSE scripts for safe enumeration (for example smb-os-discovery, http-title).
+- Map services to known vulnerabilities from public advisories.
+- Rate each finding (high, medium, low) with reasons.
+- Write a 3-page report with recommendations.
+d: Scan outputs and the report.
+x: Parse the Nmap XML with Python into a table and compare two scans.
+
+@ Linux hardening audit script
+m: Phase 1 · Linux and scripting | Intermediate | 8–10 h | Solo
+p: New Linux servers are deployed with default settings that attackers know well. Write a Bash script that audits a server against a hardening checklist based on the CIS benchmark and reports pass or fail with fixes, then harden a VM and re-audit it.
+s: Ubuntu Linux, Bash, shellcheck, the CIS Ubuntu Benchmark (free PDF), Lynis for comparison
+g: Audit first and change nothing; offer fixes separately.
+g: Cover accounts, SSH, file permissions, services, firewall, updates and logging.
+g: Make the output machine-readable (CSV or JSON) as well as human-readable.
+- Choose 25 checks from the CIS benchmark and write each as a function.
+- Check SSH settings (root login, password authentication, protocol).
+- Check users with UID 0, empty passwords and password ageing.
+- Check world-writable files, SUID binaries and unneeded services.
+- Check the firewall (ufw) and automatic updates.
+- Run on a default VM, harden it and re-run; compare scores.
+- Compare your results with Lynis.
+d: Script, before-and-after reports and a hardening guide.
+x: Add a fix mode with confirmation for each change.
+
+@ Port scanner and banner grabber in Python
+m: Phase 1 · Linux and scripting | Intermediate | 8–10 h | Solo
+p: Understand how scanners work by building one. Write a Python tool that scans TCP ports concurrently, grabs service banners and reports results, then compare its accuracy and speed with Nmap on the lab network.
+s: Python 3 (socket, concurrent.futures, argparse), Metasploitable lab VM, Nmap for comparison
+g: Use only on lab hosts; refuse targets outside a configured allow-list.
+g: Use timeouts and a thread pool; handle refused and filtered ports differently.
+g: Write clean, tested code with a command-line interface.
+- Implement a TCP connect scan for one port with a timeout.
+- Scan a range concurrently with a thread pool.
+- Grab banners from open ports and send a probe for HTTP.
+- Add an allow-list check and argument parsing.
+- Output results as a table and as JSON.
+- Compare results and timing with Nmap.
+- Explain why a SYN scan needs raw sockets and root.
+d: Repository, tests and a comparison report.
+x: Add service guessing from banners with a small signature file.
+
+@ Password security: cracking lab hashes and writing a policy
+m: Phase 1 · Security fundamentals | Foundation | 6–8 h | Solo
+p: Weak passwords and weak hashing still cause many breaches. Crack a set of lab password hashes with different algorithms, measure how storage choices change the effort, and write a password policy grounded in the results and current NIST guidance.
+s: Kali Linux, Hashcat or John the Ripper, the rockyou wordlist, Python (hashlib, bcrypt), NIST SP 800-63B
+g: Use only lab-generated hashes, never real ones.
+g: Compare unsalted MD5, salted SHA-256 and bcrypt with the same passwords.
+g: Base the policy on evidence and NIST guidance (length, breached-password checks, no forced periodic change).
+- Generate 50 passwords of varying strength and hash them three ways with Python.
+- Crack each set with a dictionary attack, then with rules.
+- Record cracked counts and time per algorithm.
+- Explain salting, key stretching and why bcrypt resists cracking.
+- Write a password policy and a storage standard for developers.
+- Demonstrate checking passwords against a breached list (k-anonymity API or offline list).
+- Present results in a table and a one-page policy.
+d: Scripts, results table and the policy.
+x: Add multi-factor authentication recommendations by user type.
+
+@ Brute-force detection from authentication logs
+m: Phase 1 · Security fundamentals | Intermediate | 8–10 h | Solo
+p: A server's logs show thousands of failed logins a day, and nobody knows which matter. Write a Python tool that parses SSH authentication logs, detects brute-force and password-spraying patterns, and produces alerts with evidence.
+s: Python (re, collections, datetime), Linux auth.log samples (generated in the lab with Hydra against your own VM), pytest
+g: Define detection rules precisely (for example more than 10 failures from one IP in 5 minutes).
+g: Distinguish brute force (one user, many passwords) from spraying (many users, few passwords).
+g: Report evidence: time window, counts and sample lines.
+- Generate attack traffic in the lab against your own VM and collect the logs.
+- Parse failed and successful logins with regular expressions.
+- Implement sliding-window detection per IP and per user.
+- Detect success after many failures (likely compromise) as high severity.
+- Output alerts as JSON and a summary table.
+- Test with crafted log samples.
+- Compare with fail2ban's behaviour.
+d: Repository, tests, sample logs and alerts.
+x: Enrich IPs with country from an offline GeoIP database.
+
+@ SIEM set-up with detection rules
+m: Phase 1 · SOC operations and SIEM | Intermediate | 10–12 h | Solo
+p: A security operations centre depends on its SIEM. Set up a SIEM in the lab, collect logs from Linux and Windows machines, write detection rules for common attacks, and triage the alerts they raise.
+s: Wazuh (free) or Splunk Free, or Microsoft Sentinel with student credits; lab Linux and Windows VMs; Sysmon on Windows
+g: Collect the right logs: authentication, process creation (Sysmon), privilege changes.
+g: Write rules with clear names, severity and a mapping to MITRE ATT&CK.
+g: Tune rules to cut false positives, and record what you changed.
+- Install the SIEM and agents on two VMs.
+- Install Sysmon with a community configuration on Windows.
+- Write 6 rules: brute force, new admin user, suspicious PowerShell, service creation, log clearing, off-hours login.
+- Simulate each attack in the lab and confirm the alert.
+- Tune rules that fire on normal activity.
+- Build a dashboard of alerts by severity and host.
+- Write a triage note for each alert type.
+d: Rule definitions, screenshots, the dashboard and triage notes.
+x: Use Atomic Red Team tests to simulate more techniques.
+
+@ Phishing email analysis and indicator extraction
+m: Phase 1 · SOC operations and SIEM | Foundation | 6–8 h | Solo
+p: Phishing is the most common way into organisations. Analyse a set of sample phishing emails safely, extract indicators of compromise, decide which are malicious, and write a Python tool that automates the extraction.
+s: Sample phishing .eml files (public training sets), a text editor, Python (email, re), an isolated VM, public reputation lookups where allowed
+g: Never open attachments or click links outside an isolated VM.
+g: Check headers: SPF, DKIM, DMARC results, Return-Path and Received chain.
+g: Defang indicators (hxxp, [.]) in reports.
+- Read the headers of 10 sample emails and trace their path.
+- Check authentication results and sender mismatches.
+- Extract URLs, domains, IPs and attachment hashes.
+- Write the Python extractor that outputs defanged indicators as CSV.
+- Classify each email (phishing, spam, legitimate) with reasons.
+- Write a user-awareness note with 5 warning signs from the samples.
+- Present one case as a SOC ticket.
+d: Analysis notes, the extractor, the indicator list and the awareness note.
+x: Generate a SIEM rule or blocklist from the indicators.
+
+@ Web application VAPT on OWASP Juice Shop
+m: Phase 2 · Vulnerability assessment and penetration testing | Intermediate | 15–18 h | Solo
+p: Test a deliberately vulnerable web shop against the OWASP Top 10, confirm each vulnerability with evidence, and write findings developers can fix, the core work of a junior penetration tester.
+s: OWASP Juice Shop (Docker), Burp Suite Community, OWASP ZAP, Kali Linux, the OWASP Testing Guide
+g: Test only the local Juice Shop instance.
+g: For each finding record the endpoint, payload, evidence, impact, CVSS score and fix.
+g: Prefer manual confirmation over scanner output.
+- Run Juice Shop locally and map the application with Burp's proxy.
+- Run a ZAP baseline scan and list candidate issues.
+- Test injection (SQL injection on login), broken authentication and cross-site scripting.
+- Test broken access control (viewing other users' baskets) and sensitive data exposure.
+- Test security misconfiguration and vulnerable components.
+- Score findings with CVSS v3.1 and write the fix for each.
+- Write a report with an executive summary and technical findings.
+d: The VAPT report and Burp project notes.
+x: Fix two vulnerabilities in the source code and retest.
+
+@ Vulnerability management with OpenVAS
+m: Phase 2 · Vulnerability assessment and penetration testing | Intermediate | 10–12 h | Solo
+p: Organisations scan regularly but struggle to act on long reports. Scan a lab network with OpenVAS, remove false positives, prioritise by real risk and produce a remediation plan with owners and deadlines.
+s: Greenbone OpenVAS (Community Edition), lab VMs, CVSS, the CISA Known Exploited Vulnerabilities catalogue, a spreadsheet
+g: Prioritise by severity, exploitability (is it in the KEV catalogue?) and asset importance.
+g: Confirm a sample of findings manually and record false positives.
+g: Set remediation deadlines by priority (for example critical in 7 days).
+- Install OpenVAS and configure scan targets for the lab.
+- Run authenticated and unauthenticated scans and compare them.
+- Export results and remove duplicates.
+- Confirm 5 findings manually and mark false positives.
+- Prioritise with severity, KEV status and asset value.
+- Write the remediation plan with owners, fixes and deadlines.
+- Patch two issues and rescan to verify.
+d: Scan exports, the prioritised list, the remediation plan and verification evidence.
+x: Track vulnerability counts over 3 scans in a chart.
+
+@ Exploitation and post-exploitation in a lab
+m: Phase 2 · Vulnerability assessment and penetration testing | Advanced | 12–15 h | Solo
+p: Understand how attackers move from a vulnerability to control of a system, so you can explain risk and design defences. Exploit lab machines with Metasploit, escalate privileges, document every step and map it to detections that would have caught it.
+s: Kali Linux, Metasploit Framework, Metasploitable 2 or 3, linPEAS (lab only), the MITRE ATT&CK framework
+g: Work only on lab VMs and keep a timestamped activity log.
+g: For each step, note the ATT&CK technique and a detection or mitigation.
+g: Clean up after testing.
+- Enumerate the target and choose two vulnerable services.
+- Exploit them with Metasploit modules and get a shell.
+- Enumerate the system and escalate privileges (for example via a misconfigured SUID binary).
+- Demonstrate persistence in the lab and then remove it.
+- Map each step to ATT&CK and to the logs it produced.
+- Write detections or mitigations for each step.
+- Write the report: attack path, evidence, defences.
+d: Activity log, report and an attack-path diagram.
+x: Repeat with the SIEM running and show which steps it detected.
+
+@ Cloud security audit of a misconfigured account
+m: Phase 2 · Securing cloud deployments | Intermediate | 12–15 h | Solo
+p: Most cloud breaches come from misconfiguration, not clever attacks. In a sandbox account, the trainer deploys a deliberately misconfigured environment (public storage, over-privileged identities, open security groups, logging off). Find every issue, prove the risk and fix it.
+s: AWS (IAM, S3, EC2 security groups, CloudTrail, Security Hub or Prowler) or Azure (Entra ID, Storage, NSGs, Activity Log, Defender for Cloud), ScoutSuite or Prowler (open source)
+g: Use a dedicated sandbox account with a budget alert.
+g: Combine tool output with manual review of identities and policies.
+g: Fix with least privilege and verify each fix.
+- Run Prowler or ScoutSuite and export the findings.
+- Manually review identities, roles and policies for wildcards and unused access.
+- Check storage for public access and missing encryption.
+- Check network rules for 0.0.0.0/0 on management ports.
+- Check that audit logging is on and protected.
+- Fix each issue and re-run the tools.
+- Write an audit report with before-and-after evidence.
+d: Tool reports, the audit report and remediation evidence.
+x: Write a policy (for example an AWS SCP or Azure Policy) that prevents one misconfiguration from recurring.
+
+@ Secure baseline for a cloud web application
+m: Phase 2 · Securing cloud deployments | Advanced | 12–15 h | Solo
+p: Developers want to deploy a small web app to the cloud and ask the security team for "a secure default". Build and document a secure baseline: network isolation, least-privilege identities, secrets management, encryption, logging and alerting, and deploy the app on it.
+s: AWS (VPC, security groups, IAM roles, Secrets Manager, KMS, CloudTrail, CloudWatch, an Application Load Balancer with HTTPS) or the Azure equivalents
+g: Private subnets for data; only the load balancer is public.
+g: No long-lived keys; workloads use roles or managed identities.
+g: Every security control is checked by a test or a tool.
+- Design the baseline architecture and controls.
+- Build the network with public and private subnets.
+- Deploy the app with an identity role and secrets from the secret store.
+- Enable encryption at rest and HTTPS in transit.
+- Enable audit logging and alerts for root or admin use and policy changes.
+- Verify each control with tools and manual tests.
+- Write the baseline as a checklist developers can follow.
+d: Architecture diagram, configuration or templates, verification evidence and the checklist.
+x: Express the baseline as infrastructure as code.
+
+@ Incident response playbook and GRC risk register
+m: Phase 2 · GRC and incident response | Intermediate | 10–12 h | Solo
+p: A college's systems hold student records, and a ransomware attack would be serious. Write an incident response playbook for ransomware, run a tabletop exercise, and build a risk register and an ISO 27001 control mapping for the student-records system.
+s: NIST SP 800-61 (incident handling), ISO/IEC 27001:2022 Annex A, India's DPDP Act 2023 and CERT-In reporting directions, a spreadsheet, slides
+g: Follow the incident lifecycle: preparation, detection, containment, eradication, recovery, lessons learned.
+g: Include legal and regulatory duties (CERT-In reporting within 6 hours; DPDP obligations).
+g: Score risks by likelihood and impact and link each to controls.
+- Write the ransomware playbook with roles, steps and decision points.
+- Prepare communication templates (management, students, regulator).
+- Run a 60-minute tabletop exercise with classmates and record decisions.
+- Write the lessons learned and update the playbook.
+- Build a risk register of 15 risks for the student-records system.
+- Map the top risks to ISO 27001 Annex A controls.
+- Present the playbook and register.
+d: Playbook, exercise record, risk register, control mapping and presentation.
+x: Write a business-continuity plan for the exam-results system.
+
+@ Threat hunting with MITRE ATT&CK
+m: Phase 2 · GRC and incident response | Advanced | 10–12 h | Solo
+p: Alerts catch known attacks; hunting finds the rest. Using SIEM data from a lab where the trainer has planted attacker activity, form hypotheses from MITRE ATT&CK, hunt for evidence and report what you found and how to detect it next time.
+s: The lab SIEM (Wazuh, Splunk or Sentinel), Sysmon logs, MITRE ATT&CK Navigator, Sigma rules
+g: Start each hunt with a written hypothesis tied to an ATT&CK technique.
+g: Record queries, results and dead ends.
+g: Turn each confirmed finding into a detection rule.
+- Pick 5 techniques likely for this environment and write hypotheses.
+- Write SIEM queries for each hypothesis.
+- Investigate results and build a timeline of attacker activity.
+- Confirm or reject each hypothesis with evidence.
+- Write Sigma rules for confirmed techniques and convert them to the SIEM's language.
+- Colour the ATT&CK Navigator layer with your coverage.
+- Write the hunt report.
+d: Hunt log, timeline, Sigma rules, the Navigator layer and the report.
+x: Automate one hunt as a scheduled query.
+
+@ AI log triage and prompt-injection testing of an AI agent
+m: Phase 2 · AI-Assisted Engineering: AI log triage and the security of AI agents | Advanced | 10–12 h | Solo
+p: AI is changing security work in two ways: analysts use it to triage alerts faster, and AI agents are new attack surfaces. Use an AI assistant to triage a batch of SIEM alerts and measure its accuracy, then attack a simple AI agent with prompt injection and write defences.
+s: Claude, ChatGPT or Gemini (with an approved account), Python, a lab SIEM alert export, a trainer-provided toy agent with tools, the OWASP Top 10 for LLM Applications
+g: Never paste real or sensitive data into an AI tool; use lab data only.
+g: Compare the AI's triage with your own on a labelled set.
+g: Test injection only against the trainer's toy agent.
+- Export 50 lab alerts and label them yourself (true positive, false positive, needs investigation).
+- Write a triage prompt and run the alerts through the AI.
+- Measure agreement and analyse the errors.
+- Study the toy agent's tools and permissions.
+- Try direct and indirect prompt injection (instructions hidden in a document the agent reads).
+- Write mitigations: least-privilege tools, human approval, input isolation, output checks.
+- Write a short report covering both parts.
+d: Labelled alerts, triage results, the injection test log and the report.
+x: Add a guardrail to the toy agent and show which attacks it stops.
+
+@ Build a small SOC
+m: Capstone · Cybersecurity | Capstone | 50–60 h | Team of 3–4
+p: A small company cannot afford a commercial SOC. Build one in the lab: log collection from several hosts, SIEM rules mapped to ATT&CK, alert playbooks, a ticketing flow and dashboards, then prove it works by detecting and responding to a simulated intrusion run by another team.
+s: Wazuh or Splunk Free (or Sentinel), Sysmon, lab Windows and Linux VMs, TheHive or a ticketing tool, Atomic Red Team, MITRE ATT&CK
+g: Define the SOC's scope, log sources and alert severities first.
+g: Write a playbook for each high-severity alert.
+g: Measure time to detect and time to respond during the exercise.
+- Design the architecture and log sources.
+- Deploy the SIEM, agents and Sysmon.
+- Write 15 detection rules mapped to ATT&CK and test each one.
+- Write playbooks and set up ticketing.
+- Build dashboards for analysts and management.
+- Run the intrusion exercise with another team as attackers; detect, respond and report.
+- Present metrics, gaps and improvements.
+d: Configurations, rules, playbooks, exercise report, metrics and presentation.
+x: Add automated response for one alert type (for example blocking an IP).
+
+@ VAPT engagement with a client-ready report
+m: Capstone · Cybersecurity | Capstone | 50–60 h | Team of 3–4
+p: Run a complete penetration test as a consulting team would: scoping and rules of engagement, reconnaissance, testing of a lab web application and network, risk rating, and a report and debrief for the "client" (the trainer).
+s: Kali Linux, Nmap, Burp Suite, OWASP ZAP, Metasploit, a trainer-built lab environment, a report template
+g: Agree scope, timing and contacts in writing before testing.
+g: Rate every finding with CVSS and business impact.
+g: Write the executive summary for non-technical leaders.
+- Write the scoping document and rules of engagement.
+- Run reconnaissance and map the attack surface.
+- Test the web application against the OWASP Top 10.
+- Test the network services and attempt exploitation within scope.
+- Confirm findings, remove false positives and rate risks.
+- Write the report: executive summary, findings, evidence, fixes.
+- Debrief the client and plan the retest.
+d: Scoping document, the full report, evidence archive and debrief slides.
+x: Retest after the trainer fixes some issues and issue a retest letter.
+
+@ Secure-by-default cloud deployment with an audit report
+m: Capstone · Cybersecurity | Capstone | 50–60 h | Team of 3–4
+p: A start-up wants to launch on the cloud and pass its first security review. Design and deploy its application with security built in, automate compliance checks, and deliver an audit report that maps controls to a recognised standard.
+s: AWS or Azure, infrastructure as code (CloudFormation, Bicep or Terraform), Prowler or ScoutSuite, CIS Benchmarks for the cloud, GitHub Actions
+g: Build security into the templates, not on top afterwards.
+g: Run compliance scans in the pipeline and block insecure changes.
+g: Map each control to the CIS benchmark and ISO 27001.
+- Write the threat model for the application.
+- Design the secure architecture and write it as infrastructure as code.
+- Add identity, network, encryption, logging and alerting controls.
+- Add a pipeline that scans templates and the deployed account.
+- Fix findings until the scan passes the agreed threshold.
+- Write the audit report with the control mapping and residual risks.
+- Present to a panel acting as the security reviewers.
+d: Repository, threat model, scan reports, audit report and presentation.
+x: Simulate an incident in the account and show the alerts and the response.
+
+@ Design and run a mini capture-the-flag event
+m: Capstone · Cybersecurity | Capstone | 40–50 h | Team of 3–4
+p: Teaching others is the best test of understanding. Design a jeopardy-style capture-the-flag event for first-year students, with challenges in web, forensics, cryptography and networking, run it, and report what participants learned.
+s: CTFd (open source), Docker, a lab web app, Wireshark captures, Python, simple cryptography puzzles
+g: Make every challenge solvable, tested by a teammate, and safe to host.
+g: Write hints and a full solution for each challenge.
+g: Map each challenge to a learning outcome.
+- Choose 12 challenges at three difficulty levels across four categories.
+- Build and containerise the challenges.
+- Have teammates solve each one and fix problems.
+- Set up CTFd with scoring and hints.
+- Run the event for a group of juniors.
+- Collect solve rates and feedback.
+- Publish write-ups and a report.
+d: Challenge repository, CTFd configuration, write-ups and the event report.
+x: Add a defence round where teams patch a vulnerable service.

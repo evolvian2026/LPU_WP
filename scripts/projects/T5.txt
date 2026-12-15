@@ -1,0 +1,341 @@
+# T5 Data Analytics & Engineering: 20 projects
+n: Projects 1–6 are shared Phase 1 work. Projects 7–11 and 17–18 are for the analyst lane; projects 12–16 and 19–20 are for the engineer lane, which uses Azure by default. The analyst lane needs no cloud.
+@ Cleaning a messy sales dataset with pandas
+m: Phase 1 · Python for data | Foundation | 6–8 h | Solo
+p: Real data is messy: duplicates, mixed date formats, missing values, inconsistent city names and outliers. Take a deliberately messy retail sales file and turn it into a clean, documented dataset that analysts can trust.
+s: Python, Jupyter, pandas, NumPy, a trainer-provided messy CSV (or a public dataset with injected errors)
+g: Never edit the raw file; write a repeatable cleaning script that produces a new file.
+g: Record every cleaning decision and how many rows it affected.
+g: Check data types, ranges and uniqueness after each step.
+- Profile the data: shape, types, missing values per column, duplicates, value counts.
+- Standardise dates to one format and city and state names to one spelling.
+- Handle missing values per column with a stated rule (drop, fill or flag).
+- Remove exact duplicates and investigate near-duplicates.
+- Detect outliers in price and quantity with the IQR rule and decide what to do with each type.
+- Validate the result with assertions (no negative quantities, valid dates, unique order ids).
+- Export clean data and a cleaning log.
+d: Notebook, cleaning script, clean dataset and a data-quality summary table.
+x: Package the cleaning into functions with pytest tests.
+
+@ Exploratory data analysis of a public dataset
+m: Phase 1 · Python for data | Foundation | 8–10 h | Solo
+p: Analysts must turn an unfamiliar dataset into clear insights quickly. Choose a public Indian dataset (for example air quality from data.gov.in, or IPL match data) and carry out a complete exploratory analysis that answers five business-style questions.
+s: Python, Jupyter, pandas, Matplotlib, Seaborn
+g: Write the five questions before looking at charts.
+g: Use the right chart for each question: trends as lines, comparisons as bars, distributions as histograms or box plots.
+g: Label every chart with a title that states the finding, not just the variables.
+- Choose the dataset and write the five questions.
+- Load, inspect and clean the data enough for analysis.
+- Explore univariate distributions for key variables.
+- Explore relationships: correlations, group comparisons and trends over time.
+- Answer each question with a chart and two or three sentences.
+- Note limitations and data-quality issues.
+- Turn the notebook into a short report with the five findings.
+d: Notebook and a 5-page report.
+x: Add an interactive version with Plotly.
+
+@ Advanced SQL case study: e-commerce orders
+m: Phase 1 · Advanced SQL | Intermediate | 10–12 h | Solo
+p: An online store's managers want answers from the database: repeat-purchase rate, monthly cohorts, top customers by lifetime value and products often bought together. Answer them in SQL with window functions and CTEs, the skills tested in data interviews.
+s: PostgreSQL, a sample e-commerce dataset (for example the public Brazilian e-commerce dataset or a trainer script), DBeaver or pgAdmin
+g: Write each answer as a readable CTE chain, one logical step per CTE.
+g: Use window functions (ROW_NUMBER, RANK, LAG, SUM OVER) instead of self-joins where they fit.
+g: Check performance with EXPLAIN ANALYZE and add indexes where needed.
+- Load the dataset and draw the ER diagram.
+- Monthly revenue and month-on-month growth with LAG.
+- Customer cohorts by first-purchase month with a retention matrix.
+- Top 10% of customers by lifetime value with NTILE.
+- Products bought together (pairs from the same order) with counts.
+- Average days between a customer's orders.
+- Index the slow queries and compare plans before and after.
+d: SQL file with commented queries, results and a short findings note.
+x: Build a sessionisation query that splits events into sessions after 30 minutes of inactivity.
+
+@ A/B test analysis for a website change
+m: Phase 1 · Statistics | Intermediate | 8–10 h | Solo
+p: A product team changed the checkout button and wants to know whether conversion improved. Analyse the A/B test data properly: check the set-up, test significance, estimate the effect with confidence intervals and make a recommendation.
+s: Python, pandas, SciPy, statsmodels, a public A/B test dataset or trainer-provided data
+g: Check for sample-ratio mismatch and duplicate users before testing.
+g: State the hypotheses, significance level and minimum detectable effect before calculating.
+g: Report effect size and confidence interval, not only the p-value.
+- Load and clean the data; remove users who saw both versions.
+- Check the split ratio with a chi-square test.
+- Calculate conversion rates per group.
+- Run a two-proportion z-test and compute a 95% confidence interval for the difference.
+- Calculate the sample size the test needed and compare it with what it had.
+- Check results by segment (device, new versus returning) and warn about multiple testing.
+- Write a recommendation for a non-technical manager.
+d: Notebook and a one-page recommendation.
+x: Repeat the analysis with a Bayesian approach and compare conclusions.
+
+@ Excel management dashboard
+m: Phase 1 · Excel and Power BI | Foundation | 6–8 h | Solo
+p: Many Indian companies still run on Excel, and analysts are tested on it. Build a monthly sales dashboard in Excel with clean data tables, lookups, pivot tables, slicers and a what-if analysis for targets.
+s: Microsoft Excel (tables, XLOOKUP, SUMIFS, pivot tables, pivot charts, slicers, conditional formatting, Goal Seek or Data Tables)
+g: Convert ranges to Excel Tables and use structured references.
+g: Separate sheets: raw data, lookups, calculations and dashboard.
+g: Avoid hard-coded numbers in formulas; keep assumptions in labelled cells.
+- Import the sales and product data and convert them to tables.
+- Add calculated columns with XLOOKUP (category, region) and margin.
+- Build pivot tables: sales by month, region and category.
+- Build the dashboard with pivot charts, KPIs and slicers.
+- Add conditional formatting for targets missed.
+- Add a what-if table: profit at different discount and volume levels.
+- Protect the calculation sheets and document how to refresh.
+d: Excel workbook and a short user guide.
+x: Automate the monthly refresh with Power Query.
+
+@ Power BI sales dashboard
+m: Phase 1 · Excel and Power BI | Foundation | 8–10 h | Solo
+p: Turn raw sales, product and store data into an interactive Power BI report that a regional manager can use to see performance, compare stores and find problem areas.
+s: Power BI Desktop, Power Query, DAX (basic measures), a sample retail dataset
+g: Build a star schema: a fact table for sales and dimension tables for date, product and store.
+g: Write measures, not calculated columns, for totals and ratios.
+g: Design for the manager's questions, one page per question.
+- Import data with Power Query and clean types and names.
+- Build the date table and relationships into a star schema.
+- Write measures: Sales, Profit, Margin %, Units and Average Order Value.
+- Build an overview page with KPI cards and trends.
+- Build a store comparison page with a map and ranking.
+- Add slicers and drill-through to product detail.
+- Check every number against a pivot table in Excel.
+d: The .pbix file, screenshots and a reconciliation note.
+x: Add bookmarks for a guided story.
+
+@ Finance P&L report with advanced DAX and row-level security
+m: Phase 2 · Analyst lane · Power BI and DAX in depth | Intermediate | 12–15 h | Solo
+p: A company's finance team needs a profit-and-loss report by month, region and business unit, with year-to-date and prior-year comparisons, where each regional head sees only their own region.
+s: Power BI Desktop and Service (free or trial), DAX (CALCULATE, time intelligence, variables), row-level security, a synthetic finance dataset
+g: Use a proper date table marked as a date table for time intelligence.
+g: Use variables in DAX for readability and performance.
+g: Test row-level security with "View as role" before publishing.
+- Model the data: GL entries fact table, account hierarchy, date, region and business unit.
+- Write measures for revenue, cost of goods sold, gross margin, operating expenses and EBITDA.
+- Add YTD, prior-year and variance measures.
+- Build a P&L matrix with the account hierarchy and conditional formatting.
+- Add row-level security roles by region.
+- Optimise slow measures with Performance Analyzer.
+- Publish (if a workspace is available) and document the measures.
+d: The .pbix, a DAX measure dictionary and a security test note.
+x: Add a budget-versus-actual page with what-if parameters.
+
+@ HR attrition analysis and storytelling deck
+m: Phase 2 · Analyst lane · Analytics cases and storytelling | Intermediate | 10–12 h | Solo
+p: An IT services company is losing too many people in their first two years. Analyse HR data to find the drivers of attrition and present the findings to the HR head in a 10-slide deck with clear recommendations.
+s: Python (pandas, Seaborn) or Power BI, PowerPoint or Google Slides, the IBM HR attrition dataset (public)
+g: Structure the story: situation, complication, key findings, recommendations.
+g: Use one message per slide, stated in the slide title.
+g: Be careful with causation: say "associated with" unless there is evidence of cause.
+- Frame the business question and the decisions it supports.
+- Calculate attrition overall and by department, role, tenure, overtime and salary band.
+- Find the strongest drivers with comparisons and simple models.
+- Quantify the cost of attrition with stated assumptions.
+- Draft 3 recommendations with the expected impact.
+- Build the deck with clean charts and an executive summary slide.
+- Present in 10 minutes and take questions.
+d: Analysis notebook or report, the deck and a recorded presentation.
+x: Build a simple attrition-risk score and explain how HR could use it responsibly.
+
+@ Customer segmentation with RFM and k-means
+m: Phase 2 · Analyst lane · Machine learning for analysts | Intermediate | 12–15 h | Solo
+p: A retailer sends the same offers to every customer. Segment customers by recency, frequency and monetary value (RFM), refine the segments with k-means clustering, and recommend a marketing action for each segment.
+s: Python, pandas, scikit-learn (StandardScaler, KMeans, silhouette score), Seaborn, the Online Retail dataset (UCI, public)
+g: Clean returns and cancellations before computing RFM.
+g: Scale features before clustering and choose k with the elbow method and silhouette scores.
+g: Name segments in business terms (Champions, At risk) and describe each with numbers.
+- Clean the transactions and compute RFM per customer.
+- Score RFM in quintiles and build rule-based segments.
+- Scale the features and run k-means for k from 2 to 10.
+- Choose k and profile each cluster.
+- Compare the clusters with the rule-based segments.
+- Recommend one campaign per segment with expected value.
+- Present segment sizes and actions in a dashboard or deck.
+d: Notebook, segment profiles and a recommendations page.
+x: Track segment movement between two quarters.
+
+@ Sales forecasting with time series
+m: Phase 2 · Analyst lane · Python analytics | Intermediate | 12–15 h | Solo
+p: A distributor must plan stock 3 months ahead. Forecast monthly sales for its main product categories, compare methods honestly against a hold-out period and report the forecast with its uncertainty.
+s: Python, pandas, statsmodels (seasonal decomposition, ETS, SARIMA), scikit-learn metrics, Matplotlib
+g: Always beat a naive baseline (last year's same month) before claiming a model is good.
+g: Use a time-based train and test split, never a random one.
+g: Report MAPE and MAE and show prediction intervals.
+- Aggregate sales to monthly series per category.
+- Plot and decompose trend and seasonality.
+- Build naive and seasonal-naive baselines.
+- Fit exponential smoothing and SARIMA models.
+- Evaluate on the last 6 months and choose a model per category.
+- Forecast the next 3 months with intervals.
+- Write a planning note for the supply team.
+d: Notebook, forecast table and the planning note.
+x: Add holiday and festival effects (Diwali, end of financial year) as features.
+
+@ Churn prediction explained to the business
+m: Phase 2 · Analyst lane · Machine learning for analysts | Advanced | 12–15 h | Solo
+p: A telecom operator wants to know which customers are likely to leave next month and why, so the retention team can call them. Build a churn model, explain its drivers and estimate the value of acting on it.
+s: Python, pandas, scikit-learn (logistic regression, random forest), SHAP or permutation importance, the Telco Customer Churn dataset (public)
+g: Split train and test before any feature engineering to avoid leakage.
+g: Choose the metric that fits the business: recall at a fixed call capacity, not plain accuracy.
+g: Explain the model with feature importance and a few individual examples.
+- Explore churn rates by contract, tenure, charges and services.
+- Engineer features and encode categories.
+- Train logistic regression and random forest with cross-validation.
+- Compare them on precision, recall and ROC AUC; pick a threshold for 500 calls a month.
+- Explain the drivers with SHAP or permutation importance.
+- Estimate the value: customers saved × revenue − calling cost.
+- Present the model and the call list logic to the retention head.
+d: Notebook, model report and a one-page business case.
+x: Build a simple Streamlit app that scores a customer and shows the reasons.
+
+@ Retail star schema with slowly changing dimensions
+m: Phase 2 · Engineer lane · Data modelling and warehousing | Intermediate | 12–15 h | Solo
+p: A retail chain's reports disagree because each team queries the operational database differently. Design and build a star-schema data warehouse with conformed dimensions and a slowly changing customer dimension, loaded by repeatable SQL.
+s: PostgreSQL, SQL, Python for loading, dbdiagram.io or draw.io
+g: Start from business processes and the grain of each fact table.
+g: Use surrogate keys and keep history in the customer dimension with SCD Type 2.
+g: Make every load idempotent: running it twice gives the same result.
+- Identify the processes (sales, returns) and declare the grain.
+- Design the dimensions (date, product, store, customer) and the facts.
+- Create the schemas: staging and warehouse.
+- Write loads for the dimensions, including SCD2 for customers.
+- Write the fact loads with surrogate-key lookups.
+- Test with changes (a customer moves city) and check the history.
+- Write 5 business queries that are now simple.
+d: ER diagram, SQL scripts, a test log and example queries.
+x: Add a snapshot fact for daily inventory.
+
+@ Batch ETL with PySpark
+m: Phase 2 · Engineer lane · Spark and PySpark | Intermediate | 12–15 h | Solo
+p: A ride-hailing company's trip data is too big for pandas. Build a PySpark job that cleans and enriches a large public trip dataset, aggregates it for reporting and writes partitioned Parquet that is fast to query.
+s: PySpark (local mode or Databricks Community Edition), Parquet, the NYC Taxi trip records (public), Spark UI
+g: Use DataFrame APIs and built-in functions; avoid Python UDFs where possible.
+g: Partition the output by date and check file sizes.
+g: Read the Spark UI to understand stages, shuffles and skew.
+- Load a few months of trip data and inspect the schema.
+- Clean: remove invalid trips, fix types, filter outliers.
+- Enrich with a zone lookup through a broadcast join.
+- Aggregate trips and revenue by hour, zone and payment type.
+- Write partitioned Parquet and compare query speed with CSV.
+- Inspect the Spark UI and fix one performance issue (for example skew or too many small files).
+- Write unit tests for the transformations with small DataFrames.
+d: Repository, job code, tests and a performance note.
+x: Rewrite one step in Spark SQL and compare the plans.
+
+@ Medallion lakehouse on Databricks with Azure Data Lake
+m: Phase 2 · Engineer lane · Databricks with a cloud data lake | Advanced | 15–18 h | Solo
+p: Build a bronze, silver and gold lakehouse for retail sales on Databricks over Azure Data Lake Storage Gen2, with Delta Lake tables, incremental loads and data-quality checks, as many Indian data teams now do.
+s: Azure Databricks (trial or student credits), ADLS Gen2, Delta Lake, PySpark, Databricks SQL
+g: Keep raw data unchanged in bronze; clean and conform in silver; model for reporting in gold.
+g: Use Delta MERGE for incremental loads and upserts.
+g: Access storage through a service principal or Unity Catalog external location; no keys in notebooks.
+- Create the storage account, containers and Databricks workspace; set a budget alert.
+- Land raw files in bronze with ingestion metadata.
+- Build silver tables with cleaning, deduplication and schema enforcement.
+- Build gold tables for daily sales and customer metrics.
+- Implement incremental loads with MERGE and show a re-run is idempotent.
+- Add data-quality checks and quarantine bad rows.
+- Query gold with Databricks SQL; delete resources after the review.
+d: Notebooks, architecture diagram, a data-quality report and screenshots.
+x: Use Delta time travel to recover from a bad load.
+
+@ Orchestrated pipeline with Airflow and dbt
+m: Phase 2 · Engineer lane · Airflow and dbt | Advanced | 15–18 h | Solo
+p: Manual scripts fail silently. Build a daily pipeline that pulls data from a public API into PostgreSQL, transforms it with dbt models and tests, and is orchestrated by Airflow with retries, alerts and backfills.
+s: Apache Airflow (Docker Compose), dbt Core, PostgreSQL, Python, a public API (for example Open-Meteo or a public exchange-rate API)
+g: Make each task idempotent and keyed by the run date so backfills work.
+g: Put transformations in dbt, not in Airflow tasks.
+g: Add dbt tests (unique, not_null, relationships, accepted values) and fail the run on errors.
+- Run Airflow and PostgreSQL with Docker Compose.
+- Write the extract task that loads one day's data into a raw table.
+- Create the dbt project with staging, intermediate and mart models.
+- Add dbt tests and documentation.
+- Build the DAG: extract, dbt run, dbt test, notify.
+- Configure retries and a failure notification.
+- Backfill 30 days and show the dbt docs lineage graph.
+d: Repository, DAG, dbt project, docs screenshot and a run log.
+x: Add a sensor that waits for an upstream file before running.
+
+@ Serverless ingestion into Azure Data Lake with incremental loads
+m: Phase 2 · Engineer lane · Cloud for data pipelines | Intermediate | 12–15 h | Solo
+p: A company receives order files from partners several times a day. Build cloud ingestion: files land in Blob Storage, an Azure Function validates and moves them into the data lake, and an incremental job merges them into a Delta table with a run log.
+s: Azure Blob Storage and ADLS Gen2, Azure Functions (Python, blob trigger), Azure Key Vault, Delta Lake (Databricks or the delta-rs Python library), Azure CLI
+g: Validate files against a schema; move bad files to a rejected folder with a reason.
+g: Keep secrets in Key Vault and use a managed identity.
+g: Record every run: file, row counts, status, duration.
+- Create the storage containers (landing, raw, rejected) and Key Vault; set a budget alert.
+- Write the blob-triggered function that validates the schema and moves files.
+- Test it locally with Azurite and Functions Core Tools.
+- Write the incremental merge into a Delta table keyed by order id.
+- Log runs to a table and build a simple run report.
+- Deploy the function and test with good and bad files.
+- Delete resources after the review.
+d: Repository, architecture diagram, run log and a demo.
+x: Add an alert when no file arrives within the expected window.
+
+@ Retail performance dashboard with a recommendations deck
+m: Capstone · Analyst lane | Capstone | 40–50 h | Team of 3–4
+p: A retail chain's leadership wants to know why some stores and categories underperform and what to do about it. Deliver a Power BI dashboard backed by solid analysis and a recommendations deck for the leadership team.
+s: SQL (PostgreSQL), Python (pandas), Power BI, PowerPoint, a large public retail dataset or trainer-provided data
+g: Agree the questions and KPIs with the "client" (the trainer) before building.
+g: Reconcile every dashboard number with SQL.
+g: Back each recommendation with evidence and an estimated impact.
+- Run a discovery session and write the analysis plan and KPI definitions.
+- Clean and model the data in SQL.
+- Build the Power BI model and an executive overview page.
+- Build drill-down pages: store, category, promotion, customer.
+- Do deep-dive analyses on 3 problem areas.
+- Write recommendations with impact estimates and risks.
+- Present to a panel and answer questions.
+d: Power BI file, SQL scripts, analysis notebook, deck and presentation.
+x: Add a store-level forecast for the next quarter.
+
+@ Marketing funnel and cohort analysis for a subscription business
+m: Capstone · Analyst lane | Capstone | 40–50 h | Team of 3–4
+p: An ed-tech subscription company spends heavily on marketing but does not know which channels bring customers who stay. Analyse the funnel from visit to paid renewal, build retention cohorts by channel and recommend how to reallocate budget.
+s: SQL, Python, Power BI or Tableau Public, a synthetic event dataset (trainer-provided)
+g: Define each funnel step and metric precisely (for example "activated = completed the first lesson within 7 days").
+g: Compute customer acquisition cost and lifetime value by channel with stated assumptions.
+g: Show retention as cohort curves, not single numbers.
+- Define the funnel and metrics with the trainer as marketing head.
+- Build the funnel conversion rates by channel and device.
+- Build monthly cohorts and retention curves by acquisition channel.
+- Estimate lifetime value and the LTV-to-CAC ratio by channel.
+- Find the biggest drop-off and test explanations.
+- Build a dashboard and a recommendations deck with a budget reallocation scenario.
+- Present to a panel.
+d: SQL, notebook, dashboard, deck and presentation.
+x: Model the effect of a 10% improvement at the biggest drop-off on revenue.
+
+@ End-to-end lakehouse pipeline with data-quality checks
+m: Capstone · Engineer lane | Capstone | 50–60 h | Team of 3–4
+p: Build a production-style data platform for a retail client: ingest from files and an API, process through bronze, silver and gold layers on Azure, orchestrate daily runs, test data quality and serve a dashboard, all reproducible from the repository.
+s: Azure (ADLS Gen2, Databricks or Synapse Spark), Delta Lake, Airflow or Databricks Workflows, dbt (optional), Power BI, GitHub Actions
+g: Design for re-runs and late data from the start.
+g: Put data-quality checks between layers and quarantine failures.
+g: Keep infrastructure and job definitions in the repository.
+- Write the architecture and data contracts for each source.
+- Build ingestion for batch files and the API.
+- Build silver transformations with deduplication and schema enforcement.
+- Build gold models for sales, inventory and customers.
+- Orchestrate the daily run with retries and alerts.
+- Add data-quality checks and a quality dashboard.
+- Serve a Power BI report from gold; document costs and tear down after the review.
+d: Repository, architecture diagram, run logs, quality report, dashboard and presentation.
+x: Add CI that runs transformation tests on every pull request.
+
+@ Streaming-style clickstream pipeline with micro-batches
+m: Capstone · Engineer lane | Capstone | 40–50 h | Team of 3–4
+p: An e-commerce site wants near-real-time metrics: active users, add-to-cart rates and top products in the last 15 minutes. Build a pipeline that processes a simulated clickstream in micro-batches with Spark Structured Streaming and serves live metrics.
+s: Python event simulator, Spark Structured Streaming (local or Databricks), Delta Lake, Azure Blob Storage or Event Hubs (optional), a dashboard (Streamlit or Power BI)
+g: Use event-time windows with watermarks to handle late events.
+g: Make the sink idempotent with checkpointing.
+g: Measure end-to-end latency.
+- Build a simulator that writes click events (view, add to cart, purchase) as files or to Event Hubs.
+- Read the stream with Structured Streaming and parse the schema.
+- Compute windowed metrics with watermarks.
+- Write results to Delta tables with checkpoints.
+- Build a live dashboard that refreshes every minute.
+- Test late and duplicate events.
+- Measure latency and throughput and present the results.
+d: Repository, architecture diagram, latency report, dashboard and presentation.
+x: Add anomaly alerts when the add-to-cart rate drops sharply.

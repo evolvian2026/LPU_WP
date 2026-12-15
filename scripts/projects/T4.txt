@@ -1,0 +1,340 @@
+# T4 Software Testing & SDET with AI: 20 projects
+@ Test data generator and validator utility
+m: Phase 1 · Java for testers | Foundation | 8–10 h | Solo
+p: Testers spend hours creating realistic test data by hand. Build a Java utility that generates valid and deliberately invalid records (names, emails, Indian phone numbers, PAN, PIN codes, dates) and validates existing data files against the same rules.
+s: Java 21, Maven, JUnit 5, java.util.regex, Datafaker (optional)
+g: Define each field type as a class implementing a Generator and a Validator interface.
+g: Generate invalid data on purpose (boundary and format errors) and label each record with why it is invalid.
+g: Use a seed so the same data can be generated again.
+- List field rules: email format, 10-digit mobile starting 6–9, PAN pattern, 6-digit PIN, age 18–60.
+- Implement generators for valid values per field.
+- Implement mutators that break one rule at a time for invalid values.
+- Implement validators with regular expressions and range checks.
+- Write CSV and JSON output with a column for expected validity.
+- Write JUnit tests that every generated valid value passes and every invalid one fails.
+- Add a command-line interface: field list, count, seed, output format.
+d: Repository, tests and sample data files.
+x: Add a schema file (JSON) so new record types need no code change.
+
+@ Test design for login and checkout
+m: Phase 1 · Testing fundamentals and agile | Foundation | 8–10 h | Solo
+p: Before automation comes good test design. For the login and checkout flows of a demo shop, derive test cases with formal techniques, prioritise them by risk and trace each one to a requirement.
+s: A demo e-commerce site (for example the Sauce Labs demo or a trainer-hosted app), Jira or a spreadsheet test-management template, draw.io
+g: Apply equivalence partitioning, boundary value analysis, decision tables and state transitions, and name the technique on each case.
+g: Write cases that a new tester could run without asking questions: preconditions, steps, data, expected result.
+g: Rank by risk (impact × likelihood) so the most important cases run first.
+- Write the requirements as numbered user stories with acceptance criteria.
+- Partition the inputs (username, password, quantity, coupon codes) and find boundaries.
+- Build a decision table for checkout rules (coupon, minimum order, stock).
+- Draw a state-transition diagram for the order (cart, address, payment, confirmed, failed).
+- Write 40 test cases from these models.
+- Build a traceability matrix from requirements to test cases.
+- Run the top 15 by risk and record results.
+d: Test plan, test cases, traceability matrix and execution report.
+x: Use pairwise testing (PICT) to reduce the browser, payment and coupon combinations.
+
+@ Exploratory testing and defect reporting
+m: Phase 1 · Testing fundamentals and agile | Foundation | 6–8 h | Solo
+p: Scripted tests miss many bugs. Run time-boxed exploratory sessions on a deliberately buggy demo app, log defects that developers can reproduce at once, and manage them through a Jira workflow.
+s: A buggy practice app (trainer-provided or a public practice site), Jira Software (free plan), browser DevTools, a screen recorder
+g: Use charters ("Explore checkout with invalid coupons to find pricing errors") and time-box sessions to 45 minutes.
+g: Write bug reports with title, environment, steps, expected, actual, severity, priority and evidence.
+g: Separate severity (impact) from priority (urgency) and justify both.
+- Set up a Jira project with a bug workflow (Open, In progress, Fixed, Retest, Closed, Reopened).
+- Write 4 session charters covering different risk areas.
+- Run each session, taking notes in a session sheet.
+- Log every defect with screenshots, console errors and network evidence from DevTools.
+- Triage the defects with the trainer acting as product owner.
+- Retest fixes (or simulated fixes) and close or reopen.
+- Write a session report: coverage, defects found and areas still risky.
+d: Jira project export, session sheets and the summary report.
+x: Write a bug-advocacy note for the most serious defect, explaining its business impact.
+
+@ First Selenium WebDriver suite
+m: Phase 1 · Selenium and Playwright web automation | Foundation | 8–10 h | Solo
+p: Automate the smoke tests of a demo e-commerce site with Selenium WebDriver in Java: login, search, add to cart and checkout, using robust locators and proper waits.
+s: Java, Selenium 4, TestNG or JUnit 5, Maven, Chrome and Firefox
+g: Prefer stable locators: id, name, data-test attributes, then CSS; avoid absolute XPath.
+g: Use explicit waits (WebDriverWait with ExpectedConditions); never Thread.sleep.
+g: Make each test independent: it sets up and cleans up its own state.
+- Set up the Maven project with Selenium and the test framework.
+- Write a login test with valid and invalid credentials.
+- Write search and add-to-cart tests with assertions on cart contents.
+- Write a checkout test through to order confirmation.
+- Add screenshots on failure with a listener.
+- Run the suite on Chrome and Firefox.
+- Document locator choices for each page.
+d: Repository, test run report and failure screenshots.
+x: Run headless in GitHub Actions.
+
+@ Page Object Model framework with TestNG
+m: Phase 1 · Selenium and Playwright web automation | Intermediate | 10–12 h | Solo
+p: The first Selenium suite duplicates locators in every test, so one UI change breaks many tests. Restructure it into a Page Object Model framework with configuration, data providers, groups and parallel runs.
+s: Java, Selenium 4, TestNG, Maven, Owner or properties files for configuration, ExtentReports or Allure
+g: One class per page or component; tests call page methods, never driver calls.
+g: Page methods return the next page object to make flows readable.
+g: Use a thread-safe driver factory (ThreadLocal) for parallel execution.
+- Create the packages: pages, components, tests, utils, config.
+- Write a DriverFactory for browser choice and ThreadLocal drivers.
+- Convert each page into a page object with private locators and public actions.
+- Rewrite the tests using page objects and TestNG data providers.
+- Add groups (smoke, regression) and a testng.xml for each.
+- Run in parallel with 3 threads and fix any shared-state problems.
+- Generate an HTML report.
+d: Repository, framework diagram and reports from smoke and regression runs.
+x: Add retry of failed tests with an IRetryAnalyzer, and report flaky tests separately.
+
+@ Playwright suite with tracing and cross-browser runs
+m: Phase 1 · Selenium and Playwright web automation | Intermediate | 8–10 h | Solo
+p: Many teams are moving from Selenium to Playwright. Automate the same demo-shop journeys in Playwright, use its auto-waiting, fixtures and tracing, run across Chromium, Firefox and WebKit, and compare the experience with Selenium.
+s: Playwright Test (TypeScript) or Playwright for Java, VS Code, Playwright Trace Viewer
+g: Use role- and label-based locators (getByRole, getByLabel).
+g: Use fixtures for a logged-in state (storageState) instead of logging in through the UI every time.
+g: Turn on traces for retries only, so runs stay fast.
+- Install Playwright and configure three browser projects.
+- Write login, search, cart and checkout tests.
+- Save an authenticated storage state in a global setup.
+- Add network interception to test an out-of-stock API response.
+- Run across all three browsers and fix browser-specific failures.
+- Open a trace of a failing test and diagnose it.
+- Write a comparison of Playwright and Selenium for this suite.
+d: Repository, HTML report, a trace file and the comparison note.
+x: Add visual comparisons for the product page.
+
+@ Data-driven tests from Excel and CSV
+m: Phase 1 · Java for testers | Intermediate | 8–10 h | Solo
+p: Business analysts keep test data in Excel and want to add cases without touching code. Build a data-driven layer that reads test data from Excel and CSV and feeds it to the automation suite.
+s: Java, Apache POI, OpenCSV, TestNG data providers, Selenium or Playwright for Java
+g: Keep one sheet per test with headers matching parameter names.
+g: Skip rows marked "N" in a Run column, and report which rows ran.
+g: Fail clearly when a sheet or column is missing.
+- Design the Excel layout with a test id, a Run flag, inputs and expected results.
+- Write an ExcelReader with Apache POI that returns rows as maps.
+- Write a CSV reader with the same interface.
+- Connect both to TestNG data providers.
+- Convert the login and registration tests to data-driven tests with 20 rows each.
+- Write results back to a copy of the sheet (Pass or Fail, with a message).
+- Test the readers with sample files.
+d: Repository, sample workbooks and a results workbook.
+x: Support environment-specific sheets (QA, staging) chosen by configuration.
+
+@ Unit testing a Java library with JUnit 5 and Mockito
+m: Phase 1 · Java for testers | Intermediate | 8–10 h | Solo
+p: SDETs are expected to write unit tests, not only UI tests. Take a small trainer-provided Java library (for example a pricing and discount engine) and test it thoroughly with JUnit 5 and Mockito, measuring coverage.
+s: Java, JUnit 5 (parameterised tests), Mockito, AssertJ, JaCoCo
+g: Use parameterised tests for rules with many input combinations.
+g: Mock external dependencies (tax service, clock), never the class under test.
+g: Aim for meaningful coverage of branches, not a number for its own sake.
+- Read the library and list its rules and branches.
+- Write tests for normal cases, then boundaries, then invalid inputs.
+- Use @ParameterizedTest with CSV sources for discount tiers.
+- Mock the tax service and verify the interactions.
+- Measure coverage with JaCoCo and find untested branches.
+- Write tests for those branches and report any bugs found.
+- Present the coverage before and after.
+d: Repository, tests, coverage report and a bug list.
+x: Run PIT mutation testing and improve the tests that let mutants survive.
+
+@ Hybrid automation framework with Allure reporting
+m: Phase 2 · Framework design | Advanced | 15–18 h | Solo
+p: Combine the page objects, data-driven layer and configuration into one maintainable hybrid framework that new tests can be added to quickly, with rich reports that managers and developers can read.
+s: Java, Selenium 4, TestNG, Maven, Apache POI, Allure, Log4j2, Docker (Selenium Grid)
+g: Keep the framework layers separate: core (driver, config, waits), pages, data, tests, reporting.
+g: Add Allure steps, attachments (screenshots, logs) and links to Jira issues.
+g: Make the environment and browser configurable from the command line.
+- Design the framework architecture and folder structure.
+- Build the core: driver factory, configuration loader, wait utilities, logging.
+- Integrate the page objects and data readers.
+- Add Allure annotations, steps and failure attachments.
+- Run on a Dockerised Selenium Grid with 2 browsers in parallel.
+- Write a contributor guide: how to add a page and a test.
+- Run the full regression and publish the Allure report.
+d: Repository, framework diagram, contributor guide and Allure report.
+x: Add a keyword-driven layer so simple tests can be written in a spreadsheet.
+
+@ BDD scenarios with Cucumber for a banking app
+m: Phase 2 · Framework design | Intermediate | 12–15 h | Solo
+p: In a banking team, business analysts want to read and approve tests. Write Gherkin scenarios for account login, fund transfer and beneficiary management on a demo bank app, and automate them with Cucumber.
+s: Java, Cucumber JVM, Selenium or Playwright for Java, JUnit Platform, a demo bank app (for example ParaBank)
+g: Write scenarios in business language without UI details ("When she transfers ₹500 to Savings").
+g: Use Scenario Outlines with Examples for data variations.
+g: Share state between steps with dependency injection (PicoContainer), not static fields.
+- Write feature files with the trainer acting as business analyst and agree them.
+- Generate step definitions and connect them to page objects.
+- Add hooks for setup, teardown and screenshots.
+- Use tags (@smoke, @regression) and run subsets.
+- Use Scenario Outlines for transfer limits and invalid accounts.
+- Produce Cucumber HTML reports.
+- Review the feature files with a non-technical reader and improve them.
+d: Repository, feature files, reports and the review notes.
+x: Generate living documentation from the features.
+
+@ REST API automation with RestAssured
+m: Phase 2 · API testing | Intermediate | 12–15 h | Solo
+p: Most defects are cheaper to catch at the API layer. Build an API test suite for a public demo API (for example Restful-Booker) covering CRUD operations, authentication, schema validation, negative cases and chained requests.
+s: Java, RestAssured, TestNG or JUnit 5, Jackson, JSON Schema Validator, Allure
+g: Build requests from specification objects and model payloads as POJOs.
+g: Validate status, headers, body fields and JSON schema for every response.
+g: Make tests independent: create the data a test needs and clean up after it.
+- Read the API documentation and list endpoints and rules.
+- Set up base specifications for the URL, headers and logging.
+- Write CRUD tests with POJOs for request and response bodies.
+- Implement token authentication and test unauthorised access.
+- Add JSON schema validation for each response type.
+- Write negative tests: missing fields, wrong types, invalid ids.
+- Chain requests (create, then read, update, delete) and report with Allure.
+d: Repository, schemas, Allure report and an API coverage table.
+x: Add response-time assertions and a report of the slowest endpoints.
+
+@ Postman and Newman collections in CI
+m: Phase 2 · API testing | Foundation | 8–10 h | Solo
+p: Developers and manual testers use Postman every day. Build a well-organised Postman collection with environments, variables, pre-request scripts and tests, and run it automatically with Newman in CI.
+s: Postman, Newman, newman-reporter-htmlextra, GitHub Actions
+g: Use environments (local, QA) and collection variables instead of hard-coded URLs and tokens.
+g: Write tests in each request's Tests tab with pm.expect.
+g: Order requests into folders by flow and chain them with variables.
+- Create the collection and folders for each resource.
+- Add environments and a pre-request script that fetches a token.
+- Write tests for status, body and response time.
+- Add a data file (CSV) for data-driven runs with the Collection Runner.
+- Export and run with Newman locally.
+- Add a GitHub Actions workflow that runs Newman and publishes the HTML report.
+- Break an endpoint deliberately and show the failing run.
+d: Exported collection and environments, workflow file and reports.
+x: Add mock servers in Postman for an endpoint that is not ready yet.
+
+@ Service virtualisation and contract testing with WireMock
+m: Phase 2 · API testing | Advanced | 12–15 h | Solo
+p: The checkout service depends on a payment API that is slow, costs money and is often down in test. Use WireMock to simulate it, including failures, and add consumer contract tests so the simulation stays true to the real API.
+s: Java, WireMock, RestAssured, JUnit 5, Pact JVM (introduction)
+g: Stub happy paths, error codes, timeouts and malformed responses.
+g: Use request matching on body and headers, and verify calls were made.
+g: Keep stubs in JSON files that are version-controlled.
+- Build a small checkout service (or use a trainer-provided one) that calls a payment API.
+- Start WireMock in tests and stub the payment API.
+- Test success, decline, 500 errors and a 5-second delay.
+- Verify the service retries and times out as specified.
+- Record real traffic once (if a sandbox exists) and turn it into stubs.
+- Write a Pact consumer test and publish the contract file.
+- Explain how the provider team would verify the contract.
+d: Repository, stub files, contract file and a test report.
+x: Use WireMock's stateful scenarios to simulate a payment that succeeds on retry.
+
+@ Performance testing with JMeter
+m: Phase 2 · Performance and mobile basics | Intermediate | 12–15 h | Solo
+p: Before a sale, an online store must know how many users it can handle. Design and run load, stress and spike tests on a demo application with JMeter, analyse the results and recommend fixes.
+s: Apache JMeter, a demo app run locally in Docker, the JMeter HTML dashboard report, Excel or Python for analysis
+g: Never load-test a site you do not own or have permission to test; use the local demo app.
+g: Model realistic user journeys with think times and correlation of dynamic values.
+g: Run JMeter in non-GUI mode for real tests.
+- Agree performance goals (for example 95% of requests under 800 ms at 200 users).
+- Record the browse-and-checkout journey and parameterise it with CSV data.
+- Correlate session tokens with extractors.
+- Run a baseline at 10 users, then a load test, a stress test and a spike test.
+- Generate the HTML dashboard and find the bottleneck (CPU, database, slow endpoint).
+- Apply a fix (for example an index or cache) and re-test.
+- Write a report with charts, findings and recommendations.
+d: JMeter test plan, raw results, dashboards and the report.
+x: Repeat one test with k6 and compare the tools.
+
+@ CI/CD test pipeline with a cloud test environment
+m: Phase 2 · CI/CD and cloud test environments | Advanced | 15–18 h | Solo
+p: Tests that only run on a laptop protect nobody. Build a pipeline that deploys the application under test to a temporary Azure environment, runs the UI and API suites in parallel against it, publishes reports and tears the environment down.
+s: GitHub Actions, Docker, Azure Container Apps or App Service, Selenium Grid or Playwright in containers, Allure, Azure CLI with OpenID Connect
+g: Run the fast suites (unit, API) first and stop the pipeline early if they fail.
+g: Create the test environment from scripts so it is identical every run, and always tear it down.
+g: Publish reports as artefacts and post a summary on the pull request.
+- Containerise the demo application.
+- Write scripts to create and delete the Azure test environment.
+- Build the workflow: build, unit tests, deploy to Azure, API tests, UI tests in parallel.
+- Run UI tests in a matrix (browser × shard).
+- Collect Allure results from all jobs into one report.
+- Add a teardown job that always runs.
+- Show a failing pull request blocked by the pipeline.
+d: Workflow files, scripts, an Allure report and a pipeline diagram.
+x: Add a nightly scheduled full regression with a trend history.
+
+@ AI-assisted test generation and maintenance
+m: Phase 2 · AI-Assisted Engineering: AI test generation and maintenance | Intermediate | 10–12 h | Solo
+p: AI tools can draft test cases and automation code quickly, but they also produce wrong assertions and brittle locators. Use an AI coding agent to generate tests from user stories, fix broken locators after a UI change, and measure how much of its output was usable.
+s: Claude Code, Codex or Google Antigravity; the project's Playwright or Selenium framework; Jira user stories
+g: Give the agent the framework's conventions (page objects, naming) as context before asking for code.
+g: Review every generated assertion against the requirement; reject guesses.
+g: Keep an AI log and count accepted, edited and rejected outputs.
+- Give the agent 5 user stories and ask for test cases with techniques named; review them.
+- Ask the agent to automate 10 of them in the framework's style.
+- Run them and fix failures, recording which were the agent's errors.
+- Change the demo app's UI (rename ids, move elements) to break tests.
+- Ask the agent to diagnose and repair the failures from traces and logs.
+- Compare the time taken with manual repair on 3 tests.
+- Write findings: where AI helped, where it misled and the rules you would set for a team.
+d: Generated tests (reviewed), AI log with acceptance rates and a findings report.
+x: Build a prompt template library for the team's common test tasks.
+
+@ End-to-end automation framework for an e-commerce app
+m: Capstone · SDET | Capstone | 50–60 h | Team of 3–4
+p: A product company wants one automation framework that covers its e-commerce app at the UI and API layers, runs in CI on every change and gives reliable, readable results. Build it and prove it on a realistic regression suite.
+s: Java or TypeScript, Playwright or Selenium 4, RestAssured or Playwright API testing, TestNG or JUnit 5, Allure, Docker, GitHub Actions, Azure test environment
+g: Agree the framework architecture and coding standards before writing tests.
+g: Use the API to set up test data quickly, and the UI only for the behaviour under test.
+g: Track flaky tests and fix their root causes; do not hide them with retries.
+- Analyse the app and write a risk-based test strategy.
+- Build the framework core, page objects and API clients.
+- Write 60 or more tests across smoke and regression, UI and API.
+- Add data management: factories, API-based setup and clean-up.
+- Build the CI pipeline with parallel runs and Allure reporting.
+- Measure flakiness over 10 runs and fix the causes.
+- Present the strategy, framework, coverage and results.
+d: Repository, strategy document, CI runs, flakiness report and presentation.
+x: Add accessibility checks with axe to key pages.
+
+@ API-first test suite with contract tests and a load-test report
+m: Capstone · SDET | Capstone | 50–60 h | Team of 3–4
+p: A team building microservices wants confidence at the API layer: functional tests, contract tests between services and performance evidence before release. Deliver all three for a small microservice system.
+s: RestAssured or Postman/Newman, Pact, WireMock, JMeter or k6, Docker Compose, GitHub Actions
+g: Start from the OpenAPI specifications; generate clients where possible.
+g: Run contract tests in each service's pipeline.
+g: Set performance goals before testing and report against them.
+- Run the system locally with Docker Compose (trainer-provided or the batch's own).
+- Write functional API tests for every endpoint, positive and negative.
+- Write consumer contracts and provider verification.
+- Virtualise external dependencies with WireMock.
+- Write load and stress tests for the two busiest endpoints.
+- Put everything in CI with quality gates.
+- Present results with recommendations.
+d: Repository, contracts, reports and presentation.
+x: Add security checks for the OWASP API Top 10 basics (broken authorisation, excessive data).
+
+@ BDD test automation for a banking demo app
+m: Capstone · SDET | Capstone | 50–60 h | Team of 3–4
+p: A bank's regulators require traceable tests for every business rule. Build a BDD suite for a demo banking app covering accounts, transfers, bill payments and statements, readable by business analysts and traceable to requirements.
+s: Cucumber JVM, Selenium or Playwright for Java, RestAssured, Allure, Jira, GitHub Actions
+g: Run three amigos sessions (business, developer, tester) to write each feature.
+g: Tag each scenario with its requirement id for traceability.
+g: Mix UI and API steps: set up through the API, verify in the UI.
+- Write the requirements and acceptance criteria with the trainer as product owner.
+- Write the features in Gherkin and review them in three amigos sessions.
+- Implement the step definitions over page objects and API clients.
+- Generate a traceability report from tags to requirements.
+- Run in CI with reports published.
+- Track defects in Jira with links to failing scenarios.
+- Present to a business audience.
+d: Repository, features, traceability report and presentation.
+x: Add database checks for transaction integrity.
+
+@ Cross-platform regression suite: web, mobile and accessibility
+m: Capstone · SDET | Capstone | 40–50 h | Team of 3–4
+p: Customers use a service on desktop browsers and an Android app. Build one regression suite that covers the web app with Playwright, the Android app with Appium on an emulator, and accessibility checks, with combined reporting.
+s: Playwright, Appium 2 with UiAutomator2, Android emulator, axe-core, Allure, GitHub Actions
+g: Share test data and business-level steps across web and mobile; keep platform locators separate.
+g: Run mobile tests on an emulator; real devices are optional.
+g: Treat accessibility failures as defects with severity.
+- Choose a demo app with both web and Android versions (trainer-provided).
+- Build the web suite for the main journeys.
+- Set up Appium and an emulator; automate the same journeys on Android.
+- Add axe checks to the web journeys.
+- Combine results in one Allure report.
+- Run the web suite in CI and the mobile suite on a schedule.
+- Present coverage by platform and the defects found.
+d: Repository, combined report, defect list and presentation.
+x: Add visual regression on the web pages.

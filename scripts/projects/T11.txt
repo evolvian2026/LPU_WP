@@ -1,0 +1,341 @@
+# T11 Applied GenAI & Agentic AI (+ Forward Deployed specialisation): 20 projects
+n: Phase 2 projects need an LLM API key with a spending limit (Claude, OpenAI or Gemini) set by the trainer, and cloud deployment uses AWS by default. Use public or synthetic data only; never send personal data to an external model.
+@ Linear and logistic regression from scratch in NumPy
+m: Phase 1 · Math for ML | Foundation | 8–10 h | Solo
+p: To understand what libraries do, implement linear and logistic regression with gradient descent using only NumPy, check them against scikit-learn, and show how the learning rate, feature scaling and regularisation change training.
+s: Python, NumPy, Matplotlib, scikit-learn (for comparison only)
+g: Vectorise everything; no Python loops over samples.
+g: Derive the gradients on paper and include the derivation.
+g: Plot loss curves for every experiment.
+- Derive the gradients of mean squared error and of log loss.
+- Implement linear regression with batch gradient descent.
+- Implement logistic regression with the sigmoid and log loss.
+- Add L2 regularisation and feature standardisation.
+- Compare coefficients and accuracy with scikit-learn.
+- Run experiments on learning rates and with and without scaling.
+- Write up the results with charts.
+d: Notebook, derivations and charts.
+x: Add mini-batch and stochastic gradient descent and compare convergence.
+
+@ Feature engineering and EDA on a tabular dataset
+m: Phase 1 · Advanced Python and data libraries | Foundation | 8–10 h | Solo
+p: Most applied ML work is data work. Take a public tabular dataset (for example a house-price or loan-default dataset), explore it, handle missing values and outliers, engineer features and show how much each step improves a simple model.
+s: Python, pandas, NumPy, Seaborn, scikit-learn (Pipeline, ColumnTransformer)
+g: Split the data before fitting any transformation, to avoid leakage.
+g: Build preprocessing into a scikit-learn Pipeline.
+g: Measure the effect of each change on a validation set.
+- Explore distributions, missing values and correlations.
+- Split into train, validation and test sets.
+- Build a baseline model with minimal preprocessing.
+- Add imputation, encoding and scaling in a ColumnTransformer.
+- Engineer domain features (ratios, dates, groupings).
+- Record the validation score after each step.
+- Evaluate once on the test set and report.
+d: Notebook and a table of improvements by step.
+x: Add target encoding with cross-fitting and compare.
+
+@ Classical ML model selection with cross-validation
+m: Phase 1 · Machine learning fundamentals | Intermediate | 10–12 h | Solo
+p: Choose the best model for a classification problem (for example predicting customer churn) the right way: compare several algorithms with cross-validation, tune them, pick metrics that match the business cost of errors, and explain the final model.
+s: scikit-learn (logistic regression, random forest, gradient boosting, SVM), GridSearchCV or RandomizedSearchCV, SHAP or permutation importance
+g: Use stratified cross-validation and keep a final hold-out test set.
+g: Choose the metric from the costs of false positives and false negatives.
+g: Explain the model's important features and check them for sense.
+- Define the problem, the metric and its business meaning.
+- Build preprocessing pipelines.
+- Compare 4 algorithms with cross-validation.
+- Tune the top 2 with randomised search.
+- Choose the decision threshold for the business cost.
+- Explain the model with feature importance and example predictions.
+- Report test results with a confusion matrix.
+d: Notebook and a model card.
+x: Calibrate probabilities and show a reliability diagram.
+
+@ PCA from scratch and embedding visualisation
+m: Phase 1 · Math for ML | Intermediate | 8–10 h | Solo
+p: Embeddings are central to GenAI, and the linear algebra behind them is often asked in interviews. Implement PCA with the eigendecomposition and the SVD, apply it to images and to sentence embeddings, and visualise what it reveals.
+s: NumPy, scikit-learn (PCA, t-SNE), sentence-transformers, Matplotlib, MNIST or Fashion-MNIST
+g: Centre the data and explain why.
+g: Show that the eigendecomposition and SVD routes give the same components.
+g: Interpret the explained variance and the components.
+- Implement PCA via the covariance matrix and its eigenvectors.
+- Implement PCA via the SVD and compare.
+- Apply it to MNIST; plot explained variance and reconstructions.
+- Embed 500 sentences from 5 topics with a sentence-transformer model.
+- Reduce to 2-D with PCA and t-SNE and plot by topic.
+- Discuss what each method preserves.
+- Write up with charts.
+d: Notebook and charts.
+x: Use cosine similarity to find the nearest sentences and explain the results.
+
+@ Image classifier with a CNN in PyTorch
+m: Phase 1 · Deep learning and transformers | Intermediate | 10–12 h | Solo
+p: Train a convolutional neural network on Fashion-MNIST in PyTorch, writing the training loop yourself, and use the experiments to learn how architecture, regularisation and learning rate affect results.
+s: PyTorch, torchvision, Google Colab or Kaggle (free GPU), TensorBoard or Matplotlib
+g: Write the training and evaluation loops by hand (no high-level trainer).
+g: Fix random seeds and log every run's settings and results.
+g: Use a validation set for decisions and the test set once.
+- Load the data with DataLoaders and normalise it.
+- Train a simple fully connected baseline.
+- Build a CNN and train it with your own loop.
+- Add dropout, batch normalisation and data augmentation one at a time.
+- Try two learning-rate schedules.
+- Analyse errors with a confusion matrix and misclassified examples.
+- Report results and lessons.
+d: Notebook, an experiment log and the results.
+x: Fine-tune a pretrained ResNet and compare.
+
+@ Fine-tuning a transformer for text classification
+m: Phase 1 · Deep learning and transformers | Advanced | 10–12 h | Solo
+p: Many business problems are text classification: routing tickets, flagging complaints, sorting feedback. Fine-tune a small pretrained transformer on a labelled dataset, compare it with a TF-IDF baseline and analyse where it still fails.
+s: Hugging Face Transformers, Datasets and Evaluate, DistilBERT or a similar small model, scikit-learn, Google Colab (free GPU)
+g: Start with a strong simple baseline (TF-IDF with logistic regression).
+g: Tokenise consistently and watch for truncation of long texts.
+g: Report macro-F1 and per-class results.
+- Choose a public dataset (for example customer complaints or news topics).
+- Train and evaluate the TF-IDF baseline.
+- Tokenise and fine-tune DistilBERT for 2 to 3 epochs.
+- Evaluate with macro-F1 and a confusion matrix.
+- Analyse 20 errors by hand and group them.
+- Compare cost, speed and accuracy of the two models.
+- Save the model and write a model card.
+d: Notebook, the model card and a comparison table.
+x: Try parameter-efficient fine-tuning (LoRA) with the PEFT library.
+
+@ Character-level transformer from scratch
+m: Phase 1 · Deep learning and transformers | Advanced | 12–15 h | Solo
+p: Build a small transformer language model from scratch in PyTorch (embeddings, self-attention, multi-head attention, feed-forward layers, residual connections and layer normalisation) and train it to generate text in the style of a small corpus, so you understand what large models do inside.
+s: PyTorch, Google Colab or Kaggle GPU, a small public-domain text corpus
+g: Implement attention yourself, with a causal mask, before using built-in modules.
+g: Check tensor shapes at every step and write small tests.
+g: Track training and validation loss.
+- Build a character-level tokeniser and the dataset.
+- Train a bigram baseline.
+- Implement single-head causal self-attention.
+- Implement multi-head attention, feed-forward layers, residuals and layer norm.
+- Stack blocks into a model and train it.
+- Generate text with temperature and top-k sampling.
+- Explain the effect of context length, depth and width from experiments.
+d: Notebook, training curves and generated samples.
+x: Replace characters with a byte-pair-encoding tokeniser.
+
+@ Semantic FAQ search with embeddings
+m: Phase 1 · Deep learning and transformers | Intermediate | 8–10 h | Solo
+p: Students ask the same questions in many different words. Build a semantic search over a college FAQ that finds the right answer even when no keywords match, and compare it with keyword search on a test set.
+s: sentence-transformers, NumPy or FAISS, rank_bm25, Python, a small FAQ set you write (100 entries)
+g: Build a test set of paraphrased questions with known answers.
+g: Compare BM25, embeddings and a hybrid of the two.
+g: Report recall@1 and recall@5.
+- Write 100 FAQ entries and 150 paraphrased test questions.
+- Implement BM25 keyword search.
+- Embed the FAQs and implement cosine-similarity search.
+- Combine the two with reciprocal rank fusion.
+- Evaluate all three on the test set.
+- Analyse failures and improve the FAQ wording.
+- Build a small command-line or Streamlit demo.
+d: Notebook or repository, the test set, results and the demo.
+x: Try a cross-encoder re-ranker on the top 10 results.
+
+@ Structured extraction from documents with an LLM
+m: Phase 2 · LLM APIs and prompting | Intermediate | 12–15 h | Solo
+p: Companies want fields pulled out of unstructured text: resumes, invoices, emails. Build an extractor that turns resumes into validated JSON using an LLM with structured output, and measure accuracy per field on a labelled set.
+s: Python, an LLM API (Claude, OpenAI or Gemini) with structured or tool-based output, Pydantic, pytest, synthetic resumes
+g: Define the schema with Pydantic and validate every response.
+g: Version prompts and run the evaluation after every change.
+g: Track tokens and cost per document.
+- Write 40 synthetic resumes and label the target fields.
+- Define the schema (name, education, skills, experience entries).
+- Write the extraction prompt with instructions and one example.
+- Call the API with structured output and validate it.
+- Measure field-level precision and recall.
+- Improve the prompt and schema; re-measure.
+- Compare two models on accuracy and cost.
+d: Repository, prompt versions, evaluation results and a cost table.
+x: Handle scanned PDFs with a vision-capable model.
+
+@ RAG over course documents with chunking experiments
+m: Phase 2 · RAG and vector databases | Advanced | 15–18 h | Solo
+p: Build a question-answering assistant over a set of course PDFs and lecture notes, and show with measurements which chunking strategy, retrieval method and prompt give the most accurate, best-grounded answers.
+s: Python, LangChain or LlamaIndex (or plain code), pgvector or Chroma, an embeddings model, an LLM API, Ragas or your own evaluation script
+g: Build a question set with reference answers and source passages first.
+g: Measure retrieval (hit rate, MRR) separately from answer quality (faithfulness, correctness).
+g: Answer only from retrieved context and cite sources.
+- Collect and parse the documents with metadata.
+- Write 40 questions with reference answers and sources.
+- Try 3 chunking strategies (fixed size, by heading, semantic).
+- Try dense, hybrid and re-ranked retrieval.
+- Generate answers with citations and a refusal rule.
+- Evaluate every combination and chart the results.
+- Choose a configuration and justify it.
+d: Repository, the evaluation set, results charts and a recommendation note.
+x: Add query rewriting for follow-up questions in a conversation.
+
+@ Tool-using research agent with LangGraph
+m: Phase 2 · Agents and tool use | Advanced | 15–18 h | Solo
+p: Build an agent that answers multi-step questions ("Compare the placement statistics of three programmes and draft a summary") by planning, calling tools (search over local documents, a calculator, a SQL database) and showing its reasoning steps, with limits on loops and cost.
+s: Python, LangGraph, an LLM API with tool calling, SQLite, a local document index, LangSmith or your own tracing
+g: Define tools with precise descriptions and typed arguments.
+g: Cap iterations and tokens per task, and handle tool errors.
+g: Trace every run so failures can be diagnosed.
+- Define 4 tools and test each on its own.
+- Build the agent graph: plan, act, observe, decide.
+- Add state to keep intermediate results.
+- Add iteration limits, error handling and a final-answer step.
+- Write 20 test tasks with expected outcomes.
+- Run them, trace the failures and improve tools and prompts.
+- Report the success rate, average steps and cost.
+d: Repository, traces of example runs and an evaluation report.
+x: Add a reflection step that checks the answer before returning it.
+
+@ MCP server for a college system with an agent client
+m: Phase 2 · Agents and tool use | Advanced | 12–15 h | Solo
+p: The Model Context Protocol (MCP) lets any compatible assistant use your tools. Build an MCP server that exposes a mock college system (timetable, library, room booking) and connect it to an assistant, with safe handling of actions that change data.
+s: Python, the official MCP Python SDK, SQLite with mock data, an MCP client (for example Claude Desktop or your own client)
+g: Separate read-only tools from tools that change data, and require confirmation for the latter.
+g: Validate all arguments on the server; never trust the model's input.
+g: Log every tool call.
+- Build the mock data and a small service layer.
+- Define tools: get_timetable, search_books, check_room, book_room, cancel_booking.
+- Expose resources (for example the booking rules) and a prompt template.
+- Connect to an MCP client and test real requests.
+- Add confirmation and validation for booking tools.
+- Test adversarial requests (booking for someone else, injection in book titles).
+- Document the server for other developers.
+d: Repository, documentation, test transcripts and the tool-call log.
+x: Add OAuth-style authentication so each user acts only as themselves.
+
+@ Evaluation harness and guardrails for an LLM application
+m: Phase 2 · Evaluation and guardrails | Advanced | 12–15 h | Solo
+p: LLM applications change behaviour when prompts or models change. Build an evaluation harness for your RAG or extraction app (golden datasets, automatic metrics, LLM-as-judge with checks on the judge) and add guardrails for personal data, off-topic requests and prompt injection, all running in CI.
+s: Python, pytest, an LLM API, Ragas or DeepEval (optional), Microsoft Presidio for PII detection, GitHub Actions
+g: Validate the LLM judge against human labels before trusting it.
+g: Put guardrails on input and output and log every block.
+g: Fail CI when scores drop below the agreed thresholds.
+- Assemble a golden set of 50 cases with expected behaviour.
+- Implement exact-match and similarity metrics where possible.
+- Implement an LLM judge and measure its agreement with your labels.
+- Add input guardrails: PII redaction, topic filter, injection detection.
+- Add output checks: citations present, no PII, schema valid.
+- Run the evaluation in GitHub Actions on every prompt change.
+- Report scores, false blocks and missed attacks.
+d: Repository, the golden set, the CI workflow and an evaluation report.
+x: Add a red-team set of 30 attack prompts and track the block rate over time.
+
+@ Multi-agent workflow with human approval
+m: Phase 2 · Agents and tool use | Advanced | 15–18 h | Solo
+p: Automate a business task with several specialised agents, for example processing a vendor invoice: one agent extracts fields, one checks them against a purchase order, one drafts the payment entry, and a human approves before anything is recorded.
+s: Python, LangGraph (or another agent framework), an LLM API, SQLite for mock ERP data, Streamlit for the approval screen
+g: Give each agent a narrow role and only the tools it needs.
+g: Persist workflow state so it can pause for approval and resume.
+g: Record every decision and the evidence for it.
+- Design the workflow and each agent's inputs, outputs and tools.
+- Build the mock purchase orders and vendors.
+- Build the extraction, matching and drafting agents.
+- Build the approval screen and the pause and resume logic.
+- Handle mismatches by routing to a human with an explanation.
+- Test on 30 invoices, including tricky ones.
+- Report accuracy, approvals needed and time saved.
+d: Repository, workflow diagram, test results and a demo.
+x: Add an audit report generator for finance.
+
+@ Forward-deployed engagement: discovery to prototype
+m: Phase 2 · Forward-deployed / AI solutioning | Intermediate | 12–15 h | Pair
+p: Forward-deployed engineers sit with a client, find a problem worth solving with AI and build a prototype fast. With the trainer (or a real campus office) as the client, run discovery, scope an AI use case, build a prototype in a week and present the business case.
+s: Interview notes, a process map, an LLM API, Streamlit or a simple web front end, slides
+g: Start from the client's process and pain, not from the technology.
+g: Define success metrics and a baseline before building.
+g: Be honest about limits, risks and costs.
+- Interview the client and map the process.
+- List 3 candidate AI use cases and score them by value, feasibility and risk.
+- Agree one use case, its success metric and the data available.
+- Build the prototype in short iterations with client feedback.
+- Measure it against the baseline.
+- Estimate running costs and the work needed for production.
+- Present the demo and business case.
+d: Discovery notes, the use-case scoring, the prototype, measurements and the presentation.
+x: Write the production rollout plan, including monitoring and support.
+
+@ Deploy an AI application on AWS with cost controls
+m: Phase 2 · Deploying AI applications | Advanced | 12–15 h | Solo
+p: Ship your RAG or agent app on AWS properly: containerised API, vector database on RDS with pgvector, secrets in Secrets Manager, logs and metrics in CloudWatch, rate limits and a hard cap on LLM spending.
+s: Docker, Amazon ECR, Amazon ECS (Fargate) or AWS App Runner, Amazon RDS for PostgreSQL with pgvector, AWS Secrets Manager, CloudWatch, GitHub Actions with OpenID Connect; Amazon Bedrock optional
+g: Set an AWS budget alert and an LLM provider spending limit before deploying.
+g: Rate-limit per user and cache repeated questions.
+g: Log prompt versions, token counts and latency without logging personal data.
+- Containerise the app and test it locally with Docker Compose.
+- Create RDS with pgvector and load the embeddings.
+- Store API keys in Secrets Manager.
+- Deploy to ECS or App Runner with health checks.
+- Add per-user rate limits and a response cache.
+- Publish metrics (tokens, cost, latency) and set alarms.
+- Automate deployment with GitHub Actions; record costs and clean up.
+d: Live URL, architecture diagram, workflow, a cost dashboard and a teardown checklist.
+x: Add a model fallback (a cheaper model when the main one fails or is slow).
+
+@ Domain RAG assistant with evaluation and guardrails
+m: Capstone · Applied GenAI | Capstone | 50–60 h | Team of 3–4
+p: An organisation's staff waste hours searching policy documents. Build a production-quality assistant over a real public document set (for example UGC regulations or a company's public policies) that answers with citations, refuses outside its scope, protects personal data and proves its quality with an evaluation suite.
+s: Python, FastAPI, pgvector, an LLM API, an evaluation harness, guardrails, a chat front end, AWS, GitHub Actions
+g: Agree scope and success metrics with the "client" first.
+g: Build the evaluation set before the system and run it on every change.
+g: Document the limitations clearly for users.
+- Run discovery and define scope, users and metrics.
+- Build ingestion with document metadata and versioning.
+- Build retrieval and answering with citations.
+- Build the evaluation set (100 or more questions) and harness.
+- Add guardrails and handling for out-of-scope requests.
+- Build the chat interface with source previews and feedback.
+- Deploy on AWS with monitoring and present results.
+d: Live demo, repository, evaluation report, model card and presentation.
+x: Add document-update handling that re-indexes only changed sections.
+
+@ Agentic workflow through MCP tools with human approval
+m: Capstone · Applied GenAI | Capstone | 50–60 h | Team of 3–4
+p: Automate a real business process end to end with an agent that works through MCP tools, for example handling a student's request for a bonafide certificate: understand the request, check records, draft the document, route it for approval and send it, with a human approving every consequential action.
+s: Python, the MCP SDK, LangGraph or a similar framework, an LLM API, PostgreSQL with mock records, a web approval console, AWS
+g: Design the tools with least privilege and clear contracts.
+g: Require human approval for any action that changes records or sends messages.
+g: Make every run traceable from request to outcome.
+- Map the process and the decisions in it.
+- Build the MCP servers for records, documents and messaging.
+- Build the agent workflow with state and approval gates.
+- Build the approval console with evidence shown to the approver.
+- Test 40 requests, including ambiguous and malicious ones.
+- Measure completion rate, approval rate and time saved.
+- Deploy and present.
+d: Live demo, repository, test results, traces and presentation.
+x: Add an escalation path when the agent's confidence is low.
+
+@ Forward-deployed prototype with a partner organisation's data
+m: Capstone · Applied GenAI | Capstone | 50–60 h | Team of 3–4
+p: Work with a partner organisation (a campus department, an NGO or a local business arranged by LPU) on a problem it actually has, using data it can share safely. Deliver a working AI prototype, an evaluation with the partner's own examples and a handover package.
+s: Chosen by the use case: an LLM API, RAG or agents, Python, a simple front end, AWS
+g: Sign a data-use agreement and anonymise data before it leaves the partner.
+g: Meet the partner weekly and record decisions.
+g: Measure success in the partner's terms.
+- Hold discovery sessions and write the problem statement and success metrics.
+- Agree data access and anonymisation.
+- Build a first prototype within two weeks and show it.
+- Iterate on feedback and build the evaluation with the partner's examples.
+- Estimate costs and the operating model.
+- Prepare the handover: documentation, a runbook and known limits.
+- Present to the partner and the panel.
+d: Prototype, evaluation report, handover package, partner feedback and presentation.
+x: Run a two-week pilot with real users and report usage.
+
+@ Multimodal document assistant
+m: Capstone · Applied GenAI | Capstone | 40–50 h | Team of 3–4
+p: Offices handle scanned forms, photographed receipts and charts in reports. Build an assistant that accepts images and PDFs, extracts text and tables with a vision-capable model, answers questions about them and fills a structured record, with an accuracy report by document type.
+s: Python, a vision-capable LLM API, pdf2image, Pydantic, Streamlit or a web front end, AWS (S3, ECS or App Runner)
+g: Build a labelled set for each document type before building.
+g: Validate structured outputs and show the user the source region for each field.
+g: Compare a vision model with traditional OCR on accuracy and cost.
+- Choose three document types and create labelled samples (synthetic or public).
+- Build upload and pre-processing (page splitting, rotation, resizing).
+- Build extraction with the vision model into schemas.
+- Build question answering over the document.
+- Compare with an OCR baseline (for example Tesseract) on accuracy and cost.
+- Build the review screen and deploy.
+- Present accuracy by field and type.
+d: Live demo, repository, evaluation report and presentation.
+x: Add handwriting samples and report how accuracy changes.

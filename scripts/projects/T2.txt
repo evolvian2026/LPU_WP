@@ -1,0 +1,345 @@
+# T2 .NET Full Stack: 20 projects
+@ Stock room inventory tracker (console)
+m: Phase 1 · C# and .NET fundamentals | Foundation | 8–10 h | Solo
+p: A college stores department keeps stock in a ledger and runs out of items without warning. Build a console app that records items, stock movements and reorder levels, and lists what needs reordering.
+s: .NET 8 SDK, C# 12, xUnit, Visual Studio or VS Code
+g: Model Item, StockMovement and Inventory as classes; use an enum for movement type (Receipt, Issue, Adjustment).
+g: Hide the stock level behind methods so it can only change through a recorded movement.
+g: Define an IInventoryRepository interface with an in-memory implementation.
+- List the operations: add item, receive stock, issue stock, adjust, view stock, reorder report.
+- Create a solution with a class library (domain) and a console project (UI).
+- Implement movements so issuing more than available throws InsufficientStockException.
+- Implement the reorder report: items at or below their reorder level, sorted by shortfall.
+- Build a menu loop with input validation using int.TryParse and decimal.TryParse.
+- Write xUnit tests for receipts, issues, the exception and the report.
+- Add a movement history view for one item.
+d: Solution on GitHub, passing tests and a README with a class diagram.
+x: Save to and load from JSON with System.Text.Json; add a low-stock warning on every issue.
+
+@ Payroll calculator with inheritance and polymorphism
+m: Phase 1 · C# and .NET fundamentals | Foundation | 8–10 h | Solo
+p: An organisation pays full-time staff a monthly salary, contractors by the hour and interns a fixed stipend, each with different deductions. Build a payroll calculator that produces payslips for all three using a clean object-oriented design.
+s: .NET 8, C# (abstract classes, interfaces, records), xUnit
+g: Use an abstract Employee with an abstract CalculatePay method and three subclasses.
+g: Keep deductions (PF, professional tax, TDS slab) in separate classes behind an IDeduction interface.
+g: Use decimal for money and round once, at the end.
+- Write the pay and deduction rules as a table in the README before coding.
+- Implement Employee and the three subclasses with their pay rules.
+- Implement the deductions and apply them in order.
+- Produce a payslip record: gross, each deduction, net.
+- Read employees and monthly hours from a JSON file.
+- Write xUnit tests for each employee type and the slab boundaries.
+- Print a payroll summary: total cost by employee type.
+d: Repository, tests, sample input and payslip output.
+x: Add a new employee type (part-time) without changing existing classes, and explain how the design allowed it.
+
+@ Sales report generator with LINQ
+m: Phase 1 · C# and .NET fundamentals | Foundation | 6–8 h | Solo
+p: A distributor exports a year of sales as CSV and wants monthly trends, top products, top regions and slow movers. Build a report generator that answers these questions with LINQ.
+s: .NET 8, LINQ, records, CsvHelper (or a hand-written parser), xUnit
+g: Parse rows into an immutable record and report rows that fail to parse.
+g: Write each report as one LINQ query using GroupBy, OrderByDescending, Take and Sum.
+g: Keep queries in a static ReportService with pure methods.
+- Generate a synthetic CSV of 20,000 sales across 12 months, 50 products and 6 regions.
+- Parse it into a list of Sale records.
+- Implement monthly revenue and month-on-month growth.
+- Implement the top 10 products and the top region per month.
+- Implement slow movers: products with no sale in the last 60 days.
+- Format the output as aligned console tables.
+- Test each query with a small dataset whose answers you know.
+d: Repository, sample data, tests and report output in the README.
+x: Export the reports to an Excel file with ClosedXML.
+
+@ Concurrent file downloader with async/await
+m: Phase 1 · C# and .NET fundamentals | Intermediate | 10–12 h | Solo
+p: A research group downloads hundreds of public datasets and wants them fetched in parallel, with progress, retries on failure and the ability to cancel. Build a console downloader that uses async/await correctly.
+s: .NET 8, HttpClient, async/await, Task.WhenAll, SemaphoreSlim, CancellationToken, xUnit
+g: Use a single HttpClient (via IHttpClientFactory or a static instance), not one per request.
+g: Limit concurrency with SemaphoreSlim (for example 4 downloads at a time).
+g: Pass a CancellationToken through every async method and stop on Ctrl+C.
+- Read a list of URLs from a text file.
+- Download one file asynchronously and stream it to disk.
+- Run many downloads with Task.WhenAll and a concurrency limit.
+- Report progress per file and overall with IProgress<T>.
+- Retry failures up to 3 times with exponential back-off; log permanent failures.
+- Support cancellation and delete partial files when cancelled.
+- Test the retry logic with a fake HttpMessageHandler.
+d: Repository, tests and a run log showing retries and a cancellation.
+x: Resume interrupted downloads with HTTP range requests.
+
+@ Quiz app in TypeScript
+m: Phase 1 · HTML, CSS, JavaScript and TypeScript | Foundation | 6–8 h | Solo
+p: Faculty want a quick browser quiz for revision with timed questions and a score summary. Build it in TypeScript without a framework, so the type system catches mistakes before the browser does.
+s: TypeScript (strict mode), Vite, HTML, CSS, Vitest
+g: Define interfaces for Question, Answer and QuizResult and turn on strict mode.
+g: Keep quiz logic (scoring, timing, shuffling) in a module with no DOM code.
+g: Load questions from a JSON file and validate their shape at load time.
+- Set up Vite with the TypeScript template and strict settings.
+- Define the types and write a question bank of 20 questions in JSON.
+- Implement the quiz engine: shuffle, next question, record answer, score.
+- Build the UI: question, options, a 30-second timer and a progress bar.
+- Show a result screen with score, time taken and the questions answered wrongly.
+- Test the engine with Vitest.
+- Deploy to GitHub Pages.
+d: Live quiz, repository and tests.
+x: Support multiple-answer and fill-in-the-blank questions using a discriminated union type.
+
+@ Task manager in Angular
+m: Phase 1 · Angular | Foundation | 8–10 h | Solo
+p: Build a task manager in Angular with lists, due dates, priorities and filters. The aim is to learn how a real Angular app is organised: components, services, routing and forms.
+s: Angular (latest LTS), Angular CLI, TypeScript, standalone components, signals, Angular Router, Jasmine/Karma or Jest
+g: Hold state in a TaskService using signals; components read from it and never keep their own copies.
+g: Keep components small: TaskList, TaskItem, TaskForm, FilterBar.
+g: Use template-driven or reactive forms consistently and show validation messages.
+- Generate the app with the Angular CLI and set up routes for all tasks, today and completed.
+- Create the Task model and TaskService with add, update, toggle and delete.
+- Build the list and item components with @Input and @Output.
+- Build the task form with validation (title required, due date not in the past).
+- Add filters by priority and a search box using computed signals.
+- Persist to localStorage through the service.
+- Write unit tests for the service and one component.
+d: Repository, live demo and a component diagram.
+x: Add drag-and-drop reordering with the Angular CDK.
+
+@ Product catalogue consuming a REST API in Angular
+m: Phase 1 · Angular | Intermediate | 10–12 h | Solo
+p: Build an Angular storefront that consumes a REST API: list, filter and page products, show details and manage a cart. Handle loading, errors and authentication headers the way enterprise Angular apps do.
+s: Angular, HttpClient, RxJS, HTTP interceptors, json-server or a public demo API (for example DummyJSON)
+g: Put all HTTP calls in services that return Observables; components subscribe with the async pipe.
+g: Use an interceptor to attach a token and another to handle errors centrally.
+g: Use RxJS operators (debounceTime, switchMap, catchError) for search.
+- Run json-server with a products file, or use the demo API.
+- Build ProductService with list (with query parameters), get by id and search.
+- Build the list page with paging and category filters bound to the URL query string.
+- Build the search box with debounceTime and switchMap.
+- Build the details page and the cart service with totals.
+- Add the auth and error interceptors and show a toast on errors.
+- Test the service with HttpTestingController.
+d: Repository, demo and tests.
+x: Add route guards and lazy-loaded feature routes.
+
+@ Student registration wizard with reactive forms
+m: Phase 1 · Angular | Intermediate | 8–10 h | Solo
+p: Admissions forms are long, and students lose data when they make a mistake. Build a multi-step registration wizard with reactive forms, cross-field validation, a review step and protection against losing unsaved work.
+s: Angular reactive forms, custom validators, route guards, Angular Material (optional)
+g: Use one FormGroup per step, combined in a parent FormGroup.
+g: Write custom validators for the phone number, a date of birth giving age 16–30, and matching passwords.
+g: Use a CanDeactivate guard to warn before leaving with unsaved changes.
+- Design four steps: personal, academic, contact, review.
+- Build each step's FormGroup with built-in and custom validators.
+- Add a FormArray for a variable list of previous qualifications.
+- Show errors only after a field is touched, with accessible messages.
+- Build the review step showing all values, with edit links back to each step.
+- Save the draft to localStorage on every change and restore it on reload.
+- Test the custom validators.
+d: Repository, demo and validator tests.
+x: Add async validation that checks whether an email is already registered (against a mock API).
+
+@ Library Web API with ASP.NET Core and EF Core
+m: Phase 2 · ASP.NET Core, EF Core | Intermediate | 12–15 h | Solo
+p: Build a REST API for a library (books, members and loans) on ASP.NET Core and EF Core with migrations, validation, consistent error responses and OpenAPI documentation, ready for an Angular front end.
+s: ASP.NET Core 8 Web API, Entity Framework Core 8, SQL Server or PostgreSQL in Docker, FluentValidation, Swagger, Postman
+g: Use controllers or minimal APIs consistently; keep logic in services, not endpoints.
+g: Use DTOs and map them explicitly; never return EF entities.
+g: Return ProblemDetails for errors through exception-handling middleware.
+g: Manage the schema with EF Core migrations.
+- Create the solution with API, Application and Infrastructure projects.
+- Define entities and the DbContext with relationships and indexes.
+- Create and apply the initial migration against a Docker database.
+- Implement CRUD for books and members, and issue and return for loans in a transaction.
+- Add FluentValidation and the global exception handler.
+- Add paging, filtering and sorting on list endpoints.
+- Document with Swagger and build a Postman collection with error cases.
+d: Repository, migrations, Swagger screenshot and the Postman collection.
+x: Add a concurrency token (rowversion) and show how a conflict is reported.
+
+@ Identity and JWT authentication with roles
+m: Phase 2 · Identity / JWT | Intermediate | 12–15 h | Solo
+p: The library API must know who is calling. Add registration and login with ASP.NET Core Identity, issue JWTs with refresh tokens, and enforce role-based and resource-based authorisation.
+s: ASP.NET Core Identity, JWT bearer authentication, authorisation policies, xUnit, WebApplicationFactory
+g: Let Identity handle password hashing and lockout; do not write your own.
+g: Use policies ("CanManageCatalogue", "IsLoanOwner") instead of scattering role names.
+g: Keep the signing key out of appsettings.json in source control; use user-secrets locally and Secrets Manager in AWS.
+- Add Identity with EF Core stores and a migration.
+- Implement register, login and refresh endpoints returning access and refresh tokens.
+- Configure JWT bearer validation (issuer, audience, lifetime, key).
+- Define roles (Student, Librarian, Admin) and seed an admin.
+- Add policies and a resource-based handler for loan ownership.
+- Revoke refresh tokens on logout and rotate them on use.
+- Write integration tests for each role and endpoint with WebApplicationFactory.
+d: Repository, permission matrix and tests.
+x: Add two-factor authentication with an authenticator app.
+
+@ Bank transfers with EF Core transactions and concurrency
+m: Phase 2 · ASP.NET Core, EF Core | Advanced | 12–15 h | Solo
+p: In a banking demo, two simultaneous transfers from the same account can overdraw it. Build a transfer API that is correct under concurrency, records an audit trail and can be retried safely.
+s: ASP.NET Core 8, EF Core 8, SQL Server or PostgreSQL, xUnit, a load tool (k6 or NBomber)
+g: Wrap a transfer (debit, credit, ledger entries) in one database transaction.
+g: Use optimistic concurrency (rowversion) on accounts and retry on conflict, or pessimistic locking; justify the choice.
+g: Require an Idempotency-Key header so a retried request does not transfer twice.
+- Model Account, LedgerEntry and Transfer with a balance that cannot go negative.
+- Implement POST /transfers with validation and a transaction.
+- Add the concurrency token and a retry policy for conflicts.
+- Implement idempotency keys stored with the transfer result.
+- Write an audit log entry for every attempt, successful or not.
+- Fire 200 concurrent transfers from one account and prove the balance stays correct.
+- Write tests for insufficient funds, a duplicate key and a conflict.
+d: Repository, a concurrency test report and a design note on the locking choice.
+x: Add a daily statement endpoint that reconciles ledger entries against balances.
+
+@ Test suite with xUnit, Moq and integration tests
+m: Phase 2 · Testing | Intermediate | 10–12 h | Solo
+p: Bring the library API to a professional testing standard: unit tests for services, integration tests that run the real HTTP pipeline against a real database, and a CI gate on coverage.
+s: xUnit, Moq, FluentAssertions, WebApplicationFactory, Testcontainers for .NET, coverlet, GitHub Actions
+g: Mock only what crosses a boundary (repositories, clocks, external APIs).
+g: Use Testcontainers for integration tests so they match production behaviour.
+g: Inject a clock (TimeProvider) so date-dependent rules can be tested.
+- List the behaviours to test per service and endpoint.
+- Write service unit tests with Moq and FluentAssertions.
+- Create a custom WebApplicationFactory that starts a database container.
+- Write integration tests for the main flows and error responses.
+- Test time-based rules (overdue fines) with a fake TimeProvider.
+- Collect coverage with coverlet and fail CI below 70% on the service layer.
+- Run everything in GitHub Actions.
+d: Repository, CI run and coverage report.
+x: Add Stryker.NET mutation testing and strengthen the weakest tests.
+
+@ Background jobs, email notifications and S3 uploads
+m: Phase 2 · ASP.NET Core and AWS | Intermediate | 12–15 h | Solo
+p: The library needs nightly overdue reminders and members want to upload ID proofs. Add a background worker that sends reminder emails and an upload endpoint that stores files in Amazon S3 with presigned download links.
+s: ASP.NET Core BackgroundService, AWS SDK for .NET (S3), Amazon S3, an email sandbox (for example Mailtrap or Amazon SES sandbox), xUnit
+g: Keep the job idempotent: record which reminders were sent so a restart does not send them twice.
+g: Validate uploads (type and size) and keep the bucket private with presigned URLs.
+g: Use the default AWS credential chain; never put keys in code.
+- Create a private S3 bucket with encryption and block public access on; set an AWS budget alert first.
+- Implement an IFileStore with an S3 version and a local version for tests.
+- Add POST /members/{id}/documents and GET returning a presigned URL valid for 10 minutes.
+- Implement a BackgroundService that runs nightly, finds overdue loans and queues reminders.
+- Send emails through the sandbox provider and record each reminder.
+- Make the schedule configurable and log each run.
+- Test the job logic with a fake clock and fake email sender.
+d: Repository, demo of an upload, a presigned link and a reminder email.
+x: Move reminders to an SQS queue processed by a separate worker.
+
+@ Deploy to AWS Elastic Beanstalk with RDS and CI/CD
+m: Phase 2 · Cloud Deployment Essentials on AWS | Advanced | 15–18 h | Solo
+p: Put the library API and its Angular front end on AWS so others can use it, with a managed database, secrets out of the code and automatic deployment from GitHub.
+s: AWS Elastic Beanstalk (.NET on Linux), Amazon RDS (SQL Server Express or PostgreSQL), Amazon S3 for the Angular build, AWS Secrets Manager, CloudWatch, GitHub Actions with OpenID Connect
+g: Use the smallest instance classes, set a budget alert and tag every resource with the project name.
+g: Put RDS in a private subnet that only the Beanstalk security group can reach.
+g: Read the connection string from Secrets Manager or environment properties, never from appsettings in the repository.
+g: Use OpenID Connect for GitHub Actions instead of access keys.
+- Create the RDS instance and security groups.
+- Create the Elastic Beanstalk application and environment for the API.
+- Apply EF Core migrations from a controlled step, not on application start.
+- Publish the API from the CLI once, then check health and logs in CloudWatch.
+- Host the Angular build in an S3 static website (or behind CloudFront) and set CORS on the API.
+- Write the GitHub Actions workflow: test, publish, deploy on merge to main.
+- Make a change and show it deployed end to end.
+- Record costs and delete the environment after the review.
+d: Live URLs, workflow file, architecture diagram and cost note.
+x: Use a rolling deployment policy and show zero-downtime updates.
+
+@ Containerise and run on ECS Fargate
+m: Phase 2 · Cloud Deployment Essentials on AWS | Advanced | 12–15 h | Solo
+p: The team wants the same artefact to run on a laptop and in the cloud. Containerise the API, push it to Amazon ECR and run it on ECS Fargate behind a load balancer, with logs and health checks.
+s: Docker, Amazon ECR, Amazon ECS (Fargate), Application Load Balancer, CloudWatch Logs, AWS CLI
+g: Use the official .NET multi-stage images and run as a non-root user.
+g: Expose a /health endpoint and use it for load-balancer health checks.
+g: Give the task an IAM role with only the permissions it needs.
+- Write the Dockerfile and test the container locally with Docker Compose and a database.
+- Create the ECR repository and push the image tagged with the Git commit.
+- Create the ECS cluster, task definition (CPU, memory, environment, secrets) and service.
+- Put an Application Load Balancer in front with a health check.
+- Send container logs to CloudWatch and find a request in them.
+- Deploy a new image version and watch the rolling update.
+- Delete the service, load balancer and repository after the review.
+d: Repository, task definition, screenshots of the running service and a teardown checklist.
+x: Add auto scaling on CPU and test it with a load tool.
+
+@ AI-assisted modernisation of a legacy C# module
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Intermediate | 10–12 h | Solo
+p: Many .NET jobs involve old code: long methods, no tests, outdated patterns. Take a trainer-provided legacy C# module, use an AI coding agent to characterise it with tests, then refactor it safely to modern .NET, logging every AI contribution.
+s: Claude Code, Codex or Google Antigravity; .NET 8; xUnit; a trainer-provided legacy module
+g: Write characterisation tests before any refactoring so behaviour cannot change silently.
+g: Refactor in small, separately committed steps and run the tests after each.
+g: Check every API the agent suggests against Microsoft documentation.
+g: Keep an AI log of prompts, accepted and rejected suggestions, and the reasons.
+- Build and run the legacy code; note its smells (long methods, duplication, static state).
+- Ask the agent to explain each class; correct anything it gets wrong.
+- Have the agent propose characterisation tests; review them and add missing cases.
+- Plan the refactoring: extract methods, introduce interfaces, inject dependencies.
+- Apply each step with the agent, review the diff, run the tests, commit.
+- Upgrade to modern C# features (records, pattern matching, nullable reference types) where they help.
+- Write a before-and-after comparison: complexity, lines of code, test coverage.
+d: Pull request, tests, AI log and a reflection.
+x: Ask the agent to find a bug in the original code and prove it with a failing test.
+
+@ Insurance claims portal
+m: Capstone · .NET Full Stack | Capstone | 50–60 h | Team of 3–4
+p: An insurer handles motor claims by email and phone, and customers cannot see progress. Build a portal where policyholders file claims with photos, surveyors assess them, claims officers approve or reject within authority limits, and everyone sees the status.
+s: Angular, ASP.NET Core 8, EF Core, SQL Server (RDS), Identity with JWT, Amazon S3, AWS Elastic Beanstalk or ECS, GitHub Actions
+g: Model the claim as a state machine (Filed, Under survey, Assessed, Approved, Rejected, Settled) with allowed transitions enforced by the server.
+g: Enforce authority limits: officers approve up to ₹1 lakh, managers above.
+g: Store documents in S3 with presigned access; keep an audit trail of every decision.
+- Write stories for policyholder, surveyor, claims officer and manager.
+- Design the schema: policies, claims, documents, assessments, decisions, audit.
+- Build claim filing with policy validation and document upload.
+- Build the surveyor's assessment screen with estimate line items.
+- Build the approval workflow with authority limits and rejection reasons.
+- Build the status timeline for policyholders and a dashboard for managers.
+- Test the state machine thoroughly; deploy to AWS with CI/CD.
+- Demo a full claim, a rejection and an escalation.
+d: Live demo, repository, state diagram, tests and presentation.
+x: Add simple fraud flags (claim within 30 days of the policy start, repeated claims).
+
+@ Inventory and billing system with role-based access
+m: Capstone · .NET Full Stack | Capstone | 50–60 h | Team of 3–4
+p: A chain of three stores manages stock in separate spreadsheets and bills by hand. Build a system with central inventory per store, transfers between stores, GST-compliant billing and role-based access for cashier, store manager and owner.
+s: Angular, ASP.NET Core 8, EF Core, SQL Server or PostgreSQL on RDS, Identity, AWS, GitHub Actions
+g: Record every stock change as a movement (purchase, sale, transfer, adjustment); never edit stock directly.
+g: Calculate GST per line (CGST and SGST, or IGST for interstate) and store tax amounts on the invoice.
+g: Make billing transactional so stock and invoice always agree.
+- Map the processes: purchase, sale, return, transfer, stock count.
+- Design the schema with stores, products, movements, invoices, invoice lines and users.
+- Build product and purchase entry with barcode search.
+- Build the billing screen with GST, discounts and a printable invoice.
+- Build transfers between stores with in-transit status.
+- Build reports: stock by store, sales by day, GST summary for filing.
+- Test billing maths and role permissions; deploy to AWS.
+d: Live demo, repository, test report and presentation.
+x: Add low-stock alerts and suggested purchase orders.
+
+@ Banking transactions dashboard with audit logs
+m: Capstone · .NET Full Stack | Capstone | 50–60 h | Team of 3–4
+p: A cooperative bank's branch staff need one screen for customer accounts, transactions and alerts, and auditors need proof of who did what. Build a dashboard with account operations, transaction search, suspicious-activity flags and a tamper-evident audit log.
+s: Angular with charts (ng2-charts or ngx-charts), ASP.NET Core 8, EF Core, SQL Server or PostgreSQL, Identity, AWS (ECS or Elastic Beanstalk, RDS, CloudWatch), GitHub Actions
+g: Make the audit log append-only and chain each entry to the previous one with a hash so tampering is detectable.
+g: Never delete a transaction; reverse it with a new entry.
+g: Mask account numbers in the UI except for authorised roles.
+- Define roles: teller, branch manager, auditor.
+- Build account opening and deposit, withdrawal and transfer operations with limits.
+- Build transaction search with filters and export.
+- Implement flags: large cash transactions, many transfers in an hour, dormant-account activity.
+- Implement the hash-chained audit log and a verification endpoint.
+- Build the dashboard: daily volumes, flagged items and branch totals.
+- Test the rules and the audit chain; deploy with CI/CD and monitoring.
+d: Live demo, repository, audit-chain explanation and presentation.
+x: Add maker-checker approval for transactions above a threshold.
+
+@ Campus hostel management system
+m: Capstone · .NET Full Stack | Capstone | 40–50 h | Team of 3–4
+p: Hostel offices allocate rooms on paper, track fees in spreadsheets and lose complaints. Build a system for room allocation by preference and rules, fee tracking, complaint tickets with escalation and a warden dashboard.
+s: Angular, ASP.NET Core 8, EF Core, PostgreSQL, Identity, Amazon S3 for complaint photos, AWS, GitHub Actions
+g: Encode allocation rules (year, gender block, capacity, preferences) in a testable service.
+g: Give complaints an SLA by category and escalate automatically when it is breached.
+g: Keep the student, warden and admin roles separate.
+- Model hostels, blocks, rooms, beds, students, allocations, fees and complaints.
+- Build the allocation run with preferences and rules; test it with 500 synthetic students.
+- Build fee schedules, payments and a dues report.
+- Build complaint filing with photos, assignment and status updates.
+- Add SLA timers and escalation with a background job.
+- Build the warden dashboard: occupancy, dues and open complaints.
+- Deploy to AWS and demo an allocation run and an escalation.
+d: Live demo, repository, tests and presentation.
+x: Add room-swap requests that both students must accept.

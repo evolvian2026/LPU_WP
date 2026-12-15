@@ -1,0 +1,351 @@
+# T1 Java Full Stack: 20 projects
+@ Library circulation manager (console)
+m: Phase 1 · Core Java and OOP | Foundation | 8–10 h | Solo
+p: A college library tracks issues and returns in a register, so nobody knows which books are overdue, who holds them or what fines are owed. Build a console application that manages books, members and loans, enforces borrowing limits and calculates late fines.
+s: Java 21, Maven, JUnit 5, IntelliJ IDEA or VS Code
+g: Model Book, Member, Loan and Library as classes; keep fields private and expose behaviour, not setters.
+g: Use an interface (FinePolicy) so the fine rule can change without touching the loan code.
+g: Store data in collections: a Map from ISBN to Book and a List of loans; choose each collection deliberately and say why in the README.
+g: Throw custom checked exceptions (BookNotAvailableException, LimitExceededException) and handle them at the menu layer.
+- Write the use cases first: add book, register member, issue, return, list overdue, show member history.
+- Create the Maven project and the domain classes with constructors, equals/hashCode and toString.
+- Implement issue and return in a LibraryService, enforcing a limit of 3 books per student and 5 per faculty member.
+- Implement FinePolicy as ₹2 per day after 14 days, capped at ₹200, and inject it into the service.
+- Build a menu-driven console UI with Scanner, validating every input and re-prompting on bad values.
+- Write JUnit 5 tests for issue, return, limit breaches and fine boundaries (day 14, day 15, cap).
+- Add a report that lists overdue loans sorted by days overdue, using a Comparator.
+d: Source on GitHub, passing tests, a README with a class diagram and a sample session transcript.
+x: Persist data to a CSV file on exit and reload it on start; add a reservation queue for books that are out.
+
+@ Personal finance ledger with file persistence
+m: Phase 1 · Core Java and OOP | Foundation | 8–10 h | Solo
+p: Students lose track of where their monthly allowance goes. Build a ledger that records income and expenses by category, saves them to disk, and produces a monthly summary showing totals, the biggest categories and the savings rate.
+s: Java 21 (records, enums, java.time, java.nio.file), Maven, JUnit 5
+g: Represent a transaction as an immutable record with LocalDate, BigDecimal amount, enum Category and a note; never use double for money.
+g: Keep file handling in a separate repository class so the logic can be tested without touching the disk.
+g: Use try-with-resources for every file operation and report I/O errors in plain language.
+- Define the Transaction record and the Category enum (FOOD, TRAVEL, RENT, BOOKS, OTHER, INCOME).
+- Write a TransactionRepository interface with an in-memory version for tests and a CSV-file version for the app.
+- Implement add, delete by id and list by month in a LedgerService.
+- Implement the monthly summary: income, expense, savings rate and the top three expense categories.
+- Build a console menu and validate dates (dd-MM-yyyy) and positive amounts.
+- Write JUnit tests for the summary maths, including a month with no income and rounding to two decimals.
+- Test the CSV repository with a temporary directory (@TempDir) for save, load and a corrupted line.
+d: Repository, tests, sample data file, README with a summary screenshot.
+x: Add budgets per category with a warning at 80% of the budget; export the summary as a formatted text report.
+
+@ Student results analytics with the Streams API
+m: Phase 1 · Core Java and OOP | Foundation | 6–8 h | Solo
+p: The examination cell receives marks as a CSV export and builds reports by hand. Build a tool that reads the file and produces topper lists, subject averages, grade distributions and a list of students at risk, using the Java Streams API throughout.
+s: Java 21, Streams API, Collectors, Maven, JUnit 5
+g: Parse each line into a record and skip bad lines with a logged warning instead of crashing.
+g: Express every report as a stream pipeline using groupingBy, averagingDouble, partitioningBy and sorted with comparators.
+g: Keep report methods pure (input list in, result out) so they are easy to test.
+- Generate a synthetic CSV of 200 students across 4 sections and 5 subjects.
+- Write the parser and a Student record (roll number, name, section, Map of subject to marks).
+- Implement the top 5 overall and the top student per section.
+- Implement average marks per subject and per section, rounded to one decimal.
+- Implement the grade distribution (O, A+, A, B+, B, C, F) using a grading function.
+- Implement the at-risk list: students failing two or more subjects, sorted by total.
+- Write JUnit tests for each report using a small hand-made dataset with known answers.
+d: Repository, tests, sample CSV and a printed report in the README.
+x: Rewrite one report with parallel streams and measure whether it is faster on 100,000 rows; explain the result.
+
+@ Multithreaded log analyser
+m: Phase 1 · Core Java and OOP | Intermediate | 10–12 h | Solo
+p: An operations team has hundreds of server log files and needs a quick summary: error counts by type, the slowest endpoints and requests per minute. Reading them one by one is slow. Build a concurrent analyser that processes files in parallel and merges the results safely.
+s: Java 21, ExecutorService, CompletableFuture, ConcurrentHashMap, java.nio.file, JUnit 5
+g: Process one file per task with a fixed thread pool sized from Runtime.availableProcessors().
+g: Use thread-safe structures (ConcurrentHashMap with merge, LongAdder) or merge per-file results at the end; never share an unsynchronised HashMap.
+g: Parse lines with a precompiled regular expression and count lines that do not match.
+- Write a generator that creates 50 log files of 100,000 lines in a fixed format (timestamp, level, endpoint, latency).
+- Implement a single-threaded analyser first and record its run time as the baseline.
+- Refactor so each file is analysed by a task submitted to an ExecutorService.
+- Merge the per-file results into totals: errors by level, the p95 latency per endpoint and requests per minute.
+- Shut the pool down cleanly and handle InterruptedException correctly.
+- Compare run times for 1, 2, 4 and 8 threads and chart them in the README.
+- Test the parser and the merge logic with JUnit, including malformed lines.
+d: Repository, generator, benchmark table and a short note on why the speed-up stops growing.
+x: Use virtual threads (Java 21) and compare; add a watch mode that analyses new files as they arrive.
+
+@ Responsive portfolio site with a validated contact form
+m: Phase 1 · HTML, CSS and JavaScript | Foundation | 6–8 h | Solo
+p: Recruiters look at a candidate's online presence before an interview. Build a personal portfolio site that works on phone and desktop, meets basic accessibility standards and has a contact form that validates input in the browser.
+s: HTML5, CSS3 (Flexbox, Grid, media queries), vanilla JavaScript, Lighthouse, GitHub Pages
+g: Use semantic elements (header, nav, main, section, footer) and one h1 per page.
+g: Design mobile first and add breakpoints at 768 px and 1024 px.
+g: Validate the form with JavaScript and show errors next to the field, not in alert boxes.
+- Sketch the layout: hero, about, skills, projects, contact.
+- Build the HTML structure with semantic tags and alt text for every image.
+- Style with CSS variables for colours and spacing; lay out the project cards with CSS Grid.
+- Add a mobile navigation menu that toggles with a button and works with the keyboard.
+- Write form validation: required fields, email format and a message of at least 20 characters.
+- Run Lighthouse and fix issues until accessibility and best practices score 90 or more.
+- Publish on GitHub Pages and test on a real phone.
+d: Live URL, repository and the Lighthouse report screenshot.
+x: Add a dark-mode toggle that remembers the choice; send the form to a free form-handling service.
+
+@ Expense splitter in vanilla JavaScript
+m: Phase 1 · HTML, CSS and JavaScript | Foundation | 8–10 h | Solo
+p: Friends on a trip pay for different things and argue about who owes whom. Build a single-page app that records shared expenses and computes the smallest set of payments that settles everyone, without any framework.
+s: HTML, CSS, JavaScript (ES modules), localStorage, Vitest for the settlement logic
+g: Separate the settlement algorithm (a pure module) from DOM code so it can be tested.
+g: Store state in one object and re-render from it; do not read values back from the DOM.
+g: Work in paise (integers) to avoid floating-point errors.
+- Define the data model: people, and expenses (payer, amount, who shares it).
+- Build forms to add people and expenses, with validation.
+- Compute each person's net balance from the expenses.
+- Implement the settlement: repeatedly match the largest debtor with the largest creditor.
+- Render balances and the settlement list, updating after every change.
+- Persist state to localStorage and restore it on load.
+- Test the settlement with Vitest, including uneven splits and a person who owes nothing.
+d: Repository, live demo on GitHub Pages and tests.
+x: Support unequal shares (percentages); export the settlement as a shareable text summary.
+
+@ Movie explorer in React
+m: Phase 1 · React | Foundation | 8–10 h | Solo
+p: Build a React app that searches a public movie API, shows results with posters, opens a details page and keeps a watch-list. It should handle slow networks, empty results and API errors gracefully, as production apps must.
+s: React 18 with Vite, React Router, fetch, CSS modules, a public movie API (for example TMDB with a free key) or a local JSON server
+g: Keep API calls in a service module and wrap them in a custom hook (useMovies) that returns data, loading and error.
+g: Debounce the search input (400 ms) so the API is not called on every keystroke.
+g: Keep the API key in a .env file that is not committed.
+- Scaffold with Vite and set up routes: search, details (/movie/:id) and watch-list.
+- Build the search page with a controlled input and a debounced query.
+- Render results as cards with poster, title and year; show a skeleton while loading.
+- Build the details page that fetches by id and handles a 404.
+- Implement the watch-list with useContext and persist it to localStorage.
+- Add error and empty states with a retry button.
+- Write two component tests with Vitest and React Testing Library.
+d: Repository, deployed demo and a README listing the components and hooks.
+x: Add infinite scroll with IntersectionObserver; add filters for year and genre.
+
+@ Kanban task board in React
+m: Phase 1 · React | Intermediate | 10–12 h | Solo
+p: Small teams need a lightweight board to move tasks from To do to Done. Build a Kanban board with drag and drop, task editing, filters and persistence, structured the way a real React codebase is.
+s: React with Vite, useReducer and Context, a drag-and-drop library (dnd-kit), Vitest, React Testing Library
+g: Hold board state in a reducer with explicit actions (ADD_TASK, MOVE_TASK, EDIT_TASK, DELETE_TASK).
+g: Split the UI into Board, Column, TaskCard and TaskModal components, each with clear props.
+g: Make drag and drop keyboard-accessible, as dnd-kit supports.
+- Design the state shape: columns with ordered task ids and a tasks map.
+- Implement the reducer and test every action with Vitest.
+- Build the column and card components from the state.
+- Add drag and drop between and within columns.
+- Add a modal to create and edit tasks with title, description, priority and due date.
+- Add filters by priority and a search box.
+- Persist the board to localStorage and test one full user flow with React Testing Library.
+d: Repository, live demo, reducer tests and a component-tree diagram in the README.
+x: Add multiple boards and undo/redo using a history stack in the reducer.
+
+@ Library REST API with Spring Boot and JPA
+m: Phase 2 · Spring Boot, JPA, REST | Intermediate | 12–15 h | Solo
+p: The console library from project T1-01 needs to become a service that a web front end and a mobile app can both use. Build a REST API for books, members and loans backed by PostgreSQL, with validation, consistent errors and API documentation.
+s: Spring Boot 3, Spring Web, Spring Data JPA, Bean Validation, PostgreSQL, Flyway, springdoc-openapi, JUnit 5, Postman
+g: Layer the code: controller, service, repository; controllers never touch repositories directly.
+g: Use DTOs for requests and responses; never expose JPA entities in the API.
+g: Return RFC 7807 problem details from a @RestControllerAdvice for validation and not-found errors.
+g: Manage the schema with Flyway migrations, not ddl-auto.
+- Generate the project with Spring Initializr and run PostgreSQL in Docker.
+- Write Flyway migrations for books, members and loans with foreign keys and indexes.
+- Create entities and repositories; add a derived query for overdue loans.
+- Implement services for issue and return inside @Transactional methods.
+- Expose endpoints: CRUD for books and members, POST /loans, POST /loans/{id}/return, GET /loans/overdue.
+- Add validation annotations and the global exception handler.
+- Add paging and sorting to list endpoints and document everything with springdoc.
+- Write a Postman collection that exercises every endpoint, including error cases.
+d: Repository, migrations, Swagger UI screenshot and the Postman collection.
+x: Add optimistic locking with @Version and show what happens when two librarians issue the last copy at once.
+
+@ Secure the API: JWT authentication and roles
+m: Phase 2 · Spring Security | Intermediate | 12–15 h | Solo
+p: The library API is open to anyone. Add sign-up and login, issue JSON Web Tokens and restrict endpoints by role: students may borrow and view their own loans, librarians manage the catalogue and admins manage users.
+s: Spring Boot 3, Spring Security 6, BCrypt, JJWT or Spring OAuth2 Resource Server, JUnit 5, MockMvc
+g: Hash passwords with BCrypt; never log or return them.
+g: Configure a stateless SecurityFilterChain and validate tokens in one filter.
+g: Use method security (@PreAuthorize) for ownership rules such as "a student can only see their own loans".
+g: Keep the signing key in an environment variable and use short token lifetimes.
+- Add User and Role tables with a migration and seed an admin account.
+- Implement /auth/register and /auth/login returning an access token.
+- Configure the filter chain: public auth endpoints, everything else authenticated.
+- Map roles to endpoints and add ownership checks with @PreAuthorize.
+- Return 401 and 403 as problem-details JSON.
+- Add a refresh-token endpoint with token rotation.
+- Write MockMvc tests for each role against each protected endpoint.
+d: Repository, a role-permission matrix in the README and security tests.
+x: Add account lockout after 5 failed logins and an audit log of logins.
+
+@ Product catalogue with search, paging and caching
+m: Phase 2 · Spring Boot, JPA, REST | Intermediate | 12–15 h | Solo
+p: An online store's catalogue of 50,000 products is slow to browse and search. Build a catalogue service with filtered search, pagination and caching, and prove the speed-up with measurements.
+s: Spring Boot 3, Spring Data JPA (Specifications), PostgreSQL, Spring Cache with Caffeine or Redis, Testcontainers, JMeter or k6
+g: Build dynamic filters with JPA Specifications instead of a query per combination.
+g: Add database indexes for the filter and sort columns and check them with EXPLAIN ANALYZE.
+g: Cache read-heavy lookups (categories, product details) and evict on update.
+- Seed 50,000 products across 30 categories with a data generator.
+- Implement GET /products with filters (category, price range, brand, in stock), sort and page.
+- Measure response times with a load-testing tool before any tuning.
+- Add indexes, re-measure and record the query plans.
+- Add caching for categories and product details with eviction on update.
+- Re-measure and present before and after numbers in a table.
+- Write integration tests with Testcontainers PostgreSQL for the filter combinations.
+d: Repository, a performance report and tests.
+x: Add full-text search with PostgreSQL tsvector and ranking.
+
+@ File attachments with Azure Blob Storage
+m: Phase 2 · Cloud Deployment Essentials (Azure) | Intermediate | 10–12 h | Solo
+p: A placement portal must store resumes and offer letters. Files should not sit on the application server. Build an attachment service that uploads files to Azure Blob Storage, stores metadata in the database and gives time-limited download links.
+s: Spring Boot 3, Azure Storage Blob SDK for Java, Azure Blob Storage, PostgreSQL, Azure CLI
+g: Check file type and size (PDF only, 2 MB maximum) before uploading.
+g: Keep containers private and hand out short-lived SAS URLs for downloads.
+g: Authenticate with DefaultAzureCredential so the same code works locally and with a managed identity in Azure.
+- Create a storage account and a private container with the Azure CLI; set a budget alert on the subscription.
+- Add the SDK and a StorageService with upload, delete and generateDownloadUrl.
+- Implement POST /students/{id}/resume (multipart) that stores the blob and saves metadata.
+- Implement GET /students/{id}/resume returning a SAS URL valid for 10 minutes.
+- Name blobs with UUIDs so uploads never overwrite each other.
+- Test with Azurite (the local storage emulator) in integration tests.
+- Clean up: delete the resource group after the review.
+d: Repository, CLI commands in the README and a demo of an expired link being refused.
+x: Add a lifecycle rule that moves files older than a year to the cool tier.
+
+@ Order and inventory microservices
+m: Phase 2 · Spring Boot microservices intro | Advanced | 15–20 h | Pair
+p: A single application handling orders and stock has become hard to change. Split it into an order service and an inventory service that talk over HTTP, fronted by an API gateway, and make the system cope when one service is down.
+s: Spring Boot 3, Spring Cloud Gateway, RestClient or OpenFeign, Resilience4j, PostgreSQL (one database per service), Docker Compose
+g: Each service owns its data; no service reads another's database.
+g: Make the order flow explicit: reserve stock, then confirm the order; release the stock if confirmation fails.
+g: Use timeouts, retries and a circuit breaker on every remote call.
+g: Add a correlation id header and include it in every log line.
+- Draw the context diagram and the order-placement sequence diagram.
+- Build the inventory service: GET /stock/{sku}, POST /reservations, DELETE /reservations/{id}.
+- Build the order service that calls inventory to reserve before saving the order.
+- Add the gateway with routes for both services.
+- Add Resilience4j timeouts, retry and a circuit breaker with a fallback response.
+- Run everything with Docker Compose, then stop inventory and show the fallback.
+- Write contract-style tests for the inventory endpoints used by orders.
+d: Repository with both services, compose file, diagrams and a failure demo recording.
+x: Replace the synchronous call with an event on a message broker (RabbitMQ) and compare the two designs.
+
+@ Test suite with Testcontainers and a coverage gate
+m: Phase 2 · Spring Boot testing | Intermediate | 10–12 h | Solo
+p: A team's Spring Boot service breaks every few releases because tests run against H2, not the real database. Build a proper test pyramid for the library API, run it in CI and fail the build if coverage drops.
+s: JUnit 5, Mockito, Spring Boot Test (@WebMvcTest, @DataJpaTest), Testcontainers (PostgreSQL), JaCoCo, GitHub Actions
+g: Unit-test services with Mockito; slice-test controllers and repositories; keep only a few full integration tests.
+g: Run repository and integration tests against real PostgreSQL in Testcontainers.
+g: Name tests by behaviour (shouldRejectLoanWhenLimitReached).
+- List the behaviours worth testing for each class.
+- Write service unit tests with mocked repositories.
+- Write @WebMvcTest tests for status codes, validation errors and JSON shape.
+- Write @DataJpaTest tests with Testcontainers for custom queries.
+- Write two end-to-end @SpringBootTest tests for the issue-and-return flow.
+- Add JaCoCo with a minimum of 70% line coverage on the service layer.
+- Run the suite in GitHub Actions and publish the coverage report as an artefact.
+d: Repository, green CI run and the coverage report.
+x: Add mutation testing with PIT and fix the weakest tests it finds.
+
+@ Deploy a full-stack app to Azure with CI/CD
+m: Phase 2 · Cloud Deployment Essentials (Azure) | Advanced | 15–18 h | Solo
+p: The React front end and Spring Boot API work on a laptop but nobody else can use them. Containerise the API, deploy it with a managed PostgreSQL database and a static front end on Azure, and automate deployment from GitHub.
+s: Docker, Azure Container Registry, Azure Container Apps (or App Service), Azure Database for PostgreSQL Flexible Server, Azure Static Web Apps, Key Vault, Application Insights, GitHub Actions with OpenID Connect
+g: Build a small image with a multi-stage Dockerfile and run as a non-root user.
+g: Pass configuration through environment variables and keep the database password in Key Vault.
+g: Sign GitHub Actions in to Azure with OpenID Connect; no long-lived credentials in repository secrets.
+g: Set a budget alert before creating anything and use the smallest tiers.
+- Write the Dockerfile and test the image locally against a Postgres container.
+- Create the resource group, registry, database and Container Apps environment with the Azure CLI.
+- Push the image and deploy the API to Container Apps with ingress enabled.
+- Deploy the React build to Static Web Apps and point it at the API URL; configure CORS.
+- Connect Application Insights and add a /actuator/health probe.
+- Write a GitHub Actions workflow: test, build, push, deploy on every merge to main.
+- Make a change, merge it and show it live within minutes.
+- Record the costs from Cost Management and delete the resources after the review.
+d: Live URLs, workflow file, an architecture diagram and a cost note.
+x: Add a staging environment and a manual approval before production.
+
+@ AI-assisted feature delivery on an unfamiliar codebase
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Intermediate | 10–12 h | Solo
+p: New joiners must add features to code they did not write. Take an existing open-source Spring Boot sample application (for example Spring PetClinic), use an AI coding agent to understand it, then add a feature with tests while keeping control of the quality of every change.
+s: Claude Code, Codex or Google Antigravity; Spring PetClinic or a trainer-provided codebase; JUnit 5; Git
+g: Ask the agent to explain the architecture first and verify its answer against the code.
+g: Work in small steps: one prompt, one reviewed diff, one commit.
+g: Never accept code you cannot explain; reject and re-prompt when the agent invents APIs.
+g: Keep an AI log of each prompt, what was accepted, what was changed and why.
+- Clone the codebase, build it and run its tests before changing anything.
+- Ask the agent for a module map and a request-flow walkthrough; correct any errors you find.
+- Pick a feature (for example, visit reminders or vet availability search) and write acceptance criteria.
+- Ask the agent for a plan, review it and cut it into small tasks.
+- Implement task by task, reviewing each diff and running tests after every step.
+- Ask the agent to write tests, then add the edge cases it missed yourself.
+- Ask the agent to review the final pull request and decide which comments to act on.
+d: A pull request, the AI log and a one-page reflection on where the agent helped and where it was wrong.
+x: Repeat the feature without the agent and compare time taken and defects found.
+
+@ Order management and e-commerce platform
+m: Capstone · Java Full Stack | Capstone | 50–60 h | Team of 3–4
+p: A regional retailer wants to sell online: customers browse and order, staff fulfil orders and manage stock, and managers see sales. Build the platform end to end with React and Spring Boot on PostgreSQL, deployed on Azure, with the reliability a real store needs.
+s: React, Spring Boot 3, Spring Security (JWT), PostgreSQL, Flyway, a payment gateway sandbox (for example Razorpay test mode), Docker, Azure Container Apps, Azure Static Web Apps, GitHub Actions
+g: Split work by feature (catalogue, cart and checkout, fulfilment, reporting), not by front end and back end.
+g: Make checkout transactional: reserve stock, create the order and take payment, and roll back cleanly on failure.
+g: Verify payment webhooks by signature, and make them idempotent so a repeated webhook does no harm.
+g: Agree the API contract in OpenAPI before building screens.
+- Write user stories for customer, staff and manager; prioritise a minimum viable product.
+- Design the database (products, inventory, carts, orders, order items, payments) and the API contract.
+- Build the catalogue with search and filters, then the cart.
+- Build checkout with stock reservation and sandbox payment, including the webhook.
+- Build the staff screens for order status (packed, shipped, delivered) and stock updates.
+- Build the manager dashboard: sales by day, top products, low-stock alerts.
+- Add tests at each layer and a CI pipeline; deploy to Azure.
+- Run a demo day with a scripted purchase and a failed-payment scenario.
+d: Live deployment, repository, API documentation, test report, architecture diagram and a 10-minute demo.
+x: Add order emails, coupons and an admin audit trail.
+
+@ Campus placement portal
+m: Capstone · Java Full Stack | Capstone | 50–60 h | Team of 3–4
+p: LPU's placement process runs on spreadsheets and email. Build a portal where students keep profiles and resumes, recruiters post drives with eligibility criteria, students apply only to drives they qualify for, and the placement office tracks every stage to the offer.
+s: React, Spring Boot 3, Spring Security with roles, PostgreSQL, Azure Blob Storage for resumes, Docker, Azure, GitHub Actions
+g: Model eligibility as rules (minimum CGPA, branch, no active backlogs, year of passing) evaluated by the server, never only in the browser.
+g: Keep an audit history of every status change, recording who made it and when.
+g: Use role-based access for student, recruiter and placement officer.
+- Map the placement process from drive announcement to offer acceptance.
+- Design the schema: students, companies, drives, eligibility rules, applications, rounds, offers.
+- Build student profiles with resume upload and a placement-status view.
+- Build drive creation for recruiters with the eligibility rules and the round structure.
+- Build application with server-side eligibility checks and clear rejection reasons.
+- Build round-by-round shortlisting and offer recording for officers, with CSV export.
+- Add a dashboard: offers by branch, by company and by CTC band.
+- Test, deploy to Azure and run a mock drive with seeded data.
+d: Live demo, repository, a role-permission matrix, test report and presentation.
+x: Enforce a one-offer policy (a student with an offer cannot apply to lower-band drives); send interview-slot notifications.
+
+@ Hospital appointment and billing system
+m: Capstone · Java Full Stack | Capstone | 50–60 h | Team of 3–4
+p: A multi-speciality clinic double-books doctors and bills by hand. Build a system where patients book slots by doctor and speciality, doctors manage schedules and consultation notes, and the front desk produces itemised bills, with strict access to medical data.
+s: React, Spring Boot 3, Spring Security, PostgreSQL, Docker, Azure, GitHub Actions
+g: Prevent double booking at the database level with a unique constraint on doctor and slot, not only in code.
+g: Limit medical notes to the treating doctor and the patient; log every access.
+g: Use synthetic patient data only.
+- Model doctors, schedules, slots, patients, appointments, notes, bills and bill items.
+- Build schedule management: working hours, slot length, leave days.
+- Build booking with slot search and the double-booking guard; test it with concurrent requests.
+- Build the doctor's view: today's appointments, notes and prescriptions.
+- Build billing: consultation, tests and medicines with taxes, and generate a PDF bill.
+- Add cancellations and rescheduling with rules (no cancellation within 2 hours).
+- Add role tests, deploy and demo a day's workflow.
+d: Live demo, repository, data-privacy note, tests and presentation.
+x: Add a waiting-list that offers cancelled slots to the next patient automatically.
+
+@ Group expense-sharing and settlement app
+m: Capstone · Java Full Stack | Capstone | 40–50 h | Team of 3–4
+p: Hostel groups, trip groups and project teams share costs every week. Build a multi-user web app where users create groups, add expenses with flexible splits, see balances and settle up with the fewest payments, with every change recorded.
+s: React, Spring Boot 3, Spring Security, PostgreSQL, WebSocket (STOMP) for live updates, Docker, Azure, GitHub Actions
+g: Store amounts as integers in paise and test every split type for rounding.
+g: Keep an immutable ledger of expense events; balances are derived, never edited by hand.
+g: Authorise every request by group membership.
+- Write stories for groups, invitations, expenses, balances and settlement.
+- Design the ledger schema and the balance calculation.
+- Implement splits: equal, exact amounts, percentages and shares.
+- Implement the minimal settlement algorithm and test it on 50 random cases against a brute-force check.
+- Build the React screens for groups, expense entry, balances and activity history.
+- Push live updates to group members over WebSocket.
+- Deploy and run a user test with 5 classmates; fix the top 3 issues found.
+d: Live app, repository, algorithm write-up, tests and demo.
+x: Add multi-currency expenses with stored exchange rates; add monthly email statements.

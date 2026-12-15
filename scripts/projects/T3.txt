@@ -1,0 +1,341 @@
+# T3 JavaScript Full Stack (MERN + TypeScript): 20 projects
+@ Typing speed trainer
+m: Phase 1 · JavaScript and TypeScript | Foundation | 6–8 h | Solo
+p: Typing speed matters in coding tests and interviews. Build a browser typing trainer that shows a passage, highlights correct and wrong characters as the user types, and reports words per minute, accuracy and the most-missed keys.
+s: HTML, CSS, JavaScript (ES modules), localStorage, Vitest
+g: Keep the scoring logic (WPM, accuracy, missed keys) in a pure module and test it.
+g: Handle keyboard events carefully: backspace, paste blocked, focus loss pauses the timer.
+g: Render character spans from state; do not patch the DOM ad hoc.
+- Prepare 20 passages of different difficulty in a JSON file.
+- Build the layout: passage, input area, timer and stats panel.
+- Track each keystroke against the expected character and colour the spans.
+- Start the timer on the first key; stop it at the end of the passage or after 60 seconds.
+- Compute WPM (characters ÷ 5 per minute) and accuracy; list the top 5 missed keys.
+- Save best scores in localStorage and show a history chart.
+- Test the scoring module with Vitest.
+d: Live demo, repository and tests.
+x: Add a code-typing mode with JavaScript snippets.
+
+@ Weather dashboard with async/await
+m: Phase 1 · JavaScript and TypeScript | Foundation | 6–8 h | Solo
+p: Build a weather dashboard that searches cities, shows current conditions and a 7-day forecast, remembers recent searches and copes with slow or failing networks, using only browser APIs.
+s: HTML, CSS, JavaScript, fetch with async/await, Open-Meteo (free, no key) geocoding and forecast APIs, Geolocation API
+g: Wrap fetch in a helper that checks response.ok, times out with AbortController and throws meaningful errors.
+g: Show loading, error and empty states explicitly.
+g: Cache responses for 10 minutes to avoid repeated calls.
+- Build the search box and call the geocoding API to resolve a city name.
+- Fetch current weather and the 7-day forecast for the chosen coordinates.
+- Render forecast cards with icons mapped from weather codes.
+- Add a "use my location" button with the Geolocation API and permission handling.
+- Store the last 5 searches and show them as quick links.
+- Add a timeout and retry button for network errors.
+- Make it responsive and deploy.
+d: Live demo and repository.
+x: Add an hourly temperature chart with a canvas library such as Chart.js.
+
+@ Typed validation library in TypeScript
+m: Phase 1 · JavaScript and TypeScript | Intermediate | 10–12 h | Solo
+p: Every form and API needs input validation. Build a small, fully typed validation library (in the spirit of zod) where a schema both validates data at run time and gives its TypeScript type at compile time.
+s: TypeScript (strict), generics, conditional types, Vitest, npm packaging
+g: Design the API first: string().min(3), number().int(), object({...}), array(...), optional().
+g: Use generics and type inference so Infer<typeof schema> gives the right type.
+g: Return errors with a path (for example user.address.pin) and a message.
+- Write example usage in the README before coding.
+- Implement primitive schemas with their checks.
+- Implement object and array schemas that validate nested data and collect all errors.
+- Implement optional and nullable modifiers.
+- Implement the Infer type helper and check it with type-level tests.
+- Write Vitest tests for valid data, invalid data and nested error paths.
+- Build and publish the package locally with npm pack and use it in a demo.
+d: Repository, tests and a demo project.
+x: Add transforms (trim, toLowerCase) and custom refinements.
+
+@ Accessible responsive landing page
+m: Phase 1 · HTML and CSS | Foundation | 6–8 h | Solo
+p: A college club needs a landing page for its fest that looks good on every screen and works for people using screen readers and keyboards. Build it from a provided design brief and verify accessibility with tools, not guesswork.
+s: HTML5, CSS3 (Grid, Flexbox, custom properties, clamp()), Lighthouse, axe DevTools, a screen reader (NVDA or VoiceOver)
+g: Use semantic landmarks and a logical heading order.
+g: Meet WCAG AA colour contrast and visible focus styles.
+g: Use fluid typography with clamp() and only a few breakpoints.
+- Turn the brief into a wireframe: hero, schedule, speakers, venue map, register.
+- Build the HTML with landmarks, alt text and labelled form controls.
+- Style mobile first with CSS Grid for the schedule and speakers.
+- Add a skip-to-content link and test the whole page with the keyboard only.
+- Run axe and Lighthouse and fix every issue.
+- Test with a screen reader and note what you changed.
+- Deploy and test on two real phones.
+d: Live page, repository and an accessibility checklist with before and after scores.
+x: Add a reduced-motion version of the animations with prefers-reduced-motion.
+
+@ Recipe finder in React
+m: Phase 1 · React | Foundation | 8–10 h | Solo
+p: Build a React app that finds recipes by ingredient, shows details with steps and lets users save favourites and build a shopping list. Use routing and custom hooks the way production apps do.
+s: React with Vite and TypeScript, React Router, a free recipe API (for example TheMealDB), Vitest, React Testing Library
+g: Wrap data fetching in custom hooks that return data, loading and error.
+g: Type API responses with TypeScript interfaces.
+g: Keep favourites and the shopping list in context with a reducer.
+- Set up routes: search, recipe details, favourites, shopping list.
+- Build ingredient search with debounced input.
+- Build recipe cards and the details page with ingredients and steps.
+- Add favourites with persistence in localStorage.
+- Generate a shopping list from selected recipes, merging duplicate ingredients.
+- Add loading skeletons and error states.
+- Write component tests for search and favourites.
+d: Live demo, repository and tests.
+x: Add a meal planner for a week with drag and drop.
+
+@ Budget planner with Redux Toolkit and charts
+m: Phase 1 · React | Intermediate | 10–12 h | Solo
+p: Students want to plan a monthly budget, track spending against it and see where money goes. Build a budget planner with Redux Toolkit for state, charts for insight and CSV import of bank statements.
+s: React, TypeScript, Redux Toolkit, RTK Query (optional), Recharts, Papa Parse, Vitest
+g: Model state with slices (budgets, transactions, settings) and derive totals with memoised selectors.
+g: Normalise transactions by id.
+g: Validate imported CSV rows and show the rejected ones.
+- Design the state and write the slices with reducers and actions.
+- Build budget setup per category.
+- Build transaction entry and the list with filters.
+- Import a CSV statement, map its columns and categorise rows by keyword rules.
+- Build charts: budget versus actual by category, and a daily spending trend.
+- Persist the store and add a monthly rollover.
+- Test reducers and selectors.
+d: Live demo, repository and tests.
+x: Add alerts when a category reaches 80% of its budget.
+
+@ Dynamic form builder
+m: Phase 1 · React | Intermediate | 10–12 h | Solo
+p: Teams keep building one-off forms for surveys and registrations. Build a form builder where a user designs a form from field types, sets validation rules, previews it and exports a JSON definition that renders the same form anywhere.
+s: React, TypeScript, React Hook Form, zod, dnd-kit
+g: Define the form as a JSON schema (fields, types, rules) and render from it.
+g: Generate validation from the same schema so the rules are stated only once.
+g: Keep builder state and preview state separate.
+- Define TypeScript types for field definitions (text, number, select, checkbox, date).
+- Build the palette and canvas; add, reorder and delete fields with drag and drop.
+- Build a property panel to edit labels, required flags and rules.
+- Render a live preview from the schema with React Hook Form.
+- Generate a zod schema from the definition for validation.
+- Export and import the JSON definition.
+- Test the schema-to-validation conversion.
+d: Live demo, repository, example form definitions and tests.
+x: Add conditional fields (show B only if A is "Yes").
+
+@ Accessible UI component library
+m: Phase 1 · React | Intermediate | 10–12 h | Solo
+p: Design systems are central to front-end teams. Build a small React component library (Button, Modal, Tabs, Toast, Dropdown) that is accessible, themeable and tested, and document it so other developers can use it.
+s: React, TypeScript, CSS modules or Tailwind, Storybook, Vitest, React Testing Library, axe
+g: Follow the WAI-ARIA authoring practices for each component (focus trap in Modal, arrow keys in Tabs).
+g: Theme with CSS custom properties.
+g: Test behaviour as a user would: by role and label, not by class name.
+- Set up the library project with Storybook.
+- Build Button with variants, sizes and a loading state.
+- Build Modal with a focus trap, Escape to close and return of focus.
+- Build Tabs with keyboard navigation and correct ARIA roles.
+- Build Toast with a queue and a live region for screen readers.
+- Write a Storybook story per state and run axe checks.
+- Write behaviour tests for each component.
+d: Repository, published Storybook and tests.
+x: Publish to npm under a scoped test name and use it in another project.
+
+@ Notes REST API with Express and MongoDB
+m: Phase 2 · Node.js and Express | Intermediate | 12–15 h | Solo
+p: Build the back end for a notes app: users' notes with tags, search and pinning, exposed as a clean REST API with validation, error handling, logging and documentation.
+s: Node.js LTS, Express, TypeScript, MongoDB with Mongoose, zod, pino, Swagger (OpenAPI), Docker Compose
+g: Structure by layers: routes, controllers, services, models.
+g: Validate every request body and query with zod middleware.
+g: Use one error-handling middleware that returns consistent JSON errors.
+- Set up the project with TypeScript, ESLint and a Docker Compose MongoDB.
+- Define the Note model with indexes on owner, tags and a text index.
+- Implement CRUD endpoints with pagination and sorting.
+- Implement search (text index) and tag filters.
+- Add validation middleware and the error handler.
+- Add structured logging with request ids.
+- Document the API with OpenAPI and test it with Postman.
+d: Repository, OpenAPI file and Postman collection.
+x: Add soft delete with a trash folder and restore.
+
+@ Authentication service with JWT and refresh tokens
+m: Phase 2 · Node.js and Express | Intermediate | 12–15 h | Solo
+p: Add secure authentication to the notes API: sign-up, login, refresh tokens in HTTP-only cookies, password reset and rate limiting, following the OWASP authentication guidance.
+s: Express, bcrypt or argon2, jsonwebtoken, cookie-parser, express-rate-limit, helmet, MongoDB or PostgreSQL
+g: Hash passwords with bcrypt (cost 12) or argon2.
+g: Keep access tokens short-lived (15 minutes) and refresh tokens in HTTP-only, Secure, SameSite cookies, rotated on use.
+g: Rate-limit login and reset endpoints and return generic error messages.
+- Implement sign-up with password rules and hashing.
+- Implement login returning an access token and setting the refresh cookie.
+- Implement refresh with rotation and reuse detection.
+- Implement logout that revokes the refresh token.
+- Implement password reset with a single-use, expiring token.
+- Add helmet, CORS rules and rate limiting.
+- Write tests for each flow, including a reused refresh token.
+d: Repository, a sequence diagram of the token flow and tests.
+x: Add sign-in with Google using OAuth 2.0 and PKCE.
+
+@ E-commerce data layer with PostgreSQL and Prisma
+m: Phase 2 · MongoDB and PostgreSQL | Intermediate | 12–15 h | Solo
+p: Some data needs relational guarantees. Model an e-commerce back end in PostgreSQL with Prisma (products, variants, carts, orders and payments) and implement checkout as a transaction that cannot oversell.
+s: PostgreSQL, Prisma ORM and migrations, Express, TypeScript, Vitest
+g: Design the schema with proper relations, unique constraints and indexes.
+g: Run checkout in a Prisma interactive transaction with a conditional stock update.
+g: Explain in the README when you would choose MongoDB instead, and why.
+- Design the ER diagram and write the Prisma schema.
+- Create migrations and a seed script with 1,000 products.
+- Implement product listing with filters and cursor pagination.
+- Implement the cart endpoints.
+- Implement checkout: verify stock, decrement it with a conditional update, create the order, all in one transaction.
+- Fire concurrent checkouts for the last unit and prove only one succeeds.
+- Write integration tests against a test database.
+d: Repository, ER diagram, concurrency test output and tests.
+x: Add an order-history report with raw SQL and window functions.
+
+@ Real-time chat with Socket.IO
+m: Phase 2 · Node.js and Express | Intermediate | 12–15 h | Solo
+p: Build a chat app with rooms, typing indicators, online presence, message history and read receipts, with a server that authenticates socket connections and stores messages.
+s: Node.js, Express, Socket.IO, React, MongoDB, JWT
+g: Authenticate the socket handshake with the JWT and reject unauthenticated sockets.
+g: Persist messages before broadcasting and acknowledge to the sender.
+g: Paginate history so long rooms load quickly.
+- Set up the Express server with Socket.IO and JWT handshake checks.
+- Implement join and leave room events and presence lists.
+- Implement message send with persistence and acknowledgement.
+- Implement typing indicators with throttling.
+- Implement history loading with cursor pagination.
+- Build the React client with reconnection handling.
+- Test socket events with a Socket.IO client in Vitest.
+d: Repository, demo video with two browsers and tests.
+x: Scale to two server instances with the Socket.IO Redis adapter.
+
+@ Testing pyramid: Vitest, Supertest and Playwright
+m: Phase 2 · Testing | Intermediate | 10–12 h | Solo
+p: Bring a MERN app (for example the notes app) to production testing standards: unit tests for logic, API tests for every endpoint, end-to-end browser tests for the main journeys, all running in CI.
+s: Vitest, Supertest, mongodb-memory-server or Testcontainers, Playwright, GitHub Actions
+g: Test the API through HTTP with Supertest against an isolated database.
+g: Keep end-to-end tests few and focused on critical journeys.
+g: Use test ids or accessible roles in Playwright, not brittle CSS selectors.
+- List the critical journeys: sign-up, create note, search, delete.
+- Write unit tests for services and utilities.
+- Write Supertest API tests for success and error cases.
+- Write Playwright tests for the journeys with fixtures for logged-in users.
+- Capture traces and screenshots on failure.
+- Run all suites in GitHub Actions with a matrix for two Node versions.
+- Add a coverage threshold for the service layer.
+d: Repository, CI run, coverage report and a Playwright trace from a deliberately failing test.
+x: Add visual regression checks for two pages.
+
+@ Image uploads with Azure Blob Storage and Azure Functions
+m: Phase 2 · Cloud Deployment Essentials (Azure) | Intermediate | 12–15 h | Solo
+p: A marketplace lets sellers upload product photos that must be resized into thumbnails. Build uploads that go straight from the browser to Azure Blob Storage with a SAS token, and an Azure Function that makes thumbnails when a file arrives.
+s: Azure Blob Storage, Azure Functions (Node.js, blob trigger), sharp, Express, React, Azure CLI
+g: Issue short-lived, write-only SAS tokens for one blob from the API; never expose the account key.
+g: Validate type and size on the server before issuing the token, and check again in the function.
+g: Make the function idempotent so a retry does not create duplicates.
+- Create the storage account and containers (uploads, thumbnails); set a budget alert.
+- Add an API endpoint that returns a SAS URL for a new blob name.
+- Upload from React directly to the SAS URL with a progress bar.
+- Write a blob-triggered function that creates 200 px and 800 px versions with sharp.
+- Record thumbnail URLs against the product in the database.
+- Test locally with Azurite and the Functions Core Tools.
+- Deploy the function and delete resources after the review.
+d: Repository, a demo of upload and thumbnails, and an architecture diagram.
+x: Add a blocklist check that rejects images with EXIF location data unless the seller opts in.
+
+@ Deploy a MERN app to Azure with CI/CD
+m: Phase 2 · Cloud Deployment Essentials (Azure) | Advanced | 15–18 h | Solo
+p: Ship the notes app (or your own) to Azure: a containerised API, the React front end on a static host, a managed database, secrets in Key Vault, monitoring, and deployment on every merge.
+s: Docker, Azure Container Registry, Azure Container Apps or App Service, Azure Static Web Apps, MongoDB Atlas or Azure Cosmos DB for MongoDB, Key Vault, Application Insights, GitHub Actions with OpenID Connect
+g: Use a multi-stage Dockerfile and a non-root user.
+g: Read secrets from Key Vault through a managed identity.
+g: Use OpenID Connect from GitHub Actions; no stored Azure credentials.
+- Containerise the API and test locally with Docker Compose.
+- Create the registry, database and Container Apps environment.
+- Deploy the API and set environment variables and secrets.
+- Deploy the React app to Static Web Apps with the API URL and CORS.
+- Add Application Insights and a health probe.
+- Write the CI/CD workflow: lint, test, build, push, deploy.
+- Show a change going live; record costs and clean up.
+d: Live URLs, workflow file, architecture diagram and cost note.
+x: Add preview environments for pull requests with Static Web Apps.
+
+@ AI-assisted feature work on an open-source JavaScript app
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Intermediate | 10–12 h | Solo
+p: Contribute a feature to an unfamiliar JavaScript codebase (a trainer-chosen open-source app or the batch's shared project) using an AI coding agent, while keeping every change understood, tested and reviewed.
+s: Claude Code, Codex or Google Antigravity; Git; the project's own test tools
+g: Make the agent explain the architecture first, then check its answer against the code.
+g: One small task per prompt, one reviewed diff per commit.
+g: Run tests after every change; never commit code you cannot explain.
+g: Keep an AI log: prompt, outcome, edits, verification.
+- Set up the project and run its tests.
+- Ask the agent for a module map and data-flow walkthrough; correct its mistakes.
+- Choose an issue and write acceptance criteria.
+- Ask for an implementation plan; revise it.
+- Implement step by step with reviews and tests.
+- Have the agent draft tests; add the edge cases it missed.
+- Open a pull request with a clear description and respond to review.
+d: Pull request, AI log and a one-page reflection.
+x: Ask the agent to find a performance issue, then measure before and after.
+
+@ Real-time collaboration task board
+m: Capstone · JavaScript Full Stack | Capstone | 50–60 h | Team of 3–4
+p: Student project teams need a shared board where changes appear instantly for everyone. Build a multi-user task board with workspaces, live updates, comments, mentions and activity history, deployed on Azure.
+s: React, TypeScript, Redux Toolkit, Node.js, Express, Socket.IO, PostgreSQL with Prisma or MongoDB, Azure, GitHub Actions, Playwright
+g: Make the server the source of truth; clients apply optimistic updates and reconcile with the server's answer.
+g: Handle conflicts when two users move the same card (last write wins with a version check, or reject and refresh).
+g: Authorise every socket event by workspace membership.
+- Write stories and agree the data model and event protocol.
+- Build workspaces, boards, lists and cards with the REST API.
+- Add Socket.IO rooms per board with live create, move and edit events.
+- Add comments with @mentions and notifications.
+- Add an activity log and undo for the last action.
+- Test concurrency with two browsers in Playwright.
+- Deploy to Azure with CI/CD and monitoring.
+d: Live demo, repository, protocol document, tests and presentation.
+x: Add offline support that syncs queued changes on reconnect.
+
+@ Marketplace with payments sandbox and admin dashboard
+m: Capstone · JavaScript Full Stack | Capstone | 50–60 h | Team of 3–4
+p: Build a campus marketplace where students list items, buyers search and pay through a payment gateway in test mode, sellers manage orders, and admins moderate listings and see platform metrics.
+s: React, TypeScript, Node.js, Express, PostgreSQL with Prisma, a payment gateway sandbox (for example Razorpay or Stripe test mode), Azure Blob Storage, Azure, GitHub Actions
+g: Create orders on the server and verify payment webhooks by signature; never trust the client for amounts.
+g: Make webhook handling idempotent.
+g: Moderate listings before they go live, and allow users to report listings.
+- Write stories for buyer, seller and admin.
+- Build listings with photos, categories and search.
+- Build the cart and checkout with server-created orders.
+- Integrate the gateway in test mode with webhook verification.
+- Build seller order management and buyer order history.
+- Build the admin dashboard: moderation queue, reports, revenue charts.
+- Test the payment flows (success, failure, duplicate webhook); deploy.
+d: Live demo, repository, payment sequence diagram, tests and presentation.
+x: Add seller ratings and a dispute flow.
+
+@ Event booking platform with seat locking
+m: Capstone · JavaScript Full Stack | Capstone | 50–60 h | Team of 3–4
+p: When popular campus events open for booking, hundreds of students try to grab seats at once. Build a booking platform with a seat map, temporary seat holds during checkout, and guarantees that no seat is ever sold twice.
+s: React, TypeScript, Node.js, Express, PostgreSQL, Redis, Socket.IO, Azure, GitHub Actions, k6
+g: Hold seats for 5 minutes with Redis keys that expire; confirm with a database transaction and a unique constraint.
+g: Push seat-status changes to all viewers in real time.
+g: Load-test the booking path before demo day.
+- Model venues, seat maps, events, holds and bookings.
+- Build event listing and an interactive seat map.
+- Implement holds in Redis with expiry and release on timeout.
+- Implement confirmation with the database guarantee.
+- Broadcast seat changes with Socket.IO.
+- Generate QR-code tickets and a check-in scanner page.
+- Load-test 500 concurrent users with k6 and fix bottlenecks; deploy.
+d: Live demo, repository, load-test report and presentation.
+x: Add a waiting room that admits users in batches during peaks.
+
+@ Learning management system
+m: Capstone · JavaScript Full Stack | Capstone | 40–50 h | Team of 3–4
+p: Faculty need a simple way to publish courses with lessons and quizzes and see how students progress. Build an LMS with course authoring, enrolment, auto-graded quizzes, progress tracking and an instructor dashboard.
+s: React, TypeScript, Node.js, Express, PostgreSQL with Prisma, Azure Blob Storage for files, Azure, GitHub Actions
+g: Grade quizzes on the server; never send answers to the client before submission.
+g: Track progress per lesson and compute course completion on the server.
+g: Separate instructor and student roles at the API layer.
+- Write stories for instructor and student.
+- Build course and lesson authoring with rich text and attachments.
+- Build enrolment and the student course view.
+- Build quizzes with question banks, randomisation and time limits.
+- Build progress tracking and completion certificates as PDFs.
+- Build the instructor dashboard: completion rates and hardest questions.
+- Test grading and access rules; deploy.
+d: Live demo, repository, tests and presentation.
+x: Add a discussion forum per lesson.

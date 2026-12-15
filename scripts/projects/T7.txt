@@ -1,0 +1,341 @@
+# T7 DSA, DevOps & Cloud: 20 projects
+n: Cloud projects use AWS by default; the Azure equivalents are in the table at the front. Students may use Python or Java for the code.
+@ Data structures library with benchmarks
+m: Phase 1 · DSA, fundamentals to intermediate | Foundation | 10–12 h | Solo
+p: Interviewers expect candidates to know how core data structures work inside, not only how to call them. Implement a library of dynamic array, singly and doubly linked list, stack, queue, hash map and binary heap, test it and benchmark it against the language's built-ins.
+s: Python or Java, pytest or JUnit 5, timeit or JMH (optional), Matplotlib for charts
+g: Write the interface and complexity of each operation before implementing it.
+g: Handle edge cases: empty structures, single elements, resizing, hash collisions.
+g: Do this without AI code generation; it is preparation for AI-off coding tests.
+- Implement the dynamic array with amortised doubling and shrinking.
+- Implement both linked lists with insert, delete, reverse and find-middle.
+- Implement stack and queue on top of them.
+- Implement the hash map with chaining and resizing at a load factor of 0.75.
+- Implement a min-heap with push, pop and heapify.
+- Write tests for each operation and edge case.
+- Benchmark against built-ins for 10³ to 10⁶ elements and chart the results.
+d: Repository, tests and a benchmark report explaining the curves.
+x: Add an LRU cache built from the hash map and doubly linked list.
+
+@ Campus route finder with graph algorithms
+m: Phase 1 · DSA, fundamentals to intermediate | Intermediate | 10–12 h | Solo
+p: New students get lost on a large campus. Model the campus as a weighted graph of buildings and paths, and build a route finder that gives the shortest walking route, the route with fewest turns and the best order to visit several buildings.
+s: Python or Java, adjacency lists, BFS, Dijkstra with a priority queue, a small hand-made campus map
+g: Represent the graph as an adjacency list loaded from a file.
+g: Analyse the time complexity of each algorithm for your graph size.
+g: Write the core algorithms without AI code generation.
+- Build a graph file of 40 locations and their paths with distances.
+- Implement BFS for the route with the fewest segments.
+- Implement Dijkstra for the shortest distance and reconstruct the path.
+- Handle closed paths (removed edges) and unreachable buildings.
+- Solve the best order for visiting 5 buildings by brute force over permutations, and note why it does not scale.
+- Build a command-line interface that prints routes step by step.
+- Test with known shortest paths.
+d: Repository, map file, tests and a complexity note.
+x: Add A* search with straight-line distance as the heuristic and compare the nodes explored.
+
+@ SQL lab: library database queries and indexing
+m: Phase 1 · SQL and CS fundamentals | Foundation | 8–10 h | Solo
+p: Design a library database, load realistic data and answer 20 questions of increasing difficulty in SQL, then make the slowest queries fast with indexes and explain why.
+s: PostgreSQL or MySQL, DBeaver, EXPLAIN / EXPLAIN ANALYZE
+g: Normalise to third normal form and justify any denormalisation.
+g: Use joins, GROUP BY with HAVING, subqueries, CTEs and window functions across the 20 questions.
+g: Read the query plan before and after adding each index.
+- Design the schema (books, authors, members, loans, fines) and draw the ER diagram.
+- Create tables with keys and constraints.
+- Generate 100,000 loans with a script.
+- Answer 20 questions from simple selects to ranking queries.
+- Find the 3 slowest queries with EXPLAIN ANALYZE.
+- Add indexes and compare plans and times.
+- Write up when an index helps and when it does not.
+d: SQL scripts, ER diagram and an indexing report.
+x: Add a transaction-isolation demo with two sessions.
+
+@ Linux server health monitor in Bash
+m: Phase 1 · Linux and shell scripting | Foundation | 8–10 h | Solo
+p: An operations team needs early warning when servers run low on disk, memory or CPU, or when key services stop. Write a Bash monitoring script that checks health, logs results, alerts on thresholds and runs on a schedule.
+s: Ubuntu Linux, Bash, cron, systemd, standard tools (df, free, top or vmstat, ss, journalctl), shellcheck
+g: Use set -euo pipefail, functions and quoted variables; pass shellcheck with no warnings.
+g: Read thresholds from a configuration file.
+g: Log in a parseable format with timestamps and rotate logs.
+- List the checks: disk usage per mount, memory, load average, failed systemd units, listening ports.
+- Write a function per check that returns OK, WARN or CRIT.
+- Read thresholds from a config file with defaults.
+- Write results to a log file and to the console in colour.
+- Send an alert (email or a webhook) when a check is CRIT.
+- Schedule with cron every 5 minutes and configure logrotate.
+- Test by filling a disk and stopping a service on purpose in a VM.
+d: Repository, config file, sample logs and a test record.
+x: Turn it into a systemd timer and service with a status summary command.
+
+@ Automated backup and restore with retention
+m: Phase 1 · Linux and shell scripting | Intermediate | 8–10 h | Solo
+p: A small team's application files and database are not backed up, and nobody has ever tested a restore. Build a backup script with compression, checksums, retention rules and a tested restore procedure.
+s: Bash, tar, gzip, sha256sum, rsync, cron, pg_dump or mysqldump
+g: Name backups with timestamps and verify each with a checksum.
+g: Keep 7 daily, 4 weekly and 3 monthly backups and delete older ones safely.
+g: A backup that has not been restored is not a backup: test the restore.
+- Write the backup of a directory and a database dump.
+- Compress, checksum and record a manifest.
+- Implement the retention rules with a dry-run option.
+- Copy backups to a second location with rsync.
+- Write the restore script that verifies the checksum first.
+- Schedule with cron and log each run.
+- Run a restore drill into a fresh directory and database and record the time taken.
+d: Repository, runbook and the restore-drill record.
+x: Encrypt backups with gpg before copying them off the machine.
+
+@ Team Git workflow with CI
+m: Phase 1 · Git and CI fundamentals | Foundation | 6–8 h | Team of 3–4
+p: Teams lose work to bad merges and broken main branches. In a team of 3 or 4, run a small project with a branching strategy, pull request reviews, protected branches, conventional commits and a CI pipeline that lints and tests every change.
+s: Git, GitHub (branch protection, pull requests, Issues, Projects), GitHub Actions, a linter and test framework for your language
+g: Protect main: require a passing CI run and one review before merge.
+g: Use short-lived feature branches and small pull requests.
+g: Write commit messages in the conventional format (feat:, fix:, docs:).
+- Create the repository, issue templates and a project board.
+- Agree the branching strategy and write it in CONTRIBUTING.md.
+- Add a GitHub Actions workflow for lint and tests.
+- Each member delivers 3 features through pull requests with reviews.
+- Create and resolve a merge conflict deliberately.
+- Revert a bad commit and tag a release with notes.
+- Write a short retrospective.
+d: Repository with history, pull requests, workflow runs, release and retrospective.
+x: Add automated release notes and semantic versioning.
+
+@ Dockerise a three-tier application
+m: Phase 1 · Docker | Intermediate | 10–12 h | Solo
+p: A web application with a front end, an API and a database takes a day to set up on each new laptop. Containerise all three tiers so the whole stack starts with one command, and make the images small and secure.
+s: Docker, Docker Compose, Nginx, a sample app (trainer-provided or your own), PostgreSQL, Trivy
+g: Use multi-stage builds and slim base images; run as a non-root user.
+g: Keep configuration in environment variables and data in named volumes.
+g: Add health checks and start-up ordering.
+- Write a Dockerfile for the API with a multi-stage build.
+- Build the front end and serve it from Nginx in its own image.
+- Write the Compose file with the API, front end, database, a network and volumes.
+- Add health checks and depends_on conditions.
+- Compare image sizes before and after optimisation.
+- Scan the images with Trivy and fix high-severity findings.
+- Document start-up, reset and common problems.
+d: Repository, Compose file, image-size table and scan report.
+x: Add a Compose profile for development with hot reload.
+
+@ Nginx reverse proxy and load balancer
+m: Phase 1 · Docker | Intermediate | 8–10 h | Solo
+p: One API container cannot handle the load, and users need HTTPS. Put Nginx in front of three API containers as a reverse proxy and load balancer with TLS, health checks, rate limiting and caching, and show how it behaves when an instance fails.
+s: Nginx, Docker Compose, a small API, OpenSSL (self-signed certificates), curl, ab or hey
+g: Configure upstreams and test round-robin and least-connections balancing.
+g: Terminate TLS at Nginx and redirect HTTP to HTTPS.
+g: Add rate limiting and caching headers deliberately, with a reason for each setting.
+- Run three API containers that return their instance id.
+- Configure Nginx as the reverse proxy with an upstream block.
+- Create a self-signed certificate and enable HTTPS.
+- Add rate limiting on the login endpoint.
+- Add caching for a static endpoint.
+- Stop one API container under load and observe the failover.
+- Load-test and report the results.
+d: Repository, Nginx config with comments and a test report.
+x: Add access logs in JSON and a small log summary script.
+
+@ Deploy on EC2 with least-privilege IAM
+m: Phase 2 · Cloud deployment foundations | Foundation | 10–12 h | Solo
+p: Deploy the containerised API to a single EC2 instance the right way: in a properly configured network, reachable only on the ports it needs, with an IAM role instead of access keys, and with a start-up script that makes the server reproducible.
+s: AWS (VPC, subnets, security groups, EC2, IAM roles, user data, Systems Manager Session Manager), AWS CLI
+g: Set an AWS budget alert before creating anything and tag every resource.
+g: Open only ports 80 and 443 to the internet; use Session Manager instead of SSH where possible.
+g: Give the instance an IAM role with the minimum permissions it needs.
+- Create a budget alert and an IAM user or Identity Center access for yourself with MFA.
+- Create (or use the default) VPC with a public subnet and a security group.
+- Write a user-data script that installs Docker and starts the app.
+- Launch the instance with the IAM role and the script.
+- Connect with Session Manager and check the logs.
+- Terminate and relaunch to prove the server is reproducible.
+- Document the network and permissions, and clean up.
+d: Scripts, an architecture diagram, an IAM policy document and a teardown checklist.
+x: Put the instance in an Auto Scaling group of one so it heals itself.
+
+@ Containers on ECS Fargate with ECR and RDS
+m: Phase 2 · Container registry and hosting | Intermediate | 12–15 h | Solo
+p: Move the API from a single server to managed containers: images in ECR, tasks on ECS Fargate behind an Application Load Balancer, a PostgreSQL database on RDS in private subnets, and secrets in Secrets Manager.
+s: Amazon ECR, Amazon ECS (Fargate), Application Load Balancer, Amazon RDS, AWS Secrets Manager, CloudWatch Logs, AWS CLI
+g: Put the database in private subnets reachable only from the tasks' security group.
+g: Inject secrets into the task definition from Secrets Manager.
+g: Tag images with the Git commit, never only latest.
+- Create the ECR repository and push the image.
+- Create the RDS instance in private subnets with the smallest class.
+- Store the database credentials in Secrets Manager.
+- Write the task definition with CPU, memory, port, secrets and log configuration.
+- Create the ECS service behind an Application Load Balancer with health checks.
+- Deploy a new version and watch the rolling update.
+- Record costs and tear everything down.
+d: Task definition, scripts, architecture diagram and cost note.
+x: Add service auto scaling on CPU and test it.
+
+@ Elastic Beanstalk with environments and rolling deployments
+m: Phase 2 · Managed app platform and serverless | Intermediate | 10–12 h | Solo
+p: A team wants to deploy without managing servers or containers. Run the application on Elastic Beanstalk with separate staging and production environments, environment-specific configuration, rolling deployments and health monitoring.
+s: AWS Elastic Beanstalk, EB CLI, .ebextensions or platform hooks, CloudWatch, Amazon RDS (decoupled)
+g: Keep the database outside the Beanstalk environment so it survives environment rebuilds.
+g: Store configuration as environment properties, not in the bundle.
+g: Use rolling with additional batch, or immutable deployments, to avoid downtime.
+- Initialise the application with the EB CLI.
+- Create staging and production environments.
+- Configure environment properties and health checks.
+- Deploy a version and promote it from staging to production.
+- Switch the deployment policy and deploy again, measuring downtime with a ping script.
+- Read the enhanced health dashboard and logs.
+- Clean up both environments.
+d: Configuration files, a deployment log, a downtime measurement and screenshots.
+x: Swap environment URLs to perform a blue-green release.
+
+@ Serverless file processor with Lambda and S3
+m: Phase 2 · Managed app platform and serverless | Intermediate | 10–12 h | Solo
+p: Partners upload CSV order files several times a day. Build a serverless pipeline: an upload to S3 triggers a Lambda function that validates and transforms the file, writes the clean output to another prefix, and records results, at almost no cost when idle.
+s: Amazon S3 (event notifications), AWS Lambda (Python or Java), IAM, CloudWatch Logs, AWS SAM or the console
+g: Give the function an execution role that can read only the input prefix and write only the output prefix.
+g: Make processing idempotent so a retried event does not duplicate output.
+g: Move bad files to a rejected prefix with the reason.
+- Create the bucket and prefixes (incoming, processed, rejected).
+- Write the function: read, validate, transform, write.
+- Configure the S3 event trigger for the incoming prefix.
+- Add structured logging and a dead-letter queue for failures.
+- Test with good, bad and very large files; note timeouts and memory.
+- Define everything in AWS SAM so it can be redeployed.
+- Measure cost per thousand files and clean up.
+d: SAM template, function code, test files, logs and a cost note.
+x: Add an SNS email notification for rejected files.
+
+@ CI/CD to AWS with OpenID Connect and image scanning
+m: Phase 2 · CI/CD to the cloud | Advanced | 12–15 h | Solo
+p: Deployments are manual and someone keeps long-lived AWS keys in a repository secret. Build a GitHub Actions pipeline that tests, builds, scans and deploys to ECS using OpenID Connect, with a manual approval for production.
+s: GitHub Actions (environments, reusable workflows), AWS IAM OIDC provider, Amazon ECR, Amazon ECS, Trivy
+g: Trust only your repository and branch in the IAM role's OIDC trust policy.
+g: Fail the pipeline on high or critical vulnerabilities.
+g: Deploy the same image to staging and production; never rebuild between them.
+- Create the OIDC identity provider and a deploy role with least privilege.
+- Write the CI job: lint, test, build the image.
+- Scan the image with Trivy and fail on high or critical findings.
+- Push to ECR with the commit SHA tag.
+- Deploy to staging automatically and run smoke tests.
+- Deploy to production after a manual approval in a GitHub environment.
+- Show a failed scan blocking a release.
+d: Workflow files, the IAM trust policy, run screenshots and a pipeline diagram.
+x: Add automatic rollback when smoke tests fail after deployment.
+
+@ Observability with CloudWatch dashboards and alarms
+m: Phase 2 · Monitoring and release practices | Intermediate | 10–12 h | Solo
+p: When the API slows down, the team learns it from users. Instrument the service and build CloudWatch dashboards, log queries and alarms so problems are noticed and diagnosed before users complain.
+s: Amazon CloudWatch (metrics, custom metrics, Logs Insights, alarms, dashboards), Amazon SNS, structured JSON logging
+g: Monitor the four golden signals: latency, traffic, errors and saturation.
+g: Alert on symptoms users feel, not on every metric.
+g: Log in JSON with a request id so one request can be traced.
+- Add structured JSON logging with request ids and latency to the API.
+- Publish a custom metric (for example orders placed).
+- Write Logs Insights queries for errors and p95 latency by endpoint.
+- Build a dashboard for the golden signals.
+- Create alarms for high error rate and latency, notifying by SNS email.
+- Inject faults (errors, slow responses) and check the alarms fire.
+- Write a short runbook for each alarm.
+d: Dashboard JSON, queries, alarm definitions, runbooks and fault-test evidence.
+x: Add a synthetic canary that checks the login page every 5 minutes.
+
+@ LRU cache and rate limiter inside a live API
+m: Phase 2 · Advanced DSA and mock coding rounds | Advanced | 10–12 h | Solo
+p: Two classic interview questions are also real infrastructure: an LRU cache and a rate limiter. Implement both from scratch, prove their complexity, then use them in the deployed API and measure the effect.
+s: Python or Java, a hash map and doubly linked list, a token-bucket algorithm, pytest or JUnit, a load tool (hey or k6)
+g: Write the core algorithms without AI code generation and explain their complexity.
+g: Make them thread-safe and test concurrent access.
+g: Measure before and after in the real service.
+- Implement the LRU cache with O(1) get and put.
+- Implement a token-bucket rate limiter per client.
+- Test both, including capacity, eviction order and refill timing.
+- Add thread safety and a concurrency test.
+- Use the cache for an expensive endpoint and the limiter for login.
+- Load-test before and after and report latency and rejected requests.
+- Practise explaining both in a 10-minute mock interview.
+d: Repository, tests, load-test report and a mock-interview recording.
+x: Implement a sliding-window rate limiter and compare it with the token bucket.
+
+@ AI-assisted infrastructure as code and pipeline debugging
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Intermediate | 10–12 h | Solo
+p: AI agents can write infrastructure code and read failed pipeline logs quickly, but their mistakes can be expensive or insecure. Use an AI coding agent to turn your manual AWS set-up into CloudFormation and to debug broken pipelines, reviewing every change for security and cost.
+s: Claude Code, Codex or Google Antigravity; AWS CloudFormation (or AWS SAM); cfn-lint; GitHub Actions
+g: Review every generated IAM policy for wildcards and every resource for size and cost.
+g: Validate templates with cfn-lint and deploy to a test stack first.
+g: Keep an AI log of prompts, accepted and rejected changes, and the reasons.
+- Ask the agent to draft a CloudFormation template for the ECS service from your notes.
+- Review it: least privilege, security groups, encryption, instance sizes.
+- Lint, deploy to a test stack, fix errors with the agent and record each fix.
+- Break the pipeline on purpose in 3 ways (bad secret, failing test, wrong image tag).
+- Give the agent the logs and compare its diagnosis with yours.
+- Delete the stacks and check that nothing is left running.
+- Write rules a team should follow when using AI for infrastructure.
+d: Templates, AI log, debugging record and the team rules.
+x: Add a drift-detection check after deployment.
+
+@ Automated delivery pipeline for a microservice app
+m: Capstone · DevOps and cloud | Capstone | 50–60 h | Team of 3–4
+p: A product team ships a three-service application by hand once a month. Build them a delivery platform: every merge is built, tested, scanned, deployed to staging, verified, promoted to production on AWS, monitored, and rolled back automatically if health checks fail.
+s: GitHub Actions, Docker, Amazon ECR, Amazon ECS (Fargate), RDS, CloudFormation or SAM, CloudWatch, Trivy, OpenID Connect
+g: Define all infrastructure as code; nothing is created by hand.
+g: Use the same images in every environment.
+g: Make rollback automatic and test it.
+- Agree the architecture, environments and quality gates.
+- Containerise the three services and write their tests.
+- Define infrastructure for staging and production.
+- Build pipelines per service with tests, scans and deployments.
+- Add smoke tests and automatic rollback on failure.
+- Add dashboards, alarms and runbooks.
+- Demo a release, a blocked release and a rollback; tear down and report costs.
+d: Repository, pipeline runs, architecture diagram, runbooks, cost report and presentation.
+x: Add canary deployments with a gradual traffic shift.
+
+@ Blue-green deployment with alerts and an incident runbook
+m: Capstone · DevOps and cloud | Capstone | 40–50 h | Team of 3–4
+p: An exam-results portal cannot go down on results day. Build a blue-green release process for it on AWS, with monitoring, alerts and a written incident response, then run a live incident drill.
+s: AWS (Application Load Balancer with two target groups, ECS or EC2 Auto Scaling, CloudWatch, SNS), GitHub Actions, a load tool
+g: Switch traffic only after the green environment passes health and smoke checks.
+g: Keep blue running until green is proven, so switching back takes seconds.
+g: Write the runbook before the drill and improve it afterwards.
+- Build the portal (or use a provided one) and containerise it.
+- Create blue and green environments behind one load balancer.
+- Automate deploy-to-idle, verify and switch in the pipeline.
+- Build dashboards and alarms for errors and latency.
+- Write the incident runbook with roles and communication templates.
+- Run a drill: release a faulty version under load, detect, switch back, write a post-incident review.
+- Present the process and the drill results.
+d: Repository, runbook, drill timeline, post-incident review and presentation.
+x: Add a status page updated automatically from alarms.
+
+@ Event-driven file-processing system on serverless functions
+m: Capstone · DevOps and cloud | Capstone | 40–50 h | Team of 3–4
+p: An admissions office receives thousands of scanned documents during admission season. Build a serverless system that accepts uploads, extracts metadata, checks for missing documents, notifies applicants and scales automatically, costing almost nothing out of season.
+s: Amazon S3, AWS Lambda, Amazon SQS, Amazon SNS or SES sandbox, Amazon DynamoDB or RDS, API Gateway, AWS SAM, CloudWatch
+g: Decouple stages with queues so a slow step does not block uploads.
+g: Make every function idempotent and send failures to dead-letter queues.
+g: Load-test with realistic volumes and report the cost.
+- Design the event flow and data model.
+- Build the upload API with presigned S3 URLs.
+- Build the processing functions: validate, extract metadata, update status.
+- Build the completeness check and notifications.
+- Add dead-letter queues, alarms and a reprocessing tool.
+- Load-test with 5,000 files and measure time and cost.
+- Present the architecture and the results.
+d: SAM templates, code, load-test report, cost report and presentation.
+x: Add text extraction with Amazon Textract on a few sample documents.
+
+@ Multi-environment platform with cost controls
+m: Capstone · DevOps and cloud | Capstone | 40–50 h | Team of 3–4
+p: A start-up's AWS bill keeps surprising it and its environments have drifted apart. Build dev, staging and production environments from one set of templates, with tagging, budgets, scheduled shutdown of non-production resources and a monthly cost report.
+s: AWS CloudFormation or SAM, AWS Budgets, Cost Explorer, Lambda with EventBridge schedules, tagging policies, GitHub Actions
+g: Parameterise one template set for all environments; differences live in parameter files.
+g: Tag everything with environment, owner and project, and report costs by tag.
+g: Stop non-production resources outside working hours automatically.
+- Write the templates and parameter files for the three environments.
+- Deploy all three from the pipeline.
+- Add tags and activate cost-allocation tags.
+- Set budgets with alerts per environment.
+- Write a scheduled Lambda that stops and starts non-production resources.
+- Produce a cost report by environment and service and propose savings.
+- Present the platform and the savings.
+d: Templates, pipeline, scheduler code, cost report and presentation.
+x: Add a drift-detection job that reports manual changes.

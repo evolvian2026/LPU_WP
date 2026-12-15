@@ -1,0 +1,343 @@
+# T10 Product Engineering (Advanced DSA + System Design): 20 projects
+n: This track has no cloud module. Projects are written in C++ (STL) or Java. Algorithmic work stays AI-off even in Phase 2, because product-company interviews are AI-off; AI is used for review, tests and design critique.
+@ STL-style containers from scratch
+m: Phase 1 · C++ or Java | Foundation | 10–12 h | Solo
+p: Product-company interviewers probe how containers work inside. Implement a growable array, a hash map with open addressing and a binary search tree with in-order iteration, with templates or generics, then measure them against std::vector, std::unordered_map and std::map (or the Java equivalents).
+s: C++17/20 (templates, iterators, RAII) or Java (generics, Iterable), GoogleTest or JUnit 5, a timing harness
+g: Implement copy and move semantics correctly in C++ (rule of five), or equals and hashCode correctly in Java.
+g: Use linear or quadratic probing with tombstones and resize at a set load factor.
+g: Write the code yourself; AI may explain concepts only.
+- Implement the growable array with push, pop, insert, erase and an iterator.
+- Implement the open-addressing hash map with insert, find, erase and rehash.
+- Implement the binary search tree with insert, delete and in-order iteration.
+- Write unit tests, including edge cases and many random operations checked against the standard library.
+- Benchmark each against its standard counterpart for 10³ to 10⁶ elements.
+- Explain differences in the results (cache behaviour, allocation, constants).
+- Write the complexity of every operation.
+d: Repository, tests and a benchmark report.
+x: Make the tree self-balancing (AVL or red-black) and compare.
+
+@ Sorting algorithms: implementation and empirical analysis
+m: Phase 1 · DSA, fundamentals to advanced | Foundation | 8–10 h | Solo
+p: Implement eight sorting algorithms and test whether theory predicts reality. Measure them on random, sorted, reversed and nearly sorted inputs of growing size, explain the results and find the input size at which the faster algorithms start to win.
+s: C++ or Java, a timing harness, Python with Matplotlib for charts
+g: Implement bubble, insertion, selection, merge, quick (randomised pivot), heap, counting and radix sort.
+g: Verify every sort with random tests against the standard library sort.
+g: Repeat timings several times and report the median.
+- Implement each algorithm with a common interface.
+- Write a test harness that checks correctness on random arrays.
+- Generate the four input types at sizes from 10 to 10⁶.
+- Time each algorithm on each input and record the results.
+- Plot run time against n on log scales.
+- Explain where theory and measurement differ and why.
+- Find the crossover point for insertion sort against merge sort, and relate it to hybrid sorts such as introsort.
+d: Repository, charts and an analysis report.
+x: Implement a hybrid sort and beat your own merge sort.
+
+@ Text editor buffer with undo and redo
+m: Phase 1 · DSA, fundamentals to advanced | Intermediate | 10–12 h | Solo
+p: Every editor needs fast insertion at the cursor and reliable undo. Build the core of a text editor: a gap buffer (or rope) for text and command-pattern undo and redo with stacks, and compare it with a naive string.
+s: C++ or Java, the command design pattern, GoogleTest or JUnit 5
+g: Analyse insertion and deletion costs for the naive string and the gap buffer.
+g: Model each edit as a command with do and undo.
+g: Group consecutive typing into one undo step.
+- Implement the naive string buffer as a baseline.
+- Implement the gap buffer with move-cursor, insert and delete.
+- Implement commands and the undo and redo stacks.
+- Group typed characters into words for undo.
+- Build a minimal console editor to exercise it.
+- Benchmark 100,000 random edits on both buffers.
+- Test sequences of edits, undos and redos.
+d: Repository, tests and a benchmark note.
+x: Implement a rope and compare it on very large files.
+
+@ Autocomplete with a trie and ranking
+m: Phase 1 · DSA, fundamentals to advanced | Intermediate | 8–10 h | Solo
+p: Search boxes suggest completions as you type. Build an autocomplete engine that returns the top 5 completions for any prefix, ranked by frequency, fast enough for every keystroke on a dictionary of 100,000 words.
+s: C++ or Java, a trie, a heap, a word-frequency list (public)
+g: Store the top-k completions at each node, or search with a heap; compare the two approaches.
+g: Measure memory as well as time.
+g: Support updating frequencies as users pick suggestions.
+- Load the word list with frequencies.
+- Build the trie with insert and prefix search.
+- Return the top 5 by frequency with a heap.
+- Add cached top-k lists at nodes and compare speed and memory.
+- Support frequency updates and keep the caches correct.
+- Measure query time for 10,000 random prefixes.
+- Test correctness against a brute-force search.
+d: Repository, tests and a comparison of the two designs.
+x: Add typo tolerance using edit distance 1.
+
+@ Metro route planner
+m: Phase 1 · DSA, fundamentals to advanced | Intermediate | 10–12 h | Solo
+p: Metro riders want the fastest route, the route with fewest changes, or the cheapest. Model a city metro network (for example Delhi Metro from public maps) as a graph and answer all three, with clear step-by-step directions.
+s: C++ or Java, graphs (adjacency lists), BFS, Dijkstra, 0-1 BFS, a hand-built network file
+g: Model interchanges explicitly so a change of line has a cost.
+g: Choose the algorithm per query and justify it.
+g: Write the algorithms yourself.
+- Build the network file: stations, lines, travel times and interchanges.
+- Implement Dijkstra for the fastest route.
+- Implement 0-1 BFS (or Dijkstra on a line-aware graph) for fewest changes.
+- Implement the fare rule and the cheapest route.
+- Print directions: board, change at, alight.
+- Test with routes you can check by hand.
+- Analyse complexity for the network size.
+d: Repository, the network file, tests and directions output.
+x: Add time-of-day frequencies and waiting times.
+
+@ Dynamic programming workbook with a budget planner
+m: Phase 1 · DSA, fundamentals to advanced | Advanced | 12–15 h | Solo
+p: Dynamic programming is the topic candidates fear most. Solve 25 classic problems, show the path from recursion to memoisation to tabulation to space optimisation for each, and use knapsack to build a small budget planner that picks the best set of activities within a budget.
+s: C++ or Java, LeetCode, Codeforces or CodeChef for practice
+g: For each problem write the state, the transition, the base cases and the order of computation.
+g: Show all four versions for at least 10 problems.
+g: Solve without AI; use AI only to review your written explanation afterwards.
+- Choose 25 problems across 1-D, 2-D, knapsack, LIS, intervals and strings.
+- Solve each and record the state definition and complexity.
+- Show the four versions for 10 problems.
+- Build the budget planner: activities with costs and values, choose the best set.
+- Reconstruct the chosen set, not only the best value.
+- Test with brute force on small inputs.
+- Present 3 problems in mock-interview style.
+d: Repository, the workbook (markdown or PDF), the planner and a mock-interview recording.
+x: Add bitmask DP for a small travelling-salesman variant.
+
+@ CPU scheduling and memory management simulator
+m: Phase 1 · CS fundamentals | Intermediate | 10–12 h | Solo
+p: Operating systems questions appear in every product-company interview. Build a simulator for CPU scheduling (FCFS, SJF, priority, round robin) and page replacement (FIFO, LRU, optimal) that prints Gantt charts and metrics, and use it to explain the trade-offs.
+s: C++ or Java, priority queues, deques, a console or simple GUI output
+g: Generate workloads from a seed so runs are repeatable.
+g: Compute waiting time, turnaround time and response time for scheduling; page faults for memory.
+g: Explain results in OS terms, such as the convoy effect and Belady's anomaly.
+- Implement the process model and workload generator.
+- Implement the four scheduling algorithms.
+- Print Gantt charts and the metrics per algorithm.
+- Implement the three page-replacement algorithms.
+- Demonstrate Belady's anomaly with FIFO.
+- Compare round-robin time quanta.
+- Write a report of findings.
+d: Repository, sample outputs and the report.
+x: Add a multilevel feedback queue scheduler.
+
+@ SQL query optimisation lab
+m: Phase 1 · SQL | Intermediate | 8–10 h | Solo
+p: Product engineers must write SQL that stays fast as data grows. Build a social-network schema with a million rows, write 15 interview-style queries, then use query plans and indexes to make the slow ones fast and explain why each change worked.
+s: PostgreSQL or MySQL, EXPLAIN ANALYZE, a data generator script
+g: Read query plans before changing anything.
+g: Try composite and covering indexes, and rewriting queries.
+g: Record the time and the plan before and after each change.
+- Design the schema: users, posts, follows, likes, comments.
+- Generate a million rows with realistic skew (a few very popular users).
+- Write 15 queries: feeds, mutual friends, top posts, nth highest, gaps and islands.
+- Find the slow queries and read their plans.
+- Add indexes or rewrite queries; re-measure.
+- Show a case where an index makes writes slower.
+- Write up the results.
+d: Scripts, plans before and after, and the report.
+x: Add table partitioning for posts by month and measure.
+
+@ Competitive programming ladder with an upsolve log
+m: Phase 2 · Advanced DSA and competitive programming | Advanced | 20–25 h | Solo
+a: AI: off for solutions; review only after solving
+p: Contest rating is a strong signal for product companies. Run a 30-day programme: take part in rated contests, practise by topic and upsolve every problem you could not solve in time, keeping a log that shows your progress.
+s: Codeforces, CodeChef, AtCoder, LeetCode contests, C++ or Java templates, a spreadsheet or markdown log
+g: Take part in at least 6 rated contests in the 30 days.
+g: Upsolve every unsolved problem within 48 hours and write what you learnt.
+g: Track topics where you fail and target them.
+- Prepare a code template and a testing script for local runs.
+- Take part in contests on a fixed schedule.
+- Log each problem: topic, time taken, result and the key idea.
+- Upsolve and add editorial insights in your own words.
+- Practise weak topics with sets of 10 problems.
+- Review rating and solve-rate trends each week.
+- Present your progress and three problems you are proud of.
+d: Profile links, the upsolve log and a progress report.
+x: Write editorial-style explanations for 5 problems.
+
+@ Range-query engine with segment and Fenwick trees
+m: Phase 2 · Advanced DSA and competitive programming | Advanced | 12–15 h | Solo
+a: AI: off for solutions; review only after solving
+p: A trading dashboard needs fast answers to "what was the maximum price between time i and j?" and "what was the total volume?", while prices update constantly. Build a range-query engine with segment trees (with lazy propagation) and Fenwick trees and prove its speed.
+s: C++ or Java, segment trees, Fenwick (binary indexed) trees, a random test generator
+g: Support point updates, range updates (lazy propagation), range sums and range maximums.
+g: Test against a brute-force implementation on random operations.
+g: Analyse time and memory for each structure.
+- Implement a Fenwick tree for prefix sums with point updates.
+- Implement a segment tree for range sum and range max.
+- Add lazy propagation for range add.
+- Write a random tester that compares results with brute force.
+- Benchmark 10⁶ operations against brute force.
+- Build a small command interface that simulates a price feed.
+- Solve 5 contest problems that use these structures.
+d: Repository, tests, benchmarks and solved-problem links.
+x: Implement a persistent segment tree for historical queries.
+
+@ Parking lot system: low-level design
+m: Phase 2 · Low-level design (LLD / OOD) | Intermediate | 10–12 h | Solo
+p: "Design a parking lot" is a classic LLD interview question. Produce a complete design (requirements, class diagram, design patterns, concurrency) and implement it with tests, so that you can present it confidently in 45 minutes.
+s: Java or C++, UML class and sequence diagrams (draw.io or PlantUML), JUnit or GoogleTest
+g: Clarify requirements first: vehicle types, spot types, floors, pricing, payment.
+g: Apply SOLID principles and name the patterns used (strategy for pricing, factory for vehicles, singleton only if justified).
+g: Make spot allocation thread-safe.
+- Write functional and non-functional requirements.
+- Draw the class diagram and the entry and exit sequence diagrams.
+- Implement the entities and the allocation strategy.
+- Implement pricing strategies (hourly, flat, weekend).
+- Make allocation safe for concurrent entry gates.
+- Write tests, including a concurrency test.
+- Practise a 45-minute presentation of the design.
+d: Repository, diagrams, tests and a recorded presentation.
+x: Add reservations and electric-vehicle charging spots.
+
+@ Elevator system with scheduling strategies
+m: Phase 2 · Low-level design (LLD / OOD) | Advanced | 12–15 h | Solo
+p: Design and simulate a bank of elevators in a 20-floor building. Implement the dispatching as interchangeable strategies, simulate morning and evening rush hours, and compare average wait and travel times.
+s: Java or C++, the state and strategy patterns, a discrete-event simulation loop, UML diagrams
+g: Model each elevator as a state machine (idle, moving up, moving down, doors open).
+g: Keep dispatch strategies behind one interface (nearest car, SCAN or LOOK, zoning).
+g: Make the simulation deterministic with a seed.
+- Write requirements and draw the class and state diagrams.
+- Implement the elevator state machine and the request model.
+- Implement three dispatch strategies.
+- Build the simulation with request generators for rush hours.
+- Collect metrics: average and p95 wait time, travel time and energy (floors moved).
+- Compare strategies and explain the results.
+- Present the design.
+d: Repository, diagrams, simulation results and the presentation.
+x: Add a destination-dispatch mode where riders enter their floor in the lobby.
+
+@ In-memory key-value store with TTL and persistence
+m: Phase 2 · Low-level design (LLD / OOD) | Advanced | 15–18 h | Solo
+p: Build a small Redis-like key-value store: GET, SET with expiry, DEL, an LRU eviction policy when memory is full, a write-ahead log for durability and a simple text protocol over TCP, combining DSA, LLD and systems thinking.
+s: C++ or Java, sockets, a hash map with a doubly linked list (LRU), a min-heap or timing wheel for TTL, file I/O
+g: Separate the protocol, command handling, storage engine and persistence layers.
+g: Expire keys lazily on access and actively in a background sweep.
+g: Recover the state after a crash by replaying the log.
+- Design the commands, protocol and module structure.
+- Implement the storage engine with LRU eviction.
+- Implement TTL expiry, lazy and active.
+- Implement the write-ahead log and replay on start.
+- Implement the TCP server handling multiple clients.
+- Test with a client script, including a crash in the middle of writing.
+- Benchmark throughput for GET and SET.
+d: Repository, design document, tests and benchmarks.
+x: Add log compaction (snapshot plus truncate).
+
+@ News-feed system: high-level design document
+m: Phase 2 · High-level design (HLD) basics | Intermediate | 10–12 h | Solo
+p: Write a complete high-level design for a social news feed for 50 million users: requirements, capacity estimates, APIs, data model, the fan-out choice, caching, storage and trade-offs, in the form expected in system design interviews and real design reviews.
+s: Excalidraw or draw.io, a design document template, back-of-the-envelope estimation
+g: Estimate traffic, storage and bandwidth with stated assumptions.
+g: Compare fan-out on write, fan-out on read and a hybrid for celebrities.
+g: State the trade-offs clearly: consistency, latency, cost.
+- Write functional and non-functional requirements.
+- Estimate daily active users, posts per second, reads per second and storage over 5 years.
+- Define the APIs and the data model.
+- Draw the architecture: services, caches, queues, databases and CDN.
+- Choose the fan-out approach and justify it.
+- Cover failure handling, hot keys and scaling.
+- Present the design in 45 minutes and take questions from peers.
+d: The design document, diagrams and a recorded presentation.
+x: Add ranking of the feed and its data pipeline.
+
+@ Consistent hashing and load-balancer simulator
+m: Phase 2 · High-level design (HLD) basics | Advanced | 10–12 h | Solo
+p: Distributed caches must spread keys across servers and move few keys when servers join or leave. Implement modulo hashing and consistent hashing with virtual nodes, simulate scaling events and compare load balance and key movement.
+s: C++ or Java (or Python for the charts), hashing (for example MurmurHash or FNV), a sorted map for the ring
+g: Measure the standard deviation of load across servers and the percentage of keys moved.
+g: Show the effect of the number of virtual nodes.
+g: Relate the results to real systems such as Cassandra and DynamoDB.
+- Implement modulo hashing across N servers.
+- Implement consistent hashing on a ring with a sorted map.
+- Add virtual nodes.
+- Simulate adding and removing servers with a million keys.
+- Measure load balance and key movement for each scheme.
+- Chart the results for different virtual-node counts.
+- Write up the findings with references to real systems.
+d: Repository, charts and the write-up.
+x: Add load-balancing strategies (round robin, least connections, power of two choices) with simulated request times.
+
+@ AI-assisted design review and test generation
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Intermediate | 8–10 h | Solo
+p: AI is useful to product engineers as a reviewer and test writer, not as a substitute for thinking. Take your parking-lot or key-value-store design, use an AI coding agent to critique it, generate tests and find edge cases, and record which suggestions were right.
+s: Claude Code, Codex or Google Antigravity; your LLD project; the project's test framework
+g: Write your design first; then ask the AI to critique it.
+g: Verify each AI finding by a test or a reasoned argument before accepting it.
+g: Keep an AI log with accepted, rejected and partly useful suggestions.
+- Give the agent the requirements and your design document; ask for a critique.
+- Classify each point: valid, invalid or a matter of preference.
+- Ask the agent to generate tests for concurrency and edge cases; run them.
+- Fix the real bugs found, with failing tests first.
+- Ask the agent to suggest a second design; compare its trade-offs with yours.
+- Ask it to act as an interviewer and run a mock LLD round.
+- Write a reflection on where AI helped and where it misled.
+d: AI log, new tests, fixes and the reflection.
+x: Repeat with a second AI tool and compare.
+
+@ Rate-limited URL shortener with analytics
+m: Capstone · Product engineering | Capstone | 40–50 h | Team of 3–4
+p: Design and build a URL shortener as a product company would: unique short codes at scale, fast redirects, per-user rate limits, click analytics and a written design that explains how it would scale to billions of links.
+s: Java (Spring Boot) or C++ (with a lightweight HTTP library), PostgreSQL, Redis, Docker Compose, a load tool (k6 or wrk)
+g: Write the LLD and HLD before coding and keep them up to date.
+g: Choose the code-generation scheme (base62 counter, hashing, pre-generated keys) and justify it.
+g: Implement rate limiting yourself (token bucket) and test it.
+- Write requirements, estimates and the HLD.
+- Write the LLD with classes and APIs.
+- Implement shortening, redirect and custom aliases.
+- Add a cache for hot links and measure the hit rate.
+- Add per-user rate limits.
+- Add click analytics with asynchronous recording.
+- Load-test redirects and present the design and the results.
+d: Repository, design documents, load-test report and presentation.
+x: Add link expiry and abuse detection.
+
+@ Real-time chat service with presence and history
+m: Capstone · Product engineering | Capstone | 50–60 h | Team of 3–4
+p: Build a chat back end with one-to-one and group messages, delivery and read receipts, online presence and history, designed so that it could scale horizontally, and explain how ordering and delivery guarantees work.
+s: Java (Spring Boot with WebSocket) or C++, Redis (pub/sub, presence), PostgreSQL or Cassandra-style design notes, Docker Compose
+g: Define delivery guarantees (at least once, with client-side deduplication) and message ordering per conversation.
+g: Design for multiple server instances from the start, using Redis pub/sub.
+g: Write the HLD and LLD and defend the choices.
+- Write requirements, estimates and the HLD.
+- Design the message schema and IDs (for example time-ordered IDs).
+- Implement WebSocket connections and authentication.
+- Implement one-to-one and group messaging with receipts.
+- Implement presence with heartbeats and timeouts.
+- Run two server instances and prove messages cross between them.
+- Test reconnection, duplicate delivery and ordering; present.
+d: Repository, design documents, tests and presentation.
+x: Add end-to-end encryption design notes and a prototype.
+
+@ Ticket-booking service with concurrency-safe seat locking
+m: Capstone · Product engineering | Capstone | 50–60 h | Team of 3–4
+p: Build the core of a movie-ticket booking service where thousands of users compete for the same seats, and show in tests that no seat is ever sold twice while holds expire correctly.
+s: Java (Spring Boot) or C++, PostgreSQL, Redis, Docker Compose, a load tool
+g: Compare three locking strategies: database row locks, optimistic versioning and Redis holds with expiry.
+g: Prove correctness with concurrent tests, not only reasoning.
+g: Write a design document covering failure cases (payment timeouts, crashes during a hold).
+- Write requirements and the HLD and LLD.
+- Model theatres, shows, seats, holds and bookings.
+- Implement the seat map and holds with expiry.
+- Implement booking with the three strategies behind one interface.
+- Write a concurrent test with 1,000 simulated users per show.
+- Measure throughput and conflicts for each strategy.
+- Present results and the recommended design.
+d: Repository, design document, concurrency test results and presentation.
+x: Add a fair queue for high-demand shows.
+
+@ Distributed job scheduler
+m: Capstone · Product engineering | Capstone | 50–60 h | Team of 3–4
+p: Every product needs jobs that run later or on a schedule: emails, reports, clean-ups. Build a job scheduler with cron-like schedules, priorities, retries with back-off and multiple workers, where a job runs exactly once even if a worker crashes.
+s: Java or C++, PostgreSQL (SELECT … FOR UPDATE SKIP LOCKED), a priority queue, Docker Compose
+g: Use leases with heartbeats so jobs from crashed workers are picked up again.
+g: Make job handlers idempotent and explain why exactly-once execution needs idempotency.
+g: Write the HLD and LLD.
+- Write requirements and the design.
+- Implement job submission with schedules and priorities.
+- Implement a cron-expression parser for the common fields.
+- Implement workers that claim jobs with leases.
+- Implement retries with exponential back-off and dead-lettering.
+- Kill workers in the middle of jobs and prove recovery.
+- Measure throughput with 1 to 8 workers and present.
+d: Repository, design documents, failure-test results and presentation.
+x: Add job dependencies (run B after A succeeds).

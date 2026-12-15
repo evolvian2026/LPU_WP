@@ -1,0 +1,341 @@
+# T6 Enterprise Platforms & Solutions Consulting: 20 projects
+n: Projects 1–6 are shared Phase 1 work. Projects 7–11 and 17–18 are for the Salesforce developer lane; projects 12–16 and 19–20 are for the ServiceNow lane. Salesforce Developer Edition orgs and ServiceNow personal developer instances are free; no cloud account is needed.
+@ Leave-request approval engine in Java
+m: Phase 1 · Java and OOP | Foundation | 8–10 h | Solo
+p: Enterprise platforms are built around records that move through approval workflows. Build a Java console engine for leave requests that models states, transitions, approvers and rules, the same ideas you will later configure in Salesforce and ServiceNow.
+s: Java 21, Maven, JUnit 5
+g: Model the request as a state machine (Draft, Submitted, Approved, Rejected, Cancelled) with allowed transitions in one place.
+g: Route approval by rule: up to 3 days to the manager, more than 3 days to the manager then HR.
+g: Record an audit entry for every transition.
+- Write the rules and draw the state diagram.
+- Implement Employee, LeaveRequest, ApprovalStep and the state machine.
+- Implement the leave balance and reject requests that exceed it.
+- Implement multi-step routing by rule.
+- Add the audit trail and a history view.
+- Build a console menu for employee and approver actions.
+- Test every allowed and forbidden transition with JUnit.
+d: Repository, state diagram and tests.
+x: Add delegation: an approver on leave delegates to another approver.
+
+@ Service request form consuming a REST API
+m: Phase 1 · Web and JavaScript basics | Foundation | 6–8 h | Solo
+p: Portals in Salesforce and ServiceNow are web pages that call APIs. Build an IT service request form in plain HTML and JavaScript that validates input, calls a REST API (a mock server) to submit requests and shows their status.
+s: HTML, CSS, JavaScript (fetch), json-server or a Postman mock server
+g: Validate on the client for usability; the server must still validate.
+g: Show loading, success and error states clearly.
+g: Use accessible labels and error messages.
+- Design the form: category, priority, short description, details, attachment name.
+- Set up json-server with a requests resource.
+- Submit with fetch and display the returned request number.
+- Build a "my requests" list with status filters.
+- Handle validation and network errors.
+- Test with the keyboard and a screen reader.
+- Write a short note mapping each form part to what a platform portal provides.
+d: Repository, demo and the mapping note.
+x: Add a dependent field: subcategory options change with category.
+
+@ Process mapping and requirements for an IT help desk
+m: Phase 1 · CRM, ITSM and business processes | Foundation | 6–8 h | Solo
+p: Consultants start by understanding the process, not the tool. Interview a "client" (the trainer playing a college IT head), map the current help-desk process, design the improved process and write requirements a platform team could build from.
+s: draw.io or Lucidchart (BPMN swimlanes), Google Docs or Word, a spreadsheet for the requirements log
+g: Map the as-is process with swimlanes for each role and mark the pain points.
+g: Write requirements as user stories with acceptance criteria and a MoSCoW priority.
+g: Link each to-be improvement to a pain point and a metric.
+- Prepare interview questions and run the interview.
+- Draw the as-is process with pain points and wait times.
+- Analyse root causes (5 whys) for the top three pain points.
+- Design the to-be process with ITIL practices (incident, request, knowledge).
+- Write 20 user stories with acceptance criteria and priorities.
+- Define success metrics (first-response time, resolution time, reopen rate).
+- Present the findings and get "client" sign-off.
+d: Process maps, requirements log, metrics sheet and a presentation.
+x: Estimate effort for the top stories and propose a release plan.
+
+@ Salesforce data model for college admissions
+m: Phase 1 · Salesforce administration and declarative build | Foundation | 8–10 h | Solo
+p: A college wants to track enquiries, applications, documents and counselling sessions in Salesforce. Design and build the data model with custom objects, relationships, validation rules and page layouts, without code.
+s: Salesforce Developer Edition org, Object Manager, Schema Builder, Trailhead
+g: Choose lookup versus master-detail deliberately and write down the reason.
+g: Use picklists and validation rules to keep data clean.
+g: Design page layouts and record types for each user role.
+- Design the objects: Applicant, Application, Program, Document, Counselling Session.
+- Create the objects, fields and relationships.
+- Add validation rules (for example a 12th-grade percentage between 33 and 100; documents before submission).
+- Add record types and page layouts for undergraduate and postgraduate applications.
+- Add formula and roll-up summary fields (documents received, days since application).
+- Load 200 sample records with Data Import Wizard or Data Loader.
+- Document the model with a Schema Builder screenshot.
+d: The org (shared with the trainer), a data-model document and screenshots.
+x: Add duplicate rules for applicants.
+
+@ Salesforce security model scenario
+m: Phase 1 · Salesforce administration and declarative build | Intermediate | 8–10 h | Solo
+p: In the admissions org, counsellors should see only their own applicants, managers should see their team's, and the finance team should see fees but not academic records. Design and configure the security model and prove it works.
+s: Salesforce Developer Edition org (profiles, permission sets, roles, org-wide defaults, sharing rules, field-level security)
+g: Start from the most restrictive org-wide defaults and open access with roles and sharing rules.
+g: Use permission sets and permission set groups rather than many profiles.
+g: Test by logging in as each user.
+- Write an access matrix: who sees and edits which objects, records and fields.
+- Set org-wide defaults.
+- Build the role hierarchy.
+- Create permission sets for counsellor, manager and finance.
+- Add sharing rules and field-level security for fee and academic fields.
+- Create test users and verify the matrix with "Log in as".
+- Document gaps and how you closed them.
+d: Access matrix, configuration screenshots and a test log.
+x: Add a sharing rule that gives a cross-team panel read access during admissions week.
+
+@ Lead routing and follow-up with Flow, reports and dashboards
+m: Phase 1 · Salesforce administration and declarative build | Intermediate | 10–12 h | Solo
+p: Enquiries for the college arrive from the website and fairs, and many are never followed up. Automate assignment and follow-up with Salesforce Flow, and give managers reports and a dashboard showing response times and conversion.
+s: Salesforce Flow Builder (record-triggered, scheduled and screen flows), reports, dashboards, Web-to-Lead
+g: Use record-triggered flows for assignment and scheduled paths for reminders.
+g: Avoid loops with data operations inside them; keep flows bulk-safe.
+g: Add fault paths and test with Flow Debug.
+- Set up Web-to-Lead with a simple form.
+- Build a flow that assigns leads by program and region (round-robin within a team).
+- Create a follow-up task due in 24 hours and escalate if it is still open after 48 hours.
+- Build a screen flow for counsellors to log a call and update the status.
+- Build reports: leads by source, response time and conversion by counsellor.
+- Build a manager dashboard.
+- Test with 50 leads inserted at once.
+d: Flow screenshots and descriptions, reports, dashboard and a test log.
+x: Add an approval process for fee waivers.
+
+@ Apex triggers with a handler pattern and tests
+m: Phase 2 · Salesforce developer lane · Apex | Intermediate | 12–15 h | Solo
+p: Some rules are too complex for Flow. Implement Apex triggers for the admissions org (for example, scoring applications and preventing duplicate active applications) using a trigger handler pattern, bulk-safe code and thorough test classes.
+s: Salesforce DX, VS Code with Salesforce Extensions, Apex, SOQL, Apex test classes, a scratch org or Developer Edition org
+g: One trigger per object, delegating to a handler class.
+g: Write bulk-safe code: no SOQL or DML inside loops; test with 200 records.
+g: Aim well above the 75% coverage Salesforce requires, with assertions that check behaviour.
+- Set up the project with Salesforce DX and connect the org.
+- Write the trigger and handler skeleton.
+- Implement application scoring from marks, entrance score and documents.
+- Implement the duplicate-application check with a clear error.
+- Write test classes with a test data factory, including bulk and negative tests.
+- Deploy and check governor limits in the debug logs.
+- Document the design and the limits considered.
+d: Repository (Salesforce DX project), test results and a design note.
+x: Move the scoring weights to Custom Metadata so admins can change them.
+
+@ Lightning Web Component case dashboard
+m: Phase 2 · Salesforce developer lane · LWC | Intermediate | 12–15 h | Solo
+p: Support agents need one screen showing their open cases, priorities and SLA countdowns, with quick actions. Build a Lightning Web Component backed by Apex that is fast, accessible and testable.
+s: Lightning Web Components, Apex (@AuraEnabled, cacheable), Lightning Data Service, Lightning Message Service, Jest for LWC
+g: Use @wire with cacheable Apex for reads and imperative calls for updates.
+g: Use Lightning Base Components and SLDS for a consistent look.
+g: Write Jest tests for rendering and events.
+- Design the component: filters, case list, SLA badges, quick actions.
+- Write the Apex controller with SOQL that respects sharing (with sharing).
+- Build the list with lightning-datatable and row actions.
+- Add an SLA countdown and colour by urgency.
+- Publish a message when a case is selected; a second component shows details.
+- Add the component to a Lightning page.
+- Write Jest tests and Apex tests.
+d: Repository, screenshots and tests.
+x: Add inline editing with lightning-datatable and Lightning Data Service.
+
+@ Salesforce integrations: callouts and an Apex REST service
+m: Phase 2 · Salesforce developer lane · Integrations and APIs | Advanced | 12–15 h | Solo
+p: The admissions system must verify PIN codes against an external service and let the college website create applications in Salesforce. Build an outbound callout with Named Credentials and an inbound Apex REST endpoint, with error handling and tests.
+s: Apex HTTP callouts, Named Credentials and External Credentials, Apex REST (@RestResource), Postman, HttpCalloutMock
+g: Never hard-code endpoints or credentials; use Named Credentials.
+g: Make callouts asynchronous (Queueable) when triggered by record changes.
+g: Validate inbound payloads and return clear status codes.
+- Choose a public API for the outbound call (for example India Post PIN code lookup) and set up the Named Credential.
+- Write the callout class that parses the JSON response into an Apex class.
+- Call it from a Queueable when an applicant's PIN changes; store the result.
+- Write the inbound Apex REST endpoint for creating applications.
+- Secure inbound access with a connected app and OAuth; test with Postman.
+- Write tests with HttpCalloutMock and RestContext.
+- Document both integrations with sequence diagrams.
+d: Repository, Postman collection, tests and diagrams.
+x: Add retry with exponential back-off for failed callouts using scheduled Apex.
+
+@ Batch, Queueable and scheduled Apex for data clean-up
+m: Phase 2 · Salesforce developer lane · Apex | Intermediate | 10–12 h | Solo
+p: After a year the admissions org holds thousands of stale leads and duplicates that slow everyone down. Build a scheduled batch job that archives stale records, merges obvious duplicates and emails a summary, within governor limits.
+s: Batch Apex (Database.Batchable, Stateful), Schedulable, Queueable, Apex tests
+g: Choose batch sizes with governor limits in mind and keep state with Database.Stateful.
+g: Never delete without an archive or a recoverable path.
+g: Report errors per record without failing the whole job.
+- Define stale and duplicate rules with the "client".
+- Write the batch class: query, process in chunks, finish with a summary.
+- Implement archiving to an Archive object and soft deletion.
+- Implement merging of exact duplicates with Database.merge.
+- Schedule the job weekly with a Schedulable class.
+- Write tests with 500 records, including failures.
+- Email the summary to the admin.
+d: Repository, tests and a sample summary email.
+x: Add a dry-run mode that only reports what would change.
+
+@ Agentforce agent for case triage
+m: Phase 2 · Salesforce developer lane · AI-Assisted Engineering, including Agentforce | Advanced | 12–15 h | Solo
+p: Support teams want an AI agent that reads incoming cases, classifies them, suggests a response from knowledge articles and routes them, with a human approving before anything is sent. Build it with Agentforce in a developer org and measure how often it is right.
+s: Agentforce in an Agentforce-enabled Developer Edition org (Salesforce offers a free sign-up), Agent Builder topics and actions, Flow and Apex actions, Knowledge; Claude Code or similar for the Apex parts
+g: Keep a human approval step before any customer-facing action.
+g: Ground answers in knowledge articles, and define what the agent must not do.
+g: Test with a labelled set of cases and record accuracy.
+- Create 30 knowledge articles and 60 labelled sample cases.
+- Define the agent's topics, instructions and guardrails.
+- Add actions: classify (Flow), find articles, draft reply, route (Apex).
+- Add the human approval step before sending.
+- Test on the labelled cases and record classification and routing accuracy.
+- Improve instructions and actions; re-test.
+- Write a short note on limits and risks for a client.
+d: Org configuration screenshots, action code, the test sheet with accuracy and a risk note.
+x: Add a summary of each case's history for the agent handling an escalation.
+
+@ ServiceNow incident management configuration
+m: Phase 2 · ServiceNow lane · Administration | Foundation | 10–12 h | Solo
+p: A college IT team is moving help-desk tickets into ServiceNow. Configure incident management end to end: categories, assignment rules, priority matrix, SLAs, notifications and a report showing performance.
+s: ServiceNow personal developer instance (free), Incident application, Assignment Rules, SLA Definitions, Notifications, Reports and dashboards
+g: Use the platform's standard features before customising; follow ITIL incident practice.
+g: Derive priority from impact and urgency with the priority lookup.
+g: Test SLAs with realistic timings and pause conditions.
+- Request a personal developer instance and explore the incident form.
+- Configure categories and subcategories for campus IT.
+- Create assignment groups and assignment rules by category.
+- Define response and resolution SLAs by priority, with pause on "Awaiting user".
+- Configure notifications for assignment, breach warning and resolution.
+- Create 40 test incidents and check routing and SLAs.
+- Build a dashboard: open by priority, SLA breaches and resolution time.
+d: Update set export, configuration document and dashboard screenshots.
+x: Add a major-incident process with a communication template.
+
+@ Service catalogue item with approvals in Flow Designer
+m: Phase 2 · ServiceNow lane · Administration and development | Intermediate | 10–12 h | Solo
+p: Students request software licences and lab access by email. Build service catalogue items with variables, conditional fields, approvals and fulfilment tasks in Flow Designer, published on the Service Portal.
+s: ServiceNow Service Catalog, variables and variable sets, UI policies, Catalog Client Scripts, Flow Designer, Service Portal
+g: Reuse variable sets for common fields (requester, department).
+g: Use catalogue UI policies for conditional fields and client scripts only where policies cannot do it.
+g: Build approvals and tasks in Flow Designer, not legacy workflows.
+- Design 2 items: software licence and lab access, with their variables.
+- Build the items, variable sets and UI policies.
+- Add a client script that validates a date range.
+- Build the flows: manager approval, then HoD approval for paid software, then fulfilment tasks.
+- Publish on the Service Portal and test as a student.
+- Test rejection and cancellation paths.
+- Export the update set and document the design.
+d: Update set, flow screenshots and a test log.
+x: Add an order guide that bundles several items for new students.
+
+@ Server-side scripting: business rules and script includes
+m: Phase 2 · ServiceNow lane · Development | Intermediate | 12–15 h | Solo
+p: Some rules need scripting: preventing duplicate incidents for the same issue, calculating a custom score and checking a user's asset entitlement. Implement them with client scripts, business rules and reusable script includes, following ServiceNow best practice.
+s: ServiceNow scripting (GlideRecord, GlideAjax, business rules, script includes, client scripts, UI actions), Automated Test Framework (ATF)
+g: Put reusable logic in script includes; keep business rules short.
+g: Use GlideAjax for client-server calls; avoid synchronous getXMLWait.
+g: Choose before or after business rules deliberately and avoid current.update() in before rules.
+- Write a script include with methods for duplicate check and score.
+- Call it from a before business rule to block duplicates with a message.
+- Call it from an after business rule to set a score on related records.
+- Write a client script with GlideAjax that shows the requester's open incidents.
+- Add a UI action that escalates an incident with confirmation.
+- Write ATF tests for the rules.
+- Document each script with its purpose and trigger.
+d: Update set, scripts, ATF results and documentation.
+x: Build a scoped application to hold the logic instead of the global scope.
+
+@ ServiceNow integrations: Scripted REST API and outbound REST
+m: Phase 2 · ServiceNow lane · Integrations and APIs | Advanced | 12–15 h | Solo
+p: The campus monitoring tool must open incidents in ServiceNow automatically, and ServiceNow must notify a chat channel when a priority-1 incident is opened. Build an inbound Scripted REST API and an outbound REST message with error handling.
+s: Scripted REST APIs, REST Message, the Table API, Postman, a webhook test endpoint (for example a request-inspector service or a mock server)
+g: Validate inbound payloads and map them to fields explicitly.
+g: Use a dedicated integration user with only the roles it needs.
+g: Log integration calls and handle failures with retries.
+- Design the inbound payload and response.
+- Build the Scripted REST API resource that creates or updates an incident (deduplicating by alert id).
+- Secure it with basic authentication or OAuth for an integration user; test with Postman.
+- Build the outbound REST message to the webhook.
+- Trigger it from a business rule for priority-1 incidents, asynchronously.
+- Log calls and failures to a custom table.
+- Document with sequence diagrams.
+d: Update set, Postman collection, logs and diagrams.
+x: Compare the Scripted REST API with the Table API and say when to use each.
+
+@ Virtual Agent for password resets and knowledge deflection
+m: Phase 2 · ServiceNow lane · AI-Assisted Engineering, including Now Assist | Intermediate | 10–12 h | Solo
+p: A third of campus IT tickets are password resets and "how do I" questions. Build a Virtual Agent conversation that answers from the knowledge base and guides a reset, and use Now Assist features where the instance has them, measuring how many tickets it would prevent.
+s: ServiceNow Virtual Agent Designer, Knowledge Management, Service Portal; Now Assist where available in the instance; an AI coding assistant for scripts
+g: Design the conversation for failure: always offer a hand-off to a human.
+g: Write knowledge articles in short, task-focused form.
+g: Measure deflection with a test set of real-style questions.
+- Write 25 knowledge articles for the most common issues.
+- Design the conversation flow on paper, including hand-off.
+- Build the Virtual Agent topic with Topic Discovery and a knowledge search.
+- Build a guided password-reset flow with identity verification (simulated).
+- Add Now Assist summarisation or search if available, otherwise note what it would add.
+- Test with 50 sample questions and record answered, handed off and wrong.
+- Write a deflection estimate and an improvement plan.
+d: Update set, conversation design, test sheet and a deflection report.
+x: Add feedback ratings and a report of unanswered questions.
+
+@ Service-desk app for a sample client on Salesforce
+m: Capstone · Salesforce developer lane | Capstone | 50–60 h | Team of 3–4
+p: A mid-size electronics retailer wants Salesforce to run its customer service: cases from email and web, entitlements and SLAs, a console for agents, a warranty-check integration and management dashboards. Deliver it like a consulting team would.
+s: Salesforce Developer Edition org, Service Cloud features available in it, Flow, Apex, LWC, Named Credentials, Salesforce DX, Git
+g: Run a real discovery with the trainer as client and keep a requirements log.
+g: Prefer configuration; write code only where it is justified, and document why.
+g: Use source control and scratch orgs or sandboxes as in a real project.
+- Discovery: interview the client, map processes and write user stories.
+- Design the solution: data model, automation, security, integration.
+- Configure Email-to-Case, Web-to-Case, queues, assignment and entitlements.
+- Build the automation (Flow, Apex) and the agent console with LWC.
+- Build the warranty-check integration (callout to a mock API).
+- Build reports and dashboards, run user acceptance testing with the client.
+- Present the solution and a go-live plan.
+d: Org, repository, solution design document, UAT log and presentation.
+x: Add a customer self-service portal (Experience Cloud) if the org allows it.
+
+@ Consulting case: discovery to working demo on Salesforce
+m: Capstone · Salesforce developer lane | Capstone | 40–50 h | Team of 3–4
+p: A non-profit or campus organisation (a real one, where possible) needs a better way to manage its volunteers, events and donations. Take the engagement from first meeting to a working Salesforce demo, with the documents a consulting firm would produce.
+s: Salesforce Developer Edition org, Flow, reports and dashboards, Apex or LWC where needed, slide software
+g: Separate the problem from the solution in discovery; do not demo the tool too early.
+g: Estimate effort and agree scope in writing.
+g: Show value with a demo built on the client's own example data.
+- Run discovery sessions and document the current state.
+- Write the problem statement, goals, scope and assumptions.
+- Design the solution and estimate it.
+- Build the minimum viable product in the org.
+- Run a demo and capture feedback.
+- Iterate once and run user acceptance testing.
+- Deliver a final presentation with a roadmap and costs.
+d: Discovery notes, scope document, solution design, the org, feedback log and presentation.
+x: Write a change-management and training plan for the client's staff.
+
+@ Employee onboarding catalogue with approvals, flows and portal
+m: Capstone · ServiceNow lane | Capstone | 50–60 h | Team of 3–4
+p: When a new employee joins, HR, IT and facilities each act separately and things are missed: no laptop, no access, no desk. Build an onboarding solution in ServiceNow where one request starts every task, tracks progress and shows the new joiner a portal checklist.
+s: ServiceNow personal developer instance, Service Catalog and order guides, Flow Designer, scoped application, Service Portal, ATF, update sets
+g: Build in a scoped application with a clear naming convention.
+g: Use Flow Designer subflows for reusable steps.
+g: Test with ATF and with role-based users.
+- Discovery with the trainer as HR head; map the process across departments.
+- Design the data model (onboarding case, tasks, checklist items) and the roles.
+- Build the order guide and catalogue items.
+- Build the flows: approvals, parallel tasks for IT, HR and facilities, reminders and escalation.
+- Build the portal page with the new joiner's checklist and progress.
+- Build manager and HR dashboards.
+- Run UAT, write ATF tests and present with a go-live plan.
+d: Scoped application or update sets, design document, ATF results, UAT log and presentation.
+x: Add an offboarding flow that reverses access on the last day.
+
+@ Consulting case: facilities request app built with App Engine
+m: Capstone · ServiceNow lane | Capstone | 40–50 h | Team of 3–4
+p: A campus facilities office handles repair requests by phone and paper. Run a consulting engagement and deliver a working facilities request application in ServiceNow, with mobile-friendly request forms, technician assignment, parts tracking and reports.
+s: ServiceNow App Engine Studio, tables, forms, Flow Designer, Service Portal, reports
+g: Run discovery before building and agree scope in writing.
+g: Use App Engine Studio and low-code tools first, scripts only where needed.
+g: Measure success with agreed metrics (time to assign, time to fix).
+- Interview the "client" and map the current process.
+- Write scope, user stories and success metrics.
+- Build the tables, forms and roles in App Engine Studio.
+- Build assignment by building and skill, and flows for status updates.
+- Build the request portal page and technician views.
+- Build reports and a dashboard on the agreed metrics.
+- Demo, collect feedback, iterate and present a roadmap.
+d: Application, scope document, design notes, feedback log and presentation.
+x: Add preventive maintenance schedules that create requests automatically.
