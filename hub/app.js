@@ -21,7 +21,7 @@ function trackData(code) { return (S.tracks[code] ??= getJSON(`data/tracks/${cod
 function allTracks() { return Promise.all(S.cat.tracks.map(t => trackData(t.code))); }
 function projectsData() { return (S.projects ??= getJSON('data/projects.json')); }
 const T = code => S.cat.tracks.find(t => t.code === code);
-const KC = k => (S.cat.kinds[k] || {}).color || '#999';
+const KC = k => (isDark() && k === 'core' ? '#A3ABBD' : (S.cat.kinds[k] || {}).color) || '#999';
 const KL = k => (S.cat.kinds[k] || {}).label || k;
 const tierColor = t => S.cat.tiers[t.tier].color;
 
@@ -101,8 +101,8 @@ async function allMilestones() {
 }
 
 /* ------------------------------------------------------------------ coordination desk */
-const REQ_COLOR = { 'session-report': '#0A5CFF', 'schedule-change': '#B87D00', trainer: '#6A35E8', 'lab-infra': '#0E8C8C', escalation: '#D42A1E', placement: '#00804A', announcement: '#14161B', query: '#80858F', other: '#B9BDC4' };
-const REQ_ICON = { 'session-report': '✓', 'schedule-change': '⇄', trainer: '☺', 'lab-infra': '⚙', escalation: '⚑', placement: '◎', announcement: '✦', query: '?', other: '•' };
+const REQ_COLOR = { 'session-report': '#0A5CFF', 'schedule-change': '#B87D00', trainer: '#6A35E8', 'lab-infra': '#0E8C8C', escalation: '#D42A1E', placement: '#00804A', announcement: '#E8590C', query: '#80858F', other: '#B9BDC4' };
+const REQ_ICON = { 'session-report': 'check', 'schedule-change': 'swap', trainer: 'user', 'lab-infra': 'wrench', escalation: 'alert', placement: 'target', announcement: 'megaphone', query: 'help', other: 'tag' };
 const STATUS = ['open', 'in progress', 'awaiting info', 'blocked', 'resolved'];
 const reqName = k => (S.cat.requests.find(r => r.key === k) || { name: 'Other' }).name;
 
@@ -234,10 +234,57 @@ function ics(events) {
   lines.push('END:VCALENDAR');
   return lines.map(l => l.length > 74 ? l.match(/.{1,73}/g).join('\r\n ') : l).join('\r\n');
 }
+/* ------------------------------------------------------------------ icons (line icons, 24px grid) */
+const ICONS = {
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  calendar: '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  layers: '<path d="m12 2.5 9.5 5-9.5 5-9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16.5 9.5 5 9.5-5"/>',
+  kanban: '<rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5" rx="2"/><rect x="13.5" y="11" width="7.5" height="10" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/>',
+  file: '<path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4.5"/>',
+  inbox: '<path d="M22 12.5h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12.5V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.5l-3.5-7.4A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/>',
+  megaphone: '<path d="M3 10.5v3a1 1 0 0 0 1 1h2l11 5V4.5l-11 5H4a1 1 0 0 0-1 1z"/><path d="M7 14.5 8.5 20h3L10 15.6M20 9.5a3 3 0 0 1 0 5"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
+  users: '<path d="M16 21v-1.5a4 4 0 0 0-4-4H6.5a4 4 0 0 0-4 4V21"/><circle cx="9.2" cy="7.5" r="4"/><path d="M21.5 21v-1.5a4 4 0 0 0-3-3.9M16 3.6a4 4 0 0 1 0 7.8"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.7-2.8 2.7M12 17h.01"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.6 6.6 0 0 0 10 10z"/>',
+  menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
+  ext: '<path d="M7 17 17 7M8 7h9v9"/>',
+  download: '<path d="M12 3.5v12M7 11l5 5 5-5M4 20.5h16"/>',
+  printer: '<path d="M6.5 9V3h11v6"/><rect x="2.5" y="9" width="19" height="8.5" rx="2"/><path d="M6.5 14h11v7h-11z"/>',
+  left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  pin: '<path d="M12 16.5V22M8 3h8l-1 6.5 3 4H6l3-4z"/>',
+  msg: '<path d="M20.5 14.5a2 2 0 0 1-2 2H8l-4.5 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>',
+  alert: '<path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/>',
+  cloud: '<path d="M17.5 19H8a6 6 0 1 1 5.7-7.9h.3a4.4 4.4 0 1 1 3.5 7.9z"/>',
+  swap: '<path d="M7 16.5V4M3 8l4-4 4 4M17 7.5V20M21 16l-4 4-4-4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  diamond: '<path d="M12 3 21 12 12 21 3 12z"/>',
+  book: '<path d="M4 19V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h14"/>',
+  list: '<path d="M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  refresh: '<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6l2.5 2.5"/><path d="M20.5 3.5v5h-5"/>',
+  edit: '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z"/>',
+  sparkle: '<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7zM19 16c.3 1.6 1 2.3 2.5 2.5-1.5.2-2.2.9-2.5 2.5-.3-1.6-1-2.3-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/>',
+  tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+};
+const ic = (n, s = 18, cls = '') => `<svg class="i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const EXT = ic('ext', 13);
+
 const kindDot = k => `<span class="dot" style="background:${KC(k)}" title="${esc(KL(k))}"></span>`;
-const tierChip = t => `<span class="chip solid" style="background:${tierColor(t)}">${esc(S.cat.tiers[t.tier].label)}</span>`;
+const tierChip = t => `<span class="chip tint" style="--c:${tierColor(t)}">${esc(S.cat.tiers[t.tier].label)}</span>`;
 const stChip = s => `<span class="st st-${s.replace(/ /g, '-')}">${esc(s)}</span>`;
-const typeChip = k => `<span class="chip" style="background:${REQ_COLOR[k] || '#999'};color:#fff">${REQ_ICON[k] || ''} ${esc(reqName(k))}</span>`;
+const typeChip = k => `<span class="chip tint" style="--c:${REQ_COLOR[k] || '#999'}">${ic(REQ_ICON[k] || 'tag', 13)}${esc(reqName(k))}</span>`;
+const tcode = (t, extra = '') => `<span class="tcode" style="--c:${tierColor(t)}"${extra}>${t.code}</span>`;
+const pageHead = (eb, title, lede = '', actions = '') => `<div class="ph-head"><div>${eb ? `<p class="eb">${eb}</p>` : ''}<h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div>${actions ? `<div class="row no-print">${actions}</div>` : ''}</div>`;
+const dbadge = d => `<span class="dbadge"><small>${new Date(D.p(d)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}</small><b>${Number(d.slice(8))}</b></span>`;
 function setQuery(params) {
   const { parts } = parseHash();
   const q = new URLSearchParams();
@@ -253,21 +300,21 @@ function stackBar(mods) {
   for (const m of mods) tot[m.kind] = (tot[m.kind] || 0) + m.hours;
   const sum = Object.values(tot).reduce((a, b) => a + b, 0);
   return `<div class="bar">${Object.entries(tot).map(([k, h]) => `<i style="width:${h / sum * 100}%;background:${KC(k)}" title="${esc(KL(k))}: ${h} h"></i>`).join('')}</div>
-    <div class="legend">${Object.entries(tot).map(([k, h]) => `<span>${kindDot(k)}${esc(KL(k))} ${h} h</span>`).join('')}</div>`;
+    <div class="legend">${Object.entries(tot).map(([k, h]) => `<span>${kindDot(k)}${esc(KL(k))} <b class="mono" style="font-weight:500">${h} h</b></span>`).join('')}</div>`;
 }
 
 /* ------------------------------------------------------------------ navigation */
 const NAV = [
-  ['Overview', [['', '⌂', 'Home'], ['today', '◷', 'Today'], ['calendar', '▦', 'Calendar'], ['milestones', '◆', 'Milestones']]],
-  ['Content', [['tracks', '≡', 'Tracks & course plans'], ['projects', '◩', 'Projects'], ['docs', '⎘', 'Documents']]],
-  ['Coordinate', [['desk', '✉', 'Coordination desk'], ['notices', '✦', 'Notice board'], ['delivery', '✓', 'Delivery tracker'], ['people', '☎', 'People & escalation']]],
-  ['Help', [['help', '?', 'How to use the hub']]],
+  ['Overview', [['', 'home', 'Home'], ['today', 'clock', 'Today'], ['calendar', 'calendar', 'Calendar'], ['milestones', 'flag', 'Milestones']]],
+  ['Content', [['tracks', 'layers', 'Tracks & course plans'], ['projects', 'kanban', 'Projects'], ['docs', 'file', 'Documents']]],
+  ['Coordinate', [['desk', 'inbox', 'Coordination desk'], ['notices', 'megaphone', 'Notice board'], ['delivery', 'check', 'Delivery tracker'], ['people', 'users', 'People & escalation']]],
+  ['Help', [['help', 'help', 'How to use the hub']]],
 ];
 const ROLE_REL = { trainer: ['today', 'tracks', 'projects', 'desk'], ops: ['desk', 'delivery', 'calendar', 'people'], tpo: ['milestones', 'notices', 'desk', 'tracks'], all: [] };
 function drawNav() {
   const rel = ROLE_REL[store.get('role', 'all')] || [];
-  $('#nav').innerHTML = NAV.map(([g, items]) => `<div class="grp">${g}</div>` + items.map(([r, ic, l]) =>
-    `<a href="#/${r}" data-r="${r}" class="${rel.includes(r) ? 'rel' : ''}"><span class="ic">${ic}</span>${l}${r === 'desk' ? '<span class="ct" hidden></span>' : ''}</a>`).join('')).join('');
+  $('#nav').innerHTML = NAV.map(([g, items]) => `<div class="grp">${g}</div>` + items.map(([r, icon, l]) =>
+    `<a href="#/${r}" data-r="${r}" class="${rel.includes(r) ? 'rel' : ''}">${ic(icon)}${l}${r === 'desk' ? '<span class="ct" hidden></span>' : ''}</a>`).join('')).join('');
   updateBadges();
 }
 function parseHash() {
@@ -288,44 +335,48 @@ async function render() {
     await fn(parts.slice(1), q);
   } catch (e) {
     console.error(e);
-    main().innerHTML = `<div class="empty"><b>Something did not load.</b><br>${esc(e.message)}<br><br><a class="btn" href="#/">Back to home</a></div>`;
+    main().innerHTML = `<div class="empty">${ic('alert', 28)}<p><b>Something did not load.</b><br>${esc(e.message)}</p><a class="btn" href="#/">Back to home</a></div>`;
   }
   document.title = `${($('main h1') || {}).textContent || 'Home'} · LPU Training Hub`;
 }
 
 /* ------------------------------------------------------------------ pages */
 const ROLE_TASKS = {
-  trainer: ['Trainer', [
-    ['#/today?mine=1', '◷', 'Today’s sessions', 'Your track’s topics, slots and milestones for the day.'],
-    [() => `#/track/${store.get('myTrack', 'T1')}/daily`, '≡', 'Daily lecture plan', 'Hour by hour, with CSV and calendar export.'],
-    [() => newReqUrl('session-report', { title: `${store.get('myTrack', '')} · ${S.asOf}`, date: S.asOf, batch: '' }), '✓', 'Submit a session report', 'Same day, after the last session. Numbers only, no student names.', true],
-    [() => newReqUrl('schedule-change', { title: store.get('myTrack', '') + ' · ' }), '⇄', 'Request a schedule change', 'Reschedule, extra session, holiday or slot change.', true],
-    [() => newReqUrl('trainer', { title: store.get('myTrack', '') + ' · ' }), '☺', 'Leave or substitution', 'Planned leave, unplanned absence or a substitute.', true],
-    [() => `#/projects?t=${store.get('myTrack', '')}`, '◩', 'Projects for your track', '40 projects with steps, guidelines and rubric.'],
+  trainer: ['Trainer', '#3355FF', [
+    ['#/today?mine=1', 'clock', 'Today’s sessions', 'Your track’s topics, slots and milestones for the day.'],
+    [() => `#/track/${store.get('myTrack', 'T1')}/daily`, 'list', 'Daily lecture plan', 'Hour by hour, with CSV and calendar export.'],
+    [() => newReqUrl('session-report', { title: `${store.get('myTrack', '')} · ${S.asOf}`, date: S.asOf, batch: '' }), 'check', 'Submit a session report', 'Same day, after the last session. Numbers only, no student names.', true],
+    [() => newReqUrl('schedule-change', { title: store.get('myTrack', '') + ' · ' }), 'swap', 'Request a schedule change', 'Reschedule, extra session, holiday or slot change.', true],
+    [() => newReqUrl('trainer', { title: store.get('myTrack', '') + ' · ' }), 'user', 'Leave or substitution', 'Planned leave, unplanned absence or a substitute.', true],
+    [() => `#/projects?t=${store.get('myTrack', '')}`, 'kanban', 'Projects for your track', '40 projects with steps, guidelines and rubric.'],
   ]],
-  ops: ['Operations', [
-    ['#/delivery', '✓', 'Delivery tracker', 'Sessions reported against the plan, attendance and gaps by track.'],
-    ['#/desk?s=open', '✉', 'Open requests', 'Everything waiting on a response, overdue first.'],
-    ['#/calendar', '▦', 'Programme calendar', 'Teaching days, holidays and milestones by month.'],
-    [() => newReqUrl('announcement', {}), '✦', 'Post an announcement', 'Goes to the notice board for everyone.', true],
-    ['#/people', '☎', 'Trainer allocation and escalation', 'Who owns what, response targets and the RACI.'],
-    ['#/desk?type=lab-infra', '⚙', 'Labs and accounts', 'Cloud, developer instances, cyber range and AI tool seats.'],
+  ops: ['Operations', '#0E9F9A', [
+    ['#/delivery', 'check', 'Delivery tracker', 'Sessions reported against the plan, attendance and gaps by track.'],
+    ['#/desk?s=open', 'inbox', 'Open requests', 'Everything waiting on a response, overdue first.'],
+    ['#/calendar', 'calendar', 'Programme calendar', 'Teaching days, holidays and milestones by month.'],
+    [() => newReqUrl('announcement', {}), 'megaphone', 'Post an announcement', 'Goes to the notice board for everyone.', true],
+    ['#/people', 'users', 'Trainer allocation and escalation', 'Who owns what, response targets and the RACI.'],
+    ['#/desk?type=lab-infra', 'wrench', 'Labs and accounts', 'Cloud, developer instances, cyber range and AI tool seats.'],
   ]],
-  tpo: ['TPO and LPU', [
-    ['#/milestones', '◆', 'Milestones and assessment dates', 'Plan drives around practicals, phase gates and demos.'],
-    [() => newReqUrl('placement', {}), '◎', 'Log a drive or company test', 'Ask for mock tests or schedule alignment before a drive.', true],
-    ['#/tracks', '≡', 'Tracks, roles and recruiters', 'What each track prepares students for.'],
-    ['#/docs', '⎘', 'Proposed vs finalised brief', 'The case for each track, ready to share.'],
-    ['#/notices', '✦', 'Notice board', 'Announcements from the training team.'],
-    [() => newReqUrl('escalation', {}), '⚑', 'Raise an escalation', 'Attendance, conduct, quality or facilities.', true],
+  tpo: ['TPO and LPU', '#7C4DFF', [
+    ['#/milestones', 'flag', 'Milestones and assessment dates', 'Plan drives around practicals, phase gates and demos.'],
+    [() => newReqUrl('placement', {}), 'target', 'Log a drive or company test', 'Ask for mock tests or schedule alignment before a drive.', true],
+    ['#/tracks', 'layers', 'Tracks, roles and recruiters', 'What each track prepares students for.'],
+    ['#/docs', 'file', 'Proposed vs finalised brief', 'The case for each track, ready to share.'],
+    ['#/notices', 'megaphone', 'Notice board', 'Announcements from the training team.'],
+    [() => newReqUrl('escalation', {}), 'alert', 'Raise an escalation', 'Attendance, conduct, quality or facilities.', true],
   ]],
 };
-function taskList(role) {
-  const [label, items] = ROLE_TASKS[role];
-  return `<div class="card tasks"><h3>${label}</h3>${items.map(([h, ic, t, s, ext]) => {
+function actionCards(role, n = 6) {
+  const [, color, items] = ROLE_TASKS[role];
+  return items.slice(0, n).map(([h, icon, t, s, ext]) => {
     const href = typeof h === 'function' ? h() : h;
-    return `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${ic}</span><span><b>${esc(t)}${ext ? ' ↗' : ''}</b><small>${esc(s)}</small></span></a>`;
-  }).join('')}</div>`;
+    return `<a class="act" style="--c:${color}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${ic(icon, 19)}</span><span><b>${esc(t)}${ext ? EXT : ''}</b><small>${esc(s)}</small></span></a>`;
+  }).join('');
+}
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
 async function home() {
@@ -334,41 +385,54 @@ async function home() {
   const d = S.asOf, c = S.cal;
   const soon = ms.filter(m => m.date >= d && m.date <= D.add(d, 14));
   const open = S.reqs.filter(r => r.state === 'open' && r.type !== 'announcement');
-  const notices = S.reqs.filter(r => r.type === 'announcement' && r.state === 'open').sort((a, b) => b.pinned - a.pinned || b.created_at.localeCompare(a.created_at)).slice(0, 3);
+  const overdue = open.filter(r => r.overdue).length;
+  const notices = S.reqs.filter(r => r.type === 'announcement' && r.state === 'open').sort((a, b) => b.pinned - a.pinned || b.created_at.localeCompare(a.created_at)).slice(0, 4);
   const sessions = (c.i1.get(d) ? S.cat.tracks.length : 0) + (c.i2.get(d) ? S.cat.tracks.length : 0);
+  const p1done = c.p1.filter(x => x <= d).length, p2done = c.p2.filter(x => x <= d).length;
+  const live = c.i1.has(d) || c.i2.has(d);
   const p = S.cfg.programme;
+  const roles = role === 'all' ? ['trainer', 'ops', 'tpo'] : [role];
   main().innerHTML = `
-  <p class="eb">${esc(p.partner)}</p>
-  <h1>${esc(p.name)}</h1>
-  <p class="lede">One place for the 11 tracks: course plans, daily schedules, projects and documents, plus the coordination desk where trainers, operations and the TPO office raise and track everything that needs action.</p>
-  <div class="hero sec">
-    <div class="status">
-      <div class="k">${esc(D.fmt(d))}${S.asOfManual || d !== D.today() ? ' · as-of date' : ' · today'}</div>
-      <div class="v">${esc(dayStatus(d))}</div>
-      <div class="s">Phase 1: ${D.fmt(c.p1[0])} to ${D.fmt(c.p1.at(-1))} · 40 days × 5 h<br>Phase 2: ${D.fmt(c.p2[0])} to ${D.fmt(c.p2.at(-1))} · 70 sessions × 2 h<br>Phase gate: ${D.fmt(c.p1.at(-1))}${c.hol.size ? ` · ${c.hol.size} holiday${c.hol.size > 1 ? 's' : ''} in the calendar` : ''}</div>
-      <div class="row"><a class="btn sm" href="#/today">Today’s sessions</a><a class="btn sm" href="#/calendar">Calendar</a></div>
-    </div>
-    <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
-      <div class="kpi"><div class="n">${sessions ? sessions : '0'}</div><div class="l">Track sessions on this day</div></div>
-      <div class="kpi"><div class="n">${soon.length}</div><div class="l">Milestones in the next 14 days</div></div>
-      <div class="kpi"><div class="n">${open.length}</div><div class="l">Open requests on the desk</div></div>
-      <div class="kpi ${open.some(r => r.overdue) ? 'alert' : ''}"><div class="n">${open.filter(r => r.overdue).length}</div><div class="l">Overdue for a first response</div></div>
+  <div class="hero">
+    <section class="hero-main">
+      <div class="hero-top"><span class="live ${live ? '' : 'off'}">${esc(dayStatus(d))}</span><span class="when">${esc(D.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}${d === D.today() ? '' : ' · as-of date'}</span></div>
+      <p class="when" style="margin:0 0 4px">${greeting()} · ${esc(p.partner)}</p>
+      <h1>${esc(p.name)}</h1>
+      <p>Every track, plan, schedule and project in one place, plus the desk where trainers, operations and the TPO office raise and track what needs action.</p>
+      <div class="hprog">
+        <div><div class="l"><span>Phase 1 · ${esc(D.short(c.p1[0]))} to ${esc(D.short(c.p1.at(-1)))}</span><b>${p1done}/${c.p1.length} days</b></div><div class="t"><i style="width:${p1done / c.p1.length * 100}%"></i></div></div>
+        <div><div class="l"><span>Phase 2 · ${esc(D.short(c.p2[0]))} to ${esc(D.short(c.p2.at(-1)))}</span><b>${p2done}/${c.p2.length} sessions</b></div><div class="t p2"><i style="width:${p2done / c.p2.length * 100}%"></i></div></div>
+      </div>
+      <div class="row"><a class="btn light" href="#/today">${ic('clock', 16)}Today’s sessions</a><a class="btn glass" href="#/calendar">${ic('calendar', 16)}Calendar</a><a class="btn glass" href="#/desk">${ic('inbox', 16)}Coordination desk</a></div>
+    </section>
+    <div class="kpis">
+      <div class="kpi" style="--c:#3355FF"><span class="ic">${ic('layers', 18)}</span><div><div class="n">${sessions}</div><div class="l">Track sessions on this day</div></div></div>
+      <div class="kpi" style="--c:#E5484D"><span class="ic">${ic('flag', 18)}</span><div><div class="n">${soon.length}</div><div class="l">Milestones in the next 14 days</div></div></div>
+      <div class="kpi" style="--c:#0E9F9A"><span class="ic">${ic('inbox', 18)}</span><div><div class="n">${open.length}</div><div class="l">Open requests on the desk</div></div></div>
+      <div class="kpi ${overdue ? 'alert' : ''}" style="--c:${overdue ? '#E5484D' : '#12A150'}"><span class="ic">${ic(overdue ? 'alert' : 'check', 18)}</span><div><div class="n">${overdue}</div><div class="l">Overdue for a first response</div></div></div>
     </div>
   </div>
-  <div class="sec"><div class="sec-h"><h2>${role === 'all' ? 'What do you need to do?' : 'Your shortcuts'}</h2><span class="small mute">Choose your role at the top right to focus the hub.</span></div>
-    <div class="grid ${role === 'all' ? 'g3' : 'g2'}">${role === 'all' ? ['trainer', 'ops', 'tpo'].map(taskList).join('') : taskList(role) + `<div class="card"><h3>Coming up</h3>${timeline(soon.slice(0, 8))}<p class="small" style="margin-top:8px"><a href="#/milestones">All milestones →</a></p></div>`}</div>
+  <div class="sec"><div class="sec-h"><h2>Quick actions</h2><span class="small mute">${role === 'all' ? 'Pick your role at the top right to focus the hub.' : `Showing actions for ${esc(ROLE_TASKS[role][0])}.`}</span></div>
+    ${roles.map(r => `${roles.length > 1 ? `<div class="role-h"><span class="dot" style="background:${ROLE_TASKS[r][1]}"></span>${esc(ROLE_TASKS[r][0])}</div>` : ''}<div class="actions">${actionCards(r, roles.length > 1 ? 3 : 6)}</div>`).join('')}
   </div>
   <div class="grid g2 sec">
-    ${role === 'all' ? `<div class="card"><h3>Coming up in the next 14 days</h3>${timeline(soon.slice(0, 10))}<p class="small" style="margin-top:8px"><a href="#/milestones">All milestones →</a></p></div>` : ''}
-    <div class="card"><h3>Notice board</h3>${notices.length ? notices.map(n => `<div style="padding:6px 0;border-bottom:1px solid var(--line2)"><b>${n.pinned ? '📌 ' : ''}${esc(n.title)}</b><div class="small mute">${esc(n.f.Audience || 'Everyone')} · ${D.fmt(n.created_at.slice(0, 10))}</div></div>`).join('') : '<p class="mute small">No announcements yet.</p>'}<p class="small" style="margin-top:8px"><a href="#/notices">Notice board →</a> · <a href="${esc(newReqUrl('announcement'))}" target="_blank" rel="noopener">Post one ↗</a></p></div>
+    <div class="card"><div class="card-h"><h3>Coming up · next 14 days</h3><span class="spacer"></span><a class="more" href="#/milestones">All ${ic('arrow', 14)}</a></div>${timeline(soon.slice(0, 7))}</div>
+    <div class="card"><div class="card-h"><h3>Notice board</h3><span class="spacer"></span><a class="more" href="#/notices">All ${ic('arrow', 14)}</a></div>
+      ${notices.length ? notices.map(n => `<div class="nitem">${n.pinned ? ic('pin', 15) : ic('megaphone', 15, 'mute')}<div><b>${esc(n.title)}</b><div class="small mute">${esc(n.f.Audience || 'Everyone')} · ${D.fmt(n.created_at.slice(0, 10))}</div></div></div>`).join('') : `<div class="empty" style="padding:24px">${ic('megaphone', 22)}<p class="small" style="margin:6px 0 10px">No announcements yet.</p><a class="btn sm" href="${esc(newReqUrl('announcement'))}" target="_blank" rel="noopener">Post one${EXT}</a></div>`}</div>
   </div>
-  <div class="sec"><div class="sec-h"><h2>Tracks</h2><a href="#/tracks" class="small">All tracks and shared modules →</a></div>
-    <div class="grid g4">${S.cat.tracks.map(t => `<a class="card tcard" href="#/track/${t.code}" style="border-top-color:${tierColor(t)}"><span class="code">${t.code} · ${esc(S.cat.tiers[t.tier].label)}</span><h3>${esc(t.name)}</h3><p>${esc(t.cloud)}</p></a>`).join('')}</div>
+  <div class="sec"><div class="sec-h"><h2>Tracks</h2><a class="more" href="#/tracks">Tracks and shared modules ${ic('arrow', 14)}</a></div>
+    <div class="grid g4">${S.cat.tracks.map(trackCard).join('')}</div>
   </div>`;
 }
+function trackCard(t, long) {
+  return `<a class="card tcard" href="#/track/${t.code}" style="--c:${tierColor(t)}"><span class="go">${ic('arrow', 16)}</span>
+    <div class="tc-top">${tcode(t)}<span class="tier">${esc(S.cat.tiers[t.tier].label.replace(/^Tier \d · /, 'Tier ' + t.tier + ' · '))}</span></div>
+    <h3>${esc(t.name)}</h3>${long === true ? `<p>${esc(t.roles)}</p>` : ''}
+    <div class="row"><span class="chip">${ic('cloud', 13)}${esc(t.cloud.replace(/ · \d+ h$/, ''))}</span>${t.lanes.length ? `<span class="chip">${t.lanes.length} lanes</span>` : ''}</div></a>`;
+}
 function timeline(list) {
-  if (!list.length) return '<p class="mute small">Nothing in this window.</p>';
-  return `<ul class="timeline">${list.map(m => `<li><span class="d">${esc(D.short(m.date))}</span><span><b>${m.code}</b> ${esc(m.text)}${m.lanes.length ? ` <span class="small mute">(${esc(m.lanes.join(', '))})</span>` : ''}</span></li>`).join('')}</ul>`;
+  if (!list.length) return `<div class="empty" style="padding:24px">${ic('calendar', 22)}<p class="small" style="margin:6px 0 0">Nothing in this window.</p></div>`;
+  return `<ul class="timeline">${list.map(m => `<li>${dbadge(m.date)}<span class="tx"><b>${m.code}</b>${esc(m.text)}<small>${esc(T(m.code).name)}${m.lanes.length ? ' · ' + esc(m.lanes.join(', ')) : ''}</small></span></li>`).join('')}</ul>`;
 }
 
 async function today(_, q) {
@@ -384,23 +448,21 @@ async function today(_, q) {
     if (!rows.length) continue;
     const groups = {};
     for (const r of rows) (groups[r.ph === '1' ? 'Phase 1 · Day ' + r.seq : `Phase 2 · Session ${r.seq}${r.lane !== '—' ? ' · ' + r.lane : ''}`] ??= []).push(r);
-    cards += `<div class="card today-card"><div class="hd" style="border-left:4px solid ${tierColor(t)}"><h3><a href="#/track/${t.code}/daily?d=${d}">${t.code} · ${esc(t.name)}</a></h3><span class="spacer"></span>
-      <a class="btn sm no-print" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${d}`, date: d, track: trackOpt(t.code) }))}">Report ↗</a></div>
-      ${Object.entries(groups).map(([g, rs]) => `<div class="ph">${esc(g)}</div><table>${rs.map(r => `<tr><td class="time">${esc(r.time)}</td><td>${kindDot(r.kind)} ${esc(r.topic)} <span class="small mute">(${esc(r.part)})</span><div class="small mute">${esc(r.module)} · ${esc(r.act)}</div>${r.ms ? `<div class="ms">◆ ${esc(r.ms)}</div>` : ''}</td></tr>`).join('')}</table>`).join('')}</div>`;
+    cards += `<div class="card today-card"><div class="hd">${tcode(t)}<h3><a href="#/track/${t.code}/daily?d=${d}">${esc(t.name)}</a></h3><span class="spacer"></span>
+      <a class="btn sm no-print" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${d}`, date: d, track: trackOpt(t.code) }))}">${ic('check', 14)}Report</a></div>
+      ${Object.entries(groups).map(([g, rs]) => `<div class="ph">${ic(g.startsWith('Phase 1') ? 'clock' : 'layers', 13)}${esc(g)}</div><table>${rs.map(r => `<tr><td class="time">${esc(r.time)}</td><td>${kindDot(r.kind)} ${esc(r.topic)} <span class="small mute">(${esc(r.part)})</span><div class="small mute">${esc(r.module)} · ${esc(r.act)}</div>${r.ms ? `<div class="ms">${ic('flag', 13)}${esc(r.ms)}</div>` : ''}</td></tr>`).join('')}</table>`).join('')}</div>`;
   }
   main().innerHTML = `
-  <p class="eb">Schedule</p><h1>${esc(D.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</h1>
-  <p class="lede">${esc(dayStatus(d))}. Times are IST; Phase 2 runs in the late afternoon so it can overlap Phase 1.</p>
+  ${pageHead(`${ic('clock', 14)}Today`, esc(D.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), `${esc(dayStatus(d))}. Times are IST; Phase 2 runs in the late afternoon so it can overlap Phase 1.`, '<button class="btn" onclick="print()">' + ic('printer', 15) + 'Print</button>')}
   <div class="filters no-print">
-    ${prev ? `<a class="btn sm" href="#/today?d=${prev}${tf ? '&t=' + tf : ''}">← ${esc(D.short(prev))}</a>` : ''}
+    ${prev ? `<a class="btn sm" href="#/today?d=${prev}${tf ? '&t=' + tf : ''}">${ic('left', 15)}${esc(D.short(prev))}</a>` : ''}
     <input type="date" id="dPick" value="${d}">
-    ${next ? `<a class="btn sm" href="#/today?d=${next}${tf ? '&t=' + tf : ''}">${esc(D.short(next))} →</a>` : ''}
+    ${next ? `<a class="btn sm" href="#/today?d=${next}${tf ? '&t=' + tf : ''}">${esc(D.short(next))}${ic('right', 15)}</a>` : ''}
     ${trackSelect('tPick', tf)}
     <span class="spacer"></span>
-    <label class="small">My track ${trackSelect('myPick', store.get('myTrack', ''), 'Not set')}</label>
-    <button class="btn sm" onclick="print()">Print</button>
+    <label class="small mute row" style="gap:8px">My track ${trackSelect('myPick', store.get('myTrack', ''), 'Not set')}</label>
   </div>
-  ${cards ? `<div class="grid g2">${cards}</div>` : `<div class="empty">No sessions on this day${tf ? ' for ' + tf : ''}.${next ? ` Next teaching day: <a href="#/today?d=${next}${tf ? '&t=' + tf : ''}">${esc(D.fmt(next))}</a>.` : ''}</div>`}`;
+  ${cards ? `<div class="grid g2">${cards}</div>` : `<div class="empty">${ic('calendar', 28)}<p><b>No sessions on this day${tf ? ' for ' + tf : ''}.</b></p>${next ? `<a class="btn" href="#/today?d=${next}${tf ? '&t=' + tf : ''}">Next teaching day: ${esc(D.fmt(next))}${ic('arrow', 15)}</a>` : ''}</div>`}`;
   $('#dPick').onchange = e => { location.hash = `#/today?d=${e.target.value}${tf ? '&t=' + tf : ''}`; };
   $('#tPick').onchange = e => { location.hash = `#/today?d=${d}${e.target.value ? '&t=' + e.target.value : ''}`; };
   $('#myPick').onchange = e => { store.set('myTrack', e.target.value); location.hash = `#/today?d=${d}${e.target.value ? '&t=' + e.target.value : ''}`; };
@@ -420,17 +482,16 @@ async function calendar(_, q) {
     if (i >= 35 && d.slice(0, 7) !== m) break;
     const a = S.cal.i1.get(d), b = S.cal.i2.get(d), e = byDate[d] || [];
     cells += `<a class="c ${d.slice(0, 7) !== m ? 'out' : ''} ${S.cal.hol.has(d) ? 'hol' : ''} ${d === S.asOf ? 'ref' : ''}" href="#/today?d=${d}" title="${esc(dayStatus(d))}">
-      <span class="n">${Number(d.slice(8))}</span>${a ? `<span class="tag p1">P1 · D${a}</span>` : ''}${b ? `<span class="tag p2">P2 · S${b}</span>` : ''}${S.cal.hol.has(d) ? '<span class="small">Holiday</span>' : ''}
-      ${e.length ? `<span class="msx">◆ ${e.length} milestone${e.length > 1 ? 's' : ''}</span>` : ''}</a>`;
+      <span class="n">${Number(d.slice(8))}</span>${a ? `<span class="tag p1">P1 · D${a}</span>` : ''}${b ? `<span class="tag p2">P2 · S${b}</span>` : ''}${S.cal.hol.has(d) ? '<span class="small mute">Holiday</span>' : ''}
+      ${e.length ? `<span class="msx">${ic('flag', 12)}${e.length} milestone${e.length > 1 ? 's' : ''}</span>` : ''}</a>`;
   }
   const monthMs = ms.filter(e => e.date.startsWith(m));
   main().innerHTML = `
-  <p class="eb">Schedule</p><h1>${new Date(D.p(first)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</h1>
-  <p class="lede">Teaching days for all tracks: Phase 1 runs Monday to Saturday, Phase 2 Monday to Friday. Click a day for its sessions. Holidays and start dates are set in <a href="#/help#dates">config.json</a>.</p>
-  <div class="filters"><a class="btn sm" href="#/calendar?m=${prevM}">← Previous</a><a class="btn sm" href="#/calendar?m=${S.asOf.slice(0, 7)}">As-of month</a><a class="btn sm" href="#/calendar?m=${nextM}">Next →</a>
-    <span class="spacer"></span><span class="legend"><span><span class="tag p1" style="color:#fff;border-radius:4px;padding:0 5px">P1</span> Phase 1 day</span><span><span class="tag p2" style="color:#fff;border-radius:4px;padding:0 5px">P2</span> Phase 2 session</span><span style="color:var(--red)">◆ milestone</span></span></div>
+  ${pageHead(`${ic('calendar', 14)}Calendar`, new Date(D.p(first)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }), `Teaching days for all tracks: Phase 1 runs Monday to Saturday, Phase 2 Monday to Friday. Click a day for its sessions. Holidays and start dates are set in <a href="#/help#dates">config.json</a>.`,
+    `<div class="seg"><button onclick="location.hash='#/calendar?m=${prevM}'" aria-label="Previous month">${ic('left', 16)}</button><button onclick="location.hash='#/calendar?m=${S.asOf.slice(0, 7)}'">As-of month</button><button onclick="location.hash='#/calendar?m=${nextM}'" aria-label="Next month">${ic('right', 16)}</button></div>`)}
+  <div class="filters"><span class="legend" style="margin:0"><span><span class="tag p1">P1</span> Phase 1 day</span><span><span class="tag p2">P2</span> Phase 2 session</span><span style="color:var(--red)">${ic('flag', 13)} milestone</span><span><span class="dot" style="background:var(--accent)"></span> as-of date</span></span></div>
   <div class="cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div class="dh">${x}</div>`).join('')}${cells}</div>
-  <div class="sec"><h2>Milestones this month</h2>${monthMs.length ? `<div class="card">${timeline(monthMs)}</div>` : '<div class="empty">No milestones this month.</div>'}</div>`;
+  <div class="sec"><div class="sec-h"><h2>Milestones this month</h2><a class="more" href="#/milestones">All milestones ${ic('arrow', 14)}</a></div><div class="card">${timeline(monthMs)}</div></div>`;
 }
 
 async function milestones(_, q) {
@@ -442,16 +503,14 @@ async function milestones(_, q) {
     const list = all.filter(m => (!tf2 || m.code === tf2) && (sc === 'all' || m.date >= S.asOf) && (!tx || m.text.toLowerCase().includes(tx)));
     const by = {};
     for (const m of list) (by[m.date] ??= []).push(m);
-    $('#mList').innerHTML = list.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Track</th><th>Milestone</th><th>Phase</th></tr></thead><tbody>${Object.entries(by).map(([d, ms]) => ms.map((m, i) => `<tr><td>${i ? '' : `<b>${esc(D.fmt(d))}</b>`}</td><td><a href="#/track/${m.code}/daily?d=${d}">${m.code}</a> <span class="small mute">${esc(T(m.code).name)}</span></td><td>${esc(m.text)}${m.lanes.length ? ` <span class="small mute">(${esc(m.lanes.join(', '))})</span>` : ''}</td><td>${m.ph === '1' ? 'Phase 1' : 'Phase 2'}</td></tr>`).join('')).join('')}</tbody></table></div>` : '<div class="empty">No milestones match.</div>';
+    $('#mList').innerHTML = list.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Track</th><th>Milestone</th><th>Phase</th></tr></thead><tbody>${Object.entries(by).map(([d, ms]) => ms.map((m, i) => `<tr><td>${i ? '' : `<div class="row" style="flex-wrap:nowrap">${dbadge(d)}<span class="small mute">${esc(D.fmt(d, { weekday: 'long' }))}</span></div>`}</td><td><a href="#/track/${m.code}/daily?d=${d}"><b>${m.code}</b></a> <span class="small mute">${esc(T(m.code).name)}</span></td><td>${esc(m.text)}${m.lanes.length ? ` <span class="small mute">(${esc(m.lanes.join(', '))})</span>` : ''}</td><td><span class="tag ${m.ph === '1' ? 'p1' : 'p2'}">Phase ${m.ph}</span></td></tr>`).join('')).join('')}</tbody></table></div>` : `<div class="empty">${ic('flag', 26)}<p>No milestones match.</p></div>`;
     $('#mCount').textContent = `${list.length} milestones`;
     S.msList = list;
   };
   main().innerHTML = `
-  <p class="eb">Schedule</p><h1>Milestones and assessments</h1>
-  <p class="lede">Practicals, phase gate, capstone reviews and interview rounds for every track, with dates. The TPO office can plan drives around them; export to a calendar to share.</p>
+  ${pageHead(`${ic('flag', 14)}Milestones`, 'Milestones and assessments', 'Practicals, phase gate, capstone reviews and interview rounds for every track, with dates. The TPO office can plan drives around them; export to a calendar to share.', `<button class="btn" id="mIcs">${ic('calendar', 15)}Add to calendar</button><button class="btn" id="mCsv">${ic('download', 15)}CSV</button>`)}
   <div class="filters">${trackSelect('mT', tf)}<select id="mScope"><option value="upcoming">From the as-of date</option><option value="all"${scope === 'all' ? ' selected' : ''}>Whole programme</option></select>
-    <input type="search" id="mQ" placeholder="Filter, e.g. practical, capstone, gate" value="${esc(text)}"><span class="small mute" id="mCount"></span><span class="spacer"></span>
-    <button class="btn sm" id="mIcs">Add to calendar (.ics)</button><button class="btn sm" id="mCsv">CSV</button></div>
+    <input type="search" id="mQ" placeholder="Filter, e.g. practical, capstone, gate" value="${esc(text)}"><span class="small mute" id="mCount"></span></div>
   <div id="mList"></div>`;
   ['mT', 'mScope'].forEach(id => { $('#' + id).onchange = draw; });
   $('#mQ').oninput = draw;
@@ -463,14 +522,11 @@ async function milestones(_, q) {
 function tracks() {
   const c = S.cat;
   main().innerHTML = `
-  <p class="eb">Content</p><h1>Tracks and course plans</h1>
-  <p class="lede">${esc(c.intro)}</p>
-  ${[1, 2, 3].map(tier => `<div class="tier-h"><span class="bar-t" style="background:${c.tiers[tier].color}"></span><h2 style="margin:0">${esc(c.tiers[tier].label)}</h2></div>
-    <div class="grid g3">${c.tracks.filter(t => t.tier === tier).map(t => `<a class="card tcard" href="#/track/${t.code}" style="border-top-color:${tierColor(t)}">
-      <span class="code">${t.code} · about ${t.share}% of students</span><h3>${esc(t.name)}</h3><p>${esc(t.roles)}</p>
-      <div class="row"><span class="chip">☁ ${esc(t.cloud)}</span>${t.lanes.length ? `<span class="chip">${t.lanes.length} lanes</span>` : ''}</div></a>`).join('')}</div>`).join('')}
-  <div class="sec"><h2>Shared modules</h2><p class="mute">Taught in every track (in the track's own language), so batches stay comparable.</p>
-    ${Object.values(c.shared).map(m => `<details class="mod"><summary>${esc(m.title)}<span class="h">${m.hours} h</span></summary><div class="body"><p class="small mute">${esc(m.note)}</p>
+  ${pageHead(`${ic('layers', 14)}Content`, 'Tracks and course plans', esc(c.intro))}
+  ${[1, 2, 3].map(tier => `<div class="tier-h"><span class="tdot" style="background:${c.tiers[tier].color}"></span><h2>${esc(c.tiers[tier].label)}</h2><span class="small mute">${c.tracks.filter(t => t.tier === tier).length} tracks · ${c.tracks.filter(t => t.tier === tier).reduce((a, t) => a + t.share, 0)}% of students</span></div>
+    <div class="grid g3">${c.tracks.filter(t => t.tier === tier).map(t => trackCard(t, true)).join('')}</div>`).join('')}
+  <div class="sec"><div class="sec-h"><h2>Shared modules</h2><span class="small mute">Taught in every track, in the track's own language, so batches stay comparable.</span></div>
+    ${Object.values(c.shared).map(m => `<details class="mod"><summary>${ic('book', 16, 'mute')}${esc(m.title)}<span class="h">${m.hours} h</span></summary><div class="body"><p class="small mute">${esc(m.note)}</p>
       ${m.groups.map(g => `<h4 style="margin-top:8px">${esc(g.name)} · ${g.hours} h</h4><table class="units">${g.units.map(([u, h]) => `<tr><td>${esc(u)}</td><td class="num">${h} h</td></tr>`).join('')}</table><div class="lab">${esc(g.practice)}</div>`).join('')}</div></details>`).join('')}
   </div>
   <div class="grid g2 sec">
@@ -485,10 +541,10 @@ async function track(parts, q) {
   const tab = parts[1] || 'overview';
   const data = await trackData(t.code);
   const tabs = [['overview', 'Overview'], ['plan', 'Course plan'], ['daily', 'Daily plan'], ['weekly', 'Week by week'], ['projects', 'Projects'], ['requests', 'Requests']];
-  const head = `<p class="eb"><a href="#/tracks">Tracks</a> · ${esc(S.cat.tiers[t.tier].label)}</p>
-    <div class="thead"><div class="big" style="background:${tierColor(t)}">${t.code}</div><div style="flex:1;min-width:260px"><h1 style="margin-bottom:4px">${esc(t.name)}</h1>
-    <div class="row"><span class="chip">☁ ${esc(t.cloud)}</span><span class="chip">340 h · 200 + 140</span><span class="chip">about ${t.share}% of students</span>${t.lanes.map(l => `<span class="chip out">${esc(l)}</span>`).join('')}</div></div>
-    <div class="row no-print"><a class="btn" href="#/today?t=${t.code}">Today</a><a class="btn pri" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${S.asOf}`, date: S.asOf, track: trackOpt(t.code) }))}">Session report ↗</a></div></div>
+  const head = `<p class="eb"><a href="#/tracks">${ic('layers', 14)}Tracks</a>${ic('right', 13, 'mute')}<span class="mute">${esc(S.cat.tiers[t.tier].label)}</span></p>
+    <div class="thead">${tcode(t)}<div style="flex:1;min-width:260px"><h1 style="margin-bottom:6px">${esc(t.name)}</h1>
+    <div class="row"><span class="chip">${ic('cloud', 13)}${esc(t.cloud)}</span><span class="chip">${ic('clock', 13)}340 h · 200 + 140</span><span class="chip">${ic('users', 13)}about ${t.share}% of students</span>${t.lanes.map(l => `<span class="chip out">${esc(l)}</span>`).join('')}</div></div>
+    <div class="row no-print"><a class="btn" href="#/today?t=${t.code}">${ic('clock', 15)}Today</a><a class="btn pri" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${S.asOf}`, date: S.asOf, track: trackOpt(t.code) }))}">${ic('check', 15)}Session report</a></div></div>
     <nav class="tabs">${tabs.map(([k, l]) => `<a href="#/track/${t.code}/${k}"${k === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="tab"></div>`;
   main().innerHTML = head;
   const el = $('#tab');
@@ -505,13 +561,13 @@ async function track(parts, q) {
   } else if (tab === 'plan') {
     const block = (title, mods) => `<div class="sec"><div class="sec-h"><h2>${esc(title)}</h2></div>${stackBar(mods)}<div style="margin-top:12px">${mods.map(m => `<details class="mod"><summary>${kindDot(m.kind)}${esc(m.name)}<span class="h">${m.hours} h</span></summary><div class="body">
       <table class="units">${m.units.map(([u, h]) => `<tr><td>${esc(u)}</td><td class="num">${h} h</td></tr>`).join('')}</table><div class="lab"><b>Labs and practice.</b> ${esc(m.lab)}</div></div></details>`).join('')}</div></div>`;
-    el.innerHTML = `<div class="row no-print"><button class="btn sm" id="expAll">Expand all</button><a class="btn sm" href="files/LPU_Track_Course_Plans.pdf" target="_blank">Course plans PDF</a></div>` +
+    el.innerHTML = `<div class="row no-print"><button class="btn sm" id="expAll">Expand all</button><a class="btn sm" href="files/LPU_Track_Course_Plans.pdf" target="_blank">${ic('file', 14)}Course plans PDF</a></div>` +
       block('Phase 1 · 200 hours', data.plan.p1) + Object.entries(data.plan.p2).map(([ln, mods]) => block(ln === 'Phase 2' ? 'Phase 2 · 140 hours' : `Phase 2 · ${ln} · 140 hours`, mods)).join('');
     $('#expAll').onclick = () => $$('details.mod', el).forEach(d => { d.open = true; });
   } else if (tab === 'weekly') {
     const lanes = Object.keys(data.weekly.p2);
-    const wk = (weeks, title) => `<div class="sec"><h2>${esc(title)}</h2><div class="tbl tbl-scroll"><table class="weeks"><thead><tr><th>Week</th><th>Topics (hours)</th><th>Milestones</th></tr></thead><tbody>${weeks.map((w, i) => `<tr><td class="w">W${i + 1}</td><td>${w.filter(x => x[1]).map(x => `<span class="it">${kindDot(x[2])}${esc(x[0])}${x[4] ? ' (cont.)' : ''} <b>${x[1]}</b></span>`).join('')}</td><td>${w.filter(x => x[5]).map(x => `<div class="ms">◆ ${esc(x[5])}</div>`).join('')}</td></tr>`).join('')}</tbody></table></div></div>`;
-    el.innerHTML = `<p class="mute">Pacing at about 10 class hours a week, as in the week-by-week schedule document. The dated, hour-by-hour calendar for this delivery is the <a href="#/track/${t.code}/daily">Daily plan</a>.</p>` +
+    const wk = (weeks, title) => `<div class="sec"><h2>${esc(title)}</h2><div class="tbl tbl-scroll"><table class="weeks"><thead><tr><th>Week</th><th>Topics (hours)</th><th>Milestones</th></tr></thead><tbody>${weeks.map((w, i) => `<tr><td class="w">W${i + 1}</td><td>${w.filter(x => x[1]).map(x => `<span class="it">${kindDot(x[2])}${esc(x[0])}${x[4] ? ' (cont.)' : ''} <b>${x[1]}</b></span>`).join('')}</td><td>${w.filter(x => x[5]).map(x => `<div class="ms">${ic('flag', 13)}${esc(x[5])}</div>`).join('')}</td></tr>`).join('')}</tbody></table></div></div>`;
+    el.innerHTML = `<p class="note">${ic('info', 16)}<span>Pacing at about 10 class hours a week, as in the week-by-week schedule document. The dated, hour-by-hour calendar for this delivery is the <a href="#/track/${t.code}/daily">Daily plan</a>.</span></p>` +
       wk(data.weekly.p1, 'Phase 1 · 20 weeks') + lanes.map(ln => wk(data.weekly.p2[ln], ln === 'Phase 2' ? 'Phase 2 · 14 weeks' : `Phase 2 · ${ln} · 14 weeks`)).join('');
   } else if (tab === 'daily') {
     await dailyTab(t, el, q);
@@ -549,9 +605,9 @@ async function dailyTab(t, el, q) {
       if (k !== key) {
         key = k;
         html += `<tr class="daygrp ${r.date === focus ? 'ref' : ''}" data-date="${r.date}"><td colspan="4">${esc(D.fmt(r.date))}<span class="sub">${r.ph === '1' ? `Phase 1 · Day ${r.seq}` : `Phase 2 · Session ${r.seq}${r.lane !== '—' ? ' · ' + esc(r.lane) : ''}`}</span>
-          <a class="small no-print" style="float:right" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${r.date} · ${r.ph === '1' ? 'Day' : 'Session'} ${r.seq}`, date: r.date, seq: String(r.seq), track: trackOpt(t.code) }))}">Report ↗</a></td></tr>`;
+          <a class="small no-print" style="float:right" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${r.date} · ${r.ph === '1' ? 'Day' : 'Session'} ${r.seq}`, date: r.date, seq: String(r.seq), track: trackOpt(t.code) }))}">Report${EXT}</a></td></tr>`;
       }
-      html += `<tr><td class="time">${esc(r.time)}</td><td>${kindDot(r.kind)} ${esc(r.topic)}<div class="small mute">${esc(r.module)}</div>${r.ms ? `<div class="ms">◆ ${esc(r.ms)}</div>` : ''}</td><td class="small">${esc(r.part)}</td><td class="small">${esc(r.act)}</td></tr>`;
+      html += `<tr><td class="time">${esc(r.time)}</td><td>${kindDot(r.kind)} ${esc(r.topic)}<div class="small mute">${esc(r.module)}</div>${r.ms ? `<div class="ms">${ic('flag', 13)} ${esc(r.ms)}</div>` : ''}</td><td class="small nw">${esc(r.part)}</td><td class="small">${esc(r.act)}</td></tr>`;
     }
     $('#dBody').innerHTML = html || '<tr><td colspan="4" class="mute">Nothing matches.</td></tr>';
     $$('#phSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === cur.ph));
@@ -587,14 +643,14 @@ async function projectsView(el, { track: tf0 = '', fixedTrack = false, q }) {
     ${fixedTrack ? '' : trackSelect('pT', cur.t)}
     <select id="pLv"><option value="">All levels</option>${['Foundation', 'Intermediate', 'Advanced', 'Capstone'].map(l => `<option${l === cur.lv ? ' selected' : ''}>${l}</option>`).join('')}</select>
     <input type="search" id="pQ" placeholder="Search title, industry, stack…" value="${esc(cur.text)}"><span class="small mute" id="pCount"></span>
-    <span class="spacer"></span><button class="btn sm" id="rules">Rules and rubric</button></div><div class="grid g3" id="pGrid"></div>`;
+    <span class="spacer"></span><button class="btn sm" id="rules">${ic('book', 15)}Rules and rubric</button></div><div class="grid g3" id="pGrid"></div>`;
   const draw = () => {
     if (!fixedTrack) setQuery({ set: cur.set, t: cur.t, lv: cur.lv, q: cur.text });
     const tx = cur.text.toLowerCase();
     const list = all.filter(p => (!cur.set || p.set === cur.set) && (!cur.t || p.code === cur.t) && (!cur.lv || p.level === cur.lv)
       && (!tx || `${p.id} ${p.title} ${p.i} ${p.s} ${p.p}`.toLowerCase().includes(tx)));
     $('#pCount').textContent = `${list.length} projects`;
-    $('#pGrid').innerHTML = list.map(p => `<button class="card pcard" data-id="${p.id}"><span class="id">${p.id} · Set ${p.set}</span><h4>${esc(p.title)}</h4>
+    $('#pGrid').innerHTML = list.map(p => `<button class="card pcard" data-id="${p.id}"><span class="id">${p.id} · Set ${p.set}${fixedTrack ? '' : ` · ${p.code}`}</span><h4>${esc(p.title)}</h4>
       <div class="row"><span class="chip solid lv-${p.level}">${p.level}</span>${p.i ? `<span class="chip">${esc(p.i)}</span>` : ''}</div><p>${esc(p.p)}</p><span class="small mute">${esc(p.effort)} · ${esc(p.team)}</span></button>`).join('') || '<div class="empty">No projects match.</div>';
     $$('#pGrid .pcard').forEach(b => { b.onclick = () => openProject(all.find(p => p.id === b.dataset.id), P); });
     $$('#setSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === cur.set));
@@ -623,7 +679,8 @@ function openProject(p, P) {
     <p class="small mute" style="margin-top:14px">Link to this project: <a href="#/projects?p=${p.id}">#/projects?p=${p.id}</a> · PDF: <a href="files/${p.set === '1' ? 'LPU_Track_Project_Recommendations.pdf' : 'LPU_Track_Project_Recommendations_Set2.pdf'}" target="_blank">set ${p.set}</a></p></div>`);
 }
 async function projects(_, q) {
-  main().innerHTML = `<p class="eb">Content</p><h1>Projects</h1><p class="lede">440 projects: set 1 builds skills from foundation to capstone (01–20 in each track); set 2 adds intermediate-to-advanced industry projects with a measurable business value (21–40). Click a project for the full brief.</p><div id="pv"></div>`;
+  main().innerHTML = `${pageHead('Content', 'Projects', '440 projects: set 1 builds skills from foundation to capstone (01–20 in each track); set 2 adds intermediate-to-advanced industry projects with a measurable business value (21–40). Click a project for the full brief.',
+    `<a class="btn" href="files/LPU_Track_Project_Recommendations.pdf" target="_blank">${ic('file', 16)}Set 1 PDF</a><a class="btn" href="files/LPU_Track_Project_Recommendations_Set2.pdf" target="_blank">${ic('file', 16)}Set 2 PDF</a>`)}<div id="pv"></div>`;
   await projectsView($('#pv'), { q });
 }
 
@@ -631,12 +688,13 @@ async function desk(_, q) {
   await loadReqs();
   const types = S.cat.requests;
   main().innerHTML = `
-  <p class="eb">Coordinate</p><h1>Coordination desk</h1>
-  <p class="lede">Every request between trainers, operations and the TPO office goes here, so nothing lives only in a chat thread. Each form opens on GitHub (sign in needed); the item then appears below and is tracked until it is closed.</p>
-  <div class="lab" style="margin-bottom:14px"><b>Public repository.</b> Never post student names, roll numbers, phone numbers, emails, passwords or access keys. Batches and counts only.</div>
-  <div class="req-types">${types.map(r => `<a class="rt" style="border-left-color:${REQ_COLOR[r.key]}" target="_blank" rel="noopener" href="${esc(newReqUrl(r.key))}"><b>${REQ_ICON[r.key]} ${esc(r.name)} ↗</b><small>${esc(r.about)}</small></a>`).join('')}</div>
+  ${pageHead('Coordinate', 'Coordination desk', 'Every request between trainers, operations and the TPO office goes here, so nothing lives only in a chat thread. Each form opens on GitHub (sign in needed); the item then appears below and is tracked until it is closed.',
+    `<a class="btn" target="_blank" rel="noopener" href="https://github.com/${S.cfg.repo}/issues">${ic('ext', 15)}All on GitHub</a>`)}
+  <div class="lab" style="margin-bottom:18px">${ic('alert', 16)}<span><b>Public repository.</b> Never post student names, roll numbers, phone numbers, emails, passwords or access keys. Batches and counts only.</span></div>
+  <div class="sec-h"><h2>Raise a request</h2><span class="small mute">Opens a short form on GitHub</span></div>
+  <div class="req-types">${types.map(r => `<a class="rt" style="--c:${REQ_COLOR[r.key]}" target="_blank" rel="noopener" href="${esc(newReqUrl(r.key))}"><span class="ic">${ic(REQ_ICON[r.key], 18)}</span><span><b>${esc(r.name)}${EXT}</b><small>${esc(r.about)}</small></span></a>`).join('')}</div>
   <div class="sec"><div class="kpis" id="dKpi"></div></div>
-  <div class="sec"><div class="sec-h"><h2>Requests</h2><span class="row small mute"><span id="dInfo">${esc(reqInfoLine())}</span><button class="btn sm" id="live">Refresh from GitHub</button><a class="btn sm" target="_blank" rel="noopener" href="https://github.com/${S.cfg.repo}/issues">All on GitHub ↗</a></span></div>
+  <div class="sec"><div class="sec-h"><h2>Requests</h2><span class="row small mute"><span id="dInfo">${esc(reqInfoLine())}</span><button class="btn sm" id="live">${ic('refresh', 15)}<span>Refresh from GitHub</span></button></span></div>
   <div class="filters"><select id="fType"><option value="">All types</option>${types.filter(r => r.key !== 'announcement').map(r => `<option value="${r.key}"${q.get('type') === r.key ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select>
     ${trackSelect('fT', q.get('t') || '')}
     <select id="fS"><option value="active">Not resolved</option>${STATUS.map(s => `<option${q.get('s') === s ? ' selected' : ''}>${s}</option>`).join('')}<option value="overdue"${q.get('s') === 'overdue' ? ' selected' : ''}>Overdue</option><option value="all"${q.get('s') === 'all' ? ' selected' : ''}>All</option></select>
@@ -647,8 +705,10 @@ async function desk(_, q) {
     setQuery({ type: ty, t: tf, s: st === 'active' ? '' : st, q: tx });
     const base = S.reqs.filter(r => r.type !== 'announcement');
     const open = base.filter(r => r.state === 'open');
-    $('#dKpi').innerHTML = `<div class="kpi"><div class="n">${open.length}</div><div class="l">Open</div></div><div class="kpi ${open.some(r => r.overdue) ? 'alert' : ''}"><div class="n">${open.filter(r => r.overdue).length}</div><div class="l">Overdue for a first response</div></div>
-      <div class="kpi"><div class="n">${open.filter(r => r.status === 'blocked').length}</div><div class="l">Blocked</div></div><div class="kpi"><div class="n">${open.filter(r => r.high).length}</div><div class="l">High priority or severity</div></div>`;
+    const od = open.filter(r => r.overdue).length;
+    const k = (c, i, n, l, cls = '') => `<div class="kpi ${cls}" style="--c:${c}"><span class="ic">${ic(i, 18)}</span><div><div class="n">${n}</div><div class="l">${l}</div></div></div>`;
+    $('#dKpi').innerHTML = k('#3355FF', 'inbox', open.length, 'Open') + k(od ? '#E5484D' : '#12A150', od ? 'alert' : 'check', od, 'Overdue for a first response', od ? 'alert' : '')
+      + k('#B87D00', 'clock', open.filter(r => r.status === 'blocked').length, 'Blocked') + k('#D42A1E', 'flag', open.filter(r => r.high).length, 'High priority or severity');
     const list = base.filter(r => (!ty || r.type === ty) && (!tf || r.track === tf)
       && (st === 'all' || (st === 'active' && r.state === 'open') || (st === 'overdue' && r.overdue) || r.status === st)
       && (!tx || `${r.title} ${r.body}`.toLowerCase().includes(tx)));
@@ -657,20 +717,21 @@ async function desk(_, q) {
   ['fType', 'fT', 'fS'].forEach(id => { $('#' + id).onchange = draw; });
   $('#fQ').oninput = draw;
   $('#live').onclick = async e => {
-    e.target.disabled = true;
-    e.target.textContent = 'Refreshing…';
+    const b = e.currentTarget, l = $('span', b);
+    b.disabled = true;
+    l.textContent = 'Refreshing…';
     try { await loadLive(); $('#dInfo').textContent = reqInfoLine(); draw(); } catch (err) { $('#dInfo').textContent = err.message; }
-    e.target.disabled = false;
-    e.target.textContent = 'Refresh from GitHub';
+    b.disabled = false;
+    l.textContent = 'Refresh from GitHub';
   };
   draw();
 }
 function deskTable(el, list, compact) {
   const sorted = list.slice().sort((a, b) => (b.state === 'open') - (a.state === 'open') || b.overdue - a.overdue || b.high - a.high || b.created_at.localeCompare(a.created_at));
-  if (!sorted.length) { el.innerHTML = `<div class="empty">Nothing here yet.${compact ? '' : ' Use a form above to raise the first request.'}</div>`; return; }
-  el.innerHTML = `<div class="tbl tbl-scroll"><table><thead><tr><th>#</th><th>Type</th><th>Request</th><th>Track</th><th>Date</th><th>Status</th><th class="num">Age</th><th class="num">💬</th></tr></thead><tbody>
-    ${sorted.map(r => `<tr class="click" data-n="${r.number}"><td>${r.number}</td><td>${typeChip(r.type)}</td><td><b>${esc(r.title)}</b>${r.high ? ' <span class="chip solid" style="background:var(--red)">high</span>' : ''}<div class="small mute">${esc(r.user)} · ${esc(D.fmt(r.created_at.slice(0, 10)))}${r.f.Batch ? ' · ' + esc(r.f.Batch) : ''}</div></td>
-      <td>${r.track || '<span class="mute">All</span>'}</td><td class="small">${esc(r.date)}</td><td>${stChip(r.status)}</td><td class="num ${r.overdue ? 'overdue' : ''}">${r.age} d${r.overdue ? ' ⚠' : ''}</td><td class="num">${r.comments}</td></tr>`).join('')}</tbody></table></div>
+  if (!sorted.length) { el.innerHTML = `<div class="empty">${ic('inbox', 28)}<br><b>Nothing here yet.</b>${compact ? '' : '<br>Use a form above to raise the first request.'}</div>`; return; }
+  el.innerHTML = `<div class="tbl tbl-scroll"><table><thead><tr><th>#</th><th>Type</th><th>Request</th><th>Track</th><th>Date</th><th>Status</th><th class="num">Age</th><th class="num" title="Comments">${ic('msg', 15)}</th></tr></thead><tbody>
+    ${sorted.map(r => `<tr class="click" data-n="${r.number}"><td>${r.number}</td><td>${typeChip(r.type)}</td><td><b>${esc(r.title)}</b>${r.high ? ' <span class="chip tint" style="--c:#E5484D">high</span>' : ''}<div class="small mute">${esc(r.user)} · ${esc(D.fmt(r.created_at.slice(0, 10)))}${r.f.Batch ? ' · ' + esc(r.f.Batch) : ''}</div></td>
+      <td>${r.track || '<span class="mute">All</span>'}</td><td class="small">${esc(r.date)}</td><td>${stChip(r.status)}</td><td class="num ${r.overdue ? 'overdue' : ''}">${r.overdue ? ic('alert', 13) + ' ' : ''}${r.age} d</td><td class="num">${r.comments}</td></tr>`).join('')}</tbody></table></div>
     <p class="small mute">Age is in working days. Overdue: no response yet and older than the response target on the <a href="#/people">People</a> page. Click a row for details; reply, label or close it on GitHub.</p>`;
   $$('tr.click', el).forEach(tr => {
     tr.onclick = () => {
@@ -679,7 +740,7 @@ function deskTable(el, list, compact) {
       const r = sorted.find(x => String(x.number) === tr.dataset.n);
       const fields = Object.entries(r.f).filter(([, v]) => v);
       tr.insertAdjacentHTML('afterend', `<tr class="detail"><td></td><td colspan="7">${fields.length ? `<dl class="fields">${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : `<div class="md">${md(r.body)}</div>`}
-        <a class="btn sm" target="_blank" rel="noopener" href="${esc(r.html_url)}">Open on GitHub to reply or update ↗</a></td></tr>`);
+        <a class="btn sm" target="_blank" rel="noopener" href="${esc(r.html_url)}">Open on GitHub to reply or update${EXT}</a></td></tr>`);
     };
   });
 }
@@ -689,13 +750,12 @@ async function notices(_, q) {
   const showOld = q.get('archived') === '1';
   const list = S.reqs.filter(r => r.type === 'announcement' && (showOld ? r.state === 'closed' : r.state === 'open'))
     .sort((a, b) => b.pinned - a.pinned || b.created_at.localeCompare(a.created_at));
-  main().innerHTML = `<p class="eb">Coordinate</p><h1>Notice board</h1>
-  <p class="lede">Announcements for trainers, operations, the TPO office and LPU coordinators. Post with the form; pin with the <code>pinned</code> label; close the issue to archive it.</p>
-  <div class="filters"><a class="btn pri" target="_blank" rel="noopener" href="${esc(newReqUrl('announcement'))}">Post an announcement ↗</a>
-    <div class="seg"><button onclick="location.hash='#/notices'" aria-pressed="${!showOld}">Current</button><button onclick="location.hash='#/notices?archived=1'" aria-pressed="${showOld}">Archived</button></div>
+  main().innerHTML = `${pageHead('Coordinate', 'Notice board', 'Announcements for trainers, operations, the TPO office and LPU coordinators. Post with the form; pin with the <code>pinned</code> label; close the issue to archive it.',
+    `<a class="btn pri" target="_blank" rel="noopener" href="${esc(newReqUrl('announcement'))}">${ic('megaphone', 16)}Post an announcement</a>`)}
+  <div class="filters"><div class="seg"><button onclick="location.hash='#/notices'" aria-pressed="${!showOld}">Current</button><button onclick="location.hash='#/notices?archived=1'" aria-pressed="${showOld}">Archived</button></div>
     <span class="spacer"></span><span class="small mute">${esc(reqInfoLine())}</span></div>
-  ${list.length ? `<div class="grid">${list.map(n => `<article class="card notice ${n.pinned ? 'pin' : ''}"><div class="meta">${n.pinned ? '📌 Pinned · ' : ''}${esc(n.f.Audience || 'Everyone')}${n.track ? ' · ' + n.track : ''} · ${esc(D.fmt(n.created_at.slice(0, 10)))}${n.f['Effective date'] ? ' · effective ' + esc(D.valid(n.f['Effective date']) ? D.fmt(n.f['Effective date']) : n.f['Effective date']) : ''} · ${esc(n.user)}</div>
-    <h3>${esc(n.title)}</h3><div class="md">${md(n.f.Message || n.body)}</div><a class="small" href="${esc(n.html_url)}" target="_blank" rel="noopener">Discuss on GitHub (${n.comments}) ↗</a></article>`).join('')}</div>` : `<div class="empty">${showOld ? 'No archived announcements.' : 'No current announcements.'}</div>`}`;
+  ${list.length ? `<div class="grid">${list.map(n => `<article class="card notice ${n.pinned ? 'pin' : ''}"><div class="meta">${n.pinned ? `<span class="chip tint" style="--c:#E5484D">${ic('pin', 12)}Pinned</span> ` : ''}${esc(n.f.Audience || 'Everyone')}${n.track ? ' · ' + n.track : ''} · ${esc(D.fmt(n.created_at.slice(0, 10)))}${n.f['Effective date'] ? ' · effective ' + esc(D.valid(n.f['Effective date']) ? D.fmt(n.f['Effective date']) : n.f['Effective date']) : ''} · ${esc(n.user)}</div>
+    <h3>${esc(n.title)}</h3><div class="md">${md(n.f.Message || n.body)}</div><a class="small" href="${esc(n.html_url)}" target="_blank" rel="noopener">${ic('msg', 14)} Discuss on GitHub (${n.comments})${EXT}</a></article>`).join('')}</div>` : `<div class="empty">${ic('megaphone', 28)}<br><b>${showOld ? 'No archived announcements.' : 'No current announcements.'}</b></div>`}`;
 }
 
 async function delivery(_, q) {
@@ -725,13 +785,12 @@ async function delivery(_, q) {
     const last = mine.map(r => r.f.Date).sort().at(-1);
     rowsOut.push({ t, p1Sched, p1Rep, p1Missing: p1Sched.filter(x => !p1Rep.has(x)), p2, p2Sched, present, enrolled, hours, planned, notDel, last, n: mine.length, batches: new Set(mine.map(r => r.f.Batch).filter(Boolean)).size });
   }
-  main().innerHTML = `<p class="eb">Coordinate</p><h1>Delivery tracker</h1>
-  <p class="lede">Teaching days scheduled up to the date below against the days with a session report, plus hours, attendance and sessions not fully delivered. It is built from the session reports on the coordination desk.</p>
-  <div class="filters"><label class="small">Up to <input type="date" id="dlD" value="${d}"></label><span class="small mute">${esc(dayStatus(d))}</span><span class="spacer"></span><span class="small mute">${esc(reqInfoLine())}</span>
-    <a class="btn sm" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { date: d }))}">Session report ↗</a></div>
-  ${reps.length ? '' : '<div class="lab" style="margin-bottom:14px">No session reports yet. Once trainers submit them (one per batch per teaching day), this page fills in. Until then every scheduled day shows as missing.</div>'}
+  main().innerHTML = `${pageHead('Coordinate', 'Delivery tracker', 'Teaching days scheduled up to the date below against the days with a session report, plus hours, attendance and sessions not fully delivered. It is built from the session reports on the coordination desk.',
+    `<a class="btn pri" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { date: d }))}">${ic('check', 16)}Session report</a>`)}
+  <div class="filters"><label class="small">Up to <input type="date" id="dlD" value="${d}"></label><span class="small mute">${esc(dayStatus(d))}</span><span class="spacer"></span><span class="small mute">${esc(reqInfoLine())}</span></div>
+  ${reps.length ? '' : `<div class="lab" style="margin-bottom:14px">${ic('info', 16)}<span>No session reports yet. Once trainers submit them (one per batch per teaching day), this page fills in. Until then every scheduled day shows as missing.</span></div>`}
   <div class="tbl tbl-scroll"><table><thead><tr><th>Track</th><th>Phase 1 days reported</th><th>Phase 2 sessions reported</th><th class="num">Hours reported / planned</th><th class="num">Attendance</th><th class="num">Not fully delivered</th><th>Last report</th></tr></thead><tbody>
-  ${rowsOut.map(o => `<tr class="click" data-c="${o.t.code}"><td class="trk"><b>${o.t.code}</b> <span class="small mute">${esc(o.t.name)}</span>${o.batches ? `<div class="small mute">${o.batches} batch${o.batches > 1 ? 'es' : ''} reporting</div>` : ''}</td>
+  ${rowsOut.map(o => `<tr class="click" data-c="${o.t.code}"><td class="trk"><div class="row" style="gap:10px;flex-wrap:nowrap">${tcode(o.t, ' style="--c:' + tierColor(o.t) + ';width:34px;height:34px;font-size:12px;border-radius:9px"')}<div><b>${esc(o.t.name)}</b>${o.batches ? `<div class="small mute">${o.batches} batch${o.batches > 1 ? 'es' : ''} reporting</div>` : ''}</div></div></td>
     <td style="min-width:150px">${o.p1Sched.length ? bar(o.p1Rep.size, o.p1Sched.length) : '<span class="small mute">not started</span>'}</td>
     <td style="min-width:170px">${o.p2Sched.length ? o.p2.map(x => `${x.ln ? `<div class="small mute">${esc(x.ln)}</div>` : ''}${bar(x.rep, o.p2Sched.length)}`).join('') : '<span class="small mute">not started</span>'}</td>
     <td class="num">${o.hours} / ${o.planned}</td><td class="num">${o.enrolled ? pct(o.present, o.enrolled) + '%' : '–'}</td><td class="num ${o.notDel ? 'overdue' : ''}">${o.notDel}</td><td class="small">${o.last ? esc(D.short(o.last)) : '–'}</td></tr>`).join('')}
@@ -752,13 +811,13 @@ async function delivery(_, q) {
 
 function people() {
   const c = S.cfg, editUrl = `https://github.com/${c.repo}/edit/${c.branch}/hub/config.json`;
-  main().innerHTML = `<p class="eb">Coordinate</p><h1>People and escalation</h1>
-  <p class="lede">Who owns what, how fast requests get a first response, and how issues move up. Proposed defaults: agree them at the kick-off and edit <a href="${esc(editUrl)}" target="_blank" rel="noopener">config.json</a> to match.</p>
-  <div class="filters"><a class="btn" href="${esc(editUrl)}" target="_blank" rel="noopener">Edit contacts and allocation on GitHub ↗</a></div>
-  <div class="grid g3">${c.contacts.map(p => `<div class="card"><p class="eb" style="color:${p.org === 'LPU' ? 'var(--red)' : 'var(--blue)'}">${esc(p.org)}</p><h3>${esc(p.role)}</h3><p><b>${esc(p.name)}</b>${p.email ? `<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</p><p class="small ink2">${esc(p.owns)}</p></div>`).join('')}</div>
+  const ini = s => s.replace(/\(.*?\)/g, '').split(/\s+/).filter(w => w && !/^(and|of|the)$/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  main().innerHTML = `${pageHead('Coordinate', 'People and escalation', `Who owns what, how fast requests get a first response, and how issues move up. Proposed defaults: agree them at the kick-off and edit <a href="${esc(editUrl)}" target="_blank" rel="noopener">config.json</a> to match.`,
+    `<a class="btn" href="${esc(editUrl)}" target="_blank" rel="noopener">${ic('edit', 16)}Edit contacts on GitHub</a>`)}
+  <div class="grid g3">${c.contacts.map(p => `<div class="card person" style="--c:${p.org === 'LPU' ? '#D42A1E' : '#3355FF'}"><span class="avatar">${esc(ini(p.role))}</span><span class="org">${esc(p.org)}</span><h3>${esc(p.role)}</h3><p style="margin:0"><b>${esc(p.name)}</b>${p.email ? `<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</p><p class="small ink2" style="margin:4px 0 0">${esc(p.owns)}</p></div>`).join('')}</div>
   <div class="grid g2 sec">
     <div class="card"><h3>Trainer allocation</h3><table><thead><tr><th>Track</th><th>Lead trainer</th><th>Support</th></tr></thead><tbody>${(c.trainers || []).map(x => `<tr><td><a href="#/track/${x.track}">${x.track}</a> <span class="small mute">${esc((T(x.track) || {}).name || '')}</span></td><td>${esc(x.lead)}</td><td>${esc(x.support || '–')}</td></tr>`).join('')}</tbody></table></div>
-    <div class="card"><h3>Escalation path</h3>${c.escalation.map(e => `<div style="padding:8px 0;border-bottom:1px solid var(--line2)"><b>${esc(e.level)} · ${esc(e.who)}</b><div class="small ink2">${esc(e.when)}</div><div class="small"><b>Respond:</b> ${esc(e.respond)}</div></div>`).join('')}
+    <div class="card"><h3>Escalation path</h3>${c.escalation.map((e, i) => `<div class="esc"><span class="lv" style="background:${['#12A150', '#B87D00', '#E5484D'][i] || '#E5484D'}">${i + 1}</span><div><b>${esc(e.level)} · ${esc(e.who)}</b><div class="small ink2">${esc(e.when)}</div><div class="small"><b>Respond:</b> ${esc(e.respond)}</div></div></div>`).join('')}
       <h3 style="margin-top:14px">First-response targets</h3><table><tbody>${S.cat.requests.filter(r => (c.sla || {})[r.key]).map(r => `<tr><td>${typeChip(r.key)}</td><td class="num">${c.sla[r.key]} working day${c.sla[r.key] > 1 ? 's' : ''}</td></tr>`).join('')}</tbody></table></div>
   </div>
   <div class="grid g2 sec">
@@ -776,19 +835,19 @@ function people() {
 
 function docs() {
   const G = { tpo: 'For the TPO office and leadership', content: 'Course content and schedules', projects: 'Projects', review: 'Background and analysis' };
-  main().innerHTML = `<p class="eb">Content</p><h1>Documents</h1><p class="lede">Every document of the programme in one place, always the latest version. The hub's pages are built from the same sources, so they match.</p>
-  ${Object.entries(G).map(([k, g]) => `<div class="sec"><h2>${g}</h2><div class="grid g3">${S.cat.docs.filter(x => x.group === k).map(x => `<div class="card"><h3>${esc(x.title)}</h3><p class="small ink2">${esc(x.about)}</p>
-    <div class="row"><a class="btn sm pri" href="files/${encodeURIComponent(x.file)}" target="_blank">${x.file.endsWith('.xlsx') ? 'Download Excel' : 'Open PDF'}</a><a class="btn sm" href="https://github.com/${S.cfg.repo}/blob/${S.cfg.branch}/${encodeURIComponent(x.file)}" target="_blank" rel="noopener">On GitHub ↗</a></div></div>`).join('')}</div></div>`).join('')}`;
+  main().innerHTML = `${pageHead('Content', 'Documents', "Every document of the programme in one place, always the latest version. The hub's pages are built from the same sources, so they match.")}
+  ${Object.entries(G).map(([k, g]) => `<div class="sec"><div class="sec-h"><h2>${g}</h2></div><div class="grid g3">${S.cat.docs.filter(x => x.group === k).map(x => { const xl = x.file.endsWith('.xlsx'); return `<div class="card doc" style="--c:${xl ? '#12A150' : '#E5484D'};display:flex;flex-direction:column"><div class="row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><span class="ic" style="width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c)">${ic(xl ? 'list' : 'file', 20)}</span><div><h3 style="margin:0 0 4px">${esc(x.title)}</h3><span class="small mute" style="font-family:var(--mono)">${xl ? 'XLSX' : 'PDF'}</span></div></div><p class="small ink2" style="flex:1">${esc(x.about)}</p>
+    <div class="row"><a class="btn sm pri" href="files/${encodeURIComponent(x.file)}" target="_blank">${ic('download', 15)}${xl ? 'Download Excel' : 'Open PDF'}</a><a class="btn sm ghost" href="https://github.com/${S.cfg.repo}/blob/${S.cfg.branch}/${encodeURIComponent(x.file)}" target="_blank" rel="noopener">On GitHub${EXT}</a></div></div>`; }).join('')}</div></div>`).join('')}`;
 }
 
 function help() {
   const c = S.cfg, editUrl = `https://github.com/${c.repo}/edit/${c.branch}/hub/config.json`;
-  main().innerHTML = `<p class="eb">Help</p><h1>How to use the hub</h1>
-  <p class="lede">The hub has two halves: <b>content</b> (tracks, plans, schedules, projects, documents), which is read-only and always matches the PDFs, and <b>coordination</b> (desk, notice board, delivery tracker), which runs on GitHub issues so every request has an owner, a status and a history.</p>
+  main().innerHTML = `${pageHead('Help', 'How to use the hub', '')}
+  <p class="lede" style="margin-top:-8px">The hub has two halves: <b>content</b> (tracks, plans, schedules, projects, documents), which is read-only and always matches the PDFs, and <b>coordination</b> (desk, notice board, delivery tracker), which runs on GitHub issues so every request has an owner, a status and a history.</p>
   <div class="grid g3 sec">
-    <div class="card"><h3>Trainers</h3><ul class="tick"><li>Set <b>My track</b> on the Today page.</li><li>Teach from the <b>Daily plan</b>; export it to your calendar (.ics).</li><li>After the last session, submit a <b>session report</b> from the Today page (one per batch per day).</li><li>Request schedule changes and leave on the desk, at least 2 working days ahead when planned.</li></ul></div>
-    <div class="card"><h3>Operations</h3><ul class="tick"><li>Start the day on the <b>desk</b>, overdue first; label items <code>status: in progress</code>, <code>status: blocked</code> or <code>status: awaiting info</code> and close them when done.</li><li>Check the <b>delivery tracker</b> before the Monday review.</li><li>Keep <b>holidays, start dates and contacts</b> current in config.json.</li><li>Post changes on the <b>notice board</b>.</li></ul></div>
-    <div class="card"><h3>TPO and LPU coordinators</h3><ul class="tick"><li>Use <b>Milestones</b> to plan drives around practicals, the phase gate and demos.</li><li>Log each drive or company test as a <b>placement</b> request, with the support you need.</li><li>Raise <b>escalations</b> for attendance, conduct or facilities, with batch and counts only.</li><li>Share the <b>Proposed vs finalised</b> brief from Documents.</li></ul></div>
+    <div class="card"><h3 class="ich" style="--c:#3355FF"><span class="ic">${ic('user', 16)}</span>Trainers</h3><ul class="tick"><li>Set <b>My track</b> on the Today page.</li><li>Teach from the <b>Daily plan</b>; export it to your calendar (.ics).</li><li>After the last session, submit a <b>session report</b> from the Today page (one per batch per day).</li><li>Request schedule changes and leave on the desk, at least 2 working days ahead when planned.</li></ul></div>
+    <div class="card"><h3 class="ich" style="--c:#0E9F9A"><span class="ic">${ic('wrench', 16)}</span>Operations</h3><ul class="tick"><li>Start the day on the <b>desk</b>, overdue first; label items <code>status: in progress</code>, <code>status: blocked</code> or <code>status: awaiting info</code> and close them when done.</li><li>Check the <b>delivery tracker</b> before the Monday review.</li><li>Keep <b>holidays, start dates and contacts</b> current in config.json.</li><li>Post changes on the <b>notice board</b>.</li></ul></div>
+    <div class="card"><h3 class="ich" style="--c:#D42A1E"><span class="ic">${ic('target', 16)}</span>TPO and LPU coordinators</h3><ul class="tick"><li>Use <b>Milestones</b> to plan drives around practicals, the phase gate and demos.</li><li>Log each drive or company test as a <b>placement</b> request, with the support you need.</li><li>Raise <b>escalations</b> for attendance, conduct or facilities, with batch and counts only.</li><li>Share the <b>Proposed vs finalised</b> brief from Documents.</li></ul></div>
   </div>
   <div class="card sec" id="dates"><h3>Changing dates and adding holidays</h3>
     <p>Open <a href="${esc(editUrl)}" target="_blank" rel="noopener">hub/config.json on GitHub</a>, edit and commit. The site redeploys in about a minute and every date in every track moves, by the same rule as the Excel plan.</p>
@@ -804,13 +863,13 @@ function help() {
 }
 
 function notFound() {
-  main().innerHTML = '<div class="empty"><b>Page not found.</b><br><br><a class="btn" href="#/">Home</a></div>';
+  main().innerHTML = `<div class="empty">${ic('search', 28)}<br><b>Page not found.</b><br><br><a class="btn pri" href="#/">${ic('home', 16)}Back to home</a></div>`;
 }
 const ROUTES = { '': home, today, calendar, milestones, tracks, track, projects, docs, desk, notices, delivery, people, help };
 
 /* ------------------------------------------------------------------ modal and search */
 function openModal(html) {
-  $('#modal').innerHTML = `<button class="btn sm x" aria-label="Close" onclick="closeModal()">✕</button>${html}`;
+  $('#modal').innerHTML = `<button class="icon-btn x" aria-label="Close" onclick="closeModal()">${ic('x', 18)}</button>${html}`;
   $('#modalOv').hidden = false;
   $('#modal').scrollTop = 0;
   $('#modal .x').focus();
@@ -845,7 +904,7 @@ async function openSearch() {
   const inp = $('#searchIn');
   inp.value = '';
   inp.focus();
-  $('#searchRes').innerHTML = '<p class="small mute" style="padding:6px">Type to search 11 tracks, every module and topic, 440 projects and all documents.</p>';
+  $('#searchRes').innerHTML = '<p class="small mute" style="padding:10px">Type to search 11 tracks, every module and topic, 440 projects and all documents.</p>';
   await buildIndex();
 }
 function runSearch() {
@@ -856,7 +915,8 @@ function runSearch() {
   const groups = {};
   for (const { x } of hits) if ((groups[x.g] ??= []).length < 8) groups[x.g].push(x);
   const order = ['Pages', 'Tracks', 'Modules', 'Topics', 'Projects', 'Documents'];
-  $('#searchRes').innerHTML = order.filter(g => groups[g]).map(g => `<div class="g">${g}</div>${groups[g].map(x => `<a href="${esc(x.h)}">${esc(x.t)}<small>${esc(x.s)}</small></a>`).join('')}`).join('') || '<p class="small mute" style="padding:6px">No matches.</p>';
+  const GI = { Pages: 'arrow', Tracks: 'layers', Modules: 'book', Topics: 'list', Projects: 'kanban', Documents: 'file' };
+  $('#searchRes').innerHTML = order.filter(g => groups[g]).map(g => `<div class="g">${g}</div>${groups[g].map(x => `<a href="${esc(x.h)}">${ic(GI[g], 16)}<span>${esc(x.t)}<small>${esc(x.s)}</small></span></a>`).join('')}`).join('') || '<p class="small mute" style="padding:10px">No matches.</p>';
   const first = $('#searchRes a');
   if (first) first.classList.add('sel');
 }
@@ -870,10 +930,10 @@ function chooseAsOf() {
   const b = $('#banner');
   if (!inProgramme(t) && !S.asOfManual) {
     b.hidden = false;
-    b.innerHTML = `Today (${esc(D.fmt(t))}) is outside the programme calendar (${esc(D.fmt(S.cal.start))} to ${esc(D.fmt(S.cal.end))}), so the hub shows the programme as of its first teaching day. Change the <b>As of</b> date, or the start dates in <a href="#/help#dates">config.json</a>.`;
+    b.innerHTML = `${ic('info', 18)}<span>Today (${esc(D.fmt(t))}) is outside the programme calendar (${esc(D.fmt(S.cal.start))} to ${esc(D.fmt(S.cal.end))}), so the hub shows the programme as of its first teaching day. Change the <b>As of</b> date, or the start dates in <a href="#/help#dates">config.json</a>.</span>`;
   } else if (S.asOfManual && S.asOf !== t) {
     b.hidden = false;
-    b.innerHTML = `Viewing the programme as of <b>${esc(D.fmt(S.asOf))}</b>. <a href="#" id="resetAsOf">Back to today</a>`;
+    b.innerHTML = `${ic('clock', 18)}<span>Viewing the programme as of <b>${esc(D.fmt(S.asOf))}</b>. <a href="#" id="resetAsOf">Back to today</a></span>`;
     $('#resetAsOf').onclick = e => { e.preventDefault(); sessionStorage.removeItem('hub.asOf'); chooseAsOf(); render(); };
   } else b.hidden = true;
 }
@@ -889,7 +949,20 @@ async function start() {
   $('#roleSel').value = store.get('role', 'all');
   drawNav();
   getJSON('data/build.json').then(b => { S.build = b; drawFoot(); }).catch(drawFoot);
-  $('#sideFoot').innerHTML = `<a href="https://github.com/${S.cfg.repo}" target="_blank" rel="noopener">Source on GitHub</a><br>Hitbullseye × LPU`;
+  $('#sideFoot').innerHTML = `<b>Need a hand?</b>Read the <a href="#/help">guide</a> or raise a <a href="${esc(newReqUrl('query'))}" target="_blank" rel="noopener">query</a>.<div class="small mute" style="margin-top:6px">Hitbullseye × LPU</div>`;
+  $('#menuBtn').innerHTML = ic('menu', 20);
+  $('#searchIcon').innerHTML = ic('search', 16);
+  $('#searchIcon2').innerHTML = ic('search', 18);
+  if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $('#kbdHint').textContent = 'Ctrl K';
+  const drawTheme = () => { $('#themeBtn').innerHTML = ic(isDark() ? 'sun' : 'moon', 18); $('#themeBtn').title = isDark() ? 'Light theme' : 'Dark theme'; };
+  drawTheme();
+  $('#themeBtn').onclick = () => {
+    const t = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    store.set('theme', t);
+    drawTheme();
+    render();
+  };
   $('#asOf').onchange = e => {
     if (!D.valid(e.target.value)) return;
     sessionStorage.setItem('hub.asOf', e.target.value);
@@ -898,13 +971,26 @@ async function start() {
   };
   $('#roleSel').onchange = e => { store.set('role', e.target.value); drawNav(); render(); };
   $('#menuBtn').onclick = () => { const s = $('#side'); s.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', s.classList.contains('open')); };
+  $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#side').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); } });
   $('#searchBtn').onclick = openSearch;
   $('#searchIn').oninput = runSearch;
-  $('#searchIn').onkeydown = e => { if (e.key === 'Enter') { const a = $('#searchRes a.sel'); if (a) { location.hash = a.getAttribute('href'); $('#searchOv').hidden = true; } } };
+  $('#searchIn').onkeydown = e => {
+    const all = $$('#searchRes a'), cur = all.findIndex(a => a.classList.contains('sel'));
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!all.length) return;
+      const nx = (cur + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length;
+      all.forEach(a => a.classList.remove('sel'));
+      all[nx].classList.add('sel');
+      all[nx].scrollIntoView({ block: 'nearest' });
+    }
+    if (e.key === 'Enter' && all[cur]) { location.hash = all[cur].getAttribute('href'); $('#searchOv').hidden = true; }
+  };
   $('#searchRes').onclick = e => { if (e.target.closest('a')) $('#searchOv').hidden = true; };
   for (const id of ['searchOv', 'modalOv']) $('#' + id).onclick = e => { if (e.target.id === id) $('#' + id).hidden = true; };
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { $('#searchOv').hidden = true; closeModal(); }
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); openSearch(); }
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
   });
   window.addEventListener('hashchange', () => { closeModal(); render(); });
