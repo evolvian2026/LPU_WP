@@ -1,0 +1,84 @@
+name: Schedule change
+description: Reschedule, cancel, add an extra session or change a slot.
+title: '[Schedule change] '
+labels:
+- 'type: schedule-change'
+body:
+- type: markdown
+  attributes:
+    value: '**Reschedule, cancel, add an extra session or change a slot.**
+
+
+      > This repository and its issues are public. Do not write student names, roll numbers, phone numbers, email addresses, passwords or access keys. Give batch names and counts only.'
+- type: dropdown
+  id: track
+  attributes:
+    label: Track
+    options:
+    - All tracks
+    - T1 · Java Full Stack
+    - T2 · .NET Full Stack
+    - T3 · JavaScript Full Stack (MERN + TypeScript)
+    - T4 · Software Testing & SDET with AI
+    - T5 · Data Analytics & Engineering
+    - T6 · Enterprise Platforms & Solutions Consulting
+    - T7 · DSA, DevOps & Cloud
+    - T8 · Cybersecurity & Secure Cloud
+    - T9 · Python Backend & AI Applications
+    - T10 · Product Engineering (Advanced DSA + System Design)
+    - T11 · Applied GenAI & Agentic AI (+ Forward Deployed specialisation)
+  validations:
+    required: true
+- type: dropdown
+  id: lane
+  attributes:
+    label: Lane
+    options:
+    - Not applicable
+    - T5 Analyst lane
+    - T5 Engineer lane
+    - T6 Salesforce developer lane
+    - T6 ServiceNow lane
+  validations:
+    required: false
+- type: input
+  id: batch
+  attributes:
+    label: Batch
+    placeholder: Batch name or section code, for example T1-B2
+  validations:
+    required: true
+- type: dropdown
+  id: change
+  attributes:
+    label: Change requested
+    options:
+    - Reschedule a session
+    - Cancel a session
+    - Extra or make-up session
+    - Change of time slot
+    - Holiday or exam day (no class)
+    - Change of room
+  validations:
+    required: true
+- type: input
+  id: date
+  attributes:
+    label: Date affected
+    placeholder: YYYY-MM-DD; several dates separated by commas
+  validations:
+    required: true
+- type: input
+  id: newdate
+  attributes:
+    label: Proposed new date
+    placeholder: YYYY-MM-DD, or n/a
+  validations:
+    required: false
+- type: textarea
+  id: reason
+  attributes:
+    label: Reason and impact
+    description: Why, and what moves as a result (milestones, assessments, drives).
+  validations:
+    required: true

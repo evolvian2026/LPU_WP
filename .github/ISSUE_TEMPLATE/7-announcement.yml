@@ -1,0 +1,57 @@
+name: Announcement
+description: A notice for the notice board. Close the issue to archive it.
+title: ''
+labels:
+- 'type: announcement'
+body:
+- type: markdown
+  attributes:
+    value: '**A notice for the notice board. Close the issue to archive it.**
+
+
+      > This repository and its issues are public. Do not write student names, roll numbers, phone numbers, email addresses, passwords or access keys. Give batch names and counts only.'
+- type: dropdown
+  id: track
+  attributes:
+    label: Track
+    options:
+    - All tracks
+    - T1 · Java Full Stack
+    - T2 · .NET Full Stack
+    - T3 · JavaScript Full Stack (MERN + TypeScript)
+    - T4 · Software Testing & SDET with AI
+    - T5 · Data Analytics & Engineering
+    - T6 · Enterprise Platforms & Solutions Consulting
+    - T7 · DSA, DevOps & Cloud
+    - T8 · Cybersecurity & Secure Cloud
+    - T9 · Python Backend & AI Applications
+    - T10 · Product Engineering (Advanced DSA + System Design)
+    - T11 · Applied GenAI & Agentic AI (+ Forward Deployed specialisation)
+  validations:
+    required: true
+- type: dropdown
+  id: audience
+  attributes:
+    label: Audience
+    options:
+    - Everyone
+    - Trainers
+    - Operations
+    - TPO and LPU coordinators
+    - Students (via coordinators)
+  validations:
+    required: true
+- type: input
+  id: date
+  attributes:
+    label: Effective date
+    placeholder: YYYY-MM-DD
+  validations:
+    required: false
+- type: textarea
+  id: message
+  attributes:
+    label: Message
+    description: Markdown is supported.
+  validations:
+    required: true

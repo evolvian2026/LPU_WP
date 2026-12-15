@@ -1,0 +1,59 @@
+name: Training hub (GitHub Pages)
+
+# Builds and deploys hub/ to GitHub Pages. Runs when the hub or the documents change, and whenever an
+# issue on the coordination desk is opened, edited, labelled, commented on or closed, so the desk and the
+# notice board stay current. One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [claude/dazzling-ptolemy-jcrrbv, main]
+    paths: ["hub/**", "*.pdf", "*.xlsx", "scripts/hub_sync.py", ".github/workflows/hub-pages.yml"]
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]
+  issue_comment:
+    types: [created, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hub-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/files
+          cp -r hub/. _site/
+          cp *.pdf *.xlsx _site/files/
+          echo "{\"built_at\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"commit\":\"${GITHUB_SHA::7}\"}" > _site/data/build.json
+          touch _site/.nojekyll
+      - name: Labels and coordination desk snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/hub_sync.py _site/data/requests.json
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+        continue-on-error: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

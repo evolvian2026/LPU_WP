@@ -1,0 +1,71 @@
+name: Trainer leave or substitution
+description: Planned or unplanned trainer absence, substitution or onboarding.
+title: '[Trainer] '
+labels:
+- 'type: trainer'
+body:
+- type: markdown
+  attributes:
+    value: '**Planned or unplanned trainer absence, substitution or onboarding.**
+
+
+      > This repository and its issues are public. Do not write student names, roll numbers, phone numbers, email addresses, passwords or access keys. Give batch names and counts only.'
+- type: dropdown
+  id: track
+  attributes:
+    label: Track
+    options:
+    - All tracks
+    - T1 · Java Full Stack
+    - T2 · .NET Full Stack
+    - T3 · JavaScript Full Stack (MERN + TypeScript)
+    - T4 · Software Testing & SDET with AI
+    - T5 · Data Analytics & Engineering
+    - T6 · Enterprise Platforms & Solutions Consulting
+    - T7 · DSA, DevOps & Cloud
+    - T8 · Cybersecurity & Secure Cloud
+    - T9 · Python Backend & AI Applications
+    - T10 · Product Engineering (Advanced DSA + System Design)
+    - T11 · Applied GenAI & Agentic AI (+ Forward Deployed specialisation)
+  validations:
+    required: true
+- type: input
+  id: batch
+  attributes:
+    label: Batch
+    placeholder: Batch name or section code, for example T1-B2
+  validations:
+    required: true
+- type: dropdown
+  id: kind
+  attributes:
+    label: Request
+    options:
+    - Planned leave
+    - Unplanned absence
+    - Substitute trainer needed
+    - New trainer onboarding
+    - Trainer feedback
+  validations:
+    required: true
+- type: input
+  id: date
+  attributes:
+    label: Dates
+    placeholder: YYYY-MM-DD; a range as YYYY-MM-DD to YYYY-MM-DD
+  validations:
+    required: true
+- type: input
+  id: substitute
+  attributes:
+    label: Substitute proposed
+    placeholder: Name or 'needed'
+  validations:
+    required: false
+- type: textarea
+  id: details
+  attributes:
+    label: Details
+    description: Sessions affected and the handover plan.
+  validations:
+    required: true

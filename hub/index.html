@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPU Training Hub · Hitbullseye</title>
+<meta name="description" content="Tracks, course plans, schedules, projects and the coordination desk for the LPU technical training programme.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161B'/%3E%3Crect x='6' y='9' width='5' height='14' fill='%23D42A1E'/%3E%3Crect x='13.5' y='9' width='5' height='14' fill='%230A5CFF'/%3E%3Crect x='21' y='9' width='5' height='14' fill='%23B87D00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#/">
+      <span class="stripe"><i></i><i></i><i></i><i></i></span>
+      <b>LPU Training Hub</b>
+      <small>Hitbullseye × LPU</small>
+    </a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <div class="main-col">
+    <header class="top">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-controls="side" aria-expanded="false">☰</button>
+      <button class="search-btn" id="searchBtn"><span>Search tracks, topics, projects…</span><kbd>/</kbd></button>
+      <label class="asof" title="All schedule views use this date as 'today'">
+        <span>As of</span><input type="date" id="asOf">
+      </label>
+      <label class="role">
+        <span class="sr">Your role</span>
+        <select id="roleSel">
+          <option value="all">All roles</option>
+          <option value="trainer">Trainer</option>
+          <option value="ops">Operations</option>
+          <option value="tpo">TPO / LPU</option>
+        </select>
+      </label>
+    </header>
+    <div class="banner" id="banner" hidden></div>
+    <main id="main" tabindex="-1"><div class="loading">Loading the hub…</div></main>
+    <footer class="foot" id="foot"></footer>
+  </div>
+</div>
+<div class="overlay" id="searchOv" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
+    <input id="searchIn" type="search" placeholder="Search tracks, modules, topics, projects, documents…" autocomplete="off">
+    <div id="searchRes" class="search-res"></div>
+    <p class="small mute">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+<div class="overlay" id="modalOv" hidden>
+  <div class="modal" role="dialog" aria-modal="true" id="modal"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

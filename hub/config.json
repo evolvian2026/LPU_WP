@@ -1,0 +1,69 @@
+{
+  "_about": "Settings for the LPU Training Hub. Edit this file on GitHub (pencil icon) and commit: the site redeploys in about a minute. Dates are YYYY-MM-DD. Use role mailboxes, not personal phone numbers: this site is public.",
+  "repo": "evolvian2026/LPU_WP",
+  "branch": "claude/dazzling-ptolemy-jcrrbv",
+  "programme": {
+    "name": "LPU Technical Training Programme",
+    "partner": "Hitbullseye × Lovely Professional University",
+    "p1Start": "2026-01-06",
+    "p1Pattern": "0000001",
+    "p1Days": 40,
+    "p2Start": "2026-01-22",
+    "p2Pattern": "0000011",
+    "p2Sessions": 70,
+    "_pattern": "Seven digits, Monday to Sunday; 1 = no class. 0000001 = Monday to Saturday; 0000011 = Monday to Friday.",
+    "holidays": [],
+    "_holidays": "Dates with no class, for example \"2026-01-26\". Every later session moves to the next working day, in every track, exactly as in the Excel plan."
+  },
+  "contacts": [
+    {"role": "Programme lead", "org": "Hitbullseye", "name": "To be assigned", "email": "", "owns": "Overall delivery, scope, quality and escalations at level 3."},
+    {"role": "Operations manager", "org": "Hitbullseye", "name": "To be assigned", "email": "", "owns": "Trainer allocation, schedules, substitutions, labs and accounts, the coordination desk and session reports."},
+    {"role": "Academic lead (content)", "org": "Hitbullseye", "name": "To be assigned", "email": "", "owns": "Course plans, assessments, projects and trainer onboarding."},
+    {"role": "Training and Placement Officer (TPO)", "org": "LPU", "name": "To be assigned", "email": "", "owns": "Batches and rosters, rooms, drive calendar, student communication and placement outcomes."},
+    {"role": "Track coordinator (LPU)", "org": "LPU", "name": "One per track, to be assigned", "email": "", "owns": "Day-to-day contact for a track: attendance follow-up, rooms, student issues."},
+    {"role": "Trainers", "org": "Hitbullseye", "name": "See the trainer allocation below", "email": "", "owns": "Delivery to the daily plan, a session report after every teaching day, early warning on risks."}
+  ],
+  "trainers": [
+    {"track": "T1", "lead": "To be assigned", "support": ""},
+    {"track": "T2", "lead": "To be assigned", "support": ""},
+    {"track": "T3", "lead": "To be assigned", "support": ""},
+    {"track": "T4", "lead": "To be assigned", "support": ""},
+    {"track": "T5", "lead": "To be assigned", "support": ""},
+    {"track": "T6", "lead": "To be assigned", "support": ""},
+    {"track": "T7", "lead": "To be assigned", "support": ""},
+    {"track": "T8", "lead": "To be assigned", "support": ""},
+    {"track": "T9", "lead": "To be assigned", "support": ""},
+    {"track": "T10", "lead": "To be assigned", "support": ""},
+    {"track": "T11", "lead": "To be assigned", "support": ""}
+  ],
+  "escalation": [
+    {"level": "Level 1", "who": "Trainer and LPU track coordinator", "when": "Anything that can be solved on the day: room, attendance, a missed topic.", "respond": "Same day"},
+    {"level": "Level 2", "who": "Hitbullseye operations manager and the TPO", "when": "Not solved in 1 working day, affects more than one session, or needs a schedule change.", "respond": "1 working day"},
+    {"level": "Level 3", "who": "Hitbullseye programme lead and the LPU placement head", "when": "Risk to a phase gate, a drive, the 340-hour commitment, or a quality complaint.", "respond": "2 working days"}
+  ],
+  "sla": {
+    "escalation": 1, "schedule-change": 2, "trainer": 1, "lab-infra": 3, "placement": 2, "query": 2, "session-report": 0, "announcement": 0,
+    "_sla": "Working days to a first response before an open request is flagged as overdue on the desk. 0 = no target."
+  },
+  "cadence": [
+    {"what": "Session report", "who": "Each trainer", "when": "Same day, after the last session", "how": "Coordination desk → Session report"},
+    {"what": "Weekly delivery review", "who": "Operations manager, academic lead, TPO", "when": "Every Monday, 30 minutes", "how": "Delivery tracker and the open requests on the desk"},
+    {"what": "Drive and calendar sync", "who": "TPO and operations manager", "when": "Every Thursday, 15 minutes", "how": "Milestones page and placement requests"},
+    {"what": "Phase review", "who": "Programme lead and LPU placement head", "when": "After the phase gate and at the end of Phase 2", "how": "Delivery tracker, assessment results, notice board"}
+  ],
+  "raci": {
+    "roles": ["Trainer", "Operations", "Academic lead", "TPO"],
+    "rows": [
+      ["Deliver sessions to the daily plan", "R", "A", "C", "I"],
+      ["Session report and attendance numbers", "R", "A", "I", "I"],
+      ["Schedule change or extra session", "C", "A/R", "C", "C"],
+      ["Trainer leave and substitution", "R", "A", "C", "I"],
+      ["Rooms, labs and timetable slots", "I", "C", "I", "A/R"],
+      ["Cloud, Salesforce/ServiceNow, cyber range and AI tool accounts", "C", "A/R", "C", "I"],
+      ["Assessments and phase gate", "R", "C", "A", "I"],
+      ["Student attendance and conduct follow-up", "C", "C", "I", "A/R"],
+      ["Placement drive calendar and alignment", "I", "C", "C", "A/R"],
+      ["Notices to all stakeholders", "I", "A/R", "C", "R"]
+    ]
+  }
+}
