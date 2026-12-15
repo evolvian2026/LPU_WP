@@ -29,7 +29,7 @@ DOCS = [
          title="LPU Training Delivery Scope & Track Feasibility Review (340 Hours)",
          bookmark="2. 340-hour delivery scope & track feasibility",
          footer="LPU 340-hour delivery scope & track feasibility · Hitbullseye · December 2026",
-         breaks="#plans,#compare,#add", css=""),
+         breaks="#ai,#plans,#compare,#add", css=".aim article{break-inside:avoid}"),
     dict(src="site-cloud/index.html", out="LPU_Cloud_Deployment_Addendum.pdf",
          title="Addendum: Cloud Scope (Deployment-Focused): Azure or AWS",
          bookmark="3. Addendum: cloud scope, Azure or AWS",

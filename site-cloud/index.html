@@ -140,8 +140,9 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section id="hours"><div class="w">
-  <h2>Where the extra hours come from: every track stays at 340</h2>
-  <table class="stack hrs"><thead><tr><th>Track</th><th>Phase 2 after the change</th><th>Net change</th></tr></thead><tbody id="hr"></tbody></table>
+  <h2>Phase 2 with the cloud blocks: every track stays at 340</h2>
+  <p>Phase 2 also carries 15 hours of the AI Literacy &amp; AI-Assisted Engineering module, which is why some blocks are smaller than in earlier drafts. The 340-hour review lists every trim.</p>
+  <table class="stack hrs"><thead><tr><th>Track</th><th>Phase 2 now</th><th>Cloud hours: before → now</th></tr></thead><tbody id="hr"></tbody></table>
   <div class="two">
     <div class="box" style="--c:var(--blue)"><h3>Shorter cloud blocks</h3><ul id="lt"></ul></div>
     <div class="box" style="--c:var(--line)"><h3>No cloud module</h3><ul>
@@ -153,14 +154,14 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 
 <section id="t6"><div class="w">
   <h2>T7 DSA, DevOps &amp; Cloud: the original #3, rescoped to fit 340 hours</h2>
-  <p>API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations come out. DSA keeps 100 hours for the coding rounds, and cloud gets about 75 hours of deployment on the eight capabilities.</p>
+  <p>API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations come out. DSA keeps 95 hours for the coding rounds, cloud gets about 65 hours of deployment on the eight capabilities, and the 30-hour AI module runs across both phases.</p>
   <div class="t6">
     <article><h3>Before <small>#3 as proposed · ~390 h</small></h3>
       <p>Language 50 · DSA 100 · DevOps 110 · Cloud 60 · <del>API Lifecycle 25</del> · capstone & mocks 45</p>
       <p>No phase split, and 115% of the 340-hour budget: something gets skimmed, usually DSA or the capstone.</p></article>
     <article style="border-left:8px solid var(--blue)"><h3>After <small>T7 DSA, DevOps &amp; Cloud · 340 h</small></h3>
-      <p><b>Phase 1 · 200</b> Language refresher 30 · DSA 80 · SQL & CS fundamentals 20 · Linux & shell 30 · Git & CI 15 · <b>Docker 25</b></p>
-      <p><b>Phase 2 · 140</b> Advanced DSA & mock coding rounds 20 · <b>cloud deployment foundations 20 · container registry & hosting 20 · app platform & serverless 10 · CI/CD to the cloud 15 · monitoring & release 10</b> · capstone 30 · cert/interview 15</p></article>
+      <p><b>Phase 1 · 200</b> Language refresher 20 · DSA 80 · SQL & CS fundamentals 20 · AI Literacy 15 · Linux & shell 30 · Git & CI 10 · <b>Docker 25</b></p>
+      <p><b>Phase 2 · 140</b> Advanced DSA & mock coding rounds 15 · <b>cloud deployment foundations 15 · container registry & hosting 20 · app platform & serverless 10 · CI/CD to the cloud 10 · monitoring & release 10</b> · AI-Assisted Engineering 15 · capstone 30 · cert/interview 15</p></article>
   </div>
   <table class="stack"><thead><tr><th>Certification</th><th class="aw">AWS batch</th><th class="az">Azure batch</th></tr></thead><tbody>
     <tr><td>Foundation</td><td>AWS Certified Cloud Practitioner</td><td>AZ-900 Azure Fundamentals</td></tr>
@@ -178,14 +179,14 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
   <h2>Labs need student accounts and spending guardrails on either cloud</h2>
   <table class="stack"><thead><tr><th>Need</th><th class="aw">AWS batches</th><th class="az">Azure batches</th></tr></thead><tbody id="lb"></tbody></table>
   <p class="aside">Students must never need a personal payment card. One set of lab guides with AWS and Azure versions keeps T1, T2, T3 and T9 consistent: about 37% of the suggested cohort mix.</p>
-  <p class="aside"><b>Effect on earlier recommendations.</b> All 11 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T3, microservices (T1) and LLM/RAG (T9) each lose 5 hours, and T7 (the rescoped #3) does not prepare students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
+  <p class="aside"><b>Effect on earlier recommendations.</b> All 11 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T3, other Phase 2 blocks shrink to make room for the 30-hour AI module (listed in the 340-hour review), T7's cloud content goes from about 75 to 65 hours, and T7 (the rescoped #3) does not prepare students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
 </div></section>
 <footer class="w">Prepared by Hitbullseye for LPU. Amends the 340-hour feasibility review and the track review.</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-$('chg').innerHTML=[['Azure or AWS','Chosen per batch; same hours and outcomes'],['20 → 30 h','Deployment module in T1, T2, T3 and T9'],['T7','DSA, DevOps & Cloud: #3 rescoped, ~75 h of deployment'],['340 h','Every track total, unchanged']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+$('chg').innerHTML=[['Azure or AWS','Chosen per batch; same hours and outcomes'],['20 → 30 h','Deployment module in T1, T2, T3 and T9'],['T7','DSA, DevOps & Cloud: #3 rescoped, ~65 h of deployment'],['340 h','Every track total, unchanged']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
 
 $('eqb').innerHTML=[
  ['Identity & access','IAM','users, roles, policies','Entra ID + Azure RBAC','managed identities for apps'],
@@ -214,7 +215,7 @@ const S=['Identity','VMs','Storage','Database','Containers','App platform','Serv
 $('ch').innerHTML=`<tr><th>Track</th><th style="text-align:right;padding-right:14px">Cloud hours</th>${S.map(s=>`<th class="s">${s}</th>`).join('')}</tr>`;
 const R=[
  ['T1 Java Full Stack','30','ffffffff'],['T2 .NET Full Stack (AWS)','30','ffffffff'],['T3 JavaScript Full Stack','30','ffffffff'],['T9 Python Backend & AI Apps','30','ffffffff'],
- ['T7 DSA, DevOps & Cloud','~75','ffffffff'],
+ ['T7 DSA, DevOps & Cloud','~65','ffffffff'],
  ['T8 Cybersecurity & Secure Cloud','25','fafaa-af'],
  ['T4 Software Testing & SDET','15','aaa--a-a'],
  ['T5 Data, engineer lane','10','a-fa--aa'],
@@ -246,15 +247,15 @@ $('mb').innerHTML=B.map(b=>`<div style="flex:${b[1]};background:${b[5]}"><span>$
 $('mt').innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td><td>${b[4]}</td></tr>`).join('')+'<tr><td>Total</td><td>30</td><td></td><td></td><td></td></tr>';
 
 $('hr').innerHTML=[
- ['T1 Java Full Stack','Spring Boot 55 · microservices 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Spring −5, microservices −5, cloud +10'],
- ['T2 .NET Full Stack (new)','ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · <b>Cloud Deployment Essentials on AWS 30</b> · capstone 30 · interview 15','New track, built with the 30 h module'],
- ['T3 JavaScript Full Stack','Node 35 · databases 20 · testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Next.js becomes an elective; cloud +10'],
- ['T9 Python Backend & AI','REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','LLM −5, async −5, cloud +10'],
- ['T4 SDET','… <b>CI/CD & cloud test environments 15</b> …','Same hours, on the chosen cloud'],
- ['T5 Data, engineer lane','modelling 20 · Spark 35 · <b>Databricks with cloud data lake 20</b> · <b>cloud for data pipelines 10</b> · Airflow/dbt 10 · capstone 30 · cert 15','Data Factory removed; same total'],
- ['T5 Data, analyst lane','<b>Power BI/DAX 35</b> · cases 20 · Python analytics 25 · ML 15 · capstone 30 · cert 15','Cases −5, Power BI +5; no cloud block'],
- ['T8 Cybersecurity','VAPT 50 · <b>Securing cloud deployments 25</b> · GRC & IR 20 · capstone 30 · cert 15','Same hours, scoped to deployments'],
- ['T11 GenAI & Agentic AI','LLM APIs 15 · RAG 25 · agents 25 · evals 10 · FDE 10 · <b>cloud deployment 10</b> · capstone 30 · interview 15','RAG −5, evals −5, cloud +10']
+ ['T1 Java Full Stack','Spring Boot, JPA, REST, Security & microservices intro 50 · <b>Cloud Deployment Essentials 30</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','Cloud-Native Delivery 20 → <b>30</b>'],
+ ['T2 .NET Full Stack (new)','ASP.NET Core, EF Core, Identity/JWT & xUnit 50 · <b>Cloud Deployment Essentials on AWS 30</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','<b>30</b> from the start'],
+ ['T3 JavaScript Full Stack','Node/Express 30 · databases 15 · testing 5 · <b>Cloud Deployment Essentials 30</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','20 → <b>30</b>; Next.js becomes an elective'],
+ ['T9 Python Backend & AI','REST/auth/ORM 20 · LLM & RAG 25 · async & testing 5 · <b>Cloud Deployment Essentials 30</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','20 → <b>30</b>'],
+ ['T4 SDET','frameworks 30 · API testing 30 · <b>CI/CD & cloud test environments 15</b> · performance & mobile 5 · AI-Assisted Engineering 15 · capstone 30 · ISTQB/interview 15','<b>15</b>, unchanged, now on the chosen cloud'],
+ ['T5 Data, engineer lane','modelling 15 · Spark 30 · <b>Databricks with cloud data lake 20</b> · <b>cloud for data pipelines 10</b> · Airflow/dbt 5 · AI-Assisted Engineering 15 · capstone 30 · cert 15','<b>10</b> + storage inside Databricks; Data Factory removed'],
+ ['T5 Data, analyst lane','Power BI/DAX 30 · cases 15 · Python analytics 20 · ML 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15','<b>0</b>: no cloud block'],
+ ['T8 Cybersecurity','VAPT 40 · <b>Securing cloud deployments 25</b> · GRC & IR 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15','<b>25</b>, unchanged, scoped to deployments'],
+ ['T11 GenAI & Agentic AI','LLM APIs 10 · RAG 20 · agents 20 · evals 10 · FDE 10 · <b>cloud deployment 10</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','0 → <b>10</b>']
 ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 $('lt').innerHTML=[

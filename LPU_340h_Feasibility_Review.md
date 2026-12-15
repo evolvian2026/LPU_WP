@@ -19,7 +19,7 @@
 
 The overload has the same cause every time: **Cloud + DevOps + API Lifecycle is added on top of a complete stack**, and tracks that drop DSA to make room fail the coding screen.
 
-**Recommendation:** adopt the **revised portfolio of 11 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. #3 stays, rescoped as **T7 DSA, DevOps & Cloud**. Pilot the new and rescoped tracks (T2 .NET, T6 Enterprise Platforms, T7 DSA, DevOps & Cloud) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
+**Recommendation:** adopt the **revised portfolio of 11 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. #3 stays, rescoped as **T7 DSA, DevOps & Cloud**. Every track includes a mandatory **30 h AI Literacy & AI-Assisted Engineering module** (15 h per phase) inside the 340 h. Pilot the new and rescoped tracks (T2 .NET, T6 Enterprise Platforms, T7 DSA, DevOps & Cloud) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
 
 ---
 
@@ -38,6 +38,7 @@ For each track, the hours were estimated for a student starting at the typical L
 2. The 340 h are instructor-led sessions with labs, not self-paced content.
 3. Phase 2 finishes before the final-year campus drive season starts.
 4. **Cloud content is deployment-focused and runs on Azure or AWS**, chosen for each batch. Hours and outcomes are the same on both (see the cloud scope addendum).
+5. **The 30 h AI module sits inside the 340 h**, not on top. §4.4 shows which blocks were trimmed to make room.
 
 ---
 
@@ -66,71 +67,120 @@ For each track, the hours were estimated for a student starting at the typical L
 
 | Block | Phase | Hours | Contents |
 |---|---|---|---|
-| **Technical Placement Core** (shared) | 1 | **70** | DSA fundamentals in the track's language (45), SQL & DBMS (15), CS fundamentals, Git/Linux and AI-assisted development (10) |
-| **Track foundation** | 1 | **130** | The language and base stack of the job lane |
-| **Track specialisation** | 2 | **95** | Job-specific depth (including the shared 30 h Cloud Deployment Essentials module, on Azure or AWS, in the development tracks) |
+| **Technical Placement Core** (shared) | 1 | **70** | DSA fundamentals in the track's language (45), SQL & DBMS (15), CS fundamentals, Git & Linux (10) |
+| **AI Literacy** (AI module, part 1) | 1 | **15** | How LLMs work and fail, prompting for engineering work, AI assistants in the IDE, responsible use (§4.2) |
+| **Track foundation** | 1 | **115** | The language and base stack of the job lane |
+| **Track specialisation** | 2 | **80** | Job-specific depth (including the shared 30 h Cloud Deployment Essentials module, on Azure or AWS, in the development tracks) |
+| **AI-Assisted Engineering** (AI module, part 2) | 2 | **15** | Agentic coding with Claude Code (Anthropic), Codex (OpenAI) and Google Antigravity on the track's own codebase, run just before and into the capstone (§4.2) |
 | **Capstone** | 2 | **30** | One deployed, reviewable project on GitHub |
 | **Interview & certification readiness** | 2 | **15** | Mock technical interviews, company-pattern tests, certification prep |
 | **Total** | | **340** | Phase 1 = 200, Phase 2 = 140 |
 
 **Phase gate:** an assessment at the end of Phase 1 re-sorts students before Phase 2: up into a premium track, across to a better-fit lane, or into remediation.
 
-### 4.2 Track-by-track hour plans
+### 4.2 The AI Literacy & AI-Assisted Engineering module (30 h, every track)
+
+Mandatory in all 11 tracks and **inside the 340 h**: 15 h in Phase 1 and 15 h in Phase 2. Phase 1 builds AI literacy while students learn their stack; Phase 2 teaches agentic coding workflows with Claude Code (Anthropic), Codex (OpenAI) and Google Antigravity on the track's own codebase, so students use them on the capstone. It replaces the few hours of "AI-assisted development" that used to sit inside the Core.
+
+| Part | Block | Hours | What students can do by the end |
+|---|---|---|---|
+| **Part 1: AI Literacy** (Phase 1) | How LLMs work, and where they fail | 3 | Explain tokens, context windows and why models hallucinate; spot a confident wrong answer |
+|  | Prompting and context for engineering work | 3 | Write task specs with constraints, examples and acceptance criteria |
+|  | AI as a tutor, not a shortcut | 2 | Use AI to explain code and generate practice problems, while DSA practice and tests stay AI-off |
+|  | AI assistants in the IDE | 4 | Use completion, chat and inline edits; read, test and correct what the assistant writes |
+|  | Responsible use | 3 | Keep private data and secrets out of prompts, respect licences and academic-integrity rules, and check generated code for security flaws |
+| **Part 2: AI-Assisted Engineering** (Phase 2, on the track's codebase) | Agentic coding tools | 3 | Set up Claude Code, Codex and Google Antigravity with scoped permissions and a project instruction file (AGENTS.md / CLAUDE.md) |
+|  | Plan → build → verify | 4 | Give an agent a spec, review its plan and diff, and use tests as the guardrail before accepting a change |
+|  | Git workflow with agents | 2 | Work in branches and small commits; open and review pull requests for AI-written changes |
+|  | Agent work for the track | 3 | For example: test generation and repair (T4), Dockerfile and pipeline changes (T7), SQL and notebooks (T5), Apex and flows (T6), log triage (T8), MCP tool connections (T11) |
+|  | Risks and limits | 2 | Handle secrets, prompt injection, invented dependencies, cost and rate limits; know when not to use an agent |
+|  | Practical assessment | 1 | A timed task on an unfamiliar repository with an agent, graded on correctness, tests and the student's review notes |
+| **Total** | | **30** | |
+
+**Delivery rules**
+
+- **AI-off where recruiters are AI-off.** Campus coding tests and DSA interviews are proctored without AI. DSA practice, Core assessments and mock coding rounds stay AI-off; the module teaches when AI helps and when it must not be used.
+- **The capstone uses agents openly.** Students keep short review notes on AI-written changes in the repository, so recruiters can see how they work with AI, not only what they built.
+- **Teach workflows, not one product.** The tools change every few months. Labs are written so each one runs on any of the three tools, and the tool list is refreshed before each cycle.
+
+### 4.3 Track-by-track hour plans
 
 **T1 Java Full Stack**: *Volume*
-- **Phase 1 (200):** Core 70 · Core Java & OOP 60 · HTML/CSS/JavaScript 40 · React 30
-- **Phase 2 (140):** Spring Boot, JPA, REST, Security 55 · microservices basics 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview/cert 15
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · Core Java & OOP 55 · HTML/CSS/JavaScript 35 · React 25
+- **Phase 2 (140):** Spring Boot, JPA, REST, Security & microservices intro 50 · Cloud Deployment Essentials (Azure or AWS) 30 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview/cert 15
 - *Front end:* React by default; Angular where the anchor recruiters ask for it. C#/.NET is covered by the separate T2 track.
 
 **T2 .NET Full Stack** *(new)*: *Volume*
-- **Phase 1 (200):** Core 70 (DSA in C#) · C# & .NET fundamentals (OOP, collections, LINQ, async/await) 60 · HTML/CSS/JavaScript & TypeScript 40 · Angular 30
-- **Phase 2 (140):** ASP.NET Core (Web API, MVC basics), Entity Framework Core, authentication (Identity/JWT) 55 · microservices basics & xUnit testing 10 · Cloud Deployment Essentials on **AWS** 30 · capstone 30 · interview 15
+- **Phase 1 (200):** Core (DSA in C#) 70 · **AI Literacy** (module part 1) 15 · C# & .NET fundamentals (OOP, collections, LINQ, async/await) 55 · HTML/CSS/JavaScript & TypeScript 35 · Angular 25
+- **Phase 2 (140):** ASP.NET Core (Web API, MVC basics), Entity Framework Core, Identity/JWT & xUnit testing 50 · Cloud Deployment Essentials on **AWS** 30 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview 15
 - *Cloud:* AWS, as specified for this track. Students run ASP.NET Core on Elastic Beanstalk's .NET platform and as .NET containers on ECS (Fargate), write functions on Lambda's managed .NET runtime, host the Angular build on S3, keep data on RDS (SQL Server Express or PostgreSQL) and send logs to CloudWatch.
 - *Target roles:* .NET developer trainee, associate software engineer (.NET), full stack developer (.NET + Angular) in services firms' Microsoft practices and .NET-based enterprise GCCs.
 
 **T3 JavaScript Full Stack (MERN + TypeScript)**: *Volume*
-- **Phase 1 (200):** Core 70 · JavaScript & TypeScript 50 · HTML/CSS 20 · React 60
-- **Phase 2 (140):** Node/Express 35 · MongoDB + PostgreSQL 20 · testing 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview/cert 15 *(Next.js as an elective)*
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · JavaScript & TypeScript 45 · HTML/CSS 15 · React 55
+- **Phase 2 (140):** Node/Express 30 · MongoDB + PostgreSQL 15 · testing 5 · Cloud Deployment Essentials (Azure or AWS) 30 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview/cert 15
+- *Next.js* is an elective outside the 340 h.
 
 **T4 Software Testing & SDET with AI**: *Volume*
-- **Phase 1 (200):** Core 70 · Java for testers 40 · testing fundamentals & agile 20 · Selenium/Playwright web automation 70
-- **Phase 2 (140):** framework design (POM, TestNG/BDD) 30 · API testing (Postman, RestAssured) 30 · CI/CD & cloud test environments (Azure or AWS) 15 · performance & mobile basics 10 · AI-assisted testing 10 · capstone 30 · ISTQB/interview 15
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · Java for testers 35 · testing fundamentals & agile 15 · Selenium/Playwright web automation 65
+- **Phase 2 (140):** framework design (POM, TestNG/BDD) 30 · API testing (Postman, RestAssured) 30 · CI/CD & cloud test environments (Azure or AWS) 15 · performance & mobile basics 5 · **AI-Assisted Engineering**, centred on AI test generation and maintenance 15 · capstone 30 · ISTQB/interview 15
+- *AI testing:* the module's Phase 2 part takes over the former 10 h "AI-assisted testing" block, so this track gives up only 20 h of other content.
 
 **T5 Data Analytics & Engineering (two lanes, shared Phase 1)**: *Volume*
-- **Phase 1 (200):** Core 70 · Python for data 40 · advanced SQL 30 · statistics 20 · Excel & Power BI 40
-- **Phase 2, Analyst lane (140):** Power BI/DAX depth 35 · analytics cases & storytelling 20 · Python analytics 25 · ML for analysts 15 · capstone 30 · PL-300/interview 15
-- **Phase 2, Engineer lane (140):** data modelling & warehousing 20 · Spark/PySpark 35 · Databricks with a cloud data lake 20 · cloud for data pipelines 10 · Airflow/dbt 10 · capstone 30 · Databricks/interview 15
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · Python for data 35 · advanced SQL 30 · statistics 15 · Excel & Power BI 35
+- **Phase 2, Analyst lane (140):** Power BI/DAX depth 30 · analytics cases & storytelling 15 · Python analytics 20 · ML for analysts 15 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · PL-300/interview 15
+- **Phase 2, Engineer lane (140):** data modelling & warehousing 15 · Spark/PySpark 30 · Databricks with a cloud data lake 20 · cloud for data pipelines 10 · Airflow/dbt 5 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · Databricks/interview 15
 
 **T6 Enterprise Platforms & Solutions Consulting** *(new)*: *Volume*
-- **Phase 1 (200):** Core 70 · Java/OOP 40 · web & JavaScript basics 25 · CRM/ITSM business processes 15 · Salesforce admin & declarative build 50
-- **Phase 2 (140):** **one** platform lane chosen by recruiter pipeline: Salesforce developer (Apex, LWC) *or* ServiceNow (admin + scripting) 70 · integrations/APIs 15 · consulting & solutioning skills 10 · capstone 30 · certification 15
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · Java/OOP 35 · web & JavaScript basics 20 · CRM/ITSM business processes 15 · Salesforce admin & declarative build 45
+- **Phase 2 (140):** **one** platform lane chosen by recruiter pipeline: Salesforce developer (Apex, LWC) *or* ServiceNow (admin + scripting) 60 · integrations/APIs 10 · consulting & solutioning skills 10 · **AI-Assisted Engineering**, including the platforms' own AI (Agentforce, Now Assist) 15 · capstone 30 · certification 15
 - *SAP only if a delivery partner provides system access.*
 
 **T7 DSA, DevOps & Cloud** *(rescoped #3)*: *Specialist*
-- **Phase 1 (200):** language refresher (Python or Java) 30 · DSA, fundamentals to intermediate, 80 · SQL & CS fundamentals (OS, networks) 20 · Linux & shell scripting 30 · Git & CI fundamentals 15 · Docker 25
-- **Phase 2 (140):** advanced DSA & mock coding rounds 20 · cloud deployment foundations (identity, VMs, storage, managed database) 20 · container registry & hosting 20 · managed app platform & serverless 10 · CI/CD to the cloud 15 · monitoring & release practices 10 · capstone 30 · certification/interview 15
-- *What was cut from #3 to fit:* API Lifecycle (API work sits inside the development tracks), infrastructure administration and cloud architecture. Cloud is deployment-focused, on Azure or AWS chosen per batch (~75 h in all).
-- *Entry:* comfortable in one programming language. DSA gets 100 h, more than the standard Core's 45, because the target employers' coding rounds are DSA-heavy.
+- **Phase 1 (200):** language refresher (Python or Java) 20 · DSA, fundamentals to intermediate, 80 · SQL & CS fundamentals (OS, networks) 20 · **AI Literacy** (module part 1) 15 · Linux & shell scripting 30 · Git & CI fundamentals 10 · Docker 25
+- **Phase 2 (140):** advanced DSA & mock coding rounds 15 · cloud deployment foundations (identity, VMs, storage, managed database) 15 · container registry & hosting 20 · managed app platform & serverless 10 · CI/CD to the cloud 10 · monitoring & release practices 10 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · certification/interview 15
+- *What was cut from #3 to fit:* API Lifecycle (API work sits inside the development tracks), infrastructure administration and cloud architecture. Cloud is deployment-focused, on Azure or AWS chosen per batch (~65 h in all).
+- *Entry:* comfortable in one programming language. DSA gets 95 h, about twice the standard Core's 45, because the target employers' coding rounds are DSA-heavy.
 - *Target roles:* DevOps / cloud engineer trainee and build & release engineer at product companies, GCCs and services firms' cloud practices.
 - *Certifications:* AZ-900 or AWS Cloud Practitioner; AZ-204 or AWS Developer – Associate as a stretch. Kubernetes and Terraform are electives outside the 340 h.
 
 **T8 Cybersecurity & Secure Cloud**: *Specialist*
-- **Phase 1 (200):** Core 70 · networking 40 · Linux & scripting 25 · security fundamentals (crypto, threats, OWASP) 30 · SOC & SIEM 35
-- **Phase 2 (140):** VAPT (web & network) 50 · securing cloud deployments (Azure or AWS) 25 · GRC & incident response 20 · capstone (SOC lab / CTF) 30 · Security+/interview 15
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · networking 35 · Linux & scripting 20 · security fundamentals (crypto, threats, OWASP) 25 · SOC & SIEM 35
+- **Phase 2 (140):** VAPT (web & network) 40 · securing cloud deployments (Azure or AWS) 25 · GRC & incident response 15 · **AI-Assisted Engineering**, including AI-assisted log triage and the security risks of AI agents 15 · capstone (SOC lab / CTF) 30 · Security+/interview 15
 
 **T9 Python Backend & AI Applications**: *Specialist*
-- **Phase 1 (200):** Core 70 · Python 50 · advanced Python & OOP 20 · web basics 20 · Django/FastAPI 40
-- **Phase 2 (140):** REST, auth & ORM depth 25 · LLM API integration & RAG basics 30 · async tasks & testing 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview 15
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · Python 45 · advanced Python & OOP 15 · web basics 15 · Django/FastAPI 40
+- **Phase 2 (140):** REST, auth & ORM depth 20 · LLM API integration & RAG basics 25 · async tasks & testing 5 · Cloud Deployment Essentials (Azure or AWS) 30 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview 15
 
 **T10 Product Engineering (Advanced DSA + System Design)**: *Premium, entry by assessment*
-- **Phase 1 (200):** C++/Java 30 · DSA, fundamentals to advanced, 120 · CS fundamentals (OS, DBMS, CN, OOP) 35 · SQL 15 *(replaces the standard Core with a deeper version)*
-- **Phase 2 (140):** advanced DSA & competitive programming 50 · LLD/OOD 30 · HLD basics 25 · capstone 20 · mocks 15
+- **Phase 1 (200):** C++/Java 25 · DSA, fundamentals to advanced, 115 · CS fundamentals (OS, DBMS, CN, OOP) 30 · SQL 15 · **AI Literacy** (module part 1) 15
+- **Phase 2 (140):** advanced DSA & competitive programming 45 · LLD/OOD 25 · HLD basics 20 · **AI-Assisted Engineering** (module part 2) 15 · capstone 20 · mocks 15
+- *Phase 1 replaces the standard Core with a deeper version.* DSA practice and mocks stay AI-off, as product-company coding rounds are.
 
 **T11 Applied GenAI & Agentic AI (+ Forward Deployed specialisation)**: *Premium, entry by assessment*
-- **Phase 1 (200):** Core 70 · advanced Python & data libraries 30 · math for ML 20 · ML fundamentals 50 · deep learning & transformers 30
-- **Phase 2 (140):** LLM APIs & prompting 15 · RAG & vector databases 25 · agents & tool use 25 · evals & guardrails 10 · forward-deployed / AI solutioning 10 · deploying AI apps on Azure or AWS 10 · capstone 30 · interview 15
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · advanced Python & data libraries 25 · math for ML 15 · ML fundamentals 45 · deep learning & transformers 30
+- **Phase 2 (140):** LLM APIs & prompting 10 · RAG & vector databases 20 · agents & tool use 20 · evals & guardrails 10 · forward-deployed / AI solutioning 10 · deploying AI apps on Azure or AWS 10 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview 15
+- *Python fluency is an entry requirement.* The AI module here goes further into MCP and tool connections, which the agents block builds on.
 
-**Every revised track totals 340 h (200 + 140)**, with DSA, a capstone and interview prep protected in each.
+### 4.4 Where the 30 hours came from
+
+Protected in every track: the 70 h Core (or the deeper DSA block in T7 and T10, trimmed by 5 h at most), the capstone, interview prep and the 30 h cloud module in the development tracks. Each track gives up 15 h of foundation in Phase 1 and 15 h of specialisation in Phase 2, in 5 h steps.
+
+| Track | Phase 1 (−15 h) | Phase 2 (−15 h) |
+|---|---|---|
+| T1 Java | Core Java −5 · HTML/CSS/JS −5 · React −5 | Spring Boot & microservices 65 → 50 |
+| T2 .NET | C# & .NET −5 · web & TypeScript −5 · Angular −5 | ASP.NET Core, EF Core & testing 65 → 50 |
+| T3 JavaScript | JS & TS −5 · HTML/CSS −5 · React −5 | Node −5 · databases −5 · testing −5 |
+| T4 SDET | Java −5 · testing fundamentals −5 · Selenium/Playwright −5 | Former AI-assisted testing (10) folded into the module · performance & mobile −5 |
+| T5 Data | Python −5 · statistics −5 · Excel & Power BI −5 | Analyst: Power BI −5 · cases −5 · Python analytics −5. Engineer: modelling −5 · Spark −5 · Airflow/dbt −5 |
+| T6 Enterprise Platforms | Java −5 · web & JS −5 · Salesforce admin −5 | Platform lane −10 · integrations −5 |
+| T7 DSA, DevOps & Cloud | Language refresher −10 · Git & CI −5 (agent labs give Git practice) | Advanced DSA −5 · cloud foundations −5 · CI/CD −5 |
+| T8 Cybersecurity | Networking −5 · Linux −5 · security fundamentals −5 | VAPT −10 · GRC & IR −5 |
+| T9 Python & AI | Python −5 · advanced Python −5 · web basics −5 | REST/ORM −5 · LLM & RAG −5 · async & testing −5 |
+| T10 Product Engineering | C++/Java −5 · DSA −5 · CS fundamentals −5 | Advanced DSA −5 · LLD −5 · HLD −5 |
+| T11 GenAI | Advanced Python −5 · math −5 · ML −5 | LLM APIs −5 · RAG −5 · agents −5 |
+
+**Every revised track totals 340 h (200 + 140)**, with DSA, the AI module, a capstone and interview prep in each.
 
 ---
 
@@ -176,7 +226,9 @@ The list is capped at 11 tracks. More would stretch the supply of specialist tra
 4. **Entry gates:** T10 and T11 by assessment, sized at ~5–8% of the cohort each. T11 also needs Python fluency.
 5. **Batch size and labs:** ≤ 60 per batch. Labs needed: student cloud accounts with spending limits on the batch's chosen cloud, Azure or AWS (T1, T3, T4, T5, T7, T8, T9, T11; AWS for T2), free Salesforce/ServiceNow developer instances (T6), a cyber range (T8).
 6. **Trainer supply:** T6 and T11 have the scarcest trainers. Pilot them with smaller batches in the first cohort and scale on results.
-7. **Track outcomes by band**, not only by placement %: offers per band, premium-band clear rate, certification pass rate and CTC uplift for each track.
+7. **AI tool access:** every student needs accounts on the module's tools (Claude Code (Anthropic), Codex (OpenAI) and Google Antigravity). Arrange institutional seats or credits before Phase 1, and keep each lab runnable on any one of the three so a batch isn't blocked if a tool is unavailable.
+8. **AI-off assessment:** keep DSA practice, the Core assessments and mock coding rounds AI-off, matching proctored campus tests, and assess agent use separately through the module's practical.
+9. **Track outcomes by band**, not only by placement %: offers per band, premium-band clear rate, certification pass rate and CTC uplift for each track.
 
 ### Caveats
 - Hour estimates are planning estimates for a typical pre-final-year student. Recalibrate them after the Phase 1 diagnostic.

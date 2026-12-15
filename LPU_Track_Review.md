@@ -49,7 +49,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 1. DSA, aptitude and SQL are still the gate, so every track needs them.
 2. Azure and AWS demand is close, so either cloud works. Choose one per batch to match its target recruiters, and keep the content to deployment and hosting (see the cloud scope addendum).
 3. Data and AI demand is real, but fresher seats sit mostly in analytics and data engineering, not in "AI engineer" roles.
-4. AI fluency is now a baseline skill in every track, not only the GenAI track.
+4. AI fluency is now a baseline skill, so every track carries a mandatory 30 h AI Literacy & AI-Assisted Engineering module, not only the GenAI track.
 
 ---
 
@@ -63,7 +63,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 | 4 | MERN Stack + DevOps + Cloud + API Lifecycle | Medium–high | Medium | **Keep and refocus** | Reframe as **JavaScript Full Stack (MERN + TypeScript/Next.js)**. Drop the Cloud/API add-on; add TypeScript, testing, containerised deployment, basic CI. React is also the front end used in Track 1. |
 | 5 | Software Testing: QA Automation & SDET Using AI | **High** | High, steady | **Keep** | Position as **SDET**, not manual QA: Java/Python + Selenium/Playwright + API testing (RestAssured/Postman) + CI. AI-assisted test generation sets it apart. Align to ISTQB Foundation. |
 | 6 | Advanced DSA + System Design + Cloud + API Lifecycle | High (product/GCC) | Low | **Keep: entry by assessment, sharpen** | Rename **Product Engineering (Advanced DSA + System Design)**. Remove Cloud/API. Add CS fundamentals (OS, DBMS, CN), LLD/OOD, competitive programming, mock interviews. Entry by assessment (top ~5–8%). |
-| 7 | Applied Generative AI & Agentic AI Engineering | High signal | Low (fresher) | **Keep: entry by assessment** | Require Python + ML basics. Outcome: AI application engineer (RAG, agents, evals, LLMOps). **Absorb Forward Deployed Engineering as a specialisation.** AI fluency also goes into every other track. |
+| 7 | Applied Generative AI & Agentic AI Engineering | High signal | Low (fresher) | **Keep: entry by assessment** | Require Python + ML basics. Outcome: AI application engineer (RAG, agents, evals, LLMOps). **Absorb Forward Deployed Engineering as a specialisation.** Every other track also takes the 30 h AI module (R8). |
 | 8 | Forward Deployed & Solutions Engineering | **Low as titled** | Very low | **Reposition (split)** | "FDE" is a niche title with few campus seats in India. Similar roles that hire in volume are solutions, implementation, pre-sales and technical consultant roles on enterprise platforms. **FDE → specialisation of #7; Solutions engineering → new Enterprise Platforms track.** |
 | 9 | Cybersecurity & Secure Cloud | Medium–high | Medium | **Keep** | Build it around **SOC analyst, VAPT, GRC and cloud security** roles (Big 4, MSSPs, security product firms). Make it lab-heavy and align to Security+/CEH/cloud-security certifications. Networking + Linux are prerequisites. |
 | 10 | Data Engineering & Analytics | **High, rising** | High | **Keep: split into two lanes** | **Analyst/BI lane:** SQL, Excel, Power BI, Python, statistics. High volume and open to non-CSE students. **Engineer lane:** Spark, Databricks, Snowflake, Airflow, dbt, on Azure or AWS. |
@@ -75,7 +75,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 ## 4. Structural recommendations
 
 **R1. Add a mandatory Placement Core** as the first phase of every track:
-aptitude & reasoning · DSA fundamentals (arrays → graphs, easy–medium) · solid skill in one language · SQL · CS fundamentals (OOP, DBMS, OS, CN basics) · Git & Linux · communication & interview readiness · AI-assisted development (Copilot/LLM tools, used responsibly).
+aptitude & reasoning · DSA fundamentals (arrays → graphs, easy–medium) · solid skill in one language · SQL · CS fundamentals (OOP, DBMS, OS, CN basics) · Git & Linux · communication & interview readiness. (AI-assisted development moves to the dedicated AI module, R8.)
 Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, Accenture, Infosys, TCS, Wipro).
 
 **R2. Turn Cloud + DevOps + API into one shared "Cloud Deployment Essentials" module** taught once, not added to every track. Every development track gets the same 30 h block on **Azure or AWS, chosen per batch**: identity, virtual machines, object storage, managed database, containers, managed app platform, serverless, monitoring and push-to-deploy CI/CD. The scope is deployment and hosting only, not architecture or infrastructure administration. API design and testing is taught inside each track (R5). Deployment pipelines in depth are taught in **T7 DSA, DevOps & Cloud**. The cloud scope addendum maps each capability to its Azure and AWS service.
@@ -92,6 +92,8 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 **R6. Require proof of work and one certification per track:** a deployed capstone on GitHub plus one industry certification (for example AZ-900/AWS CCP, Salesforce Admin/PD1, ServiceNow CSA, ISTQB-FL, CompTIA Security+, Databricks DE Associate, PL-300).
 
 **R7. Measure success by band moves.** Set each Tier 1 track's goal as the premium band of the mass recruiters: GenC Next/Pro, Capgemini Senior Analyst, Accenture AASE, Infosys DSE/SP, TCS Digital/Prime, Wipro Turbo. Most of the CTC gain sits there.
+
+**R8. Make AI literacy and AI-assisted engineering a mandatory 30 h module in every track**, inside the 340 h: 15 h of AI literacy in Phase 1 and 15 h of agentic coding with Claude Code, Codex and Google Antigravity in Phase 2, applied to the capstone. Keep DSA practice and coding assessments AI-off, as campus tests are. The 340-hour review sets out the module and where its hours come from.
 
 ---
 
@@ -114,7 +116,8 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 
 ```
                          PLACEMENT CORE (mandatory for all)
-       aptitude · DSA fundamentals · SQL · CS fundamentals · communication · AI fluency
+       aptitude · DSA fundamentals · SQL · CS fundamentals · Git & Linux · communication
+          + AI LITERACY & AI-ASSISTED ENGINEERING (30 h module, every track)
                                          │
      ┌───────────────────────────────────┼────────────────────────────────────┐
  TIER 1: VOLUME                   TIER 2: SPECIALIST                 TIER 3: PREMIUM (by assessment)

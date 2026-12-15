@@ -16,7 +16,7 @@ In practice:
 
 1. **A 30 h "Cloud Deployment Essentials" module** runs in the four development tracks (T1 Java, T2 .NET, T3 JavaScript, T9 Python), on the chosen cloud. **T2 .NET Full Stack uses AWS**, as specified for that track. It replaces the earlier 20 h "Cloud-Native Delivery" module. The extra 10 h comes out of each track's Phase 2, so every track still totals **340 h**.
 2. **Four other tracks get a shorter, role-specific cloud block inside their existing hours:** T4 SDET, T5 Data (engineer lane only), T8 Cybersecurity and T11 GenAI.
-3. **T7 is "DSA, DevOps & Cloud", the original #3 rescoped to fit 340 h.** Alongside 100 h of DSA it teaches deployment pipelines on the chosen cloud (~75 h). API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations are out.
+3. **T7 is "DSA, DevOps & Cloud", the original #3 rescoped to fit 340 h.** Alongside 95 h of DSA and the 30 h AI module it teaches deployment pipelines on the chosen cloud (~65 h). API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations are out.
 4. **T6, T10 and the T5 analyst lane have no cloud module.** Their job lanes don't need one.
 5. **Every development capstone must be live on the chosen cloud** and meet one deployment standard (§7).
 
@@ -118,7 +118,7 @@ Used in **T1 Java Full Stack, T2 .NET Full Stack (on AWS), T3 JavaScript Full St
 | T2 .NET Full Stack (AWS) | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
 | T3 JavaScript Full Stack | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
 | T9 Python Backend & AI Apps | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
-| T7 DSA, DevOps & Cloud | **~75** | ● | ● | ● | ● | ● | ● | ● | ● |
+| T7 DSA, DevOps & Cloud | **~65** | ● | ● | ● | ● | ● | ● | ● | ● |
 | T8 Cybersecurity & Secure Cloud | **25** | ● | ◐ | ● | ◐ | ◐ | | ◐ | ● |
 | T4 Software Testing & SDET | **15** | ◐ | ◐ | ◐ | | | ◐ | | ◐ |
 | T5 Data, engineer lane | **10** + storage inside Databricks block | ◐ | | ● | ◐ | | | ◐ | ◐ |
@@ -137,31 +137,32 @@ Used in **T1 Java Full Stack, T2 .NET Full Stack (on AWS), T3 JavaScript Full St
 
 ---
 
-## 6. Where the hours come from
+## 6. Phase 2 with the cloud blocks
 
-Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**. These hours are the same for Azure and AWS batches.
+Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**, the same for Azure and AWS batches. Phase 2 also carries 15 h of the AI Literacy & AI-Assisted Engineering module, which is why some blocks are smaller than in earlier drafts. The 340-hour review (§4.4) lists every trim.
 
-| Track | Phase 2 before | Phase 2 after | Net change |
-|---|---|---|---|
-| **T1 Java FS** | Spring Boot 60 · microservices 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | Spring Boot 55 · microservices 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | Spring −5, microservices −5, cloud +10 |
-| **T2 .NET Full Stack** *(new)* | n/a, new track | ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · **Cloud Deployment Essentials on AWS 30** · capstone 30 · interview 15 | Built with the 30 h module from the start |
-| **T3 JavaScript FS** | Node 35 · databases 20 · Next.js 10 · testing 10 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | Node 35 · databases 20 · testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | Next.js moves to an elective; cloud +10 |
-| **T9 Python Backend & AI** | REST/auth/ORM 25 · LLM & RAG 35 · async & testing 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | LLM −5, async −5, cloud +10 |
-| **T4 SDET** | … CI/CD & Docker 15 … | … **CI/CD & cloud test environments 15** … | Same hours, now on the chosen cloud |
-| **T5 Data, engineer** | modelling 20 · Spark 35 · ADF/Databricks 30 · Airflow/dbt 10 · capstone 30 · cert 15 | modelling 20 · Spark 35 · **Databricks with cloud data lake 20** · **cloud for data pipelines 10** · Airflow/dbt 10 · capstone 30 · cert 15 | Data Factory removed; same total |
-| **T5 Data, analyst** | Power BI 30 · cases 25 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | **Power BI/DAX 35** · cases 20 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | Cases −5, Power BI +5; no cloud block |
-| **T8 Cybersecurity** | VAPT 50 · cloud security 25 · GRC & IR 20 · capstone 30 · cert 15 | VAPT 50 · **Securing cloud deployments 25** · GRC & IR 20 · capstone 30 · cert 15 | Same hours, scoped to deployments |
-| **T11 GenAI** | LLM APIs 15 · RAG 30 · agents 25 · evals & LLMOps 15 · FDE 10 · capstone 30 · interview 15 | LLM APIs 15 · RAG 25 · agents 25 · evals 10 · FDE 10 · **cloud deployment 10** · capstone 30 · interview 15 | RAG −5, evals −5, cloud +10 |
+| Track | Phase 2 now | Cloud hours: before → now |
+|---|---|---|
+| **T1 Java FS** | Spring Boot, JPA, REST, Security & microservices intro 50 · **Cloud Deployment Essentials 30** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | Cloud-Native Delivery 20 → **30** |
+| **T2 .NET Full Stack *(new)*** | ASP.NET Core, EF Core, Identity/JWT & xUnit 50 · **Cloud Deployment Essentials on AWS 30** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | **30** from the start |
+| **T3 JavaScript FS** | Node/Express 30 · databases 15 · testing 5 · **Cloud Deployment Essentials 30** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | 20 → **30**; Next.js becomes an elective |
+| **T9 Python Backend & AI** | REST/auth/ORM 20 · LLM & RAG 25 · async & testing 5 · **Cloud Deployment Essentials 30** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | 20 → **30** |
+| **T4 SDET** | frameworks 30 · API testing 30 · **CI/CD & cloud test environments 15** · performance & mobile 5 · AI-Assisted Engineering 15 · capstone 30 · ISTQB/interview 15 | **15**, unchanged, now on the chosen cloud |
+| **T5 Data, engineer** | modelling 15 · Spark 30 · **Databricks with cloud data lake 20** · **cloud for data pipelines 10** · Airflow/dbt 5 · AI-Assisted Engineering 15 · capstone 30 · cert 15 | **10** + storage inside Databricks; Data Factory removed |
+| **T5 Data, analyst** | Power BI/DAX 30 · cases 15 · Python analytics 20 · ML 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15 | **0**: no cloud block |
+| **T8 Cybersecurity** | VAPT 40 · **Securing cloud deployments 25** · GRC & IR 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15 | **25**, unchanged, scoped to deployments |
+| **T11 GenAI** | LLM APIs 10 · RAG 20 · agents 20 · evals 10 · FDE 10 · **cloud deployment 10** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | 0 → **10** |
 
 ### T7: DSA, DevOps & Cloud (the rescoped #3, Azure or AWS)
 
 | Block | #3 as proposed (~390 h) | T7 after (340 h) |
 |---|---|---|
-| Language | 50 | 30, a refresher (entry needs one language) |
-| DSA | 100 | 100: 80 in Phase 1, then advanced DSA & mock coding rounds 20 in Phase 2 |
+| Language | 50 | 20, a refresher (entry needs one language) |
+| DSA | 100 | 95: 80 in Phase 1, then advanced DSA & mock coding rounds 15 in Phase 2 |
 | SQL & CS fundamentals | not included | 20 |
-| DevOps | 110 | 70: Linux & shell 30 · Git & CI 15 · **Docker 25** |
-| Cloud | 60 | **~75, deployment only:** cloud deployment foundations 20 (IAM/EC2/S3/RDS or Entra ID/VMs/Blob/Azure Database) · **container registry & hosting 20** (ECR/ECS or ACR/Container Apps) · **app platform & serverless 10** (Beanstalk/Lambda or App Service/Functions) · **CI/CD to the cloud 15** · **monitoring & release practices 10** (CloudWatch or Azure Monitor) |
+| DevOps | 110 | 65: Linux & shell 30 · Git & CI 10 · **Docker 25** |
+| Cloud | 60 | **~65, deployment only:** cloud deployment foundations 15 (IAM/EC2/S3/RDS or Entra ID/VMs/Blob/Azure Database) · **container registry & hosting 20** (ECR/ECS or ACR/Container Apps) · **app platform & serverless 10** (Beanstalk/Lambda or App Service/Functions) · **CI/CD to the cloud 10** · **monitoring & release practices 10** (CloudWatch or Azure Monitor) |
+| AI Literacy & AI-Assisted Engineering | not included | 30: 15 in each phase |
 | API Lifecycle | 25 | 0: API work sits inside the development tracks |
 | Capstone, mocks, certification | 45 | 45: capstone 30 · certification/interview 15 |
 | **Total** | **~390 (115%)** | **340 (Phase 1 200 + Phase 2 140)** |
@@ -213,6 +214,6 @@ Each capstone in T1, T2, T3, T7, T9 and T11 counts as complete only when it is *
 - **Gain:** a deeper, more consistent cloud component in the development tracks (30 h, against 20 h before), the freedom to match each batch's cloud to its target recruiters, and one deployment standard that recruiters can see in each student's GitHub capstone.
 - **Trade-offs:**
   - Next.js moves to an elective in T3.
-  - Microservices (T1) and LLM/RAG (T9) each lose 5 h.
+  - Other Phase 2 blocks are smaller, to make room for the 30 h AI module inside the 340 h (listed in the 340-hour review, §4.4). The cloud blocks keep their hours, except T7, whose cloud content goes from ~75 h to ~65 h.
   - T7 (the rescoped #3) does not prepare students for infrastructure-administration roles, which matches the stated focus.
 - **Earlier documents** have been updated to the same "Azure or AWS" choice and deployment-focused scope.
