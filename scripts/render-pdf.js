@@ -13,7 +13,7 @@ header{padding-top:0}
 section{padding:26px 0;border-bottom:0}
 .w{padding:0}
 h2,h3{break-after:avoid}
-tr,.st,.flaws>div,.recs>div,.adds article,.bar,.shift>div,.steps li,.src li,.figs,.core,.ln,.lr,.pl,.tpl{break-inside:avoid}
+tr,.st,.flaws>div,.recs>div,.adds article,.bar,.shift>div,.steps li,.src li,.figs,.core,.ln,.lr,.pl,.tpl,.changes,.mod,.t6 article,.box{break-inside:avoid}
 ${breaks?breaks+'{break-before:page}':''}
 a{color:inherit;text-decoration:none}
 .src a{color:#0a5cff}
