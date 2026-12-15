@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LPU training track review</title>
-<meta name="claude:search" content="A review of ten proposed technical training tracks for a university placement program, checked against recruiter demand and 2026 fresher hiring data. It shows a verdict for each track, structural fixes, three new tracks and a recommended portfolio drawn as a metro-style line map. Also known as a curriculum alignment review or a placement training strategy memo.">
+<meta name="claude:search" content="A review of ten proposed technical training tracks for a university placement program, checked against recruiter demand and 2026 fresher hiring data. It shows a verdict for each track, structural fixes, four new tracks and a recommended portfolio drawn as a metro-style line map. Also known as a curriculum alignment review or a placement training strategy memo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -101,15 +101,15 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <body>
 <header class="w">
   <p class="meta">Hitbullseye × Lovely Professional University · Track review · December 2026</p>
-  <h1>Keep six, fix four, add three: organise LPU's tracks by job, not by tech stack</h1>
-  <p class="lede">Seven of the ten proposed tracks match real fresher hiring lanes. To lift placement outcomes, LPU needs a mandatory Placement Core, Cloud and API taught once instead of in five tracks, and new tracks for enterprise platforms, cloud deployment and electronics graduates.</p>
+  <h1>Keep six, fix four, add four: organise LPU's tracks by job, not by tech stack</h1>
+  <p class="lede">Seven of the ten proposed tracks match real fresher hiring lanes. To lift placement outcomes, LPU needs a mandatory Placement Core, Cloud and API taught once instead of in five tracks, and new tracks for enterprise platforms, cloud deployment, .NET full stack and electronics graduates.</p>
 </header>
 <nav><div class="w scroll">
   <a href="#map">Recommended map</a><a href="#verdicts">Verdicts</a><a href="#flaws">What's wrong</a><a href="#reality">Hiring reality</a><a href="#fixes">Structural fixes</a><a href="#add">New tracks</a><a href="#mapping">Old → new</a><a href="#mix">Cohort mix</a><a href="#next">Next steps</a>
 </div></nav>
 
 <section id="map" style="border-bottom:0;padding-bottom:12px"><div class="w">
-  <h2>The recommended portfolio: one core, three lines, eleven tracks</h2>
+  <h2>The recommended portfolio: one core, three lines, twelve tracks</h2>
   <p>Every student starts on the Placement Core, then moves onto a line sized to how many seats recruiters actually offer.</p>
   <div class="map">
     <div class="core"><b>Placement Core · mandatory</b><span>aptitude · DSA fundamentals · SQL · CS fundamentals · Git & Linux · communication · AI fluency</span></div>
@@ -161,7 +161,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section id="add"><div class="w">
-  <h2>Three tracks to add, covering lanes the list misses</h2>
+  <h2>Four tracks to add, covering lanes the list misses</h2>
   <div class="adds" id="ad"></div>
   <p class="aside"><b>Considered and set aside:</b> mobile development (offer React Native as an elective inside JavaScript Full Stack), standalone data science/ML (few fresher roles; covered by the Data analyst lane and GenAI prerequisites), and blockchain or AR/VR (low fresher demand).</p>
 </div></section>
@@ -197,11 +197,12 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 const $=id=>document.getElementById(id);
 const L=[
  {c:'var(--red)',n:'Tier 1 · Volume',cls:'',s:[
-  ['T1 Java Full Stack','Spring Boot + React/Angular · .NET variant'],
+  ['T1 Java Full Stack','Spring Boot + React/Angular'],
   ['T2 JavaScript Full Stack','MERN + TypeScript / Next.js'],
   ['T3 Software Testing & SDET with AI','Selenium/Playwright, API tests, CI'],
   ['T4 Data Analytics & Engineering','Analyst/BI lane + engineer lane'],
-  ['T5 Enterprise Platforms & Solutions','Salesforce, ServiceNow, SAP, Power Platform',1]]},
+  ['T5 Enterprise Platforms & Solutions','Salesforce, ServiceNow, SAP, Power Platform',1],
+  ['T12 .NET Full Stack','C#, ASP.NET Core, Angular · deployed on AWS',1]]},
  {c:'var(--blue)',n:'Tier 2 · Specialist',cls:'',s:[
   ['T6 Cloud Deployment & DevOps','Azure or AWS, chosen per batch',1],
   ['T7 Cybersecurity & Secure Cloud','SOC, VAPT, GRC, cloud security'],
@@ -212,11 +213,11 @@ const L=[
   ['T11 Applied GenAI & Agentic AI','+ Forward Deployed / AI Solutions specialisation',0,1]]}];
 $('lines').innerHTML=L.map(l=>`<div class="ln ${l.cls}" style="--c:${l.c}"><h3>${l.n}</h3>${l.s.map(s=>`<div class="st"><div>${s[0]}${s[2]?'<span class="new">new</span>':''}${s[3]?'<span class="gate">by assessment</span>':''}<small>${s[1]}</small></div></div>`).join('')}</div>`).join('');
 
-$('figs').innerHTML=[['1 + 11','Core plus tracks, up from 10 tracks'],['3','New tracks: platforms, cloud deployment, embedded'],['5 of 10','Proposed tracks repeat Cloud/API'],['2','Tracks with no clear fresher job: #3 and #8']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('figs').innerHTML=[['1 + 12','Core plus tracks, up from 10 tracks'],['4','New tracks: platforms, cloud deployment, embedded, .NET'],['5 of 10','Proposed tracks repeat Cloud/API'],['2','Tracks with no clear fresher job: #3 and #8']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 
 const V={k:['k','Keep'],kf:['k','Keep · flagship'],kg:['k','Keep · by assessment'],ks:['k','Keep · split lanes'],r:['r','Restructure'],rf:['r','Keep · refocus'],d:['d','Dissolve'],x:['x','Reposition']};
 const T=[
- ['1 · Java Full Stack + (DSA / Cloud)','High','Very high','kf','Make DSA mandatory. Add React/Angular, SQL/JPA, REST, microservices basics, JUnit, Docker. Add a .NET variant for services firms\' .NET + Azure demand.'],
+ ['1 · Java Full Stack + (DSA / Cloud)','High','Very high','kf','Make DSA mandatory. Add React/Angular, SQL/JPA, REST, microservices basics, JUnit, Docker. C#/.NET demand moves to the separate T12 .NET Full Stack track.'],
  ['2 · Python Full Stack + (DSA / Cloud)','Medium','Medium–low','r','Python full stack has thin campus demand; Python demand comes from data and AI. Becomes Python Backend & AI Applications, feeding the GenAI and Data tracks.'],
  ['3 · DSA + DevOps + Cloud + API','Low','n/a','d','DSA is a skill, not a job: it moves to the Core and Product Engineering. DevOps + Cloud become a standalone track. API work goes inside each development track.'],
  ['4 · MERN + DevOps + Cloud + API','Medium–high','Medium','rf','Becomes JavaScript Full Stack (MERN + TypeScript/Next.js). Drop the Cloud/API add-on; add TypeScript, testing, containerised deployment.'],
@@ -233,7 +234,7 @@ $('fl').innerHTML=[
  ['DSA is optional','Tracks 1 and 2 offer "DSA or Cloud". DSA, aptitude and SQL are the first filter in nearly every LPU campus drive, so every student needs them.'],
  ['Two tracks have no clear job','#3 bundles a skill (DSA) with ops work. #8 names a role with very few campus seats in India.'],
  ['No shared Placement Core','Aptitude, coding tests, CS fundamentals and communication decide most offers, and no track owns them.'],
- ['Major lanes missing','No standalone cloud deployment track, no enterprise platforms (a large consulting intake), and nothing for ECE/EEE, the branches behind LPU\'s top 2025 offers.']
+ ['Major lanes missing','No standalone cloud deployment track, no enterprise platforms (a large consulting intake), nothing for ECE/EEE, the branches behind LPU\'s top 2025 offers, and no .NET track for the services firms\' Microsoft practices.']
 ].map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 
 $('sg').innerHTML=[
@@ -262,11 +263,12 @@ $('rc').innerHTML=[
 $('ad').innerHTML=[
  ['Enterprise Platforms & Solutions Consulting','Salesforce, ServiceNow, SAP and Microsoft Power Platform practices at Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4 take freshers in large numbers. The lower coding barrier opens it to BCA/B.Sc students, and it takes over the solutions-engineering aim of #8.','Platform developer/admin, SAP associate consultant, implementation engineer','Salesforce Admin/PD1, ServiceNow CSA, SAP associate, PL-200','High'],
  ['Cloud Deployment & DevOps','Replaces incoherent #3 with a real job. Cloud and DevOps rank among the top fresher hiring priorities. Delivered on Azure or AWS, chosen per batch, with the same hours and outcomes.','DevOps / deployment engineer trainee, cloud support associate, build & release engineer','AZ-900 → AZ-204, or AWS Cloud Practitioner → Developer – Associate','High'],
+ ['.NET Full Stack','The Microsoft/.NET practices of Capgemini, Accenture, Cognizant, Infosys, TCS, Wipro, HCLTech and LTIMindtree, and enterprise GCCs in banking and insurance, hire freshers into C#/.NET roles that Java training only partly fits. Size it with DCS drive data.','.NET developer trainee, associate software engineer (.NET), full stack developer (.NET + Angular)','AWS Cloud Practitioner (optional); the deployed capstone is the main proof','Medium–high'],
  ['Embedded Systems, IoT & Semiconductor','LPU\'s top 2025 offers went to ECE and robotics students, and India\'s semiconductor and automotive-electronics build-out is creating fresher demand. No current track serves these branches.','Embedded software, verification trainee, automotive software (AUTOSAR), IoT engineer','Vendor MCU/RTOS certificates, VLSI tool exposure','High for non-CS branches']
 ].map(a=>`<article><h3>${a[0]}<span class="new">new</span></h3><p style="margin:6px 0 0;font-size:15.5px">${a[1]}</p><dl><dt>Roles</dt><dd>${a[2]}</dd><dt>Certifications</dt><dd>${a[3]}</dd><dt>Impact</dt><dd><b>${a[4]}</b></dd></dl></article>`).join('');
 
 $('mp').innerHTML=[
- ['1 Java Full Stack + (DSA / Cloud)','T1 Java Full Stack (+ .NET variant); DSA moves to the Core'],
+ ['1 Java Full Stack + (DSA / Cloud)','T1 Java Full Stack; DSA moves to the Core'],
  ['2 Python Full Stack + (DSA / Cloud)','T8 Python Backend & AI Applications'],
  ['3 DSA + DevOps + Cloud + API','Dissolved: DSA → Core and T10; DevOps + Cloud → T6'],
  ['4 MERN + DevOps + Cloud + API','T2 JavaScript Full Stack (MERN + TypeScript)'],
@@ -276,11 +278,11 @@ $('mp').innerHTML=[
  ['8 Forward Deployed & Solutions Eng.','Split: FDE → specialisation in T11; Solutions → T5'],
  ['9 Cybersecurity & Secure Cloud','T7 Cybersecurity & Secure Cloud'],
  ['10 Data Engineering & Analytics','T4 Data Analytics & Engineering (two lanes)'],
- ['New','T5 Enterprise Platforms · T6 Cloud Deployment & DevOps · T9 Embedded, IoT & Semiconductor']
+ ['New','T5 Enterprise Platforms · T6 Cloud Deployment & DevOps · T9 Embedded, IoT & Semiconductor · T12 .NET Full Stack']
 ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 
 const R='var(--red)',B='var(--blue)',A='var(--amber)';
-$('cm').innerHTML=bar([['T1 Java Full Stack',20,R],['T4 Data Analytics & Eng.',12,R],['T2 JavaScript Full Stack',10,R],['T3 Testing & SDET',10,R],['T5 Enterprise Platforms',10,R],['T6 Cloud Deployment & DevOps',8,B],['T8 Python & AI Apps',7,B],['T7 Cybersecurity',6,B],['T9 Embedded & IoT',5,B],['T10 Product Engineering',6,A],['T11 GenAI & Agentic AI',6,A]],22);
+$('cm').innerHTML=bar([['T1 Java Full Stack',16,R],['T4 Data Analytics & Eng.',12,R],['T3 Testing & SDET',10,R],['T5 Enterprise Platforms',10,R],['T2 JavaScript Full Stack',8,R],['T12 .NET Full Stack',6,R],['T6 Cloud Deployment & DevOps',8,B],['T8 Python & AI Apps',7,B],['T7 Cybersecurity',6,B],['T9 Embedded & IoT',5,B],['T10 Product Engineering',6,A],['T11 GenAI & Agentic AI',6,A]],18);
 
 $('sr').innerHTML=[
  ['LPU Placements (official)','https://www.lpu.in/placements'],

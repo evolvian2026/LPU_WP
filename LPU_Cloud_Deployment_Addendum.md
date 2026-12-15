@@ -14,7 +14,7 @@
 
 In practice:
 
-1. **A 30 h "Cloud Deployment Essentials" module** runs in the three development tracks (T1 Java, T2 JavaScript, T8 Python), on the chosen cloud. It replaces the earlier 20 h "Cloud-Native Delivery" module. The extra 10 h comes out of each track's Phase 2, so every track still totals **340 h**.
+1. **A 30 h "Cloud Deployment Essentials" module** runs in the four development tracks (T1 Java, T2 JavaScript, T8 Python, T12 .NET), on the chosen cloud. **T12 .NET Full Stack uses AWS**, as specified for that track. It replaces the earlier 20 h "Cloud-Native Delivery" module. The extra 10 h comes out of each track's Phase 2, so every track still totals **340 h**.
 2. **Four other tracks get a shorter, role-specific cloud block inside their existing hours:** T3 SDET, T4 Data, T7 Cybersecurity and T11 GenAI.
 3. **T6 is "Cloud Deployment & DevOps (Azure or AWS)."** It teaches deployment pipelines. Infrastructure administration, Kubernetes, Terraform and SRE operations are out.
 4. **T5, T9 and T10 have no cloud module.** Their job lanes don't need one.
@@ -25,7 +25,8 @@ In practice:
 | Rule | Detail |
 |---|---|
 | **One cloud per batch** | Each batch learns one cloud in depth. The 340 h has no room to teach both properly. Different batches, and different tracks, may use different clouds. |
-| **Choose by the batch's target recruiters** | **Azure** suits batches aimed at services and consulting firms with large Microsoft practices, and pairs naturally with the T1 **.NET variant**. **AWS** suits batches aimed at product companies, startups and GCCs that run on AWS. |
+| **Choose by the batch's target recruiters** | **Azure** suits batches aimed at services and consulting firms with large Microsoft practices. **AWS** suits batches aimed at product companies, startups and GCCs that run on AWS. |
+| **T12 .NET Full Stack runs on AWS** | Specified for that track. AWS hosts .NET well: Elastic Beanstalk has a .NET platform, ECS runs .NET containers, Lambda has a managed .NET runtime, and RDS offers SQL Server Express or PostgreSQL. |
 | **Demand is comparable** | 2026 job postings show Azure at 19.2% and AWS at 17.1% (PrepNPlaced). Neither choice disadvantages students. |
 | **Check lab access and trainers** | Confirm student lab accounts (§8) and certified trainers for the chosen cloud before the batch starts. |
 | **Hand out the equivalence table** | Every student gets the §2 table, so they can name the matching service on the other cloud in interviews. Deployment skills transfer well. |
@@ -72,7 +73,7 @@ In practice:
 
 ## 4. The core module: Cloud Deployment Essentials (30 h)
 
-Used in **T1 Java Full Stack, T2 JavaScript Full Stack and T8 Python Backend & AI Apps**, in Phase 2 after the backend framework is taught. The labs deploy the student's own track application.
+Used in **T1 Java Full Stack, T2 JavaScript Full Stack, T8 Python Backend & AI Apps and T12 .NET Full Stack** (on AWS), in Phase 2 after the backend framework is taught. The labs deploy the student's own track application.
 
 | Block | Hours | AWS batch | Azure batch | Lab outcome |
 |---|---|---|---|---|
@@ -100,6 +101,7 @@ Used in **T1 Java Full Stack, T2 JavaScript Full Stack and T8 Python Backend & A
 | T1 Java Full Stack | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
 | T2 JavaScript Full Stack | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
 | T8 Python Backend & AI Apps | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
+| T12 .NET Full Stack (AWS) | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
 | T6 Cloud Deployment & DevOps | **~130** | ● | ● | ● | ● | ● | ● | ● | ● |
 | T7 Cybersecurity & Secure Cloud | **25** | ● | ◐ | ● | ◐ | ◐ | | ◐ | ● |
 | T3 Software Testing & SDET | **15** | ◐ | ◐ | ◐ | | | ◐ | | ◐ |
@@ -130,6 +132,7 @@ Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**. These hours 
 | **T1 Java FS** | Spring Boot 60 · microservices 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | Spring Boot 55 · microservices 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | Spring −5, microservices −5, cloud +10 |
 | **T2 JavaScript FS** | Node 35 · databases 20 · Next.js 10 · testing 10 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | Node 35 · databases 20 · testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | Next.js moves to an elective; cloud +10 |
 | **T8 Python Backend & AI** | REST/auth/ORM 25 · LLM & RAG 35 · async & testing 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | LLM −5, async −5, cloud +10 |
+| **T12 .NET Full Stack** *(new)* | n/a, new track | ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · **Cloud Deployment Essentials on AWS 30** · capstone 30 · interview 15 | Built with the 30 h module from the start |
 | **T3 SDET** | … CI/CD & Docker 15 … | … **CI/CD & cloud test environments 15** … | Same hours, now on the chosen cloud |
 | **T4 Data, engineer** | modelling 20 · Spark 35 · ADF/Databricks 30 · Airflow/dbt 10 · capstone 30 · cert 15 | modelling 20 · Spark 35 · **Databricks with cloud data lake 20** · **cloud for data pipelines 10** · Airflow/dbt 10 · capstone 30 · cert 15 | Data Factory removed; same total |
 | **T4 Data, analyst** | Power BI 30 · cases 25 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | Power BI 30 · cases 20 · Python analytics 25 · ML 15 · **cloud data sources 5** · capstone 30 · cert 15 | Cases −5, cloud +5 |
@@ -158,7 +161,7 @@ Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**. These hours 
 
 ## 7. Deployment standard for capstones (either cloud)
 
-Each capstone in T1, T2, T6, T8 and T11 counts as complete only when it is **live on the batch's cloud** and meets all of the following:
+Each capstone in T1, T2, T6, T8, T11 and T12 counts as complete only when it is **live on the batch's cloud** and meets all of the following:
 
 1. **Hosting:** the backend runs on the managed app platform (Beanstalk / App Service), container hosting (ECS / Container Apps) or serverless (Lambda / Functions). A VM-only deployment is accepted for T1/T2 only if it also has a load balancer or a documented restart process.
 2. **Data:** relational data is on the managed database, and files and static assets are in object storage (S3 / Blob Storage).
@@ -180,13 +183,13 @@ Each capstone in T1, T2, T6, T8 and T11 counts as complete only when it is **liv
 | **Trainer level** | AWS Developer – Associate or equivalent deployment experience | AZ-204 or equivalent deployment experience |
 
 - Students must never need a personal payment card.
-- **Reuse:** one set of Cloud Deployment Essentials lab guides, with an AWS and an Azure version of each lab, in Java, Node and Python. This keeps T1, T2 and T8 (about 37% of the suggested cohort mix) consistent whichever cloud a batch uses.
+- **Reuse:** one set of Cloud Deployment Essentials lab guides, with an AWS and an Azure version of each lab, in Java, Node, Python and C#/.NET. This keeps T1, T2, T8 and T12 (about 37% of the suggested cohort mix) consistent whichever cloud a batch uses.
 
 ---
 
 ## 9. Effect on earlier recommendations
 
-- **Feasibility is unchanged:** all 11 tracks still fit 340 h exactly, on either cloud.
+- **Feasibility is unchanged:** all 12 tracks still fit 340 h exactly, on either cloud.
 - **Gain:** a deeper, more consistent cloud component in the development tracks (30 h, against 20 h before), the freedom to match each batch's cloud to its target recruiters, and one deployment standard that recruiters can see in each student's GitHub capstone.
 - **Trade-offs:**
   - Next.js moves to an elective in T2.

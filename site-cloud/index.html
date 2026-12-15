@@ -130,7 +130,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 
 <section id="module"><div class="w">
   <h2>Cloud Deployment Essentials: 30 hours, deploying the student's own app</h2>
-  <p>Taught in T1 Java, T2 JavaScript and T8 Python, in Phase 2 after the backend framework. One set of lab guides, with an AWS and an Azure version of each lab in Java, Node and Python.</p>
+  <p>Taught in T1 Java, T2 JavaScript, T8 Python and T12 .NET (on AWS), in Phase 2 after the backend framework. One set of lab guides, with an AWS and an Azure version of each lab in Java, Node, Python and C#/.NET.</p>
   <div class="mod" id="mb"></div>
   <table class="stack"><thead><tr><th>Block</th><th>Hours</th><th class="aw">AWS batch</th><th class="az">Azure batch</th><th>Lab outcome</th></tr></thead><tbody id="mt"></tbody></table>
   <p class="note">Optional certification: AWS Certified Cloud Practitioner or AZ-900 Azure Fundamentals. The deployment practical below is the real assessment.</p>
@@ -167,22 +167,22 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 
 <section id="standard"><div class="w">
   <h2>A capstone counts only when it is live on the batch's cloud</h2>
-  <p>Applies to T1, T2, T6, T8 and T11. Assessed by a 90-minute practical: deploy a provided app version, diagnose one planted fault from the logs, and roll back.</p>
+  <p>Applies to T1, T2, T6, T8, T11 and T12. Assessed by a 90-minute practical: deploy a provided app version, diagnose one planted fault from the logs, and roll back.</p>
   <ol class="steps" id="st"></ol>
 </div></section>
 
 <section id="labs" style="border-bottom:0"><div class="w">
   <h2>Labs need student accounts and spending guardrails on either cloud</h2>
   <table class="stack"><thead><tr><th>Need</th><th class="aw">AWS batches</th><th class="az">Azure batches</th></tr></thead><tbody id="lb"></tbody></table>
-  <p class="aside">Students must never need a personal payment card. One set of lab guides with AWS and Azure versions keeps T1, T2 and T8 consistent: about 37% of the suggested cohort mix.</p>
-  <p class="aside"><b>Effect on earlier recommendations.</b> All 11 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T2, microservices (T1) and LLM/RAG (T8) each lose 5 hours, and T6 no longer prepares students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
+  <p class="aside">Students must never need a personal payment card. One set of lab guides with AWS and Azure versions keeps T1, T2, T8 and T12 consistent: about 37% of the suggested cohort mix.</p>
+  <p class="aside"><b>Effect on earlier recommendations.</b> All 12 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T2, microservices (T1) and LLM/RAG (T8) each lose 5 hours, and T6 no longer prepares students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
 </div></section>
 <footer class="w">Prepared by Hitbullseye for LPU. Amends the 340-hour feasibility review and the track review.</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-$('chg').innerHTML=[['Azure or AWS','Chosen per batch; same hours and outcomes'],['20 → 30 h','Deployment module in T1, T2 and T8'],['T6','Rebuilt around deployment pipelines'],['340 h','Every track total, unchanged']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+$('chg').innerHTML=[['Azure or AWS','Chosen per batch; same hours and outcomes'],['20 → 30 h','Deployment module in T1, T2, T8 and T12'],['T6','Rebuilt around deployment pipelines'],['340 h','Every track total, unchanged']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
 
 $('eqb').innerHTML=[
  ['Identity & access','IAM','users, roles, policies','Entra ID + Azure RBAC','managed identities for apps'],
@@ -198,7 +198,8 @@ $('sp').innerHTML=[['Networking basics','Default VPC, security groups','Default 
 
 $('ru').innerHTML=[
  ['One cloud per batch','Each batch learns one cloud in depth; 340 hours has no room for both. Different batches and tracks may use different clouds.'],
- ['Match the target recruiters','Azure suits batches aimed at services and consulting firms with large Microsoft practices, and pairs with the T1 .NET variant. AWS suits batches aimed at product companies, startups and GCCs on AWS.'],
+ ['Match the target recruiters','Azure suits batches aimed at services and consulting firms with large Microsoft practices. AWS suits batches aimed at product companies, startups and GCCs on AWS.'],
+ ['T12 .NET Full Stack runs on AWS','Specified for that track. AWS hosts .NET well: a .NET platform on Elastic Beanstalk, .NET containers on ECS, a managed .NET runtime on Lambda, and SQL Server Express or PostgreSQL on RDS.'],
  ['Demand is comparable','2026 postings show Azure at 19.2% and AWS at 17.1%. Neither choice disadvantages students.'],
  ['Check labs and trainers first','Confirm student lab accounts and certified trainers for the chosen cloud before the batch starts.'],
  ['Hand out the equivalence table','Every student can then name the matching service on the other cloud in interviews. Deployment skills transfer well.']
@@ -207,7 +208,7 @@ $('ru').innerHTML=[
 const S=['Identity','VMs','Storage','Database','Containers','App platform','Serverless','Monitoring'];
 $('ch').innerHTML=`<tr><th>Track</th><th style="text-align:right;padding-right:14px">Cloud hours</th>${S.map(s=>`<th class="s">${s}</th>`).join('')}</tr>`;
 const R=[
- ['T1 Java Full Stack','30','ffffffff'],['T2 JavaScript Full Stack','30','ffffffff'],['T8 Python Backend & AI Apps','30','ffffffff'],
+ ['T1 Java Full Stack','30','ffffffff'],['T2 JavaScript Full Stack','30','ffffffff'],['T8 Python Backend & AI Apps','30','ffffffff'],['T12 .NET Full Stack (AWS)','30','ffffffff'],
  ['T6 Cloud Deployment & DevOps','~130','ffffffff'],
  ['T7 Cybersecurity & Secure Cloud','25','fafaa-af'],
  ['T3 Software Testing & SDET','15','aaa--a-a'],
@@ -244,6 +245,7 @@ $('hr').innerHTML=[
  ['T1 Java Full Stack','Spring Boot 55 · microservices 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Spring −5, microservices −5, cloud +10'],
  ['T2 JavaScript Full Stack','Node 35 · databases 20 · testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Next.js becomes an elective; cloud +10'],
  ['T8 Python Backend & AI','REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','LLM −5, async −5, cloud +10'],
+ ['T12 .NET Full Stack (new)','ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · <b>Cloud Deployment Essentials on AWS 30</b> · capstone 30 · interview 15','New track, built with the 30 h module'],
  ['T3 SDET','… <b>CI/CD & cloud test environments 15</b> …','Same hours, on the chosen cloud'],
  ['T4 Data, engineer lane','modelling 20 · Spark 35 · <b>Databricks with cloud data lake 20</b> · <b>cloud for data pipelines 10</b> · Airflow/dbt 10 · capstone 30 · cert 15','Data Factory removed; same total'],
  ['T4 Data, analyst lane','Power BI 30 · cases 20 · Python analytics 25 · ML 15 · <b>cloud data sources 5</b> · capstone 30 · cert 15','Cases −5, cloud +5'],

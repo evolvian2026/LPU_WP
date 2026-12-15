@@ -1,8 +1,8 @@
 // Render a review page to an A4 PDF.
-// Usage: node scripts/render-pdf.js <page.html> <out.pdf> "<footer text>" "<#ids that start a new page>"
+// Usage: node scripts/render-pdf.js <page.html> <out.pdf> "<footer text>" "<#ids that start a new page>" ["<extra print CSS>"]
 const {chromium}=require('playwright');
 const path=require('path');
-const [src,out,foot,breaks]=process.argv.slice(2);
+const [src,out,foot,breaks,extra]=process.argv.slice(2);
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://'+path.resolve(src),{waitUntil:'networkidle'});
 await p.evaluate(()=>document.documentElement.dataset.theme='light');
@@ -18,6 +18,7 @@ ${breaks?breaks+'{break-before:page}':''}
 a{color:inherit;text-decoration:none}
 .src a{color:#0a5cff}
 .map{padding-top:14px}
+${extra||''}
 `});
 await p.evaluate(()=>document.fonts.ready);
 await p.pdf({path:path.resolve(out),format:'A4',printBackground:true,scale:0.8,

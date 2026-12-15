@@ -14,9 +14,9 @@
 2. **DSA is treated as optional** (the "DSA / Cloud" choice in #1 and #2). DSA, aptitude and SQL are the first filter in almost every LPU campus drive. Every student needs them; they can't be an elective.
 3. **Two tracks don't match a recognisable fresher job at volume:** #3 (DSA + DevOps + Cloud + API) and #8 (Forward Deployed & Solutions Engineering).
 4. **There's no shared Placement Core.** Aptitude, coding tests, CS fundamentals and communication decide most offers, and no track owns them.
-5. **Major hiring lanes are missing:** a standalone Cloud/DevOps track, Enterprise Platforms (Salesforce / ServiceNow / SAP), and Embedded/IoT/Semiconductor for LPU's large ECE/EEE base, which produced LPU's top 2025 offers.
+5. **Major hiring lanes are missing:** a standalone Cloud/DevOps track, Enterprise Platforms (Salesforce / ServiceNow / SAP), Embedded/IoT/Semiconductor for LPU's large ECE/EEE base, which produced LPU's top 2025 offers, and a dedicated .NET full stack track for the services firms' Microsoft practices.
 
-**Recommendation:** **1 mandatory Placement Core + 11 tracks in 3 tiers**: Volume, Specialist and Premium (entry by assessment). Three current tracks are dissolved or repositioned, and three high-impact tracks are added.
+**Recommendation:** **1 mandatory Placement Core + 12 tracks in 3 tiers**: Volume, Specialist and Premium (entry by assessment). Three current tracks are dissolved or repositioned, and four high-impact tracks are added, including a standalone **.NET Full Stack** track.
 
 ---
 
@@ -57,7 +57,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 
 | # | Proposed track | Hiring fit | Fresher volume | Verdict | What changes |
 |---|---|---|---|---|---|
-| 1 | Core Java + Java Full Stack (Spring Boot) + (DSA / Cloud) | **High** | Very high | **Keep: flagship** | Make DSA mandatory (remove the DSA/Cloud choice). Add a React or Angular front end, SQL/JPA, REST, microservices basics, JUnit, Git, Docker. Offer a **.NET variant** for the .NET + Azure demand at services firms. Cloud only as deployment exposure. |
+| 1 | Core Java + Java Full Stack (Spring Boot) + (DSA / Cloud) | **High** | Very high | **Keep: flagship** | Make DSA mandatory (remove the DSA/Cloud choice). Add a React or Angular front end, SQL/JPA, REST, microservices basics, JUnit, Git, Docker. C#/.NET demand is served by the separate **T12 .NET Full Stack** track. Cloud only as deployment exposure. |
 | 2 | Python + Python Full Stack + (DSA / Cloud) | Medium | Medium–low | **Restructure** | Python full stack (Django) has thin campus demand next to Java full stack. Python demand comes from data and AI. Reposition as **Python Backend & AI Applications** (FastAPI/Django, SQL, REST, LLM API integration), feeding the GenAI and Data tracks. |
 | 3 | DSA + DevOps + Cloud Computing + API Lifecycle | **Low as a bundle** | n/a | **Dissolve** | DSA is a skill, not a job. Move it to the Placement Core (everyone) and Product Engineering (advanced level). DevOps + Cloud become a **standalone Cloud Deployment & DevOps** track (Azure or AWS). API work goes inside each development track. |
 | 4 | MERN Stack + DevOps + Cloud + API Lifecycle | Medium–high | Medium | **Keep and refocus** | Reframe as **JavaScript Full Stack (MERN + TypeScript/Next.js)**. Drop the Cloud/API add-on; add TypeScript, testing, containerised deployment, basic CI. React is also the front end used in Track 1. |
@@ -101,6 +101,7 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 |---|---|---|---|---|
 | **Cloud Deployment & DevOps** (Azure or AWS, chosen per batch) | Cloud and DevOps rank among the top fresher hiring priorities; it replaces incoherent #3 with a real job | DevOps / deployment engineer trainee, cloud support associate, build & release engineer: services cloud practices, MSPs, GCCs | AZ-900 → AZ-204, or AWS Cloud Practitioner → Developer – Associate | **High** |
 | **Enterprise Platforms & Solutions Consulting** (Salesforce, ServiceNow, SAP, Microsoft Power Platform/Dynamics) | Large fresher intake in the platform practices of Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4; lower coding barrier opens it to BCA/B.Sc students; takes over the solutions-engineering aim of #8 | Salesforce/ServiceNow developer or admin, SAP associate consultant, functional/technical consultant, implementation engineer | Salesforce Admin/PD1, ServiceNow CSA, SAP associate, PL-200 | **High** |
+| **.NET Full Stack** (C#, ASP.NET Core, Angular; deployed on AWS) | Large fresher intake into the Microsoft/.NET practices of Capgemini, Accenture, Cognizant, Infosys, TCS, Wipro, HCLTech and LTIMindtree, and into enterprise GCCs (banking, insurance) built on .NET. Java training only partly fits these roles | .NET developer trainee, associate software engineer (.NET), full stack developer (.NET + Angular) | AWS Cloud Practitioner (optional); the deployed capstone and deployment practical are the main proof | **Medium–high** (size with DCS data) |
 | **Embedded Systems, IoT & Semiconductor** (for ECE/EEE/Robotics) | LPU's top 2025 offers went to ECE/robotics students; India's semiconductor and automotive-electronics build-out is creating fresher demand; today no track covers these branches | Embedded software engineer, verification trainee, automotive software (AUTOSAR), IoT engineer | Vendor MCU/RTOS certificates; VLSI tool exposure | **High for non-CS branches** |
 
 **Considered and set aside:**
@@ -118,18 +119,19 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
                                          │
      ┌───────────────────────────────────┼────────────────────────────────────┐
  TIER 1: VOLUME                   TIER 2: SPECIALIST                 TIER 3: PREMIUM (by assessment)
- T1 Java Full Stack (+.NET)       T6 Cloud Deploy & DevOps [new]     T10 Product Engineering
+ T1 Java Full Stack               T6 Cloud Deploy & DevOps [new]     T10 Product Engineering
  T2 JavaScript Full Stack         T7 Cybersecurity & Secure Cloud        (Adv. DSA + System Design)
  T3 Software Testing & SDET + AI  T8 Python Backend & AI Apps        T11 Applied GenAI & Agentic AI
  T4 Data Analytics & Engineering  T9 Embedded, IoT & Semiconductor       (+ Forward Deployed / AI
  T5 Enterprise Platforms  [new]       [new]                               Solutions specialisation)
+ T12 .NET Full Stack      [new]
 ```
 
 ### Mapping old → new
 
 | Proposed | Becomes |
 |---|---|
-| 1 Java Full Stack + (DSA / Cloud) | **T1 Java Full Stack** (+ .NET variant); DSA moves to the Core |
+| 1 Java Full Stack + (DSA / Cloud) | **T1 Java Full Stack**; DSA moves to the Core |
 | 2 Python Full Stack + (DSA / Cloud) | **T8 Python Backend & AI Applications** |
 | 3 DSA + DevOps + Cloud + API | **Dissolved:** DSA → Core / T10; DevOps + Cloud → **T6** |
 | 4 MERN + DevOps + Cloud + API | **T2 JavaScript Full Stack (MERN + TypeScript)** |
@@ -139,20 +141,21 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 | 8 Forward Deployed & Solutions Eng. | **Split:** FDE → specialisation in T11; Solutions → **T5** |
 | 9 Cybersecurity & Secure Cloud | **T7 Cybersecurity & Secure Cloud** |
 | 10 Data Engineering & Analytics | **T4 Data Analytics & Engineering** (analyst + engineer lanes) |
-| (none) | **New: T5 Enterprise Platforms, T6 Cloud Deployment & DevOps, T9 Embedded/IoT/Semiconductor** |
+| (none) | **New: T5 Enterprise Platforms, T6 Cloud Deployment & DevOps, T9 Embedded/IoT/Semiconductor, T12 .NET Full Stack** |
 
 ### Suggested cohort mix (a starting proposal, to be adjusted with DCS offer data)
 
 | Track | Share of trained cohort |
 |---|---|
-| T1 Java Full Stack (+.NET) | 20% |
+| T1 Java Full Stack | 16% |
 | T4 Data Analytics & Engineering | 12% |
-| T2 JavaScript Full Stack | 10% |
 | T3 Software Testing & SDET | 10% |
 | T5 Enterprise Platforms | 10% |
+| T2 JavaScript Full Stack | 8% |
 | T6 Cloud Deployment & DevOps | 8% |
 | T8 Python Backend & AI Apps | 7% |
 | T7 Cybersecurity | 6% |
+| T12 .NET Full Stack | 6% |
 | T10 Product Engineering (by assessment) | 6% |
 | T11 GenAI & Agentic AI (by assessment) | 6% |
 | T9 Embedded, IoT & Semiconductor | 5% |

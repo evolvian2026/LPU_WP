@@ -19,7 +19,7 @@
 
 The overload has the same cause every time: **Cloud + DevOps + API Lifecycle is added on top of a complete stack**, and tracks that drop DSA to make room fail the coding screen.
 
-**Recommendation:** adopt the **revised portfolio of 11 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. Pilot the three new tracks (Enterprise Platforms, Cloud Deployment & DevOps, Embedded) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
+**Recommendation:** adopt the **revised portfolio of 12 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. Pilot the three new tracks (Enterprise Platforms, Cloud Deployment & DevOps, Embedded) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
 
 ---
 
@@ -77,10 +77,10 @@ For each track, the hours were estimated for a student starting at the typical L
 
 ### 4.2 Track-by-track hour plans
 
-**T1 Java Full Stack (+ .NET variant)**: *Volume*
+**T1 Java Full Stack**: *Volume*
 - **Phase 1 (200):** Core 70 · Core Java & OOP 60 · HTML/CSS/JavaScript 40 · React 30
 - **Phase 2 (140):** Spring Boot, JPA, REST, Security 55 · microservices basics 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview/cert 15
-- *.NET variant:* C#/.NET replaces Java/Spring hour for hour. Teach Angular instead of React only where the anchor recruiters ask for it.
+- *Front end:* React by default; Angular where the anchor recruiters ask for it. C#/.NET is covered by the separate T12 track.
 
 **T2 JavaScript Full Stack (MERN + TypeScript)**: *Volume*
 - **Phase 1 (200):** Core 70 · JavaScript & TypeScript 50 · HTML/CSS 20 · React 60
@@ -125,6 +125,12 @@ For each track, the hours were estimated for a student starting at the typical L
 - **Phase 1 (200):** Core 70 · advanced Python & data libraries 30 · math for ML 20 · ML fundamentals 50 · deep learning & transformers 30
 - **Phase 2 (140):** LLM APIs & prompting 15 · RAG & vector databases 25 · agents & tool use 25 · evals & guardrails 10 · forward-deployed / AI solutioning 10 · deploying AI apps on Azure or AWS 10 · capstone 30 · interview 15
 
+**T12 .NET Full Stack** *(new)*: *Volume*
+- **Phase 1 (200):** Core 70 (DSA in C#) · C# & .NET fundamentals (OOP, collections, LINQ, async/await) 60 · HTML/CSS/JavaScript & TypeScript 40 · Angular 30
+- **Phase 2 (140):** ASP.NET Core (Web API, MVC basics), Entity Framework Core, authentication (Identity/JWT) 55 · microservices basics & xUnit testing 10 · Cloud Deployment Essentials on **AWS** 30 · capstone 30 · interview 15
+- *Cloud:* AWS, as specified for this track. Students run ASP.NET Core on Elastic Beanstalk's .NET platform and as .NET containers on ECS (Fargate), write functions on Lambda's managed .NET runtime, host the Angular build on S3, keep data on RDS (SQL Server Express or PostgreSQL) and send logs to CloudWatch.
+- *Target roles:* .NET developer trainee, associate software engineer (.NET), full stack developer (.NET + Angular) in services firms' Microsoft practices and .NET-based enterprise GCCs.
+
 **Every revised track totals 340 h (200 + 140)**, with DSA, a capstone and interview prep protected in each.
 
 ---
@@ -133,7 +139,7 @@ For each track, the hours were estimated for a student starting at the typical L
 
 | Original track | Fits 340 h? | Revised track | Fits 340 h? | Change |
 |---|---|---|---|---|
-| 1 Java FS + (DSA / Cloud) | ✗ 119% | **T1 Java Full Stack (+ .NET)** | ✓ 340 | DSA mandatory via Core; cloud becomes a 30 h deployment module on Azure or AWS |
+| 1 Java FS + (DSA / Cloud) | ✗ 119% | **T1 Java Full Stack** | ✓ 340 | DSA mandatory via Core; cloud becomes a 30 h deployment module on Azure or AWS |
 | 2 Python FS + (DSA / Cloud) | ~ 107% | **T8 Python Backend & AI Apps** | ✓ 340 | Repositioned toward AI integration, where Python demand is |
 | 3 DSA + DevOps + Cloud + API | ✗ not viable | **Dissolved → T6 Cloud Deployment & DevOps** | ✓ 340 | Becomes a real job lane; DSA moves to Core |
 | 4 MERN + DevOps + Cloud + API | ✗ 129% | **T2 JavaScript Full Stack** | ✓ 340 | DevOps/Cloud/API add-on removed; DSA added |
@@ -145,8 +151,9 @@ For each track, the hours were estimated for a student starting at the typical L
 | 10 Data Eng. & Analytics | ✗ 115% | **T4 Data Analytics & Engineering** | ✓ 340 | Shared Phase 1, two Phase 2 lanes |
 | (none) | n/a | **T5 Enterprise Platforms** *(new)* | ✓ 340 | New volume lane |
 | (none) | n/a | **T9 Embedded, IoT & Semiconductor** *(new)* | ✓ 340 | Covers ECE/EEE |
+| (none) | n/a | **T12 .NET Full Stack** *(new)* | ✓ 340 | New volume lane for .NET practices; deployed on AWS |
 
-**Result:** feasible tracks go from **2 of 10 to 11 of 11**, and every student gets DSA, a deployed capstone and interview prep inside the 340 h.
+**Result:** feasible tracks go from **2 of 10 to 12 of 12**, and every student gets DSA, a deployed capstone and interview prep inside the 340 h.
 
 ---
 
@@ -156,10 +163,11 @@ For each track, the hours were estimated for a student starting at the typical L
 |---|---|---|---|
 | **T5 Enterprise Platforms & Solutions Consulting** | Opens the Salesforce/ServiceNow practice hiring at Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4, with a lower coding barrier | Certification pass rate (Salesforce Admin/PD1, ServiceNow CSA) · offers from platform practices · placement rate of non-CSE students | **High:** adds offers rather than redistributing them |
 | **T6 Cloud Deployment & DevOps** | Replaces the unviable #3 with a cloud deployment job lane, on Azure or AWS | Certification pass rate (AZ-900/AZ-204 or AWS Cloud Practitioner/Developer – Associate) · offers into cloud and DevOps roles | **High** |
+| **T12 .NET Full Stack** | Serves the C#/.NET fresher roles in services firms' Microsoft practices and .NET-based enterprise GCCs, which Java training only partly fits. Deployed on AWS | Offers into .NET roles · share of .NET drive rounds cleared | **Medium–high:** size the track with DCS drive data |
 | **T9 Embedded, IoT & Semiconductor** | Gives ECE/EEE students a core-engineering lane, where LPU's top 2025 offers came from | Core-sector offers to ECE/EEE · ECE/EEE share of total offers | **High for non-CS branches** |
 | **Tier-Upgrade Sprint** *(add-on, ~40 h, not a track)* | A short pre-drive programme run just before the drives, aimed at premium-band tests (GenC Next/Pro, Infosys DSE/SP, TCS Digital/Prime, Accenture AASE, Capgemini Senior Analyst) | % of students clearing premium-band rounds · average CTC | **Highest on average CTC:** a band move roughly doubles a fresher offer |
 
-The list is capped at 11 tracks. More would stretch the supply of specialist trainers and the lab set-up past what can be delivered well in the first cycle.
+The list is capped at 12 tracks, with T12 the last addition. More would stretch the supply of specialist trainers and the lab set-up past what can be delivered well in the first cycle.
 
 ---
 
@@ -169,7 +177,7 @@ The list is capped at 11 tracks. More would stretch the supply of specialist tra
 2. **Self-practice:** plan ~1 h of practice per instructional hour for coding-heavy blocks, tracked on a practice platform with weekly contests.
 3. **Timing:** run Phase 1 in the pre-final year and Phase 2 so it **ends before the final-year drive season**. Hold the phase-gate assessment between them.
 4. **Entry gates:** T10 and T11 by assessment, sized at ~5–8% of the cohort each. T11 also needs Python fluency.
-5. **Batch size and labs:** ≤ 60 per batch. Labs needed: student cloud accounts with spending limits on the batch's chosen cloud, Azure or AWS (T1, T2, T3, T4, T6, T7, T8, T11), free Salesforce/ServiceNow developer instances (T5), MCU and sensor kits (T9), a cyber range (T7).
+5. **Batch size and labs:** ≤ 60 per batch. Labs needed: student cloud accounts with spending limits on the batch's chosen cloud, Azure or AWS (T1, T2, T3, T4, T6, T7, T8, T11; AWS for T12), free Salesforce/ServiceNow developer instances (T5), MCU and sensor kits (T9), a cyber range (T7).
 6. **Trainer supply:** T5, T9 and T11 have the scarcest trainers. Pilot them with smaller batches in the first cohort and scale on results.
 7. **Track outcomes by band**, not only by placement %: offers per band, premium-band clear rate, certification pass rate and CTC uplift for each track.
 
