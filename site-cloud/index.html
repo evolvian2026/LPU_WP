@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LPU cloud deployment scope</title>
-<meta name="claude:search" content="An addendum that scopes the cloud component of a university technical training programme to application deployment and hosting, deliverable on either Microsoft Azure or AWS. It maps eight deployment capabilities to their AWS and Azure services, shows which capabilities each training track covers, a 30-hour deployment module, where the hours come from, a rebuilt DevOps track and a capstone deployment standard. Also known as a cloud curriculum scope note or multi-cloud training module plan.">
+<meta name="claude:search" content="An addendum that scopes the cloud component of a university technical training programme to application deployment and hosting, deliverable on either Microsoft Azure or AWS. It maps eight deployment capabilities to their AWS and Azure services, shows which capabilities each training track covers, a 30-hour deployment module, where the hours come from, a rescoped DSA, DevOps and cloud track and a capstone deployment standard. Also known as a cloud curriculum scope note or multi-cloud training module plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -123,14 +123,14 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
   <h2>Which capabilities each track covers</h2>
   <div class="key"><span><i class="f"></i>In depth</span><span><i class="a"></i>Applied, for this role only</span><span><i class="n"></i>Not covered</span></div>
   <div class="grid scroll"><table class="cov"><thead id="ch"></thead><tbody id="cb"></tbody></table></div>
-  <p class="note">Cloud hours are within each track's 340 hours and are the same on Azure and AWS. T4's engineer lane also uses object storage inside its Databricks block. T7 adds audit logging (CloudTrail on AWS, Activity Log on Azure), the one addition to the eight capabilities.</p>
+  <p class="note">Cloud hours are within each track's 340 hours and are the same on Azure and AWS. T5's engineer lane also uses object storage inside its Databricks block. T8 adds audit logging (CloudTrail on AWS, Activity Log on Azure), the one addition to the eight capabilities.</p>
   <h3 style="margin-top:28px">Out of scope on both clouds</h3>
   <table class="stack"><thead><tr><th>Excluded area</th><th class="aw">AWS examples</th><th class="az">Azure examples</th></tr></thead><tbody id="ex"></tbody></table>
 </div></section>
 
 <section id="module"><div class="w">
   <h2>Cloud Deployment Essentials: 30 hours, deploying the student's own app</h2>
-  <p>Taught in T1 Java, T2 JavaScript, T8 Python and T12 .NET (on AWS), in Phase 2 after the backend framework. One set of lab guides, with an AWS and an Azure version of each lab in Java, Node, Python and C#/.NET.</p>
+  <p>Taught in T1 Java, T2 .NET (on AWS), T3 JavaScript and T9 Python, in Phase 2 after the backend framework. One set of lab guides, with an AWS and an Azure version of each lab in Java, Node, Python and C#/.NET.</p>
   <div class="mod" id="mb"></div>
   <table class="stack"><thead><tr><th>Block</th><th>Hours</th><th class="aw">AWS batch</th><th class="az">Azure batch</th><th>Lab outcome</th></tr></thead><tbody id="mt"></tbody></table>
   <p class="note">Optional certification: AWS Certified Cloud Practitioner or AZ-900 Azure Fundamentals. The deployment practical below is the real assessment.</p>
@@ -142,47 +142,46 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
   <div class="two">
     <div class="box" style="--c:var(--blue)"><h3>Shorter cloud blocks</h3><ul id="lt"></ul></div>
     <div class="box" style="--c:var(--line)"><h3>No cloud module</h3><ul>
-      <li><b>T5 Enterprise Platforms:</b> Salesforce and ServiceNow are hosted SaaS.</li>
-      <li><b>T9 Embedded & IoT:</b> the IoT block uses its own MQTT broker.</li>
+      <li><b>T6 Enterprise Platforms:</b> Salesforce and ServiceNow are hosted SaaS.</li>
       <li><b>T10 Product Engineering:</b> the focus is interviews and system design. Students may deploy their capstone on the managed app platform with the T1 lab guides, self-paced.</li></ul></div>
   </div>
 </div></section>
 
 <section id="t6"><div class="w">
-  <h2>T6 becomes Cloud Deployment & DevOps, on Azure or AWS</h2>
-  <p>Infrastructure administration, Kubernetes, Terraform and SRE operations come out. The track teaches deployment pipelines on the eight capabilities.</p>
+  <h2>T7 DSA, DevOps &amp; Cloud: the original #3, rescoped to fit 340 hours</h2>
+  <p>API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations come out. DSA keeps 100 hours for the coding rounds, and cloud gets about 75 hours of deployment on the eight capabilities.</p>
   <div class="t6">
-    <article><h3>Before <small>Cloud, DevOps & SRE</small></h3>
-      <p><b>Phase 1 · 200</b> Core 70 · Linux & networking 40 · Python & Bash 25 · Git & CI 15 · <del>Azure administration 50</del></p>
-      <p><b>Phase 2 · 140</b> <del>Docker & Kubernetes 40 · Terraform 20</del> · CI/CD 20 · <del>monitoring & SRE 15</del> · capstone 30 · cert 15</p></article>
-    <article style="border-left:8px solid var(--blue)"><h3>After <small>Cloud Deployment & DevOps</small></h3>
-      <p><b>Phase 1 · 200</b> Core 70 · Linux & networking fundamentals 35 · Python & Bash 25 · Git & CI 15 · <b>Docker 20</b> · <b>cloud deployment foundations: identity, VMs, storage, managed database 35</b></p>
-      <p><b>Phase 2 · 140</b> <b>container registry & hosting 30 · managed app platform 10 · serverless 15 · CI/CD to the cloud 20 · monitoring & release practices (blue/green, rollback) 20</b> · capstone 30 · cert/interview 15</p></article>
+    <article><h3>Before <small>#3 as proposed · ~390 h</small></h3>
+      <p>Language 50 · DSA 100 · DevOps 110 · Cloud 60 · <del>API Lifecycle 25</del> · capstone & mocks 45</p>
+      <p>No phase split, and 115% of the 340-hour budget: something gets skimmed, usually DSA or the capstone.</p></article>
+    <article style="border-left:8px solid var(--blue)"><h3>After <small>T7 DSA, DevOps &amp; Cloud · 340 h</small></h3>
+      <p><b>Phase 1 · 200</b> Language refresher 30 · DSA 80 · SQL & CS fundamentals 20 · Linux & shell 30 · Git & CI 15 · <b>Docker 25</b></p>
+      <p><b>Phase 2 · 140</b> Advanced DSA & mock coding rounds 20 · <b>cloud deployment foundations 20 · container registry & hosting 20 · app platform & serverless 10 · CI/CD to the cloud 15 · monitoring & release 10</b> · capstone 30 · cert/interview 15</p></article>
   </div>
   <table class="stack"><thead><tr><th>Certification</th><th class="aw">AWS batch</th><th class="az">Azure batch</th></tr></thead><tbody>
     <tr><td>Foundation</td><td>AWS Certified Cloud Practitioner</td><td>AZ-900 Azure Fundamentals</td></tr>
     <tr><td>Stretch (deployment-centred)</td><td>AWS Certified Developer – Associate</td><td>AZ-204 Developing Solutions for Microsoft Azure</td></tr></tbody></table>
-  <p class="aside"><b>Role outcomes:</b> DevOps or deployment engineer trainee, cloud support associate (application side), build & release engineer. The stretch exams focus on deployment, so they fit this scope better than architect or administrator exams. <b>Electives outside the 340 h:</b> Kubernetes and Terraform.</p>
+  <p class="aside"><b>Role outcomes:</b> DevOps or cloud engineer trainee and build & release engineer at product companies, GCCs and services cloud practices, where coding rounds are DSA-heavy. Entry: comfortable in one programming language. The stretch exams focus on deployment, so they fit this scope better than architect or administrator exams. <b>Electives outside the 340 h:</b> Kubernetes and Terraform.</p>
 </div></section>
 
 <section id="standard"><div class="w">
   <h2>A capstone counts only when it is live on the batch's cloud</h2>
-  <p>Applies to T1, T2, T6, T8, T11 and T12. Assessed by a 90-minute practical: deploy a provided app version, diagnose one planted fault from the logs, and roll back.</p>
+  <p>Applies to T1, T2, T3, T7, T9 and T11. Assessed by a 90-minute practical: deploy a provided app version, diagnose one planted fault from the logs, and roll back.</p>
   <ol class="steps" id="st"></ol>
 </div></section>
 
 <section id="labs" style="border-bottom:0"><div class="w">
   <h2>Labs need student accounts and spending guardrails on either cloud</h2>
   <table class="stack"><thead><tr><th>Need</th><th class="aw">AWS batches</th><th class="az">Azure batches</th></tr></thead><tbody id="lb"></tbody></table>
-  <p class="aside">Students must never need a personal payment card. One set of lab guides with AWS and Azure versions keeps T1, T2, T8 and T12 consistent: about 37% of the suggested cohort mix.</p>
-  <p class="aside"><b>Effect on earlier recommendations.</b> All 12 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T2, microservices (T1) and LLM/RAG (T8) each lose 5 hours, and T6 no longer prepares students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
+  <p class="aside">Students must never need a personal payment card. One set of lab guides with AWS and Azure versions keeps T1, T2, T3 and T9 consistent: about 37% of the suggested cohort mix.</p>
+  <p class="aside"><b>Effect on earlier recommendations.</b> All 11 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T3, microservices (T1) and LLM/RAG (T9) each lose 5 hours, and T7 (the rescoped #3) does not prepare students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
 </div></section>
 <footer class="w">Prepared by Hitbullseye for LPU. Amends the 340-hour feasibility review and the track review.</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-$('chg').innerHTML=[['Azure or AWS','Chosen per batch; same hours and outcomes'],['20 → 30 h','Deployment module in T1, T2, T8 and T12'],['T6','Rebuilt around deployment pipelines'],['340 h','Every track total, unchanged']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+$('chg').innerHTML=[['Azure or AWS','Chosen per batch; same hours and outcomes'],['20 → 30 h','Deployment module in T1, T2, T3 and T9'],['T7','DSA, DevOps & Cloud: #3 rescoped, ~75 h of deployment'],['340 h','Every track total, unchanged']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
 
 $('eqb').innerHTML=[
  ['Identity & access','IAM','users, roles, policies','Entra ID + Azure RBAC','managed identities for apps'],
@@ -199,7 +198,7 @@ $('sp').innerHTML=[['Networking basics','Default VPC, security groups','Default 
 $('ru').innerHTML=[
  ['One cloud per batch','Each batch learns one cloud in depth; 340 hours has no room for both. Different batches and tracks may use different clouds.'],
  ['Match the target recruiters','Azure suits batches aimed at services and consulting firms with large Microsoft practices. AWS suits batches aimed at product companies, startups and GCCs on AWS.'],
- ['T12 .NET Full Stack runs on AWS','Specified for that track. AWS hosts .NET well: a .NET platform on Elastic Beanstalk, .NET containers on ECS, a managed .NET runtime on Lambda, and SQL Server Express or PostgreSQL on RDS.'],
+ ['T2 .NET Full Stack runs on AWS','Specified for that track. AWS hosts .NET well: a .NET platform on Elastic Beanstalk, .NET containers on ECS, a managed .NET runtime on Lambda, and SQL Server Express or PostgreSQL on RDS.'],
  ['Demand is comparable','2026 postings show Azure at 19.2% and AWS at 17.1%. Neither choice disadvantages students.'],
  ['Check labs and trainers first','Confirm student lab accounts and certified trainers for the chosen cloud before the batch starts.'],
  ['Hand out the equivalence table','Every student can then name the matching service on the other cloud in interviews. Deployment skills transfer well.']
@@ -208,14 +207,14 @@ $('ru').innerHTML=[
 const S=['Identity','VMs','Storage','Database','Containers','App platform','Serverless','Monitoring'];
 $('ch').innerHTML=`<tr><th>Track</th><th style="text-align:right;padding-right:14px">Cloud hours</th>${S.map(s=>`<th class="s">${s}</th>`).join('')}</tr>`;
 const R=[
- ['T1 Java Full Stack','30','ffffffff'],['T2 JavaScript Full Stack','30','ffffffff'],['T8 Python Backend & AI Apps','30','ffffffff'],['T12 .NET Full Stack (AWS)','30','ffffffff'],
- ['T6 Cloud Deployment & DevOps','~130','ffffffff'],
- ['T7 Cybersecurity & Secure Cloud','25','fafaa-af'],
- ['T3 Software Testing & SDET','15','aaa--a-a'],
- ['T4 Data, engineer lane','10','a-fa--aa'],
+ ['T1 Java Full Stack','30','ffffffff'],['T2 .NET Full Stack (AWS)','30','ffffffff'],['T3 JavaScript Full Stack','30','ffffffff'],['T9 Python Backend & AI Apps','30','ffffffff'],
+ ['T7 DSA, DevOps & Cloud','~75','ffffffff'],
+ ['T8 Cybersecurity & Secure Cloud','25','fafaa-af'],
+ ['T4 Software Testing & SDET','15','aaa--a-a'],
+ ['T5 Data, engineer lane','10','a-fa--aa'],
  ['T11 Applied GenAI & Agentic AI','10','a-a-a-fa'],
- ['T4 Data, analyst lane','5','a-aa----'],
- ['T5 Enterprise Platforms','0','--------'],['T9 Embedded, IoT & Semiconductor','0','--------'],['T10 Product Engineering','0','--------']];
+ ['T5 Data, analyst lane','5','a-aa----'],
+ ['T6 Enterprise Platforms','0','--------'],['T10 Product Engineering','0','--------']];
 const M={f:'f',a:'a','-':'n'},L={f:'in depth',a:'applied','-':'not covered'};
 $('cb').innerHTML=R.map(r=>`<tr class="${r[1]=='0'?'dim':''}"><td>${r[0]}</td><td class="h">${r[1]} h</td>${[...r[2]].map((c,i)=>`<td class="c"><i class="${M[c]}" title="${S[i]}: ${L[c]}" aria-label="${S[i]}: ${L[c]}"></i></td>`).join('')}</tr>`).join('');
 
@@ -243,26 +242,26 @@ $('mt').innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td>
 
 $('hr').innerHTML=[
  ['T1 Java Full Stack','Spring Boot 55 · microservices 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Spring −5, microservices −5, cloud +10'],
- ['T2 JavaScript Full Stack','Node 35 · databases 20 · testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Next.js becomes an elective; cloud +10'],
- ['T8 Python Backend & AI','REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','LLM −5, async −5, cloud +10'],
- ['T12 .NET Full Stack (new)','ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · <b>Cloud Deployment Essentials on AWS 30</b> · capstone 30 · interview 15','New track, built with the 30 h module'],
- ['T3 SDET','… <b>CI/CD & cloud test environments 15</b> …','Same hours, on the chosen cloud'],
- ['T4 Data, engineer lane','modelling 20 · Spark 35 · <b>Databricks with cloud data lake 20</b> · <b>cloud for data pipelines 10</b> · Airflow/dbt 10 · capstone 30 · cert 15','Data Factory removed; same total'],
- ['T4 Data, analyst lane','Power BI 30 · cases 20 · Python analytics 25 · ML 15 · <b>cloud data sources 5</b> · capstone 30 · cert 15','Cases −5, cloud +5'],
- ['T7 Cybersecurity','VAPT 50 · <b>Securing cloud deployments 25</b> · GRC & IR 20 · capstone 30 · cert 15','Same hours, scoped to deployments'],
+ ['T2 .NET Full Stack (new)','ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · <b>Cloud Deployment Essentials on AWS 30</b> · capstone 30 · interview 15','New track, built with the 30 h module'],
+ ['T3 JavaScript Full Stack','Node 35 · databases 20 · testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Next.js becomes an elective; cloud +10'],
+ ['T9 Python Backend & AI','REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','LLM −5, async −5, cloud +10'],
+ ['T4 SDET','… <b>CI/CD & cloud test environments 15</b> …','Same hours, on the chosen cloud'],
+ ['T5 Data, engineer lane','modelling 20 · Spark 35 · <b>Databricks with cloud data lake 20</b> · <b>cloud for data pipelines 10</b> · Airflow/dbt 10 · capstone 30 · cert 15','Data Factory removed; same total'],
+ ['T5 Data, analyst lane','Power BI 30 · cases 20 · Python analytics 25 · ML 15 · <b>cloud data sources 5</b> · capstone 30 · cert 15','Cases −5, cloud +5'],
+ ['T8 Cybersecurity','VAPT 50 · <b>Securing cloud deployments 25</b> · GRC & IR 20 · capstone 30 · cert 15','Same hours, scoped to deployments'],
  ['T11 GenAI & Agentic AI','LLM APIs 15 · RAG 25 · agents 25 · evals 10 · FDE 10 · <b>cloud deployment 10</b> · capstone 30 · interview 15','RAG −5, evals −5, cloud +10']
 ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 $('lt').innerHTML=[
- ['T3 SDET (15 h)','Docker 3 · GitHub Actions test pipelines 4 · app under test on a VM or app platform 3 · reports to object storage 1 · log triage 2 · identity for CI 2'],
- ['T7 Cybersecurity (25 h)','Identity & least privilege 6 · network security groups 4 · storage security & encryption 4 · database access & encryption 3 · securing containers and functions (secrets, registry scanning) 4 · logging, audit and alerts 4'],
- ['T4 engineer lane (10 h)','Object storage as data lake, managed database as source, functions for event ingestion, pipeline identities and alerts. Warehouse and ETL services stay out.'],
- ['T4 analyst lane (5 h)','Object storage and the managed database as reporting sources, with read-only access'],
+ ['T4 SDET (15 h)','Docker 3 · GitHub Actions test pipelines 4 · app under test on a VM or app platform 3 · reports to object storage 1 · log triage 2 · identity for CI 2'],
+ ['T8 Cybersecurity (25 h)','Identity & least privilege 6 · network security groups 4 · storage security & encryption 4 · database access & encryption 3 · securing containers and functions (secrets, registry scanning) 4 · logging, audit and alerts 4'],
+ ['T5 engineer lane (10 h)','Object storage as data lake, managed database as source, functions for event ingestion, pipeline identities and alerts. Warehouse and ETL services stay out.'],
+ ['T5 analyst lane (5 h)','Object storage and the managed database as reporting sources, with read-only access'],
  ['T11 GenAI (10 h)','RAG or agent app as a container or function, documents in object storage, scoped identity, monitoring for latency, errors and usage']
 ].map(l=>`<li><b>${l[0]}:</b> ${l[1]}</li>`).join('');
 
 $('st').innerHTML=[
- ['Hosting.','Backend on the managed app platform (Beanstalk / App Service), container hosting (ECS / Container Apps) or serverless (Lambda / Functions). VM-only is accepted for T1/T2 only with a load balancer or a documented restart process.'],
+ ['Hosting.','Backend on the managed app platform (Beanstalk / App Service), container hosting (ECS / Container Apps) or serverless (Lambda / Functions). VM-only is accepted for T1/T3 only with a load balancer or a documented restart process.'],
  ['Data.','Relational data on the managed database; files and static assets in object storage (S3 / Blob Storage).'],
  ['Security.','A least-privilege identity per component (IAM role / managed identity), no keys or connection secrets in the repository, database not publicly accessible.'],
  ['Pipeline.','A push to main deploys automatically through GitHub Actions with short-lived credentials (OIDC / workload identity federation).'],

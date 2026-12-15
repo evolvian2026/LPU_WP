@@ -14,10 +14,10 @@
 
 In practice:
 
-1. **A 30 h "Cloud Deployment Essentials" module** runs in the four development tracks (T1 Java, T2 JavaScript, T8 Python, T12 .NET), on the chosen cloud. **T12 .NET Full Stack uses AWS**, as specified for that track. It replaces the earlier 20 h "Cloud-Native Delivery" module. The extra 10 h comes out of each track's Phase 2, so every track still totals **340 h**.
-2. **Four other tracks get a shorter, role-specific cloud block inside their existing hours:** T3 SDET, T4 Data, T7 Cybersecurity and T11 GenAI.
-3. **T6 is "Cloud Deployment & DevOps (Azure or AWS)."** It teaches deployment pipelines. Infrastructure administration, Kubernetes, Terraform and SRE operations are out.
-4. **T5, T9 and T10 have no cloud module.** Their job lanes don't need one.
+1. **A 30 h "Cloud Deployment Essentials" module** runs in the four development tracks (T1 Java, T2 .NET, T3 JavaScript, T9 Python), on the chosen cloud. **T2 .NET Full Stack uses AWS**, as specified for that track. It replaces the earlier 20 h "Cloud-Native Delivery" module. The extra 10 h comes out of each track's Phase 2, so every track still totals **340 h**.
+2. **Four other tracks get a shorter, role-specific cloud block inside their existing hours:** T4 SDET, T5 Data, T8 Cybersecurity and T11 GenAI.
+3. **T7 is "DSA, DevOps & Cloud", the original #3 rescoped to fit 340 h.** Alongside 100 h of DSA it teaches deployment pipelines on the chosen cloud (~75 h). API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations are out.
+4. **T6 and T10 have no cloud module.** Their job lanes don't need one.
 5. **Every development capstone must be live on the chosen cloud** and meet one deployment standard (§7).
 
 ### How to choose the cloud
@@ -26,7 +26,7 @@ In practice:
 |---|---|
 | **One cloud per batch** | Each batch learns one cloud in depth. The 340 h has no room to teach both properly. Different batches, and different tracks, may use different clouds. |
 | **Choose by the batch's target recruiters** | **Azure** suits batches aimed at services and consulting firms with large Microsoft practices. **AWS** suits batches aimed at product companies, startups and GCCs that run on AWS. |
-| **T12 .NET Full Stack runs on AWS** | Specified for that track. AWS hosts .NET well: Elastic Beanstalk has a .NET platform, ECS runs .NET containers, Lambda has a managed .NET runtime, and RDS offers SQL Server Express or PostgreSQL. |
+| **T2 .NET Full Stack runs on AWS** | Specified for that track. AWS hosts .NET well: Elastic Beanstalk has a .NET platform, ECS runs .NET containers, Lambda has a managed .NET runtime, and RDS offers SQL Server Express or PostgreSQL. |
 | **Demand is comparable** | 2026 job postings show Azure at 19.2% and AWS at 17.1% (PrepNPlaced). Neither choice disadvantages students. |
 | **Check lab access and trainers** | Confirm student lab accounts (§8) and certified trainers for the chosen cloud before the batch starts. |
 | **Hand out the equivalence table** | Every student gets the §2 table, so they can name the matching service on the other cloud in interviews. Deployment skills transfer well. |
@@ -73,7 +73,7 @@ In practice:
 
 ## 4. The core module: Cloud Deployment Essentials (30 h)
 
-Used in **T1 Java Full Stack, T2 JavaScript Full Stack, T8 Python Backend & AI Apps and T12 .NET Full Stack** (on AWS), in Phase 2 after the backend framework is taught. The labs deploy the student's own track application.
+Used in **T1 Java Full Stack, T2 .NET Full Stack (on AWS), T3 JavaScript Full Stack and T9 Python Backend & AI Apps**, in Phase 2 after the backend framework is taught. The labs deploy the student's own track application.
 
 | Block | Hours | AWS batch | Azure batch | Lab outcome |
 |---|---|---|---|---|
@@ -99,27 +99,26 @@ Used in **T1 Java Full Stack, T2 JavaScript Full Stack, T8 Python Backend & AI A
 | Track | Cloud hours | Identity | VMs | Storage | Database | Containers | App platform | Serverless | Monitoring |
 |---|---|---|---|---|---|---|---|---|---|
 | T1 Java Full Stack | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
-| T2 JavaScript Full Stack | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
-| T8 Python Backend & AI Apps | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
-| T12 .NET Full Stack (AWS) | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
-| T6 Cloud Deployment & DevOps | **~130** | ● | ● | ● | ● | ● | ● | ● | ● |
-| T7 Cybersecurity & Secure Cloud | **25** | ● | ◐ | ● | ◐ | ◐ | | ◐ | ● |
-| T3 Software Testing & SDET | **15** | ◐ | ◐ | ◐ | | | ◐ | | ◐ |
-| T4 Data, engineer lane | **10** + storage inside Databricks block | ◐ | | ● | ◐ | | | ◐ | ◐ |
+| T2 .NET Full Stack (AWS) | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
+| T3 JavaScript Full Stack | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
+| T9 Python Backend & AI Apps | **30** | ● | ● | ● | ● | ● | ● | ● | ● |
+| T7 DSA, DevOps & Cloud | **~75** | ● | ● | ● | ● | ● | ● | ● | ● |
+| T8 Cybersecurity & Secure Cloud | **25** | ● | ◐ | ● | ◐ | ◐ | | ◐ | ● |
+| T4 Software Testing & SDET | **15** | ◐ | ◐ | ◐ | | | ◐ | | ◐ |
+| T5 Data, engineer lane | **10** + storage inside Databricks block | ◐ | | ● | ◐ | | | ◐ | ◐ |
 | T11 Applied GenAI & Agentic AI | **10** | ◐ | | ◐ | | ◐ | | ● | ◐ |
-| T4 Data, analyst lane | **5** | ◐ | | ◐ | ◐ | | | | |
-| T5 Enterprise Platforms | 0 | | | | | | | | |
-| T9 Embedded, IoT & Semiconductor | 0 | | | | | | | | |
+| T5 Data, analyst lane | **5** | ◐ | | ◐ | ◐ | | | | |
+| T6 Enterprise Platforms | 0 | | | | | | | | |
 | T10 Product Engineering | 0 | | | | | | | | |
 
 ### What the shorter blocks cover
 
-- **T3 SDET: "CI/CD & cloud test environments" (15 h).** Docker basics 3 · GitHub Actions test pipelines 4 · deploying the app under test to a VM or the app platform 3 · test reports to object storage 1 · reading logs to triage failures 2 · identity for CI 2.
-- **T4 engineer lane (10 h + storage within the Databricks block).** Object storage as the data lake and the managed database as a source system, serverless functions for event-triggered ingestion, identities for pipelines, alerts for pipeline failures. Databricks runs on both clouds (Databricks on AWS / Azure Databricks). Each cloud's data warehouse and ETL services stay out of scope.
-- **T4 analyst lane (5 h).** Object storage and the managed database as reporting data sources, with read-only access.
-- **T7 Cybersecurity: "Securing cloud deployments" (25 h).** Identity & least privilege 6 · network security groups and exposure 4 · storage security & encryption 4 · database access & encryption 3 · securing container and serverless deployments (secrets, registry image scanning) 4 · logging and alerts for detection 4. *Audit logging uses CloudTrail on AWS or the Activity Log on Azure, the one addition to the eight capabilities. Security work needs it.*
+- **T4 SDET: "CI/CD & cloud test environments" (15 h).** Docker basics 3 · GitHub Actions test pipelines 4 · deploying the app under test to a VM or the app platform 3 · test reports to object storage 1 · reading logs to triage failures 2 · identity for CI 2.
+- **T5 engineer lane (10 h + storage within the Databricks block).** Object storage as the data lake and the managed database as a source system, serverless functions for event-triggered ingestion, identities for pipelines, alerts for pipeline failures. Databricks runs on both clouds (Databricks on AWS / Azure Databricks). Each cloud's data warehouse and ETL services stay out of scope.
+- **T5 analyst lane (5 h).** Object storage and the managed database as reporting data sources, with read-only access.
+- **T8 Cybersecurity: "Securing cloud deployments" (25 h).** Identity & least privilege 6 · network security groups and exposure 4 · storage security & encryption 4 · database access & encryption 3 · securing container and serverless deployments (secrets, registry image scanning) 4 · logging and alerts for detection 4. *Audit logging uses CloudTrail on AWS or the Activity Log on Azure, the one addition to the eight capabilities. Security work needs it.*
 - **T11 GenAI: "Deploying AI applications" (10 h).** A RAG or agent app packaged as a container or serverless function, documents in object storage, scoped identity, and monitoring for latency, errors and usage.
-- **T5, T9, T10.** No module. Enterprise platforms are hosted SaaS. The IoT block in T9 uses its own MQTT broker. T10's focus is interviews and system design; its students may deploy their capstone on the managed app platform using the T1 lab guides, self-paced.
+- **T6, T10.** No module. Enterprise platforms are hosted SaaS. T10's focus is interviews and system design; its students may deploy their capstone on the managed app platform using the T1 lab guides, self-paced.
 
 ---
 
@@ -130,23 +129,29 @@ Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**. These hours 
 | Track | Phase 2 before | Phase 2 after | Net change |
 |---|---|---|---|
 | **T1 Java FS** | Spring Boot 60 · microservices 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | Spring Boot 55 · microservices 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | Spring −5, microservices −5, cloud +10 |
-| **T2 JavaScript FS** | Node 35 · databases 20 · Next.js 10 · testing 10 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | Node 35 · databases 20 · testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | Next.js moves to an elective; cloud +10 |
-| **T8 Python Backend & AI** | REST/auth/ORM 25 · LLM & RAG 35 · async & testing 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | LLM −5, async −5, cloud +10 |
-| **T12 .NET Full Stack** *(new)* | n/a, new track | ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · **Cloud Deployment Essentials on AWS 30** · capstone 30 · interview 15 | Built with the 30 h module from the start |
-| **T3 SDET** | … CI/CD & Docker 15 … | … **CI/CD & cloud test environments 15** … | Same hours, now on the chosen cloud |
-| **T4 Data, engineer** | modelling 20 · Spark 35 · ADF/Databricks 30 · Airflow/dbt 10 · capstone 30 · cert 15 | modelling 20 · Spark 35 · **Databricks with cloud data lake 20** · **cloud for data pipelines 10** · Airflow/dbt 10 · capstone 30 · cert 15 | Data Factory removed; same total |
-| **T4 Data, analyst** | Power BI 30 · cases 25 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | Power BI 30 · cases 20 · Python analytics 25 · ML 15 · **cloud data sources 5** · capstone 30 · cert 15 | Cases −5, cloud +5 |
-| **T7 Cybersecurity** | VAPT 50 · cloud security 25 · GRC & IR 20 · capstone 30 · cert 15 | VAPT 50 · **Securing cloud deployments 25** · GRC & IR 20 · capstone 30 · cert 15 | Same hours, scoped to deployments |
+| **T2 .NET Full Stack** *(new)* | n/a, new track | ASP.NET Core, EF Core, Identity/JWT 55 · microservices & xUnit 10 · **Cloud Deployment Essentials on AWS 30** · capstone 30 · interview 15 | Built with the 30 h module from the start |
+| **T3 JavaScript FS** | Node 35 · databases 20 · Next.js 10 · testing 10 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | Node 35 · databases 20 · testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | Next.js moves to an elective; cloud +10 |
+| **T9 Python Backend & AI** | REST/auth/ORM 25 · LLM & RAG 35 · async & testing 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15 | REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · **Cloud Deployment Essentials 30** · capstone 30 · interview 15 | LLM −5, async −5, cloud +10 |
+| **T4 SDET** | … CI/CD & Docker 15 … | … **CI/CD & cloud test environments 15** … | Same hours, now on the chosen cloud |
+| **T5 Data, engineer** | modelling 20 · Spark 35 · ADF/Databricks 30 · Airflow/dbt 10 · capstone 30 · cert 15 | modelling 20 · Spark 35 · **Databricks with cloud data lake 20** · **cloud for data pipelines 10** · Airflow/dbt 10 · capstone 30 · cert 15 | Data Factory removed; same total |
+| **T5 Data, analyst** | Power BI 30 · cases 25 · Python analytics 25 · ML 15 · capstone 30 · cert 15 | Power BI 30 · cases 20 · Python analytics 25 · ML 15 · **cloud data sources 5** · capstone 30 · cert 15 | Cases −5, cloud +5 |
+| **T8 Cybersecurity** | VAPT 50 · cloud security 25 · GRC & IR 20 · capstone 30 · cert 15 | VAPT 50 · **Securing cloud deployments 25** · GRC & IR 20 · capstone 30 · cert 15 | Same hours, scoped to deployments |
 | **T11 GenAI** | LLM APIs 15 · RAG 30 · agents 25 · evals & LLMOps 15 · FDE 10 · capstone 30 · interview 15 | LLM APIs 15 · RAG 25 · agents 25 · evals 10 · FDE 10 · **cloud deployment 10** · capstone 30 · interview 15 | RAG −5, evals −5, cloud +10 |
 
-### T6: Cloud Deployment & DevOps (Azure or AWS)
+### T7: DSA, DevOps & Cloud (the rescoped #3, Azure or AWS)
 
-| Phase | Before (Cloud, DevOps & SRE) | After (Cloud Deployment & DevOps) |
+| Block | #3 as proposed (~390 h) | T7 after (340 h) |
 |---|---|---|
-| **Phase 1 (200)** | Core 70 · Linux & networking 40 · Python & Bash 25 · Git & CI 15 · Azure administration 50 | Core 70 · Linux & networking fundamentals 35 · Python & Bash 25 · Git & CI 15 · **Docker 20** · **cloud deployment foundations: identity, VMs, storage, managed database 35** |
-| **Phase 2 (140)** | Docker & Kubernetes 40 · Terraform 20 · CI/CD 20 · monitoring & SRE 15 · capstone 30 · cert 15 | **Container registry & hosting 30** (ECR/ECS or ACR/Container Apps) · **managed app platform 10** (Beanstalk or App Service) · **serverless deployment 15** (Lambda or Functions) · **CI/CD to the cloud 20** · **monitoring & release practices (blue/green, rollback) 20** (CloudWatch or Azure Monitor) · capstone 30 · cert/interview 15 |
+| Language | 50 | 30, a refresher (entry needs one language) |
+| DSA | 100 | 100: 80 in Phase 1, then advanced DSA & mock coding rounds 20 in Phase 2 |
+| SQL & CS fundamentals | not included | 20 |
+| DevOps | 110 | 70: Linux & shell 30 · Git & CI 15 · **Docker 25** |
+| Cloud | 60 | **~75, deployment only:** cloud deployment foundations 20 (IAM/EC2/S3/RDS or Entra ID/VMs/Blob/Azure Database) · **container registry & hosting 20** (ECR/ECS or ACR/Container Apps) · **app platform & serverless 10** (Beanstalk/Lambda or App Service/Functions) · **CI/CD to the cloud 15** · **monitoring & release practices 10** (CloudWatch or Azure Monitor) |
+| API Lifecycle | 25 | 0: API work sits inside the development tracks |
+| Capstone, mocks, certification | 45 | 45: capstone 30 · certification/interview 15 |
+| **Total** | **~390 (115%)** | **340 (Phase 1 200 + Phase 2 140)** |
 
-- **Role outcomes:** DevOps / deployment engineer trainee, cloud support associate (application side), build & release engineer.
+- **Role outcomes:** DevOps / cloud engineer trainee and build & release engineer at product companies, GCCs and services firms' cloud practices, where coding rounds are DSA-heavy.
 - **Certifications:**
 
   | | AWS batch | Azure batch |
@@ -161,9 +166,9 @@ Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**. These hours 
 
 ## 7. Deployment standard for capstones (either cloud)
 
-Each capstone in T1, T2, T6, T8, T11 and T12 counts as complete only when it is **live on the batch's cloud** and meets all of the following:
+Each capstone in T1, T2, T3, T7, T9 and T11 counts as complete only when it is **live on the batch's cloud** and meets all of the following:
 
-1. **Hosting:** the backend runs on the managed app platform (Beanstalk / App Service), container hosting (ECS / Container Apps) or serverless (Lambda / Functions). A VM-only deployment is accepted for T1/T2 only if it also has a load balancer or a documented restart process.
+1. **Hosting:** the backend runs on the managed app platform (Beanstalk / App Service), container hosting (ECS / Container Apps) or serverless (Lambda / Functions). A VM-only deployment is accepted for T1/T3 only if it also has a load balancer or a documented restart process.
 2. **Data:** relational data is on the managed database, and files and static assets are in object storage (S3 / Blob Storage).
 3. **Security:** each component has its own least-privilege identity (IAM role / managed identity). No keys or connection secrets are in the repository. The database is not publicly accessible.
 4. **Pipeline:** a push to the main branch deploys automatically through GitHub Actions using short-lived credentials (OIDC / workload identity federation).
@@ -183,16 +188,16 @@ Each capstone in T1, T2, T6, T8, T11 and T12 counts as complete only when it is 
 | **Trainer level** | AWS Developer – Associate or equivalent deployment experience | AZ-204 or equivalent deployment experience |
 
 - Students must never need a personal payment card.
-- **Reuse:** one set of Cloud Deployment Essentials lab guides, with an AWS and an Azure version of each lab, in Java, Node, Python and C#/.NET. This keeps T1, T2, T8 and T12 (about 37% of the suggested cohort mix) consistent whichever cloud a batch uses.
+- **Reuse:** one set of Cloud Deployment Essentials lab guides, with an AWS and an Azure version of each lab, in Java, Node, Python and C#/.NET. This keeps T1, T2, T3 and T9 (about 37% of the suggested cohort mix) consistent whichever cloud a batch uses.
 
 ---
 
 ## 9. Effect on earlier recommendations
 
-- **Feasibility is unchanged:** all 12 tracks still fit 340 h exactly, on either cloud.
+- **Feasibility is unchanged:** all 11 tracks still fit 340 h exactly, on either cloud.
 - **Gain:** a deeper, more consistent cloud component in the development tracks (30 h, against 20 h before), the freedom to match each batch's cloud to its target recruiters, and one deployment standard that recruiters can see in each student's GitHub capstone.
 - **Trade-offs:**
-  - Next.js moves to an elective in T2.
-  - Microservices (T1) and LLM/RAG (T8) each lose 5 h.
-  - T6 no longer prepares students for infrastructure-administration roles, which matches the stated focus.
+  - Next.js moves to an elective in T3.
+  - Microservices (T1) and LLM/RAG (T9) each lose 5 h.
+  - T7 (the rescoped #3) does not prepare students for infrastructure-administration roles, which matches the stated focus.
 - **Earlier documents** have been updated to the same "Azure or AWS" choice and deployment-focused scope.

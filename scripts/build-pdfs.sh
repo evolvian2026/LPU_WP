@@ -15,7 +15,7 @@ node $R site-340/index.html LPU_340h_Feasibility_Review.pdf \
 
 node $R site-cloud/index.html LPU_Cloud_Deployment_Addendum.pdf \
   "Addendum: cloud scope (deployment-focused), Azure or AWS · Hitbullseye · December 2026" \
-  "#module,#hours,#standard"
+  "#module,#hours"
 
 python3 - <<'PY'
 from pypdf import PdfReader, PdfWriter

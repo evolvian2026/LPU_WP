@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LPU 340-hour feasibility review</title>
-<meta name="claude:search" content="A feasibility review of ten proposed university technical training tracks against a fixed 340-hour delivery model split into a 200-hour and a 140-hour phase. It charts the hours each track needs against the budget, lays out a revised twelve-track portfolio with hour-by-hour phase plans, and compares the original and revised tracks. Also known as a training scope review, curriculum hour budget or placement training plan.">
+<meta name="claude:search" content="A feasibility review of ten proposed university technical training tracks against a fixed 340-hour delivery model split into a 200-hour and a 140-hour phase. It charts the hours each track needs against the budget, lays out a revised eleven-track portfolio with hour-by-hour phase plans, and compares the original and revised tracks. Also known as a training scope review, curriculum hour budget or placement training plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
@@ -94,7 +94,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <header class="w">
   <p class="meta">Hitbullseye × Lovely Professional University · Delivery scope review · December 2026 · Companion to the track review</p>
   <h1>340 hours fits one job lane, not a bundle: 2 of the 10 tracks fit as proposed</h1>
-  <p class="lede">The Phase 1 (200 h) + Phase 2 (140 h) model can make a fresher job-ready for one role. Eight original tracks are over budget, mostly because Cloud, DevOps and API work is added on top of a full stack. The revised 12 tracks are each built to fit exactly 200 + 140 hours, with DSA, a capstone and interview prep kept in every one.</p>
+  <p class="lede">The Phase 1 (200 h) + Phase 2 (140 h) model can make a fresher job-ready for one role. Eight original tracks are over budget, mostly because Cloud, DevOps and API work is added on top of a full stack. The revised 11 tracks are each built to fit exactly 200 + 140 hours, with DSA, a capstone and interview prep kept in every one.</p>
 </header>
 <nav><div class="w scroll">
   <a href="#load">Hours vs budget</a><a href="#template">Phase template</a><a href="#plans">Track hour plans</a><a href="#compare">Original vs revised</a><a href="#add">New tracks</a><a href="#conditions">Delivery conditions</a>
@@ -118,19 +118,19 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section id="plans"><div class="w">
-  <h2>Twelve tracks, each planned to exactly 340 hours</h2>
+  <h2>Eleven tracks, each planned to exactly 340 hours</h2>
   <p>Each bar follows the colours of the template above: core, foundation, specialisation, capstone and interview readiness, with a gap at the phase boundary.</p>
   <div class="plans" id="pl"></div>
 </div></section>
 
 <section id="compare"><div class="w">
-  <h2>Final recommendation: tracks that fit go from 2 of 10 to 12 of 12</h2>
+  <h2>Final recommendation: tracks that fit go from 2 of 10 to 11 of 11</h2>
   <table class="stack cmp"><thead><tr><th>Original track</th><th>Fits 340 h?</th><th>Revised track</th><th>Fits?</th><th>Change</th></tr></thead><tbody id="cp"></tbody></table>
 </div></section>
 
 <section id="add"><div class="w">
-  <h2>Four new tracks and one add-on that move placement numbers</h2>
-  <p>Measure each against the previous batch. The list stops at 12 tracks: more would stretch the supply of specialist trainers and the lab set-up past what can be delivered well in the first cycle.</p>
+  <h2>Two new tracks, one rescoped track and one add-on that move placement numbers</h2>
+  <p>Measure each against the previous batch. The list stops at 11 tracks: more would stretch the supply of specialist trainers and the lab set-up past what can be delivered well in the first cycle.</p>
   <div class="adds" id="ad"></div>
 </div></section>
 
@@ -159,7 +159,7 @@ const O=[
 const MAX=460,pc=v=>v/MAX*100;
 $('ld').innerHTML=O.map(o=>{const c=C[o[2]];return `<div class="lr" style="--c:${c[0]};--c2:${c[1]}"><span class="nm">${o[0]}</span><span class="tr"><i style="width:${pc(o[1])}%"></i><s style="left:${pc(340)}%"></s></span><b>~${o[1]} h · ${Math.round(o[1]/340*100)}%<span class="st">${c[2]}</span></b></div>`}).join('');
 $('ax').innerHTML=[0,100,200,340,440].map(v=>`<span style="left:${pc(v)}%;${v==340?'font-weight:800;color:var(--ink)':''}">${v}${v==340?' h budget':''}</span>`).join('');
-$('figs').innerHTML=[['2 of 10','Original tracks fit 340 h as proposed'],['6','Fit only after trimming or refocusing'],['2','Not viable for freshers: #3 and #8'],['12 of 12','Revised tracks fit 200 + 140 h']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('figs').innerHTML=[['2 of 10','Original tracks fit 340 h as proposed'],['6','Fit only after trimming or refocusing'],['2','Not viable as proposed: #3 (rescoped) and #8 (split)'],['11 of 11','Revised tracks fit 200 + 140 h']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 
 const K={core:'k-core',fnd:'k-fnd',spc:'k-spc',cap:'k-cap',int:'k-int'};
 const SH={core:'Core',fnd:'Track foundation',spc:'Specialisation',cap:'Capstone',int:'Mocks'};
@@ -175,53 +175,49 @@ $('tt').innerHTML=TPL.map(t=>`<tr><td>${t[1]}</td><td>Phase ${t[3]}</td><td>${t[
 const T=[
  ['T1 Java Full Stack','Volume','var(--red)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
   'Core 70 · Core Java & OOP 60 · HTML/CSS/JS 40 · React 30','Spring Boot, JPA, REST, Security 55 · microservices 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview 15','React by default; Angular where recruiters ask for it.'],
- ['T2 JavaScript Full Stack','Volume','var(--red)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
+ ['T2 .NET Full Stack','Volume','var(--red)','new',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
+  'Core 70 (DSA in C#) · C# & .NET fundamentals (OOP, LINQ, async) 60 · HTML/CSS/JS & TypeScript 40 · Angular 30','ASP.NET Core Web API & MVC, Entity Framework Core, Identity/JWT 55 · microservices & xUnit 10 · Cloud Deployment Essentials on AWS 30 · capstone 30 · interview 15','On AWS: Elastic Beanstalk .NET platform, .NET containers on ECS, Lambda .NET runtime, RDS (SQL Server Express or PostgreSQL), Angular on S3.'],
+ ['T3 JavaScript Full Stack','Volume','var(--red)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
   'Core 70 · JavaScript & TypeScript 50 · HTML/CSS 20 · React 60','Node/Express 35 · MongoDB + PostgreSQL 20 · testing 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview 15','Next.js is an elective.'],
- ['T3 Software Testing & SDET','Volume','var(--red)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
+ ['T4 Software Testing & SDET','Volume','var(--red)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
   'Core 70 · Java for testers 40 · testing fundamentals 20 · Selenium/Playwright 70','Frameworks (POM, TestNG/BDD) 30 · API testing 30 · CI/CD & cloud test environments 15 · performance & mobile 10 · AI-assisted testing 10 · capstone 30 · ISTQB/interview 15',''],
- ['T4 Data Analytics & Engineering','Volume','var(--red)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
+ ['T5 Data Analytics & Engineering','Volume','var(--red)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
   'Core 70 · Python for data 40 · advanced SQL 30 · statistics 20 · Excel & Power BI 40','Analyst lane: Power BI/DAX 30 · analytics cases 20 · Python analytics 25 · ML for analysts 15 · cloud data sources 5. Engineer lane: modelling 20 · Spark 35 · Databricks with cloud data lake 20 · cloud for data pipelines 10 · Airflow/dbt 10. Both: capstone 30 · cert/interview 15','Shared Phase 1, two Phase 2 lanes.'],
- ['T5 Enterprise Platforms','Volume','var(--red)','new',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
+ ['T6 Enterprise Platforms','Volume','var(--red)','new',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
   'Core 70 · Java/OOP 40 · web & JS 25 · CRM/ITSM processes 15 · Salesforce admin & declarative 50','One platform lane: Salesforce developer or ServiceNow 70 · integrations 15 · solutioning 10 · capstone 30 · certification 15','SAP only with a partner providing system access.'],
- ['T6 Cloud Deployment & DevOps','Specialist','var(--blue)','new',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
-  'Core 70 · Linux & networking 35 · Python & Bash 25 · Git & CI 15 · Docker 20 · cloud deployment foundations 35','Container registry & hosting 30 · app platform 10 · serverless 15 · CI/CD to the cloud 20 · monitoring & release practices 20 · capstone 30 · certification 15','On Azure or AWS, chosen per batch. Kubernetes and Terraform are electives.'],
- ['T7 Cybersecurity & Secure Cloud','Specialist','var(--blue)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
+ ['T7 DSA, DevOps & Cloud','Specialist','var(--blue)','resc',[['core',130],['fnd',70]],[['spc',95],['cap',30],['int',15]],
+  'Language refresher 30 · DSA, fundamentals to intermediate, 80 · SQL & CS fundamentals 20 · Linux & shell 30 · Git & CI 15 · Docker 25','Advanced DSA & mock coding rounds 20 · cloud deployment foundations 20 · container registry & hosting 20 · app platform & serverless 10 · CI/CD to the cloud 15 · monitoring & release 10 · capstone 30 · certification/interview 15','#3 cut to fit: API Lifecycle out, cloud limited to deployment on Azure or AWS (~75 h). DSA gets 100 h for DSA-heavy coding rounds. Entry: comfortable in one language.'],
+ ['T8 Cybersecurity & Secure Cloud','Specialist','var(--blue)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
   'Core 70 · networking 40 · Linux & scripting 25 · security fundamentals 30 · SOC & SIEM 35','VAPT 50 · securing cloud deployments 25 · GRC & incident response 20 · capstone (SOC lab / CTF) 30 · Security+/interview 15',''],
- ['T8 Python Backend & AI Apps','Specialist','var(--blue)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
+ ['T9 Python Backend & AI Apps','Specialist','var(--blue)','',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
   'Core 70 · Python 50 · advanced Python & OOP 20 · web basics 20 · Django/FastAPI 40','REST, auth & ORM 25 · LLM integration & RAG basics 30 · async & testing 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview 15',''],
- ['T9 Embedded, IoT & Semiconductor','Specialist','var(--blue)','new',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
-  'Core 70 (DSA in C) · advanced C 40 · digital electronics & MCU 30 · embedded C on ARM Cortex-M 60','RTOS 30 · UART/I2C/SPI/CAN 25 · IoT 20 · AUTOSAR or VLSI verification 20 · capstone 30 · interview 15','For ECE / EEE / Robotics.'],
  ['T10 Product Engineering','Premium','var(--amber)','gate',[['core',200]],[['spc',105],['cap',20],['int',15]],
   'C++/Java 30 · DSA, fundamentals to advanced, 120 · OS/DBMS/CN/OOP 35 · SQL 15','Advanced DSA & competitive programming 50 · LLD/OOD 30 · HLD basics 25 · capstone 20 · mocks 15','Phase 1 is a deeper core in place of the standard one.'],
  ['T11 Applied GenAI & Agentic AI','Premium','var(--amber)','gate',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
-  'Core 70 · advanced Python & data libraries 30 · math for ML 20 · ML fundamentals 50 · deep learning & transformers 30','LLM APIs 15 · RAG & vector DBs 25 · agents & tool use 25 · evals & guardrails 10 · forward-deployed solutioning 10 · deploying on Azure or AWS 10 · capstone 30 · interview 15','Python fluency is an entry requirement.'],
- ['T12 .NET Full Stack','Volume','var(--red)','new',[['core',70],['fnd',130]],[['spc',95],['cap',30],['int',15]],
-  'Core 70 (DSA in C#) · C# & .NET fundamentals (OOP, LINQ, async) 60 · HTML/CSS/JS & TypeScript 40 · Angular 30','ASP.NET Core Web API & MVC, Entity Framework Core, Identity/JWT 55 · microservices & xUnit 10 · Cloud Deployment Essentials on AWS 30 · capstone 30 · interview 15','On AWS: Elastic Beanstalk .NET platform, .NET containers on ECS, Lambda .NET runtime, RDS (SQL Server Express or PostgreSQL), Angular on S3.']];
+  'Core 70 · advanced Python & data libraries 30 · math for ML 20 · ML fundamentals 50 · deep learning & transformers 30','LLM APIs 15 · RAG & vector DBs 25 · agents & tool use 25 · evals & guardrails 10 · forward-deployed solutioning 10 · deploying on Azure or AWS 10 · capstone 30 · interview 15','Python fluency is an entry requirement.']];
 const seg=(a,last)=>a.map((s,i)=>`<i class="${K[s[0]]}${last&&i==a.length-1?' gap':''}" style="flex:${s[1]}"></i>`).join('');
-$('pl').innerHTML=T.map(t=>`<div class="pl" style="--tc:${t[2]}"><h3>${t[0]} <small>${t[1]}</small>${t[3]=='new'?'<span class="tag">new</span>':t[3]=='gate'?'<span class="gate">by assessment</span>':''}</h3><div class="sb">${seg(t[4],1)}${seg(t[5])}</div><p><b>Phase 1 · 200</b> ${t[6]}</p><p><b>Phase 2 · 140</b> ${t[7]}</p>${t[8]?`<p class="note" style="margin-top:4px">${t[8]}</p>`:''}</div>`).join('');
+$('pl').innerHTML=T.map(t=>`<div class="pl" style="--tc:${t[2]}"><h3>${t[0]} <small>${t[1]}</small>${t[3]=='new'?'<span class="tag">new</span>':t[3]=='gate'?'<span class="gate">by assessment</span>':t[3]=='resc'?'<span class="tag" style="background:var(--blue)">rescoped #3</span>':''}</h3><div class="sb">${seg(t[4],1)}${seg(t[5])}</div><p><b>Phase 1 · 200</b> ${t[6]}</p><p><b>Phase 2 · 140</b> ${t[7]}</p>${t[8]?`<p class="note" style="margin-top:4px">${t[8]}</p>`:''}</div>`).join('');
 
 const cls=s=>s.startsWith('✓')?'ok':s.startsWith('~')?'mid':s.startsWith('✗')?'no':'';
 $('cp').innerHTML=[
  ['1 Java FS + (DSA / Cloud)','✗ 119%','T1 Java Full Stack','✓ 340','DSA mandatory through the Core; cloud becomes a 30 h deployment module on Azure or AWS'],
- ['2 Python FS + (DSA / Cloud)','~ 107%','T8 Python Backend & AI Apps','✓ 340','Repositioned toward AI integration, where Python demand is'],
- ['3 DSA + DevOps + Cloud + API','✗ not viable','T6 Cloud Deployment & DevOps','✓ 340','Becomes a real job lane; DSA moves to the Core'],
- ['4 MERN + DevOps + Cloud + API','✗ 129%','T2 JavaScript Full Stack','✓ 340','DevOps/Cloud/API add-on removed; DSA added'],
- ['5 QA/SDET using AI','✓ 97%','T3 Software Testing & SDET','✓ 340','Kept; sequenced into the phase template'],
+ ['2 Python FS + (DSA / Cloud)','~ 107%','T9 Python Backend & AI Apps','✓ 340','Repositioned toward AI integration, where Python demand is'],
+ ['3 DSA + DevOps + Cloud + API','✗ not viable as proposed','T7 DSA, DevOps & Cloud (rescoped)','✓ 340','API Lifecycle out; DevOps and cloud cut to deployment; DSA kept at depth'],
+ ['4 MERN + DevOps + Cloud + API','✗ 129%','T3 JavaScript Full Stack','✓ 340','DevOps/Cloud/API add-on removed; DSA added'],
+ ['5 QA/SDET using AI','✓ 97%','T4 Software Testing & SDET','✓ 340','Kept; sequenced into the phase template'],
  ['6 Adv. DSA + SD + Cloud + API','✗ 121%','T10 Product Engineering','✓ 340','Cloud/API removed; entry by assessment'],
  ['7 GenAI & Agentic AI','~ 103%','T11 Applied GenAI & Agentic AI','✓ 340','Python entry gate; Forward Deployed added as a 10 h specialisation'],
- ['8 Forward Deployed & Solutions','✗ not viable','T11 (FDE) + T5 Enterprise Platforms','✓ 340','Solutions work goes where fresher seats exist'],
- ['9 Cybersecurity & Secure Cloud','✓ 97%','T7 Cybersecurity & Secure Cloud','✓ 340','Kept; cloud security scoped to securing deployments (25 h)'],
- ['10 Data Eng. & Analytics','✗ 115%','T4 Data Analytics & Engineering','✓ 340','Shared Phase 1, two Phase 2 lanes'],
- ['New','n/a','T5 Enterprise Platforms','✓ 340','New volume lane'],
- ['New','n/a','T9 Embedded, IoT & Semiconductor','✓ 340','Covers ECE/EEE'],
- ['New','n/a','T12 .NET Full Stack','✓ 340','New volume lane for .NET practices; deployed on AWS']
+ ['8 Forward Deployed & Solutions','✗ not viable','T11 (FDE) + T6 Enterprise Platforms','✓ 340','Solutions work goes where fresher seats exist'],
+ ['9 Cybersecurity & Secure Cloud','✓ 97%','T8 Cybersecurity & Secure Cloud','✓ 340','Kept; cloud security scoped to securing deployments (25 h)'],
+ ['10 Data Eng. & Analytics','✗ 115%','T5 Data Analytics & Engineering','✓ 340','Shared Phase 1, two Phase 2 lanes'],
+ ['New','n/a','T2 .NET Full Stack','✓ 340','New volume lane for .NET practices; deployed on AWS'],
+ ['New','n/a','T6 Enterprise Platforms','✓ 340','New volume lane']
 ].map(r=>`<tr><td>${r[0]}</td><td class="${cls(r[1])}">${r[1]}</td><td>${r[2]}</td><td class="${cls(r[3])}">${r[3]}</td><td>${r[4]}</td></tr>`).join('');
 
 $('ad').innerHTML=[
- ['T5 Enterprise Platforms & Solutions Consulting','Opens Salesforce and ServiceNow practice hiring at Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4, with a lower coding barrier.','Certification pass rate (Salesforce Admin/PD1, ServiceNow CSA) · offers from platform practices · placement rate of non-CSE students','High: adds offers rather than redistributing them','var(--green)'],
- ['T6 Cloud Deployment & DevOps','Replaces the unviable #3 with a cloud deployment job lane, on Azure or AWS.','Certification pass rate (AZ-900/AZ-204 or AWS Cloud Practitioner/Developer – Associate) · offers into cloud and DevOps roles','High','var(--green)'],
- ['T12 .NET Full Stack','Serves C#/.NET fresher roles in services firms\' Microsoft practices and .NET-based enterprise GCCs, which Java training only partly fits. Deployed on AWS.','Offers into .NET roles · share of .NET drive rounds cleared','Medium–high: size the track with DCS drive data','var(--green)'],
- ['T9 Embedded, IoT & Semiconductor','Gives ECE/EEE students a core-engineering lane, the branches behind LPU\'s top 2025 offers.','Core-sector offers to ECE/EEE · ECE/EEE share of total offers','High for non-CS branches','var(--green)'],
+ ['T2 .NET Full Stack','Serves C#/.NET fresher roles in services firms\' Microsoft practices and .NET-based enterprise GCCs, which Java training only partly fits. Deployed on AWS.','Offers into .NET roles · share of .NET drive rounds cleared','Medium–high: size the track with DCS drive data','var(--green)'],
+ ['T6 Enterprise Platforms & Solutions Consulting','Opens Salesforce and ServiceNow practice hiring at Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4, with a lower coding barrier.','Certification pass rate (Salesforce Admin/PD1, ServiceNow CSA) · offers from platform practices · placement rate of non-CSE students','High: adds offers rather than redistributing them','var(--green)'],
+ ['T7 DSA, DevOps & Cloud (rescoped #3)','Keeps #3\'s intent but fits it to 340 h: DSA at depth for coding rounds, plus deployment-focused DevOps on Azure or AWS.','Coding-round clear rate · certification pass rate (AZ-900/AWS Cloud Practitioner) · offers into DevOps and cloud roles','High','var(--blue)'],
  ['Tier-Upgrade Sprint (add-on, about 40 h)','A short programme run just before the drives, aimed at premium-band tests: GenC Next/Pro, Infosys DSE/SP, TCS Digital/Prime, Accenture AASE, Capgemini Senior Analyst.','% of students clearing premium-band rounds · average CTC','Highest on average CTC: a band move roughly doubles a fresher offer','var(--blue)']
 ].map(a=>`<article style="--c:${a[4]}"><h3>${a[0]}</h3><p>${a[1]}</p><dl><dt>Metric to track</dt><dd>${a[2]}</dd><dt>Expected impact</dt><dd><b>${a[3]}</b></dd></dl></article>`).join('');
 
@@ -230,8 +226,8 @@ $('cd').innerHTML=[
  ['Plan self-practice.','About one hour of practice per instructional hour on coding-heavy blocks, tracked on a practice platform with weekly contests.'],
  ['Time the phases to the drives.','Phase 1 in the pre-final year; Phase 2 ends before the final-year drive season starts, with the phase-gate assessment in between.'],
  ['Gate the premium tracks.','T10 and T11 by assessment, sized at about 5–8% of the cohort each. T11 also needs Python fluency.'],
- ['Cap batches and equip labs.','At most 60 per batch. Labs needed: student cloud accounts with spending limits on each batch\'s chosen cloud (Azure or AWS), free Salesforce/ServiceNow developer instances, MCU and sensor kits for T9, a cyber range for T7.'],
- ['Pilot where trainers are scarce.','T5, T9 and T11 have the fewest specialist trainers. Pilot them with smaller batches in the first cohort and scale on results.'],
+ ['Cap batches and equip labs.','At most 60 per batch. Labs needed: student cloud accounts with spending limits on each batch\'s chosen cloud (Azure or AWS), free Salesforce/ServiceNow developer instances, a cyber range for T8.'],
+ ['Pilot where trainers are scarce.','T6 and T11 have the fewest specialist trainers. Pilot them with smaller batches in the first cohort and scale on results.'],
  ['Measure by band, not only placement %.','Offers per band, premium-band clear rate, certification pass rate and CTC uplift for each track.']
 ].map(c=>`<li><b>${c[0]}</b> ${c[1]}</li>`).join('');
 }
