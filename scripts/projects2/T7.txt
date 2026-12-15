@@ -1,0 +1,401 @@
+# T7 DSA, DevOps & Cloud: set 2, projects 21-40
+n: Cloud projects use AWS by default (Azure equivalents are in the table at the front). Kubernetes projects run locally on kind or k3d first; a managed cluster (Amazon EKS) is optional because it costs money from the first hour.
+@ Centralised logging with retention and search
+m: Phase 2 · Monitoring and release practices | Intermediate | 18–22 h | Solo
+i: SaaS · operations
+p: A SaaS company's logs are scattered across containers and servers, so engineers SSH into machines to debug, and old logs fill disks. Build centralised logging: ship logs from containers and EC2 to CloudWatch Logs (or OpenSearch), parse them into structured fields, set retention by log type and build saved queries for common investigations.
+v: Faster debugging and controlled log-storage costs. Measure: time to answer five common investigation questions before and after, and monthly storage under the retention policy compared with keeping everything.
+s: Fluent Bit, Amazon CloudWatch Logs and Logs Insights (or Amazon OpenSearch Service), Docker, EC2, IAM, AWS CLI
+g: Log in JSON at the source so parsing is reliable.
+g: Set retention by value: debug logs days, audit logs years.
+g: Never log secrets or personal data; mask them at the source or in Fluent Bit.
+g: Set a budget alert first.
+- Make two sample services log structured JSON with request ids.
+- Deploy Fluent Bit as a sidecar or daemon to ship logs.
+- Create log groups with retention policies.
+- Parse and mask fields in the pipeline.
+- Write saved queries (errors by service, slow requests, one request's journey).
+- Time the five investigation questions before and after.
+- Estimate storage cost and write the business case.
+d: Configuration, saved queries, timing results, cost estimate and business case.
+x: Export old audit logs to S3 with a lifecycle rule to Glacier.
+
+@ Configuration management and patching with Ansible
+m: Phase 2 · Linux and shell scripting, Cloud deployment foundations | Intermediate | 18–22 h | Solo
+i: Enterprise IT · server operations
+p: An IT team patches and configures 50 Linux servers by hand, so they drift apart and some miss security updates for months. Automate it with Ansible: roles for baseline hardening, users and packages, rolling patching with health checks, and a compliance report.
+v: Servers stay patched and consistent with less manual work. Measure on a fleet of VMs or containers: time to patch the fleet, servers out of compliance before and after, and failed patches rolled back.
+s: Ansible (roles, inventories, handlers, Vault), EC2 instances or local VMs and containers, AWS Systems Manager (optional comparison), Molecule for role testing
+g: Write idempotent roles: running them twice changes nothing the second time.
+g: Patch in batches with health checks, and stop if a batch fails.
+g: Keep secrets in Ansible Vault.
+g: Test roles with Molecule before running them on the fleet.
+- Build an inventory of 10 to 20 servers (small EC2 instances or containers).
+- Write roles for baseline hardening, users and packages.
+- Test roles with Molecule.
+- Write the rolling patch playbook with serial batches and health checks.
+- Introduce drift by hand and show Ansible correcting it.
+- Produce a compliance report from Ansible facts.
+- Measure, clean up and write the business case.
+d: Repository, Molecule tests, run logs, compliance report and business case.
+x: Compare with AWS Systems Manager Patch Manager.
+
+@ Automatic secrets rotation
+m: Phase 2 · Cloud deployment foundations | Intermediate | 18–22 h | Solo
+i: BFSI · security operations
+p: A fintech's database passwords and API keys have not changed in years and are copied into several config files. Move them to AWS Secrets Manager, rotate the database password automatically with a Lambda function, and change applications to fetch secrets at run time so rotation causes no downtime.
+v: Lower risk from leaked credentials and audit-ready secret handling. Measure: secrets removed from code and config, rotation success, and application errors during rotation (target 0).
+s: AWS Secrets Manager, AWS Lambda (rotation function), Amazon RDS, IAM, an application in Python or Java, Gitleaks
+g: Scan repositories for existing secrets first and plan their removal.
+g: Use the alternating-users or single-user rotation strategy, and understand the trade-off.
+g: Cache secrets in the application with a short lifetime and refresh on authentication failure.
+g: Restrict who and what can read each secret with IAM.
+- Scan the codebase with Gitleaks and list secrets.
+- Move them to Secrets Manager with tight IAM policies.
+- Change the application to fetch secrets at start-up and refresh them.
+- Configure automatic rotation for the RDS password.
+- Rotate under load and check for errors.
+- Audit secret access with CloudTrail.
+- Write the business case.
+d: Scan results, code changes, rotation logs, load-test evidence and business case.
+x: Add rotation for a third-party API key with a custom Lambda.
+
+@ Reusable Terraform modules for a standard application stack
+m: Phase 2 · Container registry and hosting | Intermediate | 20–25 h | Solo
+i: Platform engineering · infrastructure as code
+p: Each team in a company builds its own VPC, container service and database differently, and reviews keep finding the same mistakes. Write reusable Terraform modules for a standard stack (network, ECS service with load balancer, RDS, alarms) with secure defaults, remote state and documentation, so a new service gets correct infrastructure in minutes.
+v: New services launch faster and with fewer infrastructure mistakes. Measure: time to create a new service's infrastructure with the modules, and security-scan findings in module output versus a hand-built stack.
+s: Terraform, AWS provider, S3 backend with state locking, tflint, Checkov, terraform-docs, GitHub Actions
+g: Give modules clear inputs and outputs, with secure defaults (encryption, private subnets, least privilege).
+g: Store state remotely with locking, and never commit state files.
+g: Run fmt, validate, tflint and Checkov in CI.
+g: Destroy everything after the review.
+- Design the module interfaces.
+- Write the network, service, database and alarm modules.
+- Compose them in an example service.
+- Set up the remote state backend.
+- Add CI checks and generated documentation.
+- Create a second service from the modules and time it.
+- Destroy, write up costs and the business case.
+d: Module repository, example, CI runs, scan results and business case.
+x: Add module versioning and a changelog.
+
+@ Backup and cross-region disaster recovery
+m: Phase 2 · Cloud deployment foundations | Intermediate | 18–22 h | Solo
+i: Healthcare · business continuity
+p: A diagnostics company's reporting platform runs in one AWS region with no tested recovery plan, and its contracts with hospitals require recovery within 4 hours with at most 1 hour of data loss. Design and test a disaster recovery set-up: backups, cross-region copies and a scripted restore, and measure the recovery time (RTO) and data loss (RPO) actually achieved.
+v: A recovery capability proven by tests, meeting contractual commitments. Measure: RTO and RPO achieved in a recovery drill against the 4-hour and 1-hour targets.
+s: AWS Backup, RDS automated backups and cross-region snapshot copy, S3 cross-region replication, CloudFormation or Terraform for the recovery stack, Route 53 (optional)
+g: Define RTO and RPO first; they drive the design.
+g: Automate the recovery so it does not depend on one person's memory.
+g: Test the restore end to end, including the application, not just the database.
+g: Delete the drill resources afterwards.
+- Document the system and its recovery objectives.
+- Configure backup plans and cross-region copies.
+- Configure S3 replication for uploaded files.
+- Write infrastructure as code for the recovery region.
+- Run a drill: simulate region loss, restore and switch over.
+- Measure RTO and RPO against the targets.
+- Write the runbook and business case.
+d: Backup configuration, recovery code, drill report, runbook and business case.
+x: Add a pilot-light set-up that keeps a minimal stack running in the recovery region.
+
+@ Hardened static website with CDN and web application firewall
+m: Phase 2 · Managed app platform and serverless | Intermediate | 15–20 h | Solo
+i: Media · digital publishing
+p: A media company's marketing site is served directly from a server, slows under traffic spikes from viral stories and is hit by bots. Move it to S3 behind CloudFront with HTTPS, caching rules, security headers and AWS WAF rules against common attacks and bots, deployed by CI.
+v: A fast, cheap and resilient site that handles spikes. Measure: time to first byte from several regions, cache hit ratio, and bad requests blocked by WAF in a test.
+s: Amazon S3, Amazon CloudFront (origin access control), AWS Certificate Manager, AWS WAF, CloudFront response headers policies, GitHub Actions with OpenID Connect
+g: Keep the bucket private; serve only through CloudFront.
+g: Cache static assets for a long time with versioned file names, and HTML briefly.
+g: Add security headers (HSTS, Content-Security-Policy, X-Content-Type-Options).
+g: Use AWS managed WAF rule groups plus a rate-based rule.
+- Build the site and set up the private bucket.
+- Create the distribution with origin access control and HTTPS.
+- Configure cache behaviours and invalidation in CI.
+- Add the response headers policy.
+- Add WAF with managed rules and rate limiting.
+- Test performance, caching and WAF blocking.
+- Write the business case with a cost estimate.
+d: Configuration, CI workflow, test results and business case.
+x: Add a CloudFront Function for redirects and language routing.
+
+@ Heavy hitters and percentiles for monitoring data
+m: Phase 2 · Advanced DSA and mock coding rounds | Intermediate | 18–22 h | Solo
+i: Observability · applied algorithms
+p: A monitoring system must report the top 10 slowest endpoints and the p99 latency over millions of requests a minute without storing every request. Implement streaming algorithms for heavy hitters (Count-Min Sketch with a heap, or Space-Saving) and approximate percentiles (a histogram-based or t-digest-style sketch), and measure accuracy against memory.
+v: Monitoring that scales to high traffic at a small memory cost. Measure: error of top-K and p99 estimates against exact values, and memory used, at different sketch sizes.
+s: Python or Java, a request-log generator with skewed traffic, pytest or JUnit, Matplotlib for charts
+g: Write the algorithms yourself, without AI code generation, and explain their error bounds.
+g: Compare with exact computation on the same data.
+g: Make the sketches mergeable so per-server results can be combined.
+g: Chart accuracy against memory.
+- Generate request logs with Zipf-distributed endpoints and realistic latencies.
+- Compute exact top-K and percentiles as ground truth.
+- Implement the Count-Min Sketch with a heap for top-K.
+- Implement a mergeable latency histogram or sketch for percentiles.
+- Merge sketches from several simulated servers.
+- Measure error and memory for different sizes.
+- Write the business case and explain the algorithms in a mock interview.
+d: Repository, accuracy charts, mock-interview recording and business case.
+x: Add sliding-window versions for the last 5 minutes.
+
+@ Kubernetes deployment with Helm and autoscaling
+m: Phase 2 · Container registry and hosting | Advanced | 30–40 h | Solo
+i: SaaS · container platforms
+p: A SaaS company is moving its services to Kubernetes, the platform most product companies now run on. Deploy a three-service application to a local kind or k3d cluster (and optionally Amazon EKS) with Helm charts, configuration and secrets, health probes, resource limits, horizontal autoscaling, rolling updates and ingress.
+v: Reliable, self-healing deployments that scale with demand. Measure: recovery time when pods are killed, scaling behaviour under load, and downtime during a rolling update (target 0).
+s: Docker, kind or k3d, kubectl, Helm, an NGINX ingress controller, metrics-server, Horizontal Pod Autoscaler, k6, Amazon EKS (optional)
+g: Set liveness and readiness probes and resource requests and limits for every container.
+g: Keep environment-specific values in Helm values files.
+g: Store secrets in Kubernetes Secrets locally (and an external secret store on EKS).
+g: If you use EKS, delete the cluster the same day.
+- Create the local cluster and install ingress and metrics-server.
+- Write Helm charts for the three services.
+- Deploy with configuration, secrets, probes and limits.
+- Configure the Horizontal Pod Autoscaler and load-test it.
+- Kill pods and nodes and measure recovery.
+- Run a rolling update under load and measure errors.
+- Write the business case.
+d: Helm charts, test results and business case.
+x: Add a PodDisruptionBudget and test node drains.
+
+@ GitOps delivery with Argo CD
+m: Phase 2 · CI/CD to the cloud | Advanced | 25–35 h | Solo
+i: Platform engineering · continuous delivery
+p: A company's Kubernetes clusters drift from what is in Git because engineers run kubectl by hand. Adopt GitOps: Argo CD keeps each environment in sync with a Git repository, promotions between environments happen through pull requests, and manual changes are detected and reverted.
+v: Every change is reviewed and auditable, and environments stay consistent. Measure: time to promote a release, drift detected and corrected in a test, and time to roll back.
+s: Argo CD, kind or k3d (two namespaces or clusters as environments), Helm or Kustomize, GitHub Actions (build and image tag update)
+g: Keep application code and environment configuration in separate repositories.
+g: Promote by pull request that changes the image tag in the target environment.
+g: Turn on self-heal and pruning, and show it working.
+g: Roll back by reverting a commit.
+- Install Argo CD on the local cluster.
+- Create the configuration repository with environment overlays.
+- Build the CI workflow that builds images and opens a promotion pull request.
+- Promote a release from dev to staging to production.
+- Make a manual change and watch Argo CD revert it.
+- Roll back a bad release with a Git revert.
+- Write the business case.
+d: Repositories, Argo CD screenshots, test results and business case.
+x: Add Argo Rollouts for canary releases.
+
+@ Canary releases with automatic rollback on ECS
+m: Phase 2 · CI/CD to the cloud | Advanced | 25–35 h | Solo
+i: E-commerce · release engineering
+p: An e-commerce company's releases go to all customers at once, and a bad release once broke checkout for an hour. Implement canary releases on Amazon ECS: send a small share of traffic to the new version, watch error and latency alarms, and roll back automatically if they fire.
+v: Bad releases affect a small share of customers for minutes, not everyone for an hour. Measure: customers exposed (share of requests) and time to rollback when a faulty release is deployed.
+s: Amazon ECS with AWS CodeDeploy blue/green (canary traffic shifting), Application Load Balancer, CloudWatch alarms, GitHub Actions
+g: Define canary steps (for example 10% for 5 minutes, then 100%).
+g: Tie rollback to alarms on the new version's error rate and latency.
+g: Run synthetic traffic during the release so alarms have data.
+g: Test with a deliberately faulty release.
+- Set up the ECS service with CodeDeploy blue/green deployment.
+- Configure the canary deployment configuration.
+- Create CloudWatch alarms for the new target group.
+- Connect the release to the GitHub Actions pipeline.
+- Release a good version and watch it progress.
+- Release a faulty version and measure exposure and rollback time.
+- Write the business case.
+d: Configuration, pipeline, release evidence and business case.
+x: Add a manual approval step between canary and full release for high-risk changes.
+
+@ Cloud cost audit and optimisation
+m: Phase 2 · Monitoring and release practices | Advanced | 25–35 h | Pair
+i: Start-ups · FinOps
+p: A start-up's AWS bill has tripled in a year and nobody knows why. Using a deliberately wasteful sandbox account set up by the trainer (oversized instances, idle resources, unattached volumes, old snapshots, logs kept forever, no lifecycle rules), find the waste, fix it and set up guardrails so it does not return.
+v: A lower monthly bill with no loss of performance. Measure: estimated monthly saving per fix with the calculation shown, and guardrails that would have prevented each issue.
+s: AWS Cost Explorer, AWS Budgets, Trusted Advisor (free checks), Compute Optimizer, CloudWatch metrics, tagging policies, AWS CLI scripts
+g: Tag resources and attribute costs before optimising.
+g: Rightsize from utilisation data, not guesses.
+g: Use lifecycle rules for storage and retention for logs.
+g: Prevent recurrence with budgets, alerts and policies.
+- Review the bill by service and tag.
+- List idle and oversized resources with evidence.
+- Rightsize compute, and consider Graviton and Fargate Spot where they fit.
+- Clean up unattached volumes, old snapshots and unused IPs.
+- Add S3 lifecycle rules and log retention.
+- Set budgets, anomaly detection and tagging rules.
+- Write the savings report and business case.
+d: Findings with evidence, scripts, savings estimate and business case.
+x: Add a weekly cost report by team sent by email.
+
+@ Policy as code and cloud security guardrails
+m: Phase 2 · CI/CD to the cloud | Advanced | 25–35 h | Solo
+i: BFSI · cloud governance
+p: A bank's cloud team wants developers to move fast without creating public buckets, open security groups or unencrypted databases. Put guardrails in place at three points: scanning infrastructure code in CI, preventive policies in the account, and detective rules that flag and fix drift.
+v: Developers move faster with fewer security findings in audits. Measure: planted misconfigurations caught at each layer, time to detect drift, and false positives.
+s: Checkov or tfsec, Open Policy Agent with Conftest, AWS Config rules (managed and custom), AWS Organizations service control policies (if available), EventBridge with Lambda for remediation, GitHub Actions
+g: Catch problems as early as possible: code first, then account, then runtime.
+g: Write custom policies for your organisation's rules.
+g: Remediate automatically only where it is safe; otherwise alert.
+g: Document exceptions with an owner and an expiry date.
+- List 10 security rules from the bank's policy.
+- Scan infrastructure code in CI with Checkov and custom Conftest policies.
+- Add preventive policies where possible.
+- Enable AWS Config rules for the same controls.
+- Add an auto-remediation for public buckets.
+- Plant misconfigurations through code and the console and record detection.
+- Write the business case.
+d: Policies, pipeline, Config rules, detection matrix and business case.
+x: Build a compliance dashboard across accounts.
+
+@ Self-healing operations with EventBridge and Systems Manager
+m: Phase 2 · Monitoring and release practices | Advanced | 25–35 h | Solo
+i: IT operations · automation
+p: An operations team is woken at night for problems with known fixes: a full disk, a hung service, an expired certificate. Automate these runbooks so the system fixes itself: alarms trigger EventBridge rules that run Systems Manager Automation documents or Lambda functions, with notifications and an audit trail.
+v: Fewer night-time call-outs and faster recovery from known problems. Measure: mean time to recovery for each planted problem with manual versus automated handling, and remediations that needed human follow-up.
+s: Amazon CloudWatch alarms, Amazon EventBridge, AWS Systems Manager (Automation, Run Command), AWS Lambda, Amazon SNS, EC2
+g: Automate only well-understood, safe fixes; escalate everything else.
+g: Limit how often a fix can run, to avoid loops.
+g: Record each automated action and its result.
+g: Test every runbook in a non-production environment.
+- List common incidents and their manual fixes.
+- Write automation documents for disk clean-up, service restart and certificate renewal check.
+- Connect alarms to EventBridge rules and the automations.
+- Add rate limits, notifications and escalation when a fix fails.
+- Plant each problem and measure recovery.
+- Compare with manual handling times.
+- Write the business case.
+d: Automation documents, event rules, test results and business case.
+x: Add a weekly report of automated actions and recurring causes.
+
+@ Multi-region failover for a booking service
+m: Phase 2 · Cloud deployment foundations | Advanced | 30–40 h | Pair
+i: Travel · online booking
+p: An online travel company loses bookings whenever its single AWS region has problems. Design and build active-passive multi-region deployment: the application in two regions, database replication, health-checked DNS failover and a tested failback procedure.
+v: Bookings keep flowing during a regional outage. Measure in a failover drill: time until traffic is served from the second region, data lost (replication lag at failover), and booking errors during the switch.
+s: Amazon Route 53 (health checks and failover routing), Amazon ECS or Elastic Beanstalk in two regions, Amazon Aurora Global Database or RDS cross-region read replica, S3 replication, infrastructure as code
+g: Keep both regions identical through infrastructure as code.
+g: Understand replication lag and its effect on data loss.
+g: Practise failback as well as failover.
+g: Keep the drill short and delete the second region afterwards to control cost.
+- Deploy the application stack to two regions.
+- Set up database replication and S3 replication.
+- Configure Route 53 health checks and failover records.
+- Run synthetic booking traffic continuously.
+- Simulate a primary-region failure and measure the switch.
+- Promote the replica, then fail back.
+- Write the runbook and business case.
+d: Infrastructure code, drill timeline and measurements, runbook and business case.
+x: Compare cost and complexity with an active-active design.
+
+@ CI build-queue scheduler
+m: Phase 2 · Advanced DSA and mock coding rounds | Advanced | 25–35 h | Solo
+i: Developer platforms · applied algorithms
+p: A company's CI system has a fixed pool of build runners, and urgent release builds wait behind long nightly jobs. Design and implement a scheduler that assigns jobs to runners using priority queues, fairness between teams, job-size estimates and preemption rules, and compare policies by simulation.
+v: Faster feedback for urgent builds and better use of runners. Measure in simulation: waiting time by priority (p50, p95), runner utilisation and fairness between teams, for each policy.
+s: Python or Java, heaps and priority queues, a discrete-event simulation, historical-style job traces (synthetic), Matplotlib
+g: Write the core scheduling logic yourself, without AI code generation, and state its complexity.
+g: Compare FIFO, strict priority, shortest-job-first and weighted fair queuing.
+g: Prevent starvation of low-priority jobs.
+g: Use the same job traces for every policy.
+- Generate job traces with teams, priorities, durations and arrival bursts.
+- Build the discrete-event simulator.
+- Implement the four policies.
+- Add anti-starvation (ageing) and per-team fairness.
+- Run the simulation and chart the measures.
+- Recommend a policy and explain the trade-offs.
+- Present it in a 15-minute design interview format and write the business case.
+d: Repository, simulation results, charts, presentation and business case.
+x: Add runner autoscaling to the simulation and find the cost-optimal pool size.
+
+@ Software supply-chain security for containers
+m: Phase 2 · CI/CD to the cloud | Advanced | 25–35 h | Solo
+i: Fintech · DevSecOps
+p: After well-known supply-chain attacks, a fintech's auditors ask how it knows what is inside its containers and that they were built by its own pipeline. Generate a software bill of materials (SBOM) for each image, scan it for vulnerabilities, sign images in CI and allow only signed, scanned images to be deployed.
+v: Proof of what runs in production and protection against tampered images. Measure: images with an SBOM and signature, unsigned or vulnerable images blocked in tests, and pipeline time added.
+s: Syft (SBOM), Grype or Trivy (scanning), Sigstore cosign (keyless signing in GitHub Actions), Amazon ECR, Kyverno or a deploy-time check script, kind or ECS
+g: Generate SBOMs in a standard format (SPDX or CycloneDX) and store them with the image.
+g: Sign images keylessly with the CI identity.
+g: Verify signatures and scan results at deploy time.
+g: Define a policy for allowed vulnerabilities with expiry dates for exceptions.
+- Add SBOM generation to the build.
+- Scan the SBOM and fail on serious vulnerabilities.
+- Sign images with cosign in GitHub Actions.
+- Push images, SBOMs and signatures to ECR.
+- Enforce verification at deploy time (Kyverno on kind, or a pipeline check for ECS).
+- Try to deploy an unsigned and a vulnerable image and show them blocked.
+- Write the business case.
+d: Pipeline, policies, test evidence and business case.
+x: Add provenance attestations (SLSA level 2 style).
+
+@ Internal developer platform with self-service environments
+m: Capstone · DevOps and cloud | Capstone | 60–80 h | Team of 3–4
+i: Platform engineering · developer experience
+p: Developers in a growing company wait days for the operations team to create environments, pipelines and databases. Build an internal developer platform: a portal or CLI where a developer picks a template and gets a repository, CI/CD pipeline, preview environment, database and dashboards, all following company standards.
+v: New services and environments in minutes, with standards built in. Measure: time from request to a running service, manual steps removed, and standards compliance of created services.
+s: Backstage (or a simple web portal), templates (cookiecutter or Backstage scaffolder), GitHub API, Terraform or CloudFormation modules, GitHub Actions, AWS (ECS, RDS) or kind
+g: Interview "developers" to find their biggest waits.
+g: Offer golden paths, not every possible option.
+g: Build standards (logging, alarms, security) into the templates.
+g: Measure adoption and time saved.
+- Run discovery with developers and operations.
+- Design two golden-path templates (API service, scheduled job).
+- Build the portal or CLI with the scaffolder.
+- Automate repository, pipeline, infrastructure and dashboard creation.
+- Add preview environments for pull requests.
+- Onboard two demo services and measure.
+- Present the platform and business case.
+d: Platform repository, templates, demo services, measurements and presentation.
+x: Add a scorecard that rates each service against the standards.
+
+@ Zero-downtime migration of a monolith to containers
+m: Capstone · DevOps and cloud | Capstone | 60–80 h | Team of 3–4
+i: Retail · modernisation
+p: A retailer's monolithic application runs on two ageing servers and every release needs a night of downtime. Migrate it to AWS containers without stopping the business: containerise it as is, move it behind a load balancer, migrate the database with minimal downtime, then split out one service using the strangler-fig pattern.
+v: Releases without downtime and a path to modernisation without a risky rewrite. Measure: downtime during the migration, release frequency and duration before and after, and errors during cut-over.
+s: Docker, Amazon ECS, Application Load Balancer, AWS Database Migration Service or native replication, Amazon RDS, infrastructure as code, GitHub Actions
+g: Migrate in small, reversible steps, each with a rollback plan.
+g: Replicate the database continuously and cut over in a short window.
+g: Route traffic for the extracted service by path at the load balancer.
+g: Rehearse the cut-over before doing it.
+- Assess the monolith and write the migration plan.
+- Containerise it and run it on ECS alongside the old servers.
+- Set up database replication with DMS.
+- Rehearse and execute the cut-over, measuring downtime.
+- Extract one service and route traffic to it.
+- Build CI/CD for zero-downtime releases.
+- Present results and the business case.
+d: Migration plan, infrastructure code, cut-over report, measurements and presentation.
+x: Extract a second service using events instead of direct calls.
+
+@ DevSecOps pipeline for a regulated fintech
+m: Capstone · DevOps and cloud | Capstone | 60–80 h | Team of 3–4
+i: Fintech · regulated delivery
+p: A payments company must show regulators and auditors that every production change was reviewed, tested, scanned and approved, while still releasing several times a day. Build an end-to-end delivery pipeline with security checks at every stage, separation of duties, signed artefacts, audit evidence collected automatically, and runtime monitoring.
+v: Frequent releases with audit evidence produced automatically. Measure: release lead time, evidence completeness for sampled releases, and planted issues blocked at each stage.
+s: GitHub (branch protection, environments, required reviews), GitHub Actions, SAST, dependency, secret, container and infrastructure scanners, cosign, AWS (ECS, CloudTrail, Config, Security Hub), infrastructure as code
+g: Enforce separation of duties: authors cannot approve or deploy their own changes.
+g: Collect evidence (reviews, test and scan results, approvals) for every release automatically.
+g: Fail fast on serious issues and track accepted risks with owners.
+g: Monitor production for security events.
+- Map the regulatory controls to pipeline stages.
+- Build the pipeline with all checks and gates.
+- Add signing, provenance and deploy-time verification.
+- Build the evidence store and a release audit report.
+- Add runtime monitoring with Security Hub and alerts.
+- Run a sample audit on 10 releases.
+- Present the pipeline and business case.
+d: Repository, pipeline, control mapping, audit report and presentation.
+x: Add automatic change tickets created from pipeline runs.
+
+@ Observability platform on Kubernetes
+m: Capstone · DevOps and cloud | Capstone | 60–80 h | Team of 3–4
+i: SaaS · site reliability engineering
+p: A SaaS company running dozens of services on Kubernetes has metrics in one tool, logs in another and no tracing, so outages take hours to diagnose. Build an open-source observability platform: metrics, logs and traces correlated in one place, SLO dashboards, alerting with routing, and a game day to prove it.
+v: Faster diagnosis and fewer customer-visible incidents. Measure in the game day: time to detect and to find the root cause for each planted fault.
+s: kind or k3d (Amazon EKS optional), Prometheus and Alertmanager, Grafana, Loki, Tempo, OpenTelemetry Collector, a demo microservices application, Helm
+g: Instrument services with OpenTelemetry and correlate logs, metrics and traces by trace id.
+g: Define SLOs and alert on burn rate.
+g: Route alerts by service ownership.
+g: Keep data retention and resource use within budget.
+- Deploy the demo application and the observability stack with Helm.
+- Instrument the services and the collector.
+- Build service dashboards and SLO dashboards.
+- Configure alerts and routing.
+- Plan a game day with 6 planted faults.
+- Run it, measure detection and diagnosis times, and run a post-incident review.
+- Present the platform and business case.
+d: Helm values, dashboards, alert rules, game-day report and presentation.
+x: Add continuous profiling with Pyroscope.

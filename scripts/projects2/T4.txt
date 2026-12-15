@@ -1,0 +1,400 @@
+# T4 Software Testing & SDET with AI: set 2, projects 21-40
+@ Test suite for a UPI-style payment flow
+m: Phase 2 · API testing | Intermediate | 18–22 h | Solo
+i: Fintech · payments
+p: A payments app's money-transfer flow has failed in production in ways the tests never covered: timeouts with money debited but not credited, duplicate requests, reversals. Build an API test suite for a trainer-provided payment service that covers these real failure modes, using mocks for the bank and switch.
+v: Payment failures caught before release, when they are cheap to fix. Measure: failure scenarios covered, defects found in the service under test, and suite run time in CI.
+s: Java with RestAssured (or Playwright API testing in TypeScript), WireMock (bank and switch simulators), TestNG or JUnit 5, Allure, GitHub Actions
+g: Model the transaction states (initiated, pending, success, failed, reversed) and test every transition.
+g: Simulate timeouts, late responses and duplicate callbacks with WireMock.
+g: Assert on money: debits and credits must balance after every scenario.
+g: Make tests independent with fresh accounts per test.
+- List the failure modes with the trainer acting as product owner.
+- Draw the state model and derive test cases.
+- Build WireMock stubs for the bank and switch with fault scenarios.
+- Automate happy paths, then each failure mode.
+- Add balance checks after every scenario.
+- Run in CI with Allure reports.
+- Log defects found and write a short quality report.
+d: Repository, state model, Allure report, defect list and quality report.
+x: Add tests for the daily settlement and reconciliation file.
+
+@ Accessibility audit and automated accessibility regression
+m: Phase 2 · Framework design | Intermediate | 18–22 h | Solo
+i: Government and public services · digital accessibility
+p: Public-facing websites in India are expected to meet the Guidelines for Indian Government Websites (GIGW), which require WCAG 2.1 Level AA, and inaccessible sites shut out users with disabilities. Audit a demo public-services site manually and with tools, report issues by severity, and add automated accessibility checks to its regression suite.
+v: An accessible service for all citizens and protection from compliance failures. Measure: WCAG issues found by type, issues caught automatically versus only manually, and regressions blocked in CI.
+s: axe-core with Playwright, Lighthouse, NVDA screen reader, keyboard-only testing, WCAG 2.1 AA checklist, GitHub Actions
+g: Combine automated checks with manual testing; automation finds only some issues.
+g: Map each issue to a WCAG success criterion and give a fix.
+g: Prioritise by user impact.
+g: Fail CI on new serious or critical violations.
+- Select 10 key pages and journeys of a demo site.
+- Run automated scans and record violations.
+- Test manually with the keyboard and a screen reader.
+- Check colour contrast, zoom to 200%, form labels and error messages.
+- Write the audit report with severities and fixes.
+- Add axe checks to the Playwright journeys with a CI gate.
+- Write the business case.
+d: Audit report, automated checks in CI and business case.
+x: Test one journey with a user who relies on a screen reader and record findings.
+
+@ Visual regression testing for a design system
+m: Phase 2 · Framework design | Intermediate | 15–20 h | Solo
+i: Retail · digital product
+p: A retailer's UI changes keep breaking layouts on pages nobody checked: a CSS change in a button moves the checkout. Set up visual regression testing for its component library and key pages across browsers and viewports, with a review workflow for intended changes.
+v: Layout bugs caught before customers see them. Measure: planted visual regressions detected, false alarms per run, and review time per pull request.
+s: Playwright screenshot assertions (or Storybook with a visual testing tool), a demo React component library, Docker for consistent rendering, GitHub Actions
+g: Render in Docker so fonts and anti-aliasing match across machines.
+g: Mask dynamic content (dates, prices, ads) to avoid false alarms.
+g: Test key viewports (mobile, tablet, desktop).
+g: Make updating baselines a deliberate, reviewed step.
+- Select components and pages to cover.
+- Set up screenshot tests with stable test data.
+- Run in Docker and create baselines.
+- Add masks and thresholds to cut false alarms.
+- Plant 10 visual regressions and check which are caught.
+- Add the CI workflow with a baseline-update process.
+- Write the business case.
+d: Repository, detection results and business case.
+x: Add dark-mode and right-to-left layout checks.
+
+@ Test data management with synthetic data and masking
+m: Phase 2 · Framework design | Intermediate | 18–22 h | Solo
+i: BFSI · test environments
+p: A bank's testers copy production data into test environments, which risks customer privacy and breaks DPDP obligations, while purely random data misses real edge cases. Build a test-data service that masks a production-like database while keeping relationships intact, and generates synthetic data for specific test scenarios on demand.
+v: Realistic test data with no customer data exposed. Measure: personal fields left unmasked (target 0), referential integrity checks passing, and time to provision a test dataset.
+s: Python or Java, PostgreSQL, Faker or Datafaker, SQL, a data-classification sheet, Docker
+g: Classify every column (direct identifier, quasi-identifier, sensitive, safe) first.
+g: Mask consistently: the same input always gives the same masked value, so joins still work.
+g: Keep formats valid (PAN, phone, account numbers pass validation).
+g: Verify with automated checks after masking.
+- Build a production-like schema with synthetic "production" data.
+- Classify all columns.
+- Implement deterministic masking per type.
+- Implement scenario generators (dormant accounts, joint holders, overdrawn).
+- Verify integrity, formats and absence of original values.
+- Package as a command that provisions a test database.
+- Write the business case.
+d: Repository, classification sheet, verification results and business case.
+x: Add subsetting: extract a consistent 5% slice of the database.
+
+@ Flaky test detection and tracking dashboard
+m: Phase 2 · CI/CD and cloud test environments | Intermediate | 18–22 h | Solo
+i: SaaS · developer productivity
+p: A product team's CI fails often for reasons unrelated to code changes, so developers re-run pipelines and ignore real failures. Build a system that collects test results from every CI run, scores each test's flakiness, finds likely causes and tracks fixes on a dashboard.
+v: Developers trust CI again and waste less time on re-runs. Measure: flaky tests identified, re-runs per week before and after fixes, and causes found.
+s: JUnit XML or Playwright JSON reports, Python or Node.js for ingestion, PostgreSQL, Grafana or a React dashboard, GitHub Actions API
+g: Define flakiness clearly: a test that both passes and fails on the same commit.
+g: Track flaky tests and fix their causes; do not hide failures with blind retries.
+g: Record environment data (runner, browser, duration) to help find causes.
+g: Use a demo suite with planted flaky tests.
+- Build a demo suite with tests that are flaky for known reasons (timing, order dependence, shared data).
+- Collect results from repeated CI runs into the database.
+- Compute flakiness scores per test.
+- Build the dashboard: worst tests, trends and owners.
+- Investigate the top flaky tests and fix their causes.
+- Measure re-runs before and after.
+- Write the business case.
+d: Repository, dashboard, fix log and business case.
+x: Add an automatic issue for each newly flaky test.
+
+@ Risk-based cross-browser and device test matrix
+m: Phase 2 · CI/CD and cloud test environments | Intermediate | 15–20 h | Solo
+i: E-commerce · quality strategy
+p: Testing every browser and device combination is impossible, but customers on older Android browsers keep hitting bugs. Use (synthetic) analytics on the store's visitors to build a risk-based browser and device matrix, automate the key journeys across it, and show the coverage achieved for the effort.
+v: The most customer traffic covered for the least test effort. Measure: share of visitor traffic covered by the matrix, run time and cost of the matrix, and browser-specific defects found.
+s: Playwright projects (Chromium, Firefox, WebKit, mobile emulation), optional cloud device trial (for example BrowserStack), a synthetic analytics export, GitHub Actions
+g: Rank combinations by traffic and by revenue, not by guesswork.
+g: Run the full matrix nightly and a smaller set on every pull request.
+g: Separate genuine browser bugs from test issues.
+g: Document what is not covered and why.
+- Create a synthetic analytics export of browsers, devices and conversions.
+- Rank combinations and choose tiers.
+- Automate the key journeys.
+- Configure the matrix for pull requests and nightly runs.
+- Run it and record defects by browser.
+- Calculate traffic coverage and run cost.
+- Write the strategy and the business case.
+d: Matrix strategy, automation repository, run results and business case.
+x: Add real-device runs for the top two Android devices.
+
+@ Testing a reporting ETL with SQL validation
+m: Phase 2 · Framework design | Intermediate | 18–22 h | Solo
+i: Insurance · data and reporting
+p: An insurer's regulatory reports come from an ETL job, and a recent wrong figure was found only by the regulator. Build an automated test suite for a trainer-provided ETL that checks completeness, transformation rules, aggregations and reconciliation from source to report, with SQL.
+v: Wrong report figures caught before submission. Measure: planted transformation defects detected and suite run time.
+s: SQL (PostgreSQL), Python with pytest (or Java with TestNG), a trainer-provided ETL and source data, dbt tests (optional), GitHub Actions
+g: Test at each stage: source to staging, staging to warehouse, warehouse to report.
+g: Reconcile counts and totals between stages.
+g: Test each transformation rule with targeted data.
+g: Make tests repeatable with controlled input data.
+- Read the ETL mapping document and list the rules.
+- Write completeness and count reconciliation tests.
+- Write transformation tests per rule with crafted rows.
+- Write aggregation and report-figure tests.
+- Add data-quality checks (nulls, duplicates, ranges).
+- Plant defects in a copy of the ETL and measure detection.
+- Write the business case.
+d: Repository, rule-to-test mapping, detection results and business case.
+x: Add tests for slowly changing dimensions.
+
+@ Flash-sale performance engineering
+m: Phase 2 · Performance and mobile basics | Advanced | 30–40 h | Pair
+i: E-commerce · peak readiness
+p: An e-commerce company's site slowed to a crawl in its last flash sale. Plan and run a performance engineering exercise on a demo store: model the sale traffic, run load, stress, spike and soak tests, find bottlenecks with monitoring, work with "developers" on fixes and produce a capacity recommendation.
+v: The next sale survives its peak, with known headroom. Measure: maximum throughput at the response-time target, the breaking point, and improvement after fixes.
+s: k6 or JMeter, Azure Load Testing (optional), a demo store deployed on Azure or locally, Grafana or Azure Monitor, a database profiler
+g: Model traffic from the sale scenario: arrival rate, user journeys and their mix.
+g: Monitor server, database and application metrics during every test.
+g: Change one thing between test runs.
+g: Report results against agreed objectives.
+- Agree performance objectives and the traffic model.
+- Script the journeys with realistic data and think times.
+- Run baseline and load tests; find the first bottleneck.
+- Work through fixes (indexes, caching, pool sizes) and re-test.
+- Run spike and 2-hour soak tests.
+- Find the breaking point and recommend capacity.
+- Write the report and business case.
+d: Test scripts, results, bottleneck analysis, capacity recommendation and business case.
+x: Add a queue-based "virtual waiting room" and test it.
+
+@ Contract testing across microservices with a Pact Broker
+m: Phase 2 · API testing | Advanced | 25–35 h | Pair
+i: Fintech · microservices
+p: A fintech's teams deploy services independently, and integrations break when one team changes a field. Introduce consumer-driven contract testing across four services: consumers publish contracts, providers verify them in their pipelines and a "can I deploy" check blocks breaking releases.
+v: Teams release independently without breaking each other. Measure: breaking changes blocked in a demo, integration defects found before deployment, and pipeline time added.
+s: Pact (JVM or JS), Pact Broker (Docker), four demo services, GitHub Actions
+g: Write contracts from the consumer's real needs, not the full provider API.
+g: Use provider states to set up test data.
+g: Tag versions by environment and gate deployments with can-i-deploy.
+g: Keep contract tests fast and separate from end-to-end tests.
+- Run the Pact Broker in Docker.
+- Write consumer tests for each service pair and publish contracts.
+- Add provider verification to each provider's pipeline.
+- Add can-i-deploy checks before deployment.
+- Demonstrate a breaking change being blocked.
+- Demonstrate a safe change passing.
+- Write the business case.
+d: Repository, broker screenshots, pipeline runs and business case.
+x: Add bi-directional contracts using the provider's OpenAPI file.
+
+@ Resilience testing with fault injection
+m: Phase 2 · CI/CD and cloud test environments | Advanced | 25–35 h | Solo
+i: SaaS · reliability
+p: A SaaS product's services claim to handle failures with retries, timeouts and fallbacks, but nobody has tested them. Design experiments that inject faults (latency, dropped connections, a dead database, a slow dependency) into a demo system, observe behaviour and report weaknesses with fixes.
+v: Outages prevented by finding weak points in a controlled way. Measure: experiments run, weaknesses found, and user-visible errors during each fault before and after fixes.
+s: Toxiproxy, Docker Compose, a demo microservice system, k6 for background load, Grafana or logs
+g: Write a hypothesis for each experiment ("if the payment service adds 2 seconds of latency, checkout still completes within 5 seconds").
+g: Start small and stop experiments that cause unexpected damage.
+g: Run with background load so effects are realistic.
+g: Turn every weakness into a fix and a regression test.
+- Map the system's dependencies.
+- Write 8 hypotheses.
+- Insert Toxiproxy between services and dependencies.
+- Run each experiment under load and record results.
+- Report weaknesses with evidence.
+- Fix two of them (timeouts, fallbacks) and re-run.
+- Write the business case.
+d: Experiment plans, results, fixes and business case.
+x: Automate one experiment as a scheduled CI job.
+
+@ Security testing gates in CI
+m: Phase 2 · CI/CD and cloud test environments | Advanced | 25–35 h | Solo
+i: BFSI · DevSecOps
+p: A bank's quality team is asked to make security part of every build, not an annual audit. Add static analysis, dependency scanning, secret scanning and dynamic scanning to the pipeline of a trainer-provided web app, tune the rules to cut noise and block releases with serious findings.
+v: Vulnerabilities found within minutes of being introduced, at lower cost to fix. Measure: planted vulnerabilities detected, false positives after tuning, and pipeline time added.
+s: Semgrep or SonarQube Community (SAST), OWASP Dependency-Check or npm audit or Trivy (dependencies), Gitleaks (secrets), OWASP ZAP baseline and API scans (DAST), GitHub Actions
+g: Start with a baseline of existing findings and fail only on new serious ones.
+g: Triage each rule's findings and suppress false positives with a reason.
+g: Run dynamic scans against a temporary deployment, never production.
+g: Report results where developers will see them (the pull request).
+- Plant 10 known vulnerabilities (injection, hard-coded secret, vulnerable library, missing headers).
+- Add each scanner to the pipeline.
+- Record detections and false positives.
+- Tune rules and set quality gates.
+- Show a pull request blocked by a new serious finding.
+- Measure the time added to the pipeline.
+- Write the business case.
+d: Pipeline configuration, detection matrix, tuning log and business case.
+x: Add infrastructure-as-code scanning with Checkov.
+
+@ Parallel mobile automation for a food-delivery app
+m: Phase 2 · Performance and mobile basics | Advanced | 30–40 h | Pair
+i: Food delivery · mobile apps
+p: A food-delivery company releases its Android app weekly, and manual regression on devices takes three days. Build an Appium framework that runs the key journeys (search, add to cart, apply coupon, checkout, track order) in parallel on several emulators, with reports and screenshots, to cut regression time.
+v: Faster weekly releases with consistent regression coverage. Measure: regression time manually versus automated, flaky-test rate over 10 runs, and defects found.
+s: Appium 2 (UiAutomator2), Java or TypeScript (WebdriverIO), Android emulators, Appium Grid or parallel sessions, Allure, a demo app
+g: Use accessibility ids as locators, agreed with the "developers".
+g: Use page objects for screens and share flows.
+g: Run sessions in parallel on separate emulators with separate test data.
+g: Reset app state between tests reliably.
+- Set up emulators with different Android versions and screen sizes.
+- Build the framework with screen objects and configuration.
+- Automate the key journeys.
+- Add API-based test-data setup.
+- Run in parallel and fix isolation problems.
+- Measure run time and flakiness over 10 runs.
+- Write the business case.
+d: Repository, reports, measurements and business case.
+x: Add network-condition tests (slow 3G) for the tracking screen.
+
+@ Evaluation suite for an AI customer-service chatbot
+m: Phase 2 · AI-Assisted Engineering: AI test generation and maintenance | Advanced | 25–35 h | Solo
+i: Customer service · AI quality assurance
+p: A telecom company is launching an AI chatbot to answer billing and plan questions. Testers cannot check AI output with exact assertions. Build an evaluation suite for a trainer-provided chatbot: golden questions with expected facts, checks for hallucination, refusal of out-of-scope requests, prompt-injection attempts and tone, run on every change.
+v: The chatbot is safe to launch, and quality is tracked over time. Measure: share of golden questions answered correctly, hallucination and policy-violation rates, and injection attempts resisted.
+s: Python, pytest, an LLM API for judging, a trainer-provided chatbot (RAG over plan documents), promptfoo or DeepEval (optional), GitHub Actions
+g: Write expected facts for each question rather than exact answers.
+g: Check an LLM judge against human labels before relying on it.
+g: Include adversarial cases: injection, off-topic requests, requests for other customers' data.
+g: Report trends across versions.
+- Write 100 golden questions with expected facts and sources.
+- Write 30 out-of-scope and 30 adversarial prompts.
+- Build automated checks: fact presence, citation, refusal.
+- Build an LLM judge for tone and correctness, and validate it on 40 human-labelled answers.
+- Run the suite against two chatbot versions and compare.
+- Add it to CI with thresholds.
+- Write the business case.
+d: Test sets, the suite, comparison report and business case.
+x: Add multilingual cases (Hindi and Hinglish).
+
+@ Ephemeral test environments for every pull request
+m: Phase 2 · CI/CD and cloud test environments | Advanced | 25–35 h | Solo
+i: SaaS · delivery speed
+p: Several teams share one QA environment, so tests collide, data is corrupted and teams wait for their turn. Build pipelines that create a fresh, isolated environment for each pull request on Azure, seed test data, run the suites, post the results and destroy the environment.
+v: No waiting for a shared environment and fewer false failures from shared data. Measure: environment creation time, cost per pull request, and test failures caused by environment conflicts (target 0).
+s: GitHub Actions, Docker, Azure Container Apps (or Docker Compose on a runner), Azure Database for PostgreSQL or a containerised database, Azure CLI with OpenID Connect
+g: Name every resource after the pull request number and tag it.
+g: Seed data with scripts so each environment starts identical.
+g: Always tear down, including when the pipeline fails or is cancelled.
+g: Add a nightly clean-up job for anything left behind.
+- Containerise the application and its dependencies.
+- Write scripts to create and destroy a pull-request environment.
+- Seed test data.
+- Run API and UI suites against the environment.
+- Post the environment URL and results on the pull request.
+- Add teardown and nightly clean-up.
+- Measure time and cost, and write the business case.
+d: Workflows, scripts, cost and time measurements, and business case.
+x: Add a manual "keep alive" label for exploratory testing.
+
+@ Test impact analysis to shorten regression runs
+m: Phase 2 · Framework design | Advanced | 25–35 h | Solo
+i: Enterprise software · developer productivity
+p: An enterprise product's full regression takes four hours, so developers wait or skip it. Build test impact analysis: map each test to the code it exercises using coverage data, and on each change run only the tests affected by it, with a safety net of full runs nightly.
+v: Much faster feedback on most changes with the same safety. Measure: average tests run per change, pipeline time, and defects missed by the selection that the nightly run caught.
+s: Java with JaCoCo (per-test coverage) or JavaScript with Istanbul, Git diff, Python or Java for the mapping tool, GitHub Actions
+g: Build the map from per-test coverage in a scheduled full run.
+g: Select tests from changed files and methods; always include tests for changed tests themselves.
+g: Fall back to the full suite for risky changes (build files, configuration, shared libraries).
+g: Measure misses honestly.
+- Collect per-test coverage on a full run.
+- Build the test-to-code map.
+- Implement selection from a Git diff.
+- Integrate selection into the pull-request pipeline.
+- Keep the nightly full run and compare its failures with selected runs.
+- Replay 30 historical commits and measure time saved and misses.
+- Write the business case.
+d: Repository, selection tool, replay results and business case.
+x: Prioritise selected tests by historical failure rate.
+
+@ Data quality testing for an analytics pipeline
+m: Phase 2 · Framework design | Advanced | 25–35 h | Solo
+i: Analytics · data quality
+p: A company's dashboards sometimes show wrong numbers because upstream data changes silently: a new null column, duplicated rows, a currency switch. Build data-quality tests for a pipeline with expectations at each stage, alerts on failure and a report business users can read.
+v: Wrong numbers stopped before they reach decision-makers. Measure: planted data issues detected, time to detect, and false alerts.
+s: Great Expectations (or dbt tests or Soda Core), Python, PostgreSQL, Airflow (optional), GitHub Actions
+g: Define expectations from business rules, not just technical types.
+g: Check freshness, volume, schema, uniqueness and value ranges.
+g: Quarantine bad batches instead of publishing them.
+g: Publish readable data-quality reports.
+- Map the pipeline stages and the business rules.
+- Write expectations for each stage.
+- Run them in the pipeline and stop on critical failures.
+- Generate data docs as the readable report.
+- Plant 10 realistic data issues and measure detection.
+- Tune thresholds to reduce false alerts.
+- Write the business case.
+d: Expectation suites, detection results, reports and business case.
+x: Add anomaly detection on daily volumes.
+
+@ Release quality programme for a banking app
+m: Capstone · SDET | Capstone | 60–80 h | Team of 3–4
+i: BFSI · digital banking
+p: A bank is releasing a new version of its retail banking web app and wants evidence that it is ready. Act as the quality engineering team: write the test strategy, automate UI and API regression, run performance and security tests, track defects and produce a go/no-go recommendation with evidence.
+v: A confident release decision backed by evidence. Measure: requirement coverage, defects found by severity and phase, automation pass rate over runs, and performance and security results against agreed criteria.
+s: Playwright or Selenium, RestAssured, k6 or JMeter, OWASP ZAP, Jira, Allure, GitHub Actions, a trainer-provided banking app
+g: Agree exit criteria with the "release manager" at the start.
+g: Prioritise testing by risk to customers and the bank.
+g: Report daily with clear metrics.
+g: Base the recommendation only on evidence.
+- Write the test strategy and exit criteria.
+- Build traceability from requirements to tests.
+- Automate UI and API regression.
+- Run performance and security tests.
+- Manage defects through triage to closure.
+- Produce daily reports and the final release-readiness report.
+- Present the go/no-go recommendation to a panel.
+d: Strategy, automation repository, reports, defect log and presentation.
+x: Add an accessibility audit of the key journeys.
+
+@ Shared test automation platform for multiple teams
+m: Capstone · SDET | Capstone | 60–80 h | Team of 3–4
+i: Enterprise · quality engineering
+p: In a large company each team built its own test framework, so skills do not transfer and results cannot be compared. Build a shared platform: a reusable framework library, project templates, a results service that collects runs from all teams and a portal with quality trends.
+v: Faster automation for new teams and one view of quality across products. Measure: time for a new team to get its first tests running, adoption by demo teams, and trend reports produced.
+s: Java or TypeScript framework library (Playwright and API clients), project templates, a results API (Node.js or Spring Boot), PostgreSQL, React portal, GitHub Actions
+g: Design the library for extension, not modification.
+g: Use a standard result format so any runner can report.
+g: Write documentation and a quick-start guide.
+g: Pilot with two demo teams and act on their feedback.
+- Interview the "teams" and collect requirements.
+- Build the framework library and templates.
+- Build the results service and ingestion.
+- Build the portal: pass rates, flakiness, duration and coverage by team.
+- Onboard two demo teams and measure time to first tests.
+- Improve based on feedback.
+- Present the platform and the business case.
+d: Library, templates, portal, onboarding results and presentation.
+x: Add notifications when a team's pass rate drops.
+
+@ Sale-day readiness programme for an online retailer
+m: Capstone · SDET | Capstone | 60–80 h | Team of 3–4
+i: Retail · peak events
+p: An online retailer's biggest sale of the year is in six weeks. Run the readiness programme for a demo store: traffic modelling, performance and spike tests, resilience experiments, monitoring checks, a frozen regression suite and a war-room runbook, ending in a go/no-go review.
+v: The sale runs without outages, protecting the year's biggest revenue day. Measure: capacity headroom at the forecast peak, weaknesses found and fixed, and runbook drills completed.
+s: k6 or JMeter, Toxiproxy, Playwright, Grafana or Azure Monitor, a demo store, GitHub Actions
+g: Plan backwards from the sale date with clear checkpoints.
+g: Test the whole system, including third parties (payments, SMS) with mocks.
+g: Rehearse the war room with a drill.
+g: Make the go/no-go decision against criteria agreed in advance.
+- Write the readiness plan and criteria.
+- Model forecast traffic and run load and spike tests.
+- Run resilience experiments on key dependencies.
+- Verify monitoring and alerting with injected faults.
+- Freeze and harden the regression suite.
+- Write the war-room runbook and run a drill.
+- Present the go/no-go review and business case.
+d: Readiness plan, test results, runbook, drill report and presentation.
+x: Add a post-event analysis template and fill it from a simulated event.
+
+@ Compliance and reliability testing for a healthcare booking system
+m: Capstone · SDET | Capstone | 60–80 h | Team of 3–4
+i: Healthcare · digital services
+p: A hospital chain's online appointment system handles personal health data and must work for elderly and disabled patients. Test it end to end: functional and API automation, access-control and privacy tests, accessibility, performance on booking days, and a compliance checklist against the DPDP Act and the hospital's policies.
+v: A booking system patients can rely on, with privacy and access protected. Measure: requirement coverage, access-control and privacy test results, accessibility issues by severity, and performance at peak booking load.
+s: Playwright, RestAssured or Playwright API testing, axe-core, k6, OWASP ZAP, Jira, a trainer-provided booking system
+g: Write privacy and access-control tests as carefully as functional ones.
+g: Test with personas, including elderly and screen-reader users.
+g: Use synthetic patient data only.
+g: Map each compliance requirement to evidence.
+- Write the strategy, personas and compliance checklist.
+- Automate booking, rescheduling and cancellation journeys.
+- Test access control (patient, doctor, admin) and data exposure in APIs.
+- Run accessibility audits with tools and manual checks.
+- Run performance tests for the morning booking peak.
+- Track defects and retest fixes.
+- Present the quality and compliance report.
+d: Strategy, automation, compliance evidence, reports and presentation.
+x: Add tests for consent capture and withdrawal.

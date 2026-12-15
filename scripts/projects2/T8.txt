@@ -1,0 +1,401 @@
+# T8 Cybersecurity & Secure Cloud: set 2, projects 21-40
+n: As in set 1, all offensive work happens only in lab environments the student owns or is given, under signed rules of engagement. Malware and forensic work uses trainer-supplied training samples and images in isolated virtual machines with no network access to college or public systems.
+@ Email authentication rollout: SPF, DKIM and DMARC
+m: Phase 2 · Securing cloud deployments | Intermediate | 15–20 h | Solo
+i: Enterprise · email security
+p: Criminals send invoices that appear to come from a manufacturer's own domain, and its customers have paid fake bank accounts. Roll out email authentication for a lab domain: SPF, DKIM signing and a DMARC policy moved step by step from monitoring to rejection, with aggregate reports analysed at each step.
+v: Spoofed emails using the company's domain are rejected by receivers, cutting invoice fraud. Measure: spoofed test messages rejected at each policy stage, and legitimate mail sources that would have failed (found from reports before enforcement).
+s: A lab domain (a cheap test domain or a lab DNS server such as BIND), Postfix with OpenDKIM (or a mail provider's test tenant), DMARC report parsers (parsedmarc), dig, mail-tester style checks
+g: Inventory every legitimate sender (mail server, marketing tool, ticketing system) first.
+g: Start DMARC at p=none, read the reports, fix senders, then move to quarantine and reject.
+g: Rotate DKIM keys and document the process.
+g: Send spoofing tests only to mailboxes you control.
+- Inventory sending sources for the lab organisation.
+- Publish SPF with all legitimate sources.
+- Set up DKIM signing and publish the key.
+- Publish DMARC at p=none with reporting.
+- Parse aggregate reports and fix failing legitimate sources.
+- Move to quarantine, then reject, testing spoofed messages at each stage.
+- Write the rollout runbook and business case.
+d: DNS records, configuration, report analysis, test results, runbook and business case.
+x: Add BIMI and MTA-STS records and explain their value.
+
+@ Risk-based vulnerability prioritisation with EPSS and KEV
+m: Phase 2 · Vulnerability assessment and penetration testing | Intermediate | 18–22 h | Solo
+i: IT operations · vulnerability management
+p: An IT team faces 12,000 open vulnerabilities and patches by CVSS score alone, so it spends effort on issues nobody exploits. Build a prioritisation tool that enriches scanner findings with exploit likelihood (EPSS), known exploitation (CISA KEV), asset criticality and exposure, and produces a ranked, owner-assigned patch list with SLAs.
+v: More real risk removed per hour of patching. Measure: share of known-exploited vulnerabilities in the top 100 under CVSS-only versus the new ranking, and SLA compliance tracking.
+s: Python (pandas), OpenVAS or Trivy scan exports, the FIRST EPSS data file, the CISA KEV catalogue (JSON), an asset inventory spreadsheet, a dashboard (Grafana or Power BI)
+g: Use public data feeds and cache them; record the date of each feed.
+g: Combine factors in a simple, explainable score.
+g: Assign owners and SLAs by priority.
+g: Show the ranking's effect compared with CVSS alone.
+- Scan lab assets and export findings.
+- Build an asset inventory with criticality and internet exposure.
+- Download and join EPSS and KEV data.
+- Build the priority score and ranked list.
+- Compare with CVSS-only ranking.
+- Build the dashboard with owners, SLAs and trends.
+- Write the business case.
+d: Repository, ranked list, comparison, dashboard and business case.
+x: Add automatic ticket creation for the top priorities.
+
+@ Web application firewall tuning with ModSecurity and the OWASP Core Rule Set
+m: Phase 2 · Vulnerability assessment and penetration testing | Intermediate | 18–22 h | Solo
+i: E-commerce · application protection
+p: An online store needs protection while its developers fix vulnerabilities, but its first web application firewall blocked real customers. Put ModSecurity with the OWASP Core Rule Set in front of a vulnerable lab shop, tune it with paranoia levels and exclusions so attacks are blocked and real traffic passes, and document the trade-offs.
+v: Attacks blocked without losing real customers. Measure: attack payloads blocked from a test set, false positives on a replay of normal traffic, and latency added.
+s: Nginx or Apache with ModSecurity v3, OWASP Core Rule Set, OWASP Juice Shop or DVWA, a normal-traffic replay script, an attack payload set (for example from OWASP testing resources)
+g: Start in detection-only mode and study the logs before blocking.
+g: Tune with targeted rule exclusions, not by turning rules off globally.
+g: Raise paranoia level only where needed.
+g: Remember a WAF is a stopgap; list the code fixes still needed.
+- Deploy the vulnerable app behind the WAF in detection-only mode.
+- Replay normal traffic and record false positives.
+- Run the attack set and record detections.
+- Write exclusions for false positives.
+- Switch to blocking mode and re-test both sets.
+- Measure latency added.
+- Write the tuning log and business case.
+d: Configuration, tuning log, test results and business case.
+x: Add virtual patching for one specific vulnerability.
+
+@ Active Directory attack paths and hardening lab
+m: Phase 2 · Security fundamentals, VAPT | Intermediate | 20–25 h | Pair
+i: Enterprise · identity security
+p: Most ransomware attacks in companies spread through weaknesses in Microsoft Active Directory. Build a small AD lab, find attack paths to Domain Admin with BloodHound, demonstrate common attacks (Kerberoasting, password spraying, excessive privileges) inside the lab, then harden the domain and show the paths closed.
+v: Ransomware cannot easily take over the whole domain. Measure: attack paths to Domain Admin before and after hardening, and attacks that still succeed after fixes.
+s: Windows Server evaluation edition (domain controller), Windows client VMs, BloodHound Community Edition with SharpHound, Impacket, PingCastle (free audit), Microsoft LAPS
+g: Build the lab with deliberate but realistic misconfigurations.
+g: Work only inside the isolated lab.
+g: Map each attack to the fix and to a detection.
+g: Re-run BloodHound after hardening to prove the paths are closed.
+- Build a domain with users, groups, service accounts and misconfigurations.
+- Collect data with SharpHound and find paths in BloodHound.
+- Demonstrate Kerberoasting and password spraying in the lab.
+- Run a PingCastle audit.
+- Harden: tiered admin model, LAPS, strong service-account passwords, removing excessive rights.
+- Re-assess and compare.
+- Write the report and business case.
+d: Lab build notes, before-and-after attack paths, audit reports and business case.
+x: Add detections for Kerberoasting in the SIEM.
+
+@ Detecting ransomware precursors on endpoints
+m: Phase 2 · SOC operations and SIEM | Intermediate | 18–22 h | Solo
+i: Healthcare · endpoint security
+p: Ransomware rarely starts with encryption: attackers first disable backups, delete shadow copies, dump credentials and move laterally. For a hospital's Windows estate (in a lab), write and test detections for these precursor behaviours using Sysmon and Sigma rules, so attacks are stopped before files are encrypted.
+v: Ransomware caught at the precursor stage, before patient systems are encrypted. Measure: precursor techniques detected in emulation, alert time after each technique, and false alerts during a day of normal activity.
+s: Sysmon, Windows lab VMs, Wazuh or Splunk Free, Sigma rules with sigma-cli conversion, Atomic Red Team tests, MITRE ATT&CK
+g: Choose techniques from real ransomware reports mapped to ATT&CK.
+g: Write rules in Sigma so they work across SIEMs.
+g: Test each rule with an Atomic Red Team emulation.
+g: Measure false positives on normal activity before enabling alerts.
+- List 10 precursor techniques (for example shadow-copy deletion, disabling backup services, credential dumping).
+- Configure Sysmon for the needed events.
+- Write Sigma rules and convert them for the SIEM.
+- Emulate each technique with Atomic Red Team in the lab.
+- Record detection and alert time.
+- Measure false positives over a day of normal activity and tune.
+- Write the business case.
+d: Sigma rules, test results, tuning log and business case.
+x: Add an automated response that isolates the host in the lab.
+
+@ Threat modelling a fintech application
+m: Phase 2 · GRC and incident response | Intermediate | 18–22 h | Pair
+i: Fintech · secure design
+p: A fintech is designing a buy-now-pay-later feature and wants security built in before code is written. Run a threat model with STRIDE on its design: data-flow diagrams, trust boundaries, threats, risk ratings and mitigations, turned into security requirements and test cases the development team can use.
+v: Security issues fixed on paper, where they cost least. Measure: threats identified and rated, mitigations agreed, and security requirements turned into test cases.
+s: OWASP Threat Dragon or Microsoft Threat Modeling Tool, draw.io, STRIDE, OWASP ASVS (for requirements), a spreadsheet risk register
+g: Model data flows and trust boundaries accurately before listing threats.
+g: Rate risk consistently (for example likelihood × impact).
+g: Turn every mitigation into a testable requirement.
+g: Review the model with "developers" and "product owners".
+- Gather the feature design with the trainer as product owner.
+- Draw data-flow diagrams with trust boundaries.
+- Identify threats per element with STRIDE.
+- Rate risks and choose mitigations.
+- Write security requirements mapped to ASVS.
+- Write test cases for each requirement.
+- Present the model and business case.
+d: Threat model, risk register, requirements, test cases and business case.
+x: Add abuse cases (fraud scenarios) alongside the technical threats.
+
+@ Personal data discovery for DPDP compliance
+m: Phase 2 · Linux and scripting, GRC | Intermediate | 18–22 h | Solo
+i: Compliance · data protection
+p: To comply with India's DPDP Act 2023, a company must know where personal data lives, but it is spread across file shares, databases and exports nobody remembers. Build a discovery tool that scans files and databases for personal data (Aadhaar numbers, PAN, phone numbers, emails, bank details), reduces false positives with validation and produces a data inventory.
+v: A reliable map of personal data, the starting point for compliance. Measure: precision and recall on a labelled test corpus, and scan speed.
+s: Python (re, pandas, file parsers for CSV, XLSX, DOCX and PDF), database connectors, the Verhoeff checksum for Aadhaar validation, a synthetic test corpus
+g: Validate matches (for example the Verhoeff checksum for Aadhaar, the PAN pattern and fourth character) to cut false positives.
+g: Never print full matches in reports; mask them.
+g: Use synthetic data only.
+g: Report by location, data type and volume.
+- Build a synthetic corpus with planted personal data and look-alike decoys.
+- Implement detectors with validation.
+- Scan files of different formats.
+- Scan database tables by sampling columns.
+- Measure precision and recall on the labelled corpus.
+- Produce the inventory report with masking.
+- Write the business case.
+d: Repository, test corpus, accuracy results, inventory report and business case.
+x: Add a scheduled scan that reports new personal-data locations.
+
+@ API security testing against the OWASP API Top 10
+m: Phase 2 · Vulnerability assessment and penetration testing | Advanced | 25–35 h | Solo
+i: Fintech · API security
+p: Most of a modern fintech's attack surface is its APIs, and the commonest flaws are broken authorisation, not injection. Test a deliberately vulnerable API application against the OWASP API Security Top 10 2023, confirm each finding with evidence, and write fixes developers can apply.
+v: API flaws found before attackers find them. Measure: OWASP API Top 10 categories tested, vulnerabilities confirmed, and fixes verified by retest.
+s: OWASP crAPI or VAmPI (lab), Burp Suite Community, Postman, OWASP ZAP, the OWASP API Security Top 10 2023
+g: Map the API fully from its documentation and traffic before testing.
+g: Test object-level and function-level authorisation with two or more user accounts.
+g: Record request and response evidence for each finding.
+g: Give fixes in code terms.
+- Run the lab application and map all endpoints.
+- Test broken object-level authorisation with two accounts.
+- Test authentication weaknesses and excessive data exposure.
+- Test mass assignment, rate limiting and function-level authorisation.
+- Test server-side request forgery and security misconfiguration.
+- Write findings with CVSS and fixes.
+- Retest after fixes (where the lab allows) and write the business case.
+d: Test report, evidence and business case.
+x: Write automated regression tests for the authorisation flaws.
+
+@ Cloud threat detection and automated response on AWS
+m: Phase 2 · Securing cloud deployments | Advanced | 25–35 h | Solo
+i: SaaS · cloud security operations
+p: A SaaS company would not notice if an attacker used a leaked access key to create users or mine cryptocurrency in its AWS account. Build detection and response: enable GuardDuty and CloudTrail, write custom detections for risky actions, and automate containment (disable the key, isolate the instance) with EventBridge and Lambda, with human approval for disruptive steps.
+v: Attacks in the cloud account are contained in minutes. Measure: detection time and containment time for simulated attacks, and false alerts in normal use.
+s: AWS CloudTrail, Amazon GuardDuty (trial), Amazon EventBridge, AWS Lambda, Amazon SNS, CloudWatch Logs Insights, Stratus Red Team (attack simulation in your own account)
+g: Simulate attacks only in your own sandbox account.
+g: Write detections for high-risk API calls (new access keys, disabling logging, public snapshots).
+g: Automate safe containment; require approval for steps that could cause outages.
+g: Keep evidence (snapshots, logs) before changing anything.
+- Enable CloudTrail, GuardDuty and log storage with protection.
+- Write EventBridge rules for risky actions.
+- Build Lambda responders for key disabling and instance isolation.
+- Add notifications and an approval step.
+- Simulate attacks with Stratus Red Team.
+- Measure detection and containment times.
+- Write the runbook and business case.
+d: Rules, responders, simulation results, runbook and business case.
+x: Add a weekly report of risky actions by user.
+
+@ Kubernetes hardening and runtime detection
+m: Phase 2 · Securing cloud deployments | Advanced | 25–35 h | Solo
+i: SaaS · container security
+p: A SaaS company runs its services on Kubernetes with default settings: containers run as root, any pod can talk to any other, and nobody would notice a shell opened inside a container. Harden a cluster against the CIS benchmark and pod security standards, add network policies, and detect suspicious runtime behaviour with Falco.
+v: A smaller attack surface and early warning of container compromise. Measure: kube-bench findings before and after, blocked insecure deployments, and runtime attacks detected in simulation.
+s: kind or k3d, kube-bench, Pod Security Admission, Kubernetes NetworkPolicies (with Calico or Cilium), Falco, Trivy (cluster scan)
+g: Apply the restricted pod security standard to application namespaces.
+g: Default-deny network traffic, then allow only what is needed.
+g: Run workloads as non-root with read-only file systems where possible.
+g: Tune Falco rules to cut noise.
+- Deploy a demo application on a default cluster.
+- Run kube-bench and Trivy and record findings.
+- Apply pod security standards and fix the workloads.
+- Add default-deny network policies and allow-lists.
+- Install Falco and simulate attacks (shell in container, reading secrets, unexpected outbound connection).
+- Re-run the scans and record the results.
+- Write the business case.
+d: Manifests, policies, scan results before and after, detection evidence and business case.
+x: Add admission policies with Kyverno that block insecure manifests.
+
+@ Malware triage in an isolated lab
+m: Phase 2 · SOC operations and SIEM | Advanced | 25–35 h | Solo
+i: SOC · threat analysis
+p: SOC analysts must decide quickly whether a suspicious file is malicious and what it does. Using trainer-supplied training samples in an isolated sandbox, perform static and dynamic triage, extract indicators of compromise and behaviour, map behaviour to MITRE ATT&CK and write detection rules.
+v: Faster, more confident decisions on suspicious files, and detections for the whole estate. Measure: samples triaged, indicators extracted, and YARA and SIEM rules that detect the samples without false positives on clean files.
+s: An isolated analysis VM with no network bridge (FLARE-VM or REMnux), PE-bear or pestudio, strings, Process Monitor, Wireshark, YARA, a local sandbox (for example CAPE) if available
+g: Handle samples only inside the isolated lab, as instructed by the trainer.
+g: Use static analysis first and dynamic analysis only in the sandbox.
+g: Record hashes, indicators and behaviour consistently.
+g: Test YARA rules against clean files to avoid false positives.
+- Set up the analysis lab and snapshot it.
+- Perform static analysis: hashes, strings, imports, packing.
+- Run samples in the sandbox and record process, file, registry and network behaviour.
+- Extract indicators and map behaviour to ATT&CK.
+- Write YARA rules and SIEM detections.
+- Test rules against samples and clean files.
+- Write the triage reports and business case.
+d: Triage reports, YARA rules, detections, test results and business case.
+x: Write a short intelligence brief for non-technical managers.
+
+@ Digital forensics investigation of a compromised host
+m: Phase 2 · GRC and incident response | Advanced | 25–35 h | Solo
+i: Incident response · forensics
+p: After a suspected breach, a company needs to know what the attacker did, what data was taken and whether the evidence would stand up. Investigate trainer-supplied disk and memory images of a compromised machine, build a timeline, identify the attack chain and write a report suitable for management and legal review.
+v: Clear answers about the breach that support regulatory reporting and recovery decisions. Measure: attack-chain steps identified with evidence, timeline accuracy against the scenario answer key, and chain-of-custody completeness.
+s: Autopsy, Volatility 3, The Sleuth Kit, plaso (log2timeline), KAPE (optional), trainer-supplied images (for example from public forensics training challenges)
+g: Verify image hashes before and after analysis and keep a chain-of-custody record.
+g: Work on copies only.
+g: Support every conclusion with artefacts.
+g: Separate facts from interpretation in the report.
+- Record hashes and chain of custody.
+- Analyse memory: processes, network connections, injected code.
+- Analyse the disk: file system timeline, registry, browser history, logs.
+- Build a super-timeline with plaso.
+- Reconstruct the attack chain and map it to ATT&CK.
+- Determine data accessed or exfiltrated.
+- Write the forensic report and business case.
+d: Case notes, timeline, forensic report and business case.
+x: Prepare a one-page summary for CERT-In reporting.
+
+@ Zero-trust access to internal applications
+m: Phase 2 · Securing cloud deployments | Advanced | 25–35 h | Pair
+i: Enterprise · access security
+p: A company gives remote staff a VPN that opens the whole internal network, so one stolen password exposes everything. Replace it, for a set of internal web apps, with zero-trust access: an identity-aware proxy that checks identity, MFA and group membership for each application, with per-app policies and full access logs.
+v: A stolen password no longer exposes the whole network, and access is auditable. Measure: applications reachable without authentication (target 0), policy tests passed, and the time to revoke a user's access.
+s: An identity provider (Keycloak or a free-tier IdP) with MFA, an identity-aware proxy (Pomerium or oauth2-proxy), Docker, internal demo apps, a SIEM for logs
+g: Remove direct network access to the apps; only the proxy can reach them.
+g: Define per-application policies by group and require MFA.
+g: Log every access decision.
+g: Test revocation and session expiry.
+- Deploy three internal demo apps with no public access.
+- Set up the identity provider with groups and MFA.
+- Deploy the proxy and write per-app policies.
+- Test allowed and denied access for several users.
+- Send access logs to the SIEM and build a report.
+- Test revocation and session expiry.
+- Write the business case.
+d: Configuration, policy tests, logs, report and business case.
+x: Add device posture checks (a certificate on managed devices).
+
+@ SOAR playbooks for phishing triage
+m: Phase 2 · SOC operations and SIEM | Advanced | 25–35 h | Pair
+i: SOC · automation
+p: A SOC receives hundreds of reported phishing emails a week and each takes an analyst 20 minutes. Automate triage with a security orchestration (SOAR) playbook: parse the reported email, extract and enrich indicators, check reputation, search for other recipients, score it, and either close it or escalate it with all evidence attached.
+v: Analysts spend time only on real threats, and response is faster. Measure on a test set of reported emails: triage time per email, correct classifications, and emails needing an analyst.
+s: Shuffle (open-source SOAR) or TheHive with Cortex, Python, a lab mailbox, offline or rate-limited reputation lookups, the lab SIEM
+g: Keep a human decision for blocking and user-facing actions.
+g: Defang and safely handle URLs and attachments.
+g: Log every automated step for review.
+g: Measure against a labelled set.
+- Build a labelled set of 50 reported emails (phishing, spam, legitimate).
+- Build the playbook: parse, extract, enrich.
+- Add the scoring logic and thresholds.
+- Add the search for other recipients and the case creation.
+- Add analyst approval for blocking actions.
+- Run the test set and measure.
+- Write the business case.
+d: Playbook export, scripts, test results and business case.
+x: Add automatic feedback to the user who reported the email.
+
+@ Adversary emulation with MITRE Caldera
+m: Phase 2 · Vulnerability assessment and penetration testing | Advanced | 25–35 h | Pair
+i: Enterprise · purple teaming
+p: A company has bought security tools but does not know which attacker techniques it would actually detect. Run an adversary emulation exercise in a lab with MITRE Caldera: emulate a realistic threat group's techniques, record which were detected, blocked or missed, and close the gaps with the defence team.
+v: Evidence of real detection coverage, and the gaps closed. Measure: ATT&CK techniques emulated, detected, blocked and missed, before and after the improvements.
+s: MITRE Caldera, Windows and Linux lab VMs, the lab SIEM and endpoint tooling, ATT&CK Navigator
+g: Choose techniques from a threat group relevant to the industry, from public reports.
+g: Agree scope and timing with the "blue team".
+g: Record results per technique in a coverage matrix.
+g: Retest after each improvement.
+- Select the threat group and techniques.
+- Set up Caldera agents on lab machines.
+- Run the operation and record results.
+- Compare with SIEM and endpoint alerts.
+- Build the coverage matrix in ATT&CK Navigator.
+- Work with the blue team to add detections, then retest.
+- Write the report and business case.
+d: Operation plan, coverage matrices before and after, report and business case.
+x: Automate the emulation to run monthly.
+
+@ Security controls for an LLM-powered support bot
+m: Phase 2 · AI-Assisted Engineering: AI log triage and the security of AI agents | Advanced | 25–35 h | Solo
+i: AI security · customer service
+p: A bank is about to launch an AI support assistant that reads customer account data and can raise service requests. Threat-model it against the OWASP Top 10 for LLM Applications, then build and test controls: input and output filtering, least-privilege tools, data access checks outside the model, human approval for actions and monitoring.
+v: An AI assistant that can be launched without leaking data or being turned against the bank. Measure: attacks from a red-team set blocked before and after controls, legitimate requests wrongly blocked, and data-leak tests passed.
+s: A trainer-provided LLM support bot (Python), an LLM API, the OWASP Top 10 for LLM Applications 2025, a guardrail library or custom filters, Microsoft Presidio, pytest
+g: Enforce authorisation in code before data reaches the model; never rely on the prompt alone.
+g: Treat retrieved documents and tool outputs as untrusted input.
+g: Give the bot only the tools it needs, with narrow permissions.
+g: Log prompts and actions for monitoring, with personal data masked.
+- Threat-model the bot with the OWASP LLM Top 10.
+- Build a red-team test set of 60 attacks and 60 legitimate requests.
+- Measure the baseline.
+- Implement controls: access checks, tool limits, input and output filters, approval for actions.
+- Re-run the tests and record the results.
+- Add monitoring and alerts for suspicious sessions.
+- Write the business case.
+d: Threat model, controls, test results before and after, and business case.
+x: Add canary tokens in documents to detect data exfiltration attempts.
+
+@ ISO 27001 readiness programme for a SaaS start-up
+m: Capstone · Cybersecurity | Capstone | 60–80 h | Team of 3–4
+i: SaaS · governance, risk and compliance
+p: A Bengaluru SaaS start-up is losing enterprise deals because buyers ask for ISO/IEC 27001 certification. Act as its security consultants: define the scope, run a risk assessment, write the key policies, choose Annex A controls (Statement of Applicability), implement a set of technical controls in its cloud account, and run an internal audit ready for certification.
+v: Faster enterprise sales with certification in reach. Measure: controls implemented with evidence, internal-audit findings and their closure, and the readiness gap remaining.
+s: ISO/IEC 27001:2022 and 27002, a risk register and SoA spreadsheet, policy templates, AWS or Azure (CloudTrail or Activity Log, IAM, encryption, backups), a ticketing tool for findings
+g: Keep scope tight and realistic.
+g: Base control choices on the risk assessment.
+g: Collect evidence for every control as you go.
+g: Write policies people will follow, not long copies of templates.
+- Define the ISMS scope and context with the trainer as the CEO.
+- Build the asset inventory and risk assessment.
+- Write the Statement of Applicability.
+- Write the core policies (access control, incident response, supplier security, backup).
+- Implement technical controls in the cloud account and collect evidence.
+- Run an internal audit and track findings to closure.
+- Present the readiness report and business case.
+d: Scope, risk register, SoA, policies, evidence pack, audit report and presentation.
+x: Map the controls to SOC 2 to show the overlap.
+
+@ Ransomware resilience programme for a hospital
+m: Capstone · Cybersecurity | Capstone | 60–80 h | Team of 3–4
+i: Healthcare · cyber resilience
+p: Hospitals are frequent ransomware targets, and downtime harms patients. For a lab model of a hospital network, build ransomware resilience: network segmentation for clinical systems, immutable backups with tested restores, detection of precursors, an incident response plan with clinical downtime procedures, and a full-scale exercise.
+v: Faster recovery and less disruption to patient care if ransomware strikes. Measure in the exercise: time to detect, time to contain, systems restored within target times, and gaps found.
+s: Lab VMs (Windows and Linux), pfSense or OPNsense (segmentation), backup software with immutability (for example restic to object storage with object lock), the lab SIEM, Sysmon, Atomic Red Team
+g: Prioritise systems by clinical impact.
+g: Make backups immutable and test restores regularly.
+g: Segment the network so one infected machine cannot reach everything.
+g: Include clinical staff procedures in the plan, not only IT steps.
+- Model the hospital's systems and rank them by clinical impact.
+- Design and build network segmentation.
+- Set up immutable backups and test restores.
+- Deploy precursor detections.
+- Write the incident response plan and downtime procedures.
+- Run a full exercise with emulated ransomware behaviour (no real malware) and restore.
+- Present results and the business case.
+d: Architecture, configurations, plans, exercise report and presentation.
+x: Add a tabletop session for hospital leadership with decision points.
+
+@ Security assessment of a fintech platform
+m: Capstone · Cybersecurity | Capstone | 60–80 h | Team of 3–4
+i: Fintech · security assurance
+p: A fintech start-up must give a partner bank a security assessment report before integration. Assess its lab platform end to end: web application, APIs, cloud configuration and a simple Android app, with risk-rated findings, an executive summary for the bank and a remediation plan with retest.
+v: The bank partnership goes ahead with known, managed risks. Measure: scope covered, findings by severity, findings fixed and verified at retest.
+s: Burp Suite Community, OWASP ZAP, Postman, MobSF (mobile static and dynamic analysis), Prowler or ScoutSuite, a trainer-built lab platform, a report template
+g: Agree scope, rules of engagement and contacts in writing.
+g: Rate findings with CVSS and business impact.
+g: Write for two audiences: executives and engineers.
+g: Retest fixes and issue a retest report.
+- Write the scoping document and rules of engagement.
+- Assess the web application and APIs.
+- Assess the cloud configuration.
+- Assess the Android app with MobSF and manual checks.
+- Rate findings and write the report.
+- Debrief the client and agree the remediation plan.
+- Retest and present the final status and business case.
+d: Scoping document, assessment report, retest report and presentation.
+x: Map findings to the bank's third-party security requirements.
+
+@ Detection engineering programme with detections as code
+m: Capstone · Cybersecurity | Capstone | 60–80 h | Team of 3–4
+i: Enterprise SOC · detection engineering
+p: A SOC's detection rules were written by different people over years, nobody knows which still work, and coverage of attacker techniques is unknown. Build a detection-engineering programme: rules as code in Git with review, automated testing against emulated attacks, ATT&CK coverage tracking, tuning metrics and a backlog driven by threat intelligence.
+v: Detections that are known to work, with coverage that improves every month. Measure: rules with passing tests, ATT&CK coverage before and after, false-positive rate per rule, and time from new threat report to deployed detection.
+s: Sigma rules in Git, sigma-cli, the lab SIEM (Wazuh, Splunk or Sentinel), Atomic Red Team, GitHub Actions, ATT&CK Navigator
+g: Treat each detection like code: version control, review, tests and changelog.
+g: Test every rule automatically against an emulation and against normal activity.
+g: Track coverage and noise per rule.
+g: Prioritise the backlog with threat intelligence relevant to the industry.
+- Audit existing rules and build the baseline coverage map.
+- Set up the repository, rule format and review process.
+- Build the CI pipeline: lint, convert, deploy to a test SIEM, run emulations, check alerts.
+- Write or fix 20 rules with tests.
+- Measure noise on normal activity and tune.
+- Turn two recent public threat reports into new detections and time it.
+- Present the programme and business case.
+d: Rule repository, pipeline, coverage maps, metrics and presentation.
+x: Add a monthly detection-health report.

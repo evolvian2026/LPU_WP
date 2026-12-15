@@ -1,0 +1,400 @@
+# T3 JavaScript Full Stack: set 2, projects 21-40
+@ Restaurant reservations with a live waitlist
+m: Phase 2 · Node.js and Express | Intermediate | 18–22 h | Solo
+i: Hospitality · restaurants
+p: A busy restaurant group loses walk-in diners who give up when told "45 minutes", and its tables sit empty when booked guests do not show. Build reservations with table-capacity rules, a live waitlist with honest wait estimates, SMS-style notifications when a table is ready and a host screen to seat guests.
+v: More covers per evening from fuller tables and fewer walk-aways. Measure on a simulated Saturday: table utilisation, average quoted versus actual wait, and guests lost from the waitlist.
+s: Node.js, Express, TypeScript, PostgreSQL with Prisma, Socket.IO, React, an SMS sandbox, Azure
+g: Model tables, combinations (two 2-tops make a 4-top) and turn times by party size.
+g: Estimate waits from current table states and average turn times, and update estimates live.
+g: Hold a no-show booking for 15 minutes, then release the table.
+g: Keep the host screen usable on a tablet.
+- Model tables, combinations, bookings, waitlist entries and turn times.
+- Build online booking with slot availability.
+- Build the waitlist with wait estimates.
+- Build the host screen with live table states over Socket.IO.
+- Send "table ready" notifications and handle no-shows.
+- Simulate a Saturday evening and measure.
+- Deploy and write the business case.
+d: Repository, simulation results, deployment and business case.
+x: Add deposits for large parties through a payment sandbox.
+
+@ Multilingual storefront tuned for search and Core Web Vitals
+m: Phase 2 · Node.js, React | Intermediate | 18–22 h | Solo
+i: E-commerce · growth
+p: A D2C brand's single-page React store ranks poorly on Google and loads slowly on mid-range phones, and it wants Hindi and Tamil versions. Rebuild the storefront with server-side rendering and static generation, structured data, multilingual routes and fast loading, and prove the improvement with measurements.
+v: More organic traffic and better conversion on mobile. Measure: Lighthouse performance and SEO scores, Largest Contentful Paint and Interaction to Next Paint on a throttled mobile profile, before and after.
+s: Next.js (App Router), React, TypeScript, next-intl or similar, schema.org Product markup, Lighthouse CI, Azure Static Web Apps or App Service
+g: Generate product and category pages statically and revalidate them on change.
+g: Optimise images (sizes, formats, lazy loading) and fonts.
+g: Use hreflang and localised URLs for each language.
+g: Measure with the same throttling profile every time.
+- Measure the existing client-rendered store as the baseline.
+- Build the Next.js store with static generation for catalogue pages.
+- Add English, Hindi and Tamil with localised routes and hreflang.
+- Add structured data, sitemaps and meta tags.
+- Optimise images, fonts and JavaScript bundles.
+- Run Lighthouse CI in GitHub Actions with performance budgets.
+- Compare results and write the business case.
+d: Repository, Lighthouse reports before and after, deployment and business case.
+x: Add a product-listing A/B test with an edge-based split.
+
+@ Embeddable feedback widget with NPS analytics
+m: Phase 2 · Node.js and Express | Intermediate | 18–22 h | Solo
+i: SaaS · customer experience
+p: A SaaS company wants to know why customers leave, but its survey emails get few replies. Build a lightweight feedback widget any website can embed with one script tag: Net Promoter Score and comments at the right moment, sent to an API, with a dashboard showing NPS trends and comment themes.
+v: Higher response rates and earlier warning of unhappy customers. Measure: widget bundle size and load impact, response capture reliability, and time from response to dashboard.
+s: TypeScript, a framework-free widget bundled with Vite (Shadow DOM for style isolation), Node.js, Express, PostgreSQL, React dashboard, Azure
+g: Keep the widget tiny (under 15 KB gzipped) and load it asynchronously so it never slows the host page.
+g: Isolate styles with Shadow DOM.
+g: Authenticate by site key and rate-limit submissions.
+g: Do not collect personal data unless the host site passes it explicitly.
+- Build the widget with configurable triggers (after N page views, on exit intent).
+- Bundle it as one script with a site key.
+- Build the collection API with validation and rate limits.
+- Build the dashboard: NPS over time, by segment and comment list.
+- Group comments into themes with keyword rules (or an LLM API, optionally).
+- Test on two sample host sites and measure the load impact.
+- Deploy and write the business case.
+d: Repository, the embeddable script, dashboard and business case.
+x: Add webhook alerts to Slack for detractor responses.
+
+@ Coupon and promotions engine
+m: Phase 2 · Node.js, MongoDB and PostgreSQL | Intermediate | 18–22 h | Solo
+i: Retail · marketing
+p: A retailer's marketing team wants campaigns like "Buy 2 get 1", "10% off above ₹1,999 for first orders", and bank-card offers, but each one needs a developer and some have been abused. Build a promotions engine with configurable rules, stacking policies, usage limits and abuse controls, and an API the checkout calls.
+v: Marketing launches campaigns without developers, and abuse is limited. Measure: campaigns configured without code changes, correct discount on a test basket set (target 100%), and abuse attempts blocked in tests.
+s: Node.js, TypeScript, Express, PostgreSQL with Prisma, json-rules-engine or your own rule model, Redis for usage counters, Vitest
+g: Model promotions as data: conditions, actions, priority, stacking rules, limits.
+g: Calculate discounts deterministically and explain each applied promotion.
+g: Enforce per-user and global usage limits atomically.
+g: Write tests for every rule type and combinations.
+- Design the rule model for conditions and actions.
+- Implement the evaluation engine for a basket.
+- Implement stacking and priority rules.
+- Implement usage limits with atomic counters.
+- Build the admin UI to create and schedule campaigns.
+- Test 60 baskets with expected discounts and abuse scenarios.
+- Write the business case.
+d: Repository, test basket results, admin UI and business case.
+x: Add simulation: show expected discount cost of a campaign on last month's orders.
+
+@ Reliable webhook delivery service
+m: Phase 2 · Node.js and Express | Intermediate | 18–22 h | Solo
+i: SaaS · developer platform
+p: A SaaS platform notifies customers' systems by webhooks, but deliveries are lost when a customer's endpoint is down and customers cannot verify that a webhook is genuine. Build a webhook delivery service with signed payloads, retries with back-off, per-endpoint queues, a delivery log and a replay button.
+v: Customers' integrations stay in sync, and support tickets about missing webhooks drop. Measure in a simulation with flaky endpoints: eventual delivery rate, deliveries out of order, and time to replay a failed batch.
+s: Node.js, TypeScript, BullMQ with Redis, PostgreSQL, HMAC-SHA256 signing, a flaky test endpoint, React for the delivery log, Azure
+g: Sign each payload with a per-endpoint secret and a timestamp to stop replay attacks.
+g: Retry with exponential back-off and jitter for up to 24 hours, then mark as failed.
+g: Disable endpoints that fail continuously and notify their owners.
+g: Never let a slow endpoint delay others.
+- Model endpoints, subscriptions, events and delivery attempts.
+- Build event intake and fan-out to subscribed endpoints.
+- Build delivery workers with signing, timeouts and retries.
+- Build the delivery log and replay.
+- Write a verification snippet customers can use.
+- Simulate 100 endpoints with various failure patterns and measure.
+- Write the business case.
+d: Repository, simulation results, verification snippet and business case.
+x: Add per-endpoint ordering guarantees as an option.
+
+@ Internal operations console with roles and audit
+m: Phase 2 · Node.js, React | Intermediate | 18–22 h | Solo
+i: Fintech · internal tools
+p: A fintech's support and operations staff fix customer issues by running database queries, which is risky and leaves no trace. Build an internal console with search, safe actions (resend statement, unlock account, refund under a limit), role-based permissions, approval for risky actions and a complete audit log.
+v: Faster issue resolution with fewer risky database changes. Measure: time to resolve common tickets with the console versus queries, and actions performed without an audit record (target 0).
+s: React, TypeScript, Node.js, Express, PostgreSQL, CASL or a custom permission layer, an SSO-style login (OAuth with a test identity provider such as Keycloak), Azure
+g: Define permissions per action, not just per page.
+g: Require a second person to approve high-risk actions.
+g: Write every action to an append-only audit log with before and after values.
+g: Mask sensitive fields by role.
+- List the 10 most common support tasks and their risks.
+- Design roles and the permission matrix.
+- Build customer search and the detail view with masking.
+- Build the safe actions with validation and limits.
+- Build two-person approval for risky actions.
+- Build the audit log viewer with filters.
+- Time common tasks before and after, and write the business case.
+d: Repository, permission matrix, audit samples and business case.
+x: Add a weekly report of unusual console activity.
+
+@ Offline-first sales app for distributors
+m: Phase 2 · React, Node.js | Intermediate | 20–25 h | Solo
+i: FMCG · distribution
+p: Sales representatives for an FMCG distributor visit small shops where mobile data is weak, so they write orders on paper and enter them at night, with mistakes. Build an offline-first progressive web app for taking orders, recording visits and collecting payments, which syncs reliably when the network returns.
+v: Orders reach the warehouse the same day with fewer entry errors. Measure: orders synced without loss in tests with network drops, sync conflicts resolved correctly, and order-entry time per shop.
+s: React, TypeScript, Workbox (service worker), IndexedDB (Dexie), Node.js, Express, PostgreSQL, Azure
+g: Store everything locally first and sync in the background with a queue.
+g: Give each record a client-generated id so retries never duplicate.
+g: Resolve conflicts with clear rules (for example, the server wins on price, the client wins on quantity).
+g: Test with the browser's offline mode and throttling.
+- Build the product catalogue and price list cached for offline use.
+- Build order entry, visit logging and payment collection stored in IndexedDB.
+- Build the sync queue with retries and back-off.
+- Build the sync API with idempotency and conflict handling.
+- Show sync status clearly to the representative.
+- Test with simulated network drops and conflicting price updates.
+- Write the business case.
+d: Repository, installable PWA, sync test results and business case.
+x: Add route planning for the day's shop visits.
+
+@ Live shipment tracking with geofencing
+m: Phase 2 · Node.js and Express | Advanced | 25–35 h | Pair
+i: Logistics · last-mile delivery
+p: A last-mile delivery company's customers phone to ask where their parcel is, and dispatchers cannot see which riders are delayed. Build live tracking: rider apps send location pings, the server detects geofence events (arrived at hub, near customer), shows riders on a live map and sends customers an ETA link.
+v: Fewer "where is my order" calls and earlier action on delays. Measure in a simulation: ping processing latency, ETA accuracy against simulated arrival, and delayed deliveries flagged before the promised time.
+s: Node.js, TypeScript, Socket.IO, Redis (geospatial commands and pub/sub), PostgreSQL with PostGIS, React with Leaflet or MapLibre, a rider simulator, Azure
+g: Ingest pings efficiently and keep the latest positions in Redis.
+g: Detect geofence entry and exit on the server, with debouncing for GPS noise.
+g: Compute ETAs simply first (distance and average speed), then improve.
+g: Share customer tracking links that expire and show only that shipment.
+- Build a simulator for 500 riders moving along routes.
+- Build ping ingestion and latest-position storage.
+- Build geofence detection for hubs and customer zones.
+- Build the dispatcher live map with delay highlighting.
+- Build the customer tracking page with ETA.
+- Measure latency at full simulation load and ETA accuracy.
+- Write the business case.
+d: Repository, simulator, measurements and business case.
+x: Add automatic reassignment suggestions when a rider is badly delayed.
+
+@ Collaborative document editor with CRDTs
+m: Phase 2 · Node.js, React | Advanced | 30–40 h | Pair
+i: SaaS · productivity
+p: A SaaS product wants multiple people to edit the same document at once without locking, conflicts or lost work, including people who edit offline and reconnect. Build a collaborative rich-text editor using conflict-free replicated data types (CRDTs), with presence, cursors, persistence and version history.
+v: Real-time collaboration, a feature customers expect and pay for. Measure: convergence of all clients after concurrent and offline edits (in tests), sync latency, and storage growth per document.
+s: React, TipTap or ProseMirror, Yjs (CRDT), y-websocket or Hocuspocus, Node.js, PostgreSQL for snapshots, Azure
+g: Let Yjs handle merging; focus on persistence, authentication and scaling.
+g: Persist document updates and snapshot regularly to keep loading fast.
+g: Authorise each connection to a document.
+g: Test convergence with automated multi-client scripts.
+- Set up the editor with Yjs and a WebSocket provider.
+- Add presence and live cursors.
+- Persist updates and snapshots to PostgreSQL.
+- Add authentication and per-document permissions.
+- Add version history with named versions and restore.
+- Write tests with simulated clients editing concurrently and offline.
+- Measure latency and storage, and write the business case.
+d: Repository, convergence tests, measurements and business case.
+x: Add comments anchored to text ranges.
+
+@ Multi-tenant SaaS foundation: organisations, roles and billing
+m: Phase 2 · Node.js, MongoDB and PostgreSQL | Advanced | 30–40 h | Pair
+i: SaaS · platform
+p: Every B2B SaaS start-up rebuilds the same foundation: sign-up, organisations, invitations, roles, plans, billing and usage limits. Build that foundation properly once, with strict tenant isolation, subscription billing through a payment sandbox and plan limits enforced in the API.
+v: A start-up can launch a product weeks sooner on a secure base. Measure: tenant-isolation tests passing, plan limits enforced in tests, and time to add a new feature behind a plan.
+s: Node.js, TypeScript, Express or NestJS, PostgreSQL with Prisma and row-level security, a payment sandbox with subscriptions (for example Stripe test mode or Razorpay subscriptions), React, Azure
+g: Enforce isolation in the database with PostgreSQL row-level security, not only in application code.
+g: Handle billing through webhooks and keep subscription state in your database.
+g: Check plan limits in one middleware.
+g: Write isolation tests that try to read other tenants' data.
+- Build sign-up, organisations and invitations by email.
+- Build roles (owner, admin, member) and permissions.
+- Turn on row-level security and set the tenant per request.
+- Integrate subscription billing with webhooks.
+- Enforce plan limits (seats, projects, API calls).
+- Write isolation and limit tests.
+- Write the business case.
+d: Repository, test results, demo and business case.
+x: Add single sign-on with SAML or OpenID Connect for enterprise plans.
+
+@ GraphQL back end-for-front end for an OTT app
+m: Phase 2 · Node.js and Express | Advanced | 25–35 h | Solo
+i: Media · streaming
+p: An OTT streaming app's home screen calls eight services and is slow on mobile networks. Build a GraphQL back end-for-front end that serves the home, title and watch-history screens in one request, batches and caches calls to the underlying services, and protects itself from expensive queries.
+v: Faster app screens and fewer calls to back-end services. Measure: requests per screen, p95 latency on a throttled mobile profile, and calls to downstream services per screen, before and after.
+s: Node.js, TypeScript, Apollo Server or GraphQL Yoga, DataLoader, Redis, mock downstream services (catalogue, recommendations, history, entitlements), Azure
+g: Design the schema around screens, not around back-end services.
+g: Use DataLoader to batch and deduplicate calls within a request.
+g: Limit query depth and complexity, and allow persisted queries.
+g: Return partial data with errors when one service fails.
+- Build the mock services with realistic latency.
+- Measure the REST baseline for the home screen.
+- Design the GraphQL schema for three screens.
+- Implement resolvers with DataLoader and caching.
+- Add depth and complexity limits and persisted queries.
+- Measure again and test partial failures.
+- Write the business case.
+d: Repository, schema, measurements and business case.
+x: Add subscriptions for "continue watching" updates across devices.
+
+@ Video platform with adaptive streaming
+m: Phase 2 · Node.js, Cloud Deployment Essentials (Azure) | Advanced | 30–40 h | Solo
+i: EdTech · video learning
+p: An ed-tech company's lecture videos buffer on student phones because it serves one large MP4 file. Build a video pipeline: uploads are transcoded into several resolutions and packaged for HTTP Live Streaming (HLS), and the player switches quality with network speed.
+v: Less buffering and lower data use for students on slow connections. Measure: start-up time and rebuffering at 3G and 4G throttling, compared with the single MP4, and storage per hour of video.
+s: Node.js, FFmpeg, a job queue (BullMQ), Azure Blob Storage, Azure Container Apps jobs (or a worker container), hls.js in React, Azure CDN (optional)
+g: Transcode in a background worker, never in the API process.
+g: Produce a bitrate ladder (for example 240p, 480p, 720p) and an HLS master playlist.
+g: Store segments in Blob Storage and serve them with caching headers.
+g: Protect premium videos with signed URLs.
+- Build upload directly to Blob Storage.
+- Build the transcoding worker with FFmpeg and the HLS packaging.
+- Track job status and show it in the UI.
+- Build the player with hls.js and quality display.
+- Add signed URLs for protected content.
+- Measure playback with throttled networks and compare with the MP4.
+- Write the business case with storage and compute costs.
+d: Repository, measurements, cost estimate and business case.
+x: Add automatic subtitles with a speech-to-text service.
+
+@ Marketing automation workflows with BullMQ
+m: Phase 2 · Node.js and Express | Advanced | 25–35 h | Solo
+i: Marketing technology · CRM
+p: A marketing team wants customer journeys like "welcome email, wait 2 days, if no purchase send a coupon, then WhatsApp after 5 days", built without developers. Build a workflow engine with a visual builder, delayed steps, branches based on events, per-user state, frequency caps and analytics per step.
+v: Marketing runs journeys without developer time and measures conversion per step. Measure: workflow steps executed on time at 100,000 enrolled users, and conversion by step on simulated data.
+s: Node.js, TypeScript, BullMQ with Redis (delayed jobs), PostgreSQL, React Flow for the builder, email and messaging sandboxes, Azure
+g: Store each user's position in a workflow so it survives restarts.
+g: Use delayed jobs for waits and event listeners for branches.
+g: Enforce frequency caps and quiet hours across all workflows.
+g: Make every step idempotent.
+- Define the workflow model (triggers, waits, conditions, actions).
+- Build the visual builder with React Flow.
+- Build the engine: enrolment, delayed steps, branching on events.
+- Implement actions (email, message, add tag) with sandboxes.
+- Add frequency caps and per-step analytics.
+- Enrol 100,000 simulated users and measure timeliness.
+- Write the business case.
+d: Repository, builder demo, load-test results and business case.
+x: Add A/B split steps with significance reporting.
+
+@ Front-end performance turnaround for a product listing page
+m: Phase 2 · React | Advanced | 25–35 h | Solo
+i: E-commerce · conversion
+p: A marketplace's product listing page takes over five seconds to become usable on a mid-range Android phone, and the team suspects it costs sales. Take a trainer-provided slow React page and make it fast, using measurement at every step: bundle analysis, code splitting, image optimisation, list virtualisation and render profiling.
+v: Faster pages, which retailers link to higher conversion. Measure: Largest Contentful Paint, Interaction to Next Paint, total JavaScript size and React render counts, before and after, on a fixed mobile profile.
+s: React, Vite, rollup-plugin-visualizer, React Profiler, Lighthouse and WebPageTest, react-window, responsive images
+g: Fix a measurement profile and repeat it after every change.
+g: Address the largest cost first, as shown by data.
+g: Keep functionality identical; run the existing tests after each change.
+g: Record each change and its effect in a table.
+- Measure the baseline with Lighthouse and the Profiler.
+- Analyse the bundle and remove or replace heavy dependencies.
+- Split code by route and lazy-load below-the-fold components.
+- Optimise images (sizes, formats, priority hints).
+- Virtualise the long product list.
+- Remove unnecessary re-renders with memoisation where the Profiler shows a need.
+- Present the change table and write the business case.
+d: Repository with change history, measurements table and business case.
+x: Add performance budgets to CI that fail the build when exceeded.
+
+@ Public API with keys, usage metering and a developer portal
+m: Phase 2 · Node.js and Express | Advanced | 25–35 h | Solo
+i: API economy · data services
+p: A company wants to sell access to its PIN-code and address-validation data through an API. Build the commercial wrapper: self-service sign-up, API keys, plans with rate limits and monthly quotas, usage metering, invoices from usage and a developer portal with interactive documentation.
+v: A new revenue line with self-service onboarding. Measure: time from sign-up to first successful call, metering accuracy against a request log, and plan limits enforced in tests.
+s: Node.js, TypeScript, Fastify or Express, Redis (rate limits and counters), PostgreSQL, OpenAPI with Redoc or Swagger UI, React portal, Azure
+g: Store API keys hashed and show them only once.
+g: Rate-limit per key with a sliding window and count usage asynchronously.
+g: Return standard headers for limits and remaining quota.
+g: Make usage counts reconcile exactly with the request log.
+- Build the address-validation API on a public PIN-code dataset.
+- Build sign-up, key creation, rotation and revocation.
+- Implement plans, rate limits and quotas.
+- Implement usage metering and monthly usage invoices.
+- Build the developer portal with docs, keys and usage charts.
+- Reconcile metering with logs after a load test.
+- Write the business case.
+d: Repository, portal, reconciliation results and business case.
+x: Add client SDK generation from the OpenAPI file.
+
+@ End-to-end observability for a Node and React application
+m: Phase 2 · Node.js, Cloud Deployment Essentials (Azure) | Advanced | 25–35 h | Solo
+i: SaaS · reliability engineering
+p: When users report "the app is slow", a SaaS team cannot tell whether the browser, the API or the database is at fault. Instrument the whole stack: traces from the browser through Node services to the database, front-end performance and error data from real users, dashboards and alerts.
+v: Faster diagnosis of user-reported problems. Measure in an exercise with planted faults: time to find the cause of each fault, with and without the new instrumentation.
+s: OpenTelemetry for Node.js and the browser, Azure Monitor Application Insights (or Grafana, Tempo and Loki), pino logs with trace ids, React, Azure
+g: Propagate trace context from the browser to the API and on to downstream calls.
+g: Capture real-user metrics (Core Web Vitals) and front-end errors with source maps.
+g: Correlate logs with traces through the trace id.
+g: Alert on user-visible symptoms.
+- Instrument the Node services with OpenTelemetry auto-instrumentation plus custom spans.
+- Instrument the React app for traces, errors and web vitals.
+- Send everything to Application Insights and build dashboards.
+- Add alerts on error rate and latency.
+- Plant 5 faults (slow query, memory leak, front-end error, third-party timeout, bad deployment).
+- Ask a classmate to diagnose them with and without the tools; record the times.
+- Write the business case.
+d: Repository, dashboards, fault exercise results and business case.
+x: Add session replay for error sessions, with personal data masked.
+
+@ Quick-commerce ordering with live rider tracking
+m: Capstone · JavaScript Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Quick commerce · grocery
+p: A regional quick-commerce start-up promises 20-minute grocery delivery from dark stores. Build the platform: a customer app with store-level availability, ordering and payment sandbox, a dark-store picking screen, rider assignment and live tracking, and an operations dashboard showing orders at risk of missing the promise.
+v: More orders delivered within the promise and fewer cancellations for out-of-stock items. Measure in a simulated peak hour: orders delivered within 20 minutes, picking time, and order lines cancelled for stock.
+s: React (PWA), Node.js, TypeScript, PostgreSQL, Redis, Socket.IO, a payment sandbox, a rider simulator, Azure, GitHub Actions
+g: Show availability from the nearest dark store's live stock, and reserve stock at checkout.
+g: Assign riders by proximity and current load.
+g: Track each order's timeline and flag those at risk.
+g: Simulate customers, pickers and riders together.
+- Run discovery with the trainer as operations head.
+- Build the catalogue with store-level stock and serviceable PIN codes.
+- Build cart, checkout, stock reservation and sandbox payment.
+- Build the picking screen with item scanning (simulated).
+- Build rider assignment and live tracking.
+- Build the operations dashboard with at-risk orders.
+- Simulate a peak hour, measure and present the business case.
+d: Live demo, repository, simulation results and presentation.
+x: Add substitution suggestions when an item runs out during picking.
+
+@ Tele-consultation platform with e-prescriptions
+m: Capstone · JavaScript Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Healthtech · telemedicine
+p: A network of clinics wants to offer video consultations so patients in smaller towns can see specialists. Build booking with doctor availability, payment, a video consultation room, consultation notes and digital prescriptions in line with India's Telemedicine Practice Guidelines, and follow-up reminders.
+v: Specialists reach more patients, and patients save travel. Measure in a pilot simulation: booking completion rate, consultation start delay, and prescriptions issued with all required fields.
+s: React, Node.js, TypeScript, PostgreSQL, WebRTC through a managed service or open-source server (for example LiveKit or Jitsi), a payment sandbox, PDF generation, Azure
+g: Follow the Telemedicine Practice Guidelines: patient identity and consent, doctor registration number on the prescription, restricted drug lists.
+g: Protect consultation data: encryption in transit and at rest, access limited to the patient and the treating doctor.
+g: Handle poor networks (audio-only fallback, reconnection).
+g: Use synthetic data and test accounts only.
+- Run discovery and list the guideline requirements.
+- Build doctor profiles, availability and booking with payment.
+- Integrate the video room with waiting-room and reconnection handling.
+- Build consultation notes and prescription generation with required fields.
+- Build reminders and follow-up booking.
+- Build access logs and test access rules.
+- Run a simulated clinic day, measure and present the business case.
+d: Live demo, repository, compliance checklist, results and presentation.
+x: Add lab-test ordering from the consultation.
+
+@ CRM for small businesses
+m: Capstone · JavaScript Full Stack | Capstone | 60–80 h | Team of 3–4
+i: SaaS · sales software
+p: Small businesses (coaching institutes, real-estate brokers, interior designers) lose leads in WhatsApp chats and notebooks. Build a simple multi-tenant CRM: lead capture from web forms, a pipeline board, follow-up reminders, call and message logging, quotations and conversion reports.
+v: Fewer lost leads and better follow-up discipline. Measure in a simulated month: leads without a follow-up within 24 hours, conversion by source, and time to create a quotation.
+s: React, Node.js, TypeScript, PostgreSQL with row-level security, BullMQ for reminders, PDF quotations, Azure, GitHub Actions
+g: Make lead capture work from any website with an embeddable form.
+g: Keep the pipeline simple and configurable per business.
+g: Isolate tenants and test it.
+g: Design for phone screens first.
+- Run discovery with two "customers" from different industries.
+- Build tenants, users, pipelines and stages.
+- Build lead capture forms and import from CSV.
+- Build the pipeline board and lead timeline.
+- Build reminders and the overdue follow-up list.
+- Build quotations and conversion reports.
+- Simulate a month, measure and present the business case.
+d: Live demo, repository, simulation results and presentation.
+x: Add WhatsApp click-to-chat links with message templates.
+
+@ Online assessment platform with integrity signals
+m: Capstone · JavaScript Full Stack | Capstone | 60–80 h | Team of 3–4
+i: EdTech · assessments
+p: A university runs internal tests for 5,000 students at once and needs an online platform that stays up under load, randomises questions, saves answers continuously, flags suspicious behaviour for review and publishes results with analytics on question quality.
+v: Reliable large-scale online tests and data to improve question banks. Measure: answer-save success at 5,000 concurrent users in a load test, recovery after disconnection, and item-analysis reports produced.
+s: React, Node.js, TypeScript, PostgreSQL, Redis, k6, Azure, GitHub Actions
+g: Save answers continuously and recover the session after a disconnection.
+g: Grade on the server and never send answers to the browser.
+g: Record integrity signals (tab switches, copy-paste, unusual timing) for human review, not automatic penalties.
+g: Load-test at full scale before any real use.
+- Run discovery with the trainer as the examinations head.
+- Build question banks with tags, difficulty and randomised paper generation.
+- Build the test-taking interface with timer, autosave and recovery.
+- Build server-side grading and result publication.
+- Record integrity signals and build the review screen.
+- Build item analysis (difficulty and discrimination index per question).
+- Load-test 5,000 concurrent users, fix bottlenecks and present the business case.
+d: Live demo, repository, load-test report and presentation.
+x: Add coding questions with a sandboxed code runner.

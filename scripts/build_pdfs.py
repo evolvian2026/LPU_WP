@@ -74,7 +74,12 @@ PROJ = dict(src="site-projects/index.html", out="LPU_Track_Project_Recommendatio
             title="LPU Technical Training Tracks: Project Recommendations (20 per Track)",
             footer="LPU technical training tracks: project recommendations · Hitbullseye · December 2026",
             breaks="#rules,#t1,#t2,#t3,#t4,#t5,#t6,#t7,#t8,#t9,#t10,#t11,.cards",
-            css="#intro{padding-top:0} .proj,.idx tr,.box{break-inside:avoid} .gh{break-after:avoid} section{padding:14px 0}")
+            css="#intro{padding-top:0} .proj,.idx tr,.box{break-inside:avoid} .gh{break-after:avoid} section{padding:14px 0}",
+            first=1)
+PROJ2 = dict(PROJ, src="site-projects2/index.html", out="LPU_Track_Project_Recommendations_Set2.pdf",
+             title="LPU Technical Training Tracks: Industry Projects, Set 2 (20 per Track, Intermediate to Advanced)",
+             footer="LPU technical training tracks: industry projects (set 2) · Hitbullseye · December 2026",
+             first=21)
 
 # A one-off page print: margin 0, no footer, transparent background unless the page paints one.
 PRINT_JS = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
@@ -114,27 +119,28 @@ def footer_overlay(labels, tmp):
     return print_html(markup, tmp, "footer", background=False)
 
 
-def build_projects():
+def build_projects(cfg):
     """6. Project recommendations, bookmarked at the rules, each track and each track's project cards."""
-    render(PROJ, PROJ["out"], PROJ["footer"])
-    w = PdfWriter(clone_from=PdfReader(PROJ["out"]))
+    render(cfg, cfg["out"], cfg["footer"])
+    w = PdfWriter(clone_from=PdfReader(cfg["out"]))
     texts = [" ".join(pg.extract_text().split()) for pg in w.pages]
     w.add_outline_item("How to use this catalogue", 0)
     hits = [i for i, t in enumerate(texts) if "Common rules for every project" in t]
     assert hits, "bookmark target not found: rules"
     w.add_outline_item("Common rules: standards, AI, cloud, rubric", hits[0])
+    a, b = cfg["first"], cfg["first"] + 19
     for c, n in PLAN_TRACKS:
         hits = [i for i, t in enumerate(texts) if f"{c} {n}" in t and "Project index" in t and i > 0]
         assert hits, f"bookmark target not found: {c}"
         parent = w.add_outline_item(f"{c} {n}", hits[0])
-        first = [i for i, t in enumerate(texts) if f"{c}-01" in t and i > hits[0]]
+        first = [i for i, t in enumerate(texts) if f"{c}-{a:02d} " in t and i > hits[0] and "Project index" not in t]
         assert first, f"first project not found: {c}"
         w.add_outline_item("Project index", hits[0], parent=parent)
-        w.add_outline_item("Projects 1–20", first[0], parent=parent)
-    set_meta(w, PROJ["title"])
+        w.add_outline_item(f"Projects {a}–{b}", first[0], parent=parent)
+    set_meta(w, cfg["title"])
     w.page_mode = "/UseOutlines"
-    w.write(PROJ["out"])
-    print(PROJ["out"], len(w.pages), "pages")
+    w.write(cfg["out"])
+    print(cfg["out"], len(w.pages), "pages")
 
 
 def main():
@@ -228,11 +234,13 @@ def main():
     print(SCHED["out"], len(w.pages), "pages")
 
     # 6. Project recommendations.
-    build_projects()
+    build_projects(PROJ)
+    build_projects(PROJ2)
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["projects"]:
-        build_projects()
+        build_projects(PROJ)
+        build_projects(PROJ2)
     else:
         main()

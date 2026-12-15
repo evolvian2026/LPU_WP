@@ -1,0 +1,401 @@
+# T9 Python & AI: set 2, projects 21-40
+n: Cloud deployment uses AWS by default. Projects that call an LLM need an API key with a spending limit set by the trainer. Use public or synthetic data only; never send real personal data to an external model.
+@ Invoice OCR and validation pipeline
+m: Phase 2 · LLM API integration and RAG basics | Intermediate | 18–22 h | Solo
+i: Finance operations · accounts payable
+p: An accounts-payable team types data from 3,000 supplier invoices a month into its ERP, with frequent errors in GSTIN, amounts and tax. Build a service that extracts fields from scanned and digital invoices, validates them (GSTIN format and checksum, totals equal line sums plus tax, duplicate invoice numbers) and sends only doubtful invoices to a person.
+v: Less manual data entry and fewer payment errors. Measure on a labelled set of 100 synthetic invoices: field accuracy, share processed with no human touch, and errors caught by validation.
+s: Python, FastAPI, pdfplumber, Tesseract OCR (or an LLM vision API), Pydantic, PostgreSQL, a small review UI (Streamlit)
+g: Use rule-based checks after extraction; never trust extracted numbers without validation.
+g: Store a confidence score per field and route low-confidence invoices to review.
+g: Keep the original file and an audit trail of corrections.
+g: Generate synthetic invoices; no real supplier data.
+- Generate 100 synthetic invoices in several layouts, with a labelled answer key.
+- Build extraction for digital PDFs, then OCR for scans.
+- Map fields into a Pydantic model.
+- Add validation rules and duplicate checks.
+- Build the review UI for low-confidence invoices.
+- Measure accuracy and straight-through processing rate.
+- Write the business case.
+d: Repository, labelled test set, accuracy report, review UI and business case.
+x: Learn from corrections by storing supplier-specific layout hints.
+
+@ Multi-tenant appointment booking API for clinics
+m: Phase 2 · REST, authentication and ORM in depth | Intermediate | 18–22 h | Pair
+i: Healthcare · SaaS
+p: A small SaaS start-up wants to sell online booking to 200 clinics from one system, with each clinic's data kept strictly apart. Build a multi-tenant Django REST API with doctor schedules, slot generation, booking without double-booking, cancellations, and tenant-scoped roles for admins, doctors and receptionists.
+v: One product serving many clinics with no data leaks between them. Measure: tenant-isolation tests passed, double bookings under concurrent load (target 0), and time to onboard a new clinic.
+s: Django, Django REST Framework, PostgreSQL, django-tenants or a tenant column with row-level security, pytest, Locust
+g: Choose an isolation model (schema per tenant or shared schema) and justify it.
+g: Enforce tenant scoping in one place, not in every view.
+g: Prevent double booking with a database constraint, not only application checks.
+g: Write isolation tests that try to read other tenants' data.
+- Design the tenancy model and the data model.
+- Build tenant onboarding and roles.
+- Build schedules and slot generation.
+- Build booking and cancellation with constraints.
+- Write isolation and concurrency tests.
+- Load-test booking.
+- Write the business case.
+d: Repository, API documentation, test results and business case.
+x: Add WhatsApp-style reminders through a provider sandbox.
+
+@ Customer support ticket classifier and router
+m: Phase 2 · LLM API integration and RAG basics | Intermediate | 18–22 h | Solo
+i: E-commerce · customer support
+p: An e-commerce support desk gets 5,000 tickets a day, and agents spend time reading and reassigning tickets sent to the wrong team. Build a service that classifies tickets by category, urgency and sentiment, routes them, and compares a classic ML model with an LLM on accuracy, speed and cost.
+v: Tickets reach the right team first time, and urgent cases are seen sooner. Measure on a labelled set: routing accuracy, urgent-ticket recall, and cost per 1,000 tickets for each approach.
+s: Python, scikit-learn (TF-IDF with logistic regression), an LLM API, FastAPI, a public support-ticket dataset or a synthetic one, pandas
+g: Build a strong cheap baseline before trying an LLM.
+g: Compare approaches on the same held-out set.
+g: Report cost and latency, not only accuracy.
+g: Send low-confidence tickets to a general queue.
+- Prepare and label the dataset; split it.
+- Train the classic baseline.
+- Build the LLM classifier with a structured output schema.
+- Evaluate both on accuracy, recall for urgent tickets, cost and latency.
+- Choose the approach (or a combination) and explain why.
+- Wrap it in an API with confidence-based routing.
+- Write the business case.
+d: Repository, evaluation report, API and business case.
+x: Add drafting of a suggested first reply for agents.
+
+@ Product data enrichment from supplier catalogues
+m: Phase 2 · Async tasks and testing | Intermediate | 18–22 h | Solo
+i: Retail · catalogue operations
+p: An online retailer receives supplier catalogues as messy spreadsheets: inconsistent sizes, units, colours and categories, and duplicate products. Build a pipeline that cleans, normalises and deduplicates products, maps them to the retailer's category tree, and publishes clean records with a quality report per supplier.
+v: Products go live faster and customers find them in search. Measure: products normalised automatically, duplicates found, and time from catalogue receipt to listing.
+s: Python, pandas, rapidfuzz (fuzzy matching), Celery with Redis, PostgreSQL, Pydantic, pytest
+g: Write normalisation rules (units, sizes, colours) as tested functions.
+g: Use fuzzy matching with thresholds and send borderline matches for review.
+g: Produce a per-supplier quality report to send back to suppliers.
+g: Process large files in background jobs.
+- Create messy sample catalogues from three "suppliers".
+- Write normalisation functions with tests.
+- Build deduplication with fuzzy matching.
+- Map products to categories (rules first, then an optional LLM fallback).
+- Run the pipeline as background jobs.
+- Generate quality reports.
+- Write the business case.
+d: Repository, sample data, quality reports and business case.
+x: Add image deduplication with perceptual hashing.
+
+@ Demand-driven staff rostering for a retail chain
+m: Phase 2 · Async tasks and testing | Intermediate | 18–22 h | Solo
+i: Retail · workforce management
+p: A retail chain rosters staff by habit, so stores are crowded with staff in quiet hours and short in peak hours. Build a rostering service that forecasts hourly footfall from history and builds weekly rosters meeting demand while respecting labour rules (maximum hours, rest periods, availability), using an optimisation solver.
+v: Better service in peak hours without higher wage cost. Measure on simulated data: understaffed hours, overstaffed hours and total hours compared with a fixed roster.
+s: Python, pandas, statsmodels or Prophet (forecasting), Google OR-Tools (CP-SAT), FastAPI, PostgreSQL
+g: Keep forecasting and rostering as separate steps.
+g: Model labour rules as hard constraints and preferences as soft ones.
+g: Compare with a simple fixed roster as the baseline.
+g: Explain why a roster looks the way it does.
+- Simulate a year of hourly footfall with seasonality and festivals.
+- Build and validate the forecast.
+- Convert forecast footfall into staff needed per hour.
+- Model rostering in OR-Tools with constraints.
+- Compare with the fixed roster.
+- Expose rosters through an API.
+- Write the business case.
+d: Repository, forecast evaluation, roster comparison and business case.
+x: Add shift-swap requests with automatic re-optimisation.
+
+@ Webhook and event integration service for payments
+m: Phase 2 · REST, authentication and ORM in depth | Intermediate | 18–22 h | Solo
+i: Fintech · payment integrations
+p: A subscription business loses revenue when payment gateway webhooks are missed or processed twice, leaving subscriptions active without payment or customers charged without access. Build a service that receives gateway webhooks securely (signature check), processes them idempotently, reconciles daily with the gateway's API and alerts on mismatches.
+v: No lost or double-processed payments. Measure in tests: duplicate and out-of-order webhooks handled correctly, and mismatches found by reconciliation.
+s: Python, FastAPI, PostgreSQL, Celery or RQ, a payment gateway test mode (Razorpay or Stripe), pytest, ngrok-style tunnelling for local testing
+g: Verify every webhook signature and reject the rest.
+g: Store events first, then process them, so nothing is lost.
+g: Make processing idempotent by event ID.
+g: Reconcile against the gateway daily and alert on differences.
+- Set up a gateway test account and subscription plans.
+- Build the webhook endpoint with signature checks.
+- Store and process events idempotently.
+- Handle out-of-order events with a state machine.
+- Build daily reconciliation and alerts.
+- Test with replayed, duplicated and out-of-order events.
+- Write the business case.
+d: Repository, test results, reconciliation report and business case.
+x: Add dunning: retry failed payments and notify customers.
+
+@ Real estate listing quality checker
+m: Phase 2 · LLM API integration and RAG basics | Intermediate | 18–22 h | Solo
+i: Real estate · marketplaces
+p: A property portal loses buyer trust because of bad listings: wrong prices, missing details, duplicate posts and photos that do not match. Build a checker that scores listings for completeness, flags suspicious prices against locality medians, finds duplicates, and uses an LLM to check that the description matches the structured fields.
+v: Better listings and more buyer enquiries. Measure on a synthetic listing set: bad listings caught, false flags, and checking time per listing.
+s: Python, pandas, FastAPI, PostgreSQL, rapidfuzz, an LLM API with structured output, a synthetic listings dataset
+g: Use statistics for price checks (for example distance from the locality median per square foot).
+g: Use the LLM only for checks rules cannot do, and log its reasons.
+g: Give sellers specific, fixable feedback.
+g: Measure precision so honest sellers are not annoyed.
+- Generate listings with planted problems.
+- Build completeness scoring.
+- Build price anomaly detection by locality.
+- Build duplicate detection.
+- Add the LLM description-versus-fields check.
+- Evaluate on the labelled set and tune.
+- Write the business case.
+d: Repository, evaluation, sample seller feedback and business case.
+x: Add photo duplicate detection with perceptual hashing.
+
+@ Contract review assistant with clause extraction
+m: Phase 2 · LLM API integration and RAG basics | Advanced | 30–40 h | Pair
+i: Legal · contract management
+p: A company's legal team reviews hundreds of vendor contracts a year, checking the same clauses each time: liability caps, termination, payment terms, data protection. Build an assistant that extracts key clauses from contracts, compares them with the company's playbook, flags deviations with the exact text and suggests fallback wording, with a lawyer making every decision.
+v: Faster contract review with consistent risk checks. Measure on a set of public or synthetic contracts: clause extraction accuracy, deviations correctly flagged, and review time saved in a timed trial.
+s: Python, FastAPI, an LLM API, pgvector or Chroma, PyMuPDF, a public contract dataset (for example CUAD) or synthetic contracts, a review UI
+g: Always quote the exact clause text and its location.
+g: Compare with a written playbook, not the model's opinion.
+g: Make it clear the output is a draft for a lawyer.
+g: Evaluate against a labelled set, not a few good examples.
+- Write the playbook with standard positions and fallbacks.
+- Build document parsing with section structure.
+- Extract clauses with structured outputs and citations.
+- Compare each clause with the playbook and flag deviations.
+- Build the review UI with accept and reject actions.
+- Evaluate on the labelled set.
+- Write the business case.
+d: Repository, playbook, evaluation and business case.
+x: Add a redline export to Word with suggested changes.
+
+@ Recommendation engine for a food delivery app
+m: Phase 2 · Async tasks and testing | Advanced | 30–40 h | Pair
+i: Food delivery · personalisation
+p: A food delivery app shows the same restaurants to everyone, so users scroll and leave. Build a recommendation service: candidate generation (collaborative filtering and popular-nearby), ranking with features such as time of day and past cuisine, a cold-start strategy, and an offline evaluation plus a simulated A/B test.
+v: More orders from the home screen. Measure offline: recall and NDCG against popularity baseline; in the simulated A/B test: click-through and order conversion.
+s: Python, pandas, implicit or LightFM (collaborative filtering), LightGBM (ranking), FastAPI, Redis (feature and result cache), a public or synthetic order dataset
+g: Split data by time to avoid leaking the future.
+g: Always compare with a popularity baseline.
+g: Serve recommendations within a latency budget (for example 100 ms).
+g: Handle new users and new restaurants explicitly.
+- Prepare order data with a time-based split.
+- Build the popularity baseline.
+- Build collaborative filtering candidates.
+- Build the ranking model with contextual features.
+- Evaluate offline and compare.
+- Serve through an API with caching and measure latency.
+- Simulate an A/B test and write the business case.
+d: Repository, offline evaluation, API, simulated test results and business case.
+x: Add diversity so the list is not all one cuisine.
+
+@ Fraud scoring service for UPI transactions
+m: Phase 2 · Async tasks and testing | Advanced | 30–40 h | Pair
+i: Fintech · fraud prevention
+p: A payments app must score each UPI transaction for fraud in under 100 milliseconds, using behaviour such as new payee, unusual amount, new device and rapid repeat transfers. Build a scoring service with real-time features from Redis, a gradient-boosted model trained on synthetic data, rule overrides, explanations and a feedback loop from investigated cases.
+v: Fraud stopped without blocking genuine payments. Measure: fraud caught at a fixed false-positive rate, latency at the 99th percentile, and the effect of rule overrides.
+s: Python, FastAPI, Redis, LightGBM, SHAP, a synthetic transaction generator (for example based on PaySim), Locust
+g: Build velocity features (counts and sums over windows) in Redis.
+g: Evaluate with precision-recall, not accuracy, because fraud is rare.
+g: Return top reasons with each score for investigators.
+g: Keep rules for known patterns alongside the model.
+- Generate synthetic transactions with planted fraud patterns.
+- Engineer features and train the model with a time-based split.
+- Build real-time features in Redis.
+- Build the scoring API with rules and explanations.
+- Load-test and measure latency.
+- Build the feedback loop for investigated cases.
+- Write the business case.
+d: Repository, model report, latency results and business case.
+x: Add drift monitoring on feature distributions.
+
+@ Document workflow automation for insurance claims
+m: Phase 2 · Async tasks and testing | Advanced | 30–40 h | Pair
+i: Insurance · claims processing
+p: A health insurer's claims team handles hospital bills, discharge summaries and prescriptions by hand. Build a workflow service that classifies uploaded documents, extracts key fields, checks them against the policy (sum insured, waiting periods, room-rent limits), calculates the payable amount with reasons, and queues exceptions for an assessor.
+v: Faster claim settlement and consistent decisions. Measure on synthetic claims: documents correctly classified, fields correctly extracted, payable-amount accuracy, and share settled without exceptions.
+s: Python, FastAPI, Celery, PostgreSQL, an LLM API or OCR for extraction, a rules engine (plain Python or durable-rules), AWS S3 for documents
+g: Keep policy rules in code with tests, separate from extraction.
+g: Show the assessor every deduction and its reason.
+g: Use synthetic claims and policies only.
+g: Make every step auditable.
+- Write synthetic policies and claims with document sets.
+- Build document classification.
+- Build field extraction with confidence scores.
+- Implement policy rules and the payable calculation.
+- Build the exception queue and assessor view.
+- Evaluate end to end on the claim set.
+- Write the business case.
+d: Repository, rules with tests, evaluation and business case.
+x: Add fraud signals such as duplicate bills across claims.
+
+@ Event-driven order pipeline on AWS with SQS and Lambda
+m: Phase 2 · Cloud Deployment Essentials (AWS default) | Advanced | 30–40 h | Pair
+i: D2C retail · order processing
+p: A direct-to-consumer brand's orders slow down and fail during sales because one service does everything in sequence. Rebuild order processing as event-driven steps on AWS (validate, reserve stock, charge payment, notify, hand to courier) with queues, retries, dead-letter queues and a step workflow, and show that it handles a sale spike.
+v: No lost orders during sales, and each step scales on its own. Measure: orders processed per minute in a load test, failures retried successfully, and messages in dead-letter queues (with a replay process).
+s: Python, AWS Lambda, Amazon SQS, Amazon SNS or EventBridge, AWS Step Functions, DynamoDB, AWS SAM or CDK, Locust
+g: Make every handler idempotent.
+g: Use dead-letter queues and a documented replay process.
+g: Use a Step Functions workflow for steps that need compensation (release stock if payment fails).
+g: Set budget alerts and tear down after testing.
+- Design the event flow and the compensation steps.
+- Build handlers as Lambda functions.
+- Connect them with SQS, SNS or EventBridge.
+- Build the Step Functions workflow for the order saga.
+- Deploy with SAM or CDK.
+- Load-test with a simulated sale and inject failures.
+- Write the business case.
+d: Repository, infrastructure code, load-test results and business case.
+x: Add tracing with AWS X-Ray across the whole flow.
+
+@ Semantic search for an e-commerce catalogue
+m: Phase 2 · LLM API integration and RAG basics | Advanced | 30–40 h | Solo
+i: E-commerce · product discovery
+p: Shoppers search with words like "office shoes that don't hurt" and get no results because keyword search needs exact terms. Build hybrid search combining keyword (BM25) and vector search, with re-ranking, filters (price, size, brand) and query understanding, evaluated against keyword search alone.
+v: More searches end in a product view and fewer return nothing. Measure on a labelled query set: zero-result rate, NDCG at 10, and latency.
+s: Python, OpenSearch or PostgreSQL with pgvector and full-text search, an open embedding model (sentence-transformers), a cross-encoder re-ranker, FastAPI, a public product dataset
+g: Build a labelled query set (queries with relevant products) before tuning.
+g: Combine keyword and vector results (for example reciprocal rank fusion).
+g: Keep filters exact while ranking is semantic.
+g: Measure latency and set a budget.
+- Load and clean the product dataset.
+- Build keyword search and measure the baseline.
+- Add embeddings and vector search.
+- Combine with rank fusion and add re-ranking.
+- Add query understanding for filters (for example "under 2000").
+- Evaluate and tune on the labelled set.
+- Write the business case.
+d: Repository, labelled queries, evaluation and business case.
+x: Add spelling correction and Hindi-English mixed queries.
+
+@ Data platform API with caching, rate limits and usage billing
+m: Phase 2 · REST, authentication and ORM in depth | Advanced | 30–40 h | Pair
+i: Data products · API business
+p: A company sells commodity price data to traders and wants to turn it into a paid API. Build the API product: API keys and plans, per-plan rate limits, caching for heavy queries, usage metering, monthly invoices, and a developer portal with documentation and examples.
+v: A new revenue line from existing data. Measure: requests served from cache, latency at the 95th percentile, and correct usage counts and invoices in tests.
+s: Python, FastAPI, PostgreSQL (TimescaleDB optional), Redis (cache and rate limits), Celery (invoices), MkDocs or the OpenAPI UI for the portal, Locust
+g: Implement rate limiting with a token bucket in Redis.
+g: Meter usage reliably and reconcile counts.
+g: Version the API from day one.
+g: Document with runnable examples.
+- Load or simulate price data.
+- Build the API endpoints with versioning.
+- Add API keys, plans and rate limits.
+- Add caching and measure the effect.
+- Build usage metering and monthly invoices.
+- Build the developer portal.
+- Load-test and write the business case.
+d: Repository, portal, load-test results and business case.
+x: Add a Python client library published to TestPyPI.
+
+@ Observability and reliability for a Python service
+m: Phase 2 · Async tasks and testing | Advanced | 30–40 h | Solo
+i: SaaS · site reliability
+p: A SaaS company's Python API has occasional slowdowns and errors that customers notice before engineers do. Add full observability (structured logs, metrics, traces) with OpenTelemetry, define SLOs with error budgets, set alerts that matter, and use the data to find and fix two real performance problems.
+v: Problems are found before customers complain and fixed faster. Measure: time to detect injected faults, time to find the cause, and latency before and after the fixes.
+s: Python, FastAPI, OpenTelemetry, Prometheus, Grafana, Loki or CloudWatch Logs, Jaeger or AWS X-Ray, Locust, py-spy
+g: Use structured logs with request IDs that link to traces.
+g: Define SLOs from the user's view (latency and success rate).
+g: Alert on symptoms (SLO burn), not on every metric.
+g: Prove fixes with before-and-after measurements.
+- Instrument the service with OpenTelemetry.
+- Build dashboards for the four golden signals.
+- Define SLOs and burn-rate alerts.
+- Inject faults (slow queries, errors, memory leaks) and test detection.
+- Profile and fix two performance problems (for example N+1 queries, blocking calls).
+- Measure before and after.
+- Write the runbook and business case.
+d: Repository, dashboards, alert rules, fault-test results, runbook and business case.
+x: Add continuous profiling.
+
+@ Agentic back-office assistant for an MSME
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Advanced | 30–40 h | Pair
+i: MSME · business operations
+p: A small distributor's owner spends hours each day checking overdue payments, low stock and pending orders across spreadsheets. Build an assistant with tools on top of the business's API (look up orders, stock and dues, draft reminders, create purchase orders) using an agent framework, with approval for every action and a full audit log.
+v: Hours saved each week and fewer missed collections. Measure on scripted tasks: tasks completed correctly, wrong actions prevented by approval, and cost per task.
+s: Python, FastAPI (the business API), an LLM API with tool use or the Model Context Protocol, LangGraph or a simple custom loop, PostgreSQL, pytest
+g: Give the agent narrow, typed tools; no raw SQL.
+g: Require human approval for anything that sends messages or changes data.
+g: Log every tool call with inputs and results.
+g: Test with scripted tasks, including tricky and impossible ones.
+- Build the business API and sample data.
+- Define tools with typed inputs.
+- Build the agent loop with approval steps.
+- Write 30 scripted tasks with expected outcomes.
+- Run the tasks and measure success, cost and errors.
+- Improve tools and prompts from failures.
+- Write the business case.
+d: Repository, task set, evaluation results and business case.
+x: Add a daily summary sent to the owner.
+
+@ Supply chain control tower for a manufacturer
+m: Capstone · Python Backend & AI | Capstone | 60–80 h | Team of 3–4
+i: Manufacturing · supply chain
+p: A mid-size auto-parts manufacturer finds out about late supplier shipments and stock-outs only when production stops. Build a control tower: supplier, purchase-order and shipment data in one place, delay predictions, stock-out risk per part, alerts with recommended actions, and a dashboard for planners.
+v: Fewer production stoppages from missing parts. Measure on simulated data: stock-outs predicted in advance, alert precision, and planner time saved.
+s: Python, FastAPI, PostgreSQL, Celery, scikit-learn or LightGBM, Streamlit or React for the dashboard, AWS (ECS or Elastic Beanstalk, RDS)
+g: Simulate realistic data: lead times, supplier reliability, demand.
+g: Combine predictions with simple rules planners trust.
+g: Recommend actions (expedite, switch supplier, reschedule) with reasons.
+g: Deploy with monitoring and cost controls.
+- Simulate a year of suppliers, purchase orders, shipments and consumption.
+- Build the data model and ingestion.
+- Build delay prediction and stock-out risk.
+- Build alerts with recommended actions.
+- Build the planner dashboard.
+- Deploy on AWS with CI/CD.
+- Run a simulated month and present the business case.
+d: Repository, deployed application, evaluation and presentation.
+x: Add what-if scenarios (a supplier fails for two weeks).
+
+@ Lending platform with automated underwriting
+m: Capstone · Python Backend & AI | Capstone | 60–80 h | Team of 3–4
+i: NBFC · digital lending
+p: An NBFC wants to approve small business loans in a day instead of two weeks. Build the platform: application and document upload, bank statement analysis, a credit scorecard with explanations, policy rules, an underwriter workbench for exceptions, sanction letters and an audit trail suitable for regulators.
+v: Faster decisions with consistent, explainable credit policy. Measure on synthetic applications: decision time, share auto-decided, and agreement with underwriter decisions on a review sample.
+s: Python, Django or FastAPI, PostgreSQL, Celery, scikit-learn and SHAP, pdfplumber, a React or Django template UI, AWS deployment
+g: Keep the policy rules separate and versioned.
+g: Explain every decision with reason codes.
+g: Use synthetic applicants and statements only.
+g: Make every decision step auditable.
+- Write the credit policy and generate synthetic applications.
+- Build the application flow and document upload.
+- Build bank statement analysis.
+- Build the scorecard model and policy rules.
+- Build the underwriter workbench.
+- Generate sanction letters and the audit trail.
+- Deploy and present the business case.
+d: Repository, deployed application, model documentation and presentation.
+x: Add fair-lending checks across applicant groups.
+
+@ Hospital revenue cycle assistant
+m: Capstone · Python Backend & AI | Capstone | 60–80 h | Team of 3–4
+i: Healthcare · revenue cycle management
+p: Private hospitals lose revenue through insurance claims rejected for missing documents, wrong codes or late submission. Build a revenue cycle assistant: pre-submission claim checks, document completeness, rejection-reason analysis, a work queue for resubmissions, and dashboards showing money stuck at each stage.
+v: More claims paid first time and cash received sooner. Measure on synthetic claims: rejections predicted before submission, average days to payment, and value recovered from resubmissions.
+s: Python, FastAPI, PostgreSQL, Celery, scikit-learn, an LLM API for document checks (synthetic documents only), a dashboard (Metabase or Streamlit), AWS
+g: Model the claim lifecycle as states with timestamps.
+g: Combine rules (required documents) with a model for rejection risk.
+g: Prioritise the work queue by value and deadline.
+g: Synthetic data only; no patient information.
+- Map the claim lifecycle and rejection reasons.
+- Generate synthetic claims and outcomes.
+- Build pre-submission checks.
+- Build the rejection-risk model.
+- Build the work queue and dashboards.
+- Deploy and run a simulated month.
+- Present the business case.
+d: Repository, deployed application, evaluation and presentation.
+x: Add a payer-wise performance report for negotiations.
+
+@ Field sales intelligence app for an FMCG company
+m: Capstone · Python Backend & AI | Capstone | 60–80 h | Team of 3–4
+i: FMCG · sales
+p: An FMCG company's 500 field sales reps visit shops without knowing what each shop is likely to order. Build a platform that recommends orders per shop from purchase history and seasonality, plans daily beat routes, captures orders offline, and gives area managers live performance dashboards.
+v: Higher order value per visit and better coverage. Measure in simulation: order value with recommendations against history, shops visited per day, and forecast accuracy.
+s: Python, FastAPI, PostgreSQL with PostGIS, LightGBM or statsmodels, OR-Tools (routes), a mobile-friendly web app (PWA), Metabase, AWS
+g: Recommend orders a rep can explain to a shopkeeper.
+g: Plan routes with real constraints (shop hours, visit frequency).
+g: Make order capture work offline.
+g: Measure against what reps did without the app.
+- Simulate shops, products, purchase history and locations.
+- Build the order recommendation model.
+- Build beat route planning.
+- Build the offline order capture app.
+- Build manager dashboards.
+- Deploy and simulate a month of use.
+- Present the business case.
+d: Repository, deployed application, simulation results and presentation.
+x: Add scheme and discount suggestions that improve margin.

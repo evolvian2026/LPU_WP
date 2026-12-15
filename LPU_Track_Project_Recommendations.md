@@ -1,6 +1,6 @@
 # Technical training tracks: project recommendations
 
-Hitbullseye × Lovely Professional University · 20 projects per track, 220 in all · December 2026
+Hitbullseye × Lovely Professional University · 20 projects per track, 220 in all, with problem statements, implementation guidelines and step-by-step instructions · December 2026
 
 This catalogue gives Hitbullseye trainers and LPU faculty 20 ready-to-run projects for each of the 11 finalised tracks: 220 in all. Each project has a problem statement, implementation guidelines, the tech stack, step-by-step instructions, deliverables and stretch goals. The projects follow the course plans: Phase 1 projects use the Phase 1 modules, Phase 2 projects add the specialisation, the track's default cloud and AI-assisted engineering, and the capstone-grade projects are the capstone options from the course plans with one addition per track.
 
@@ -39,6 +39,7 @@ This catalogue gives Hitbullseye trainers and LPU faculty 20 ready-to-run projec
 | Run containers | Azure Container Apps | Amazon ECS on Fargate |
 | Managed web app platform | Azure App Service | AWS Elastic Beanstalk |
 | Serverless functions | Azure Functions | AWS Lambda |
+| Messaging and events | Azure Service Bus, Event Grid, Event Hubs | Amazon SQS, SNS, EventBridge, Kinesis |
 | Identity and access | Microsoft Entra ID, Azure RBAC, managed identities | AWS IAM roles and policies |
 | Secrets | Azure Key Vault | AWS Secrets Manager / SSM Parameter Store |
 | Monitoring and logs | Azure Monitor, Application Insights | Amazon CloudWatch |

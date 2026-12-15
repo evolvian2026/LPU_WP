@@ -1,0 +1,413 @@
+# T10 Product Engineering: set 2, projects 21-40
+n: This track has no cloud module; projects run locally or in Docker. Core engines are written in C++ (STL) or Java. As in set 1, the algorithmic core of each project stays AI-off; AI is used for review, tests and design critique once the student's own solution works.
+@ Order book matching engine for a stock exchange
+m: Phase 2 · Advanced DSA and competitive programming | Intermediate | 20–25 h | Solo
+i: Capital markets · trading systems
+p: An exchange's matching engine must match buy and sell orders by price and then time, for thousands of orders a second, with no mistakes. Build a limit order book supporting limit, market and cancel orders, with price-time priority, partial fills and a trade log, and measure throughput and latency.
+v: The core of a trading venue, where correctness and speed are the product. Measure: correctness against a reference set of order sequences, orders per second, and latency percentiles.
+s: C++17 (std::map, intrusive lists, unordered_map) or Java (TreeMap, ArrayDeque), Google Test or JUnit, Google Benchmark or JMH
+g: Use a sorted structure per side with a FIFO queue at each price level.
+g: Make cancel O(1) with an index from order ID to its position.
+g: Test with hand-written sequences and a random differential test against a simple slow version.
+g: Report latency percentiles, not only averages.
+- Write the order book specification and examples.
+- Build the slow reference implementation.
+- Build the fast order book.
+- Write the differential tests against the reference.
+- Benchmark throughput and latency.
+- Profile and optimise the hottest path.
+- Write the design note and business case.
+d: Repository, tests, benchmark report and business case.
+x: Add stop orders and an auction at market open.
+a: AI: off for the engine; review only after solving
+
+@ Rate limiter library for API gateways
+m: Phase 2 · Low-level design (LLD / OOD) | Intermediate | 18–22 h | Solo
+i: SaaS · API platforms
+p: An API company must protect its services from clients that send too many requests, with different limits per plan. Build a rate-limiting library with four algorithms (fixed window, sliding log, sliding window counter, token bucket), a clean interface, thread safety, and a comparison of their accuracy, memory and speed.
+v: Fair usage across customers and protection from overload. Measure: accuracy against the configured limit in bursty traffic, memory per client, and decisions per second.
+s: Java (with java.util.concurrent) or C++ (std::mutex, std::atomic), JUnit or Google Test, JMH or Google Benchmark
+g: Define one interface with several implementations (strategy pattern).
+g: Make it thread-safe and test with concurrent clients.
+g: Compare algorithms with the same traffic patterns.
+g: Inject a clock so tests are deterministic.
+- Define the interface and configuration.
+- Implement the four algorithms.
+- Write deterministic tests with an injected clock.
+- Write concurrency tests.
+- Benchmark accuracy, memory and speed with bursty traffic.
+- Write the comparison and recommendation.
+- Write the business case.
+d: Repository, tests, comparison report and business case.
+x: Add a distributed version backed by Redis.
+a: AI: off for the algorithms; review only after solving
+
+@ Delivery partner assignment engine
+m: Phase 2 · Advanced DSA and competitive programming | Intermediate | 20–25 h | Solo
+i: Quick commerce · logistics
+p: A quick-commerce company must assign each new order to a delivery partner within seconds, balancing distance, partner load and delivery promises. Build an assignment engine using a spatial index for nearby partners, a cost function, and batch assignment with the Hungarian algorithm, and compare greedy and batch strategies in simulation.
+v: Faster deliveries with fewer partners idle. Measure in simulation: average delivery time, orders late against the promise, and partner idle time for each strategy.
+s: C++ or Java, a grid or k-d tree spatial index, the Hungarian algorithm (implemented by the student), a discrete-event simulation, a plotting tool for results
+g: Index partners spatially so nearby searches are fast.
+g: Implement the Hungarian algorithm yourself and test it on small cases.
+g: Compare greedy and batch strategies on the same simulated day.
+g: Keep the cost function configurable.
+- Build the city grid and simulated orders and partners.
+- Build the spatial index and nearest-partner search.
+- Build greedy assignment.
+- Implement the Hungarian algorithm and batch assignment.
+- Run the simulation for both strategies.
+- Analyse and plot the results.
+- Write the business case.
+d: Repository, simulation results and business case.
+x: Add order batching (two orders on one trip).
+a: AI: off for the algorithms; review only after solving
+
+@ Bloom-filter-backed duplicate and fraud check
+m: Phase 2 · Advanced DSA and competitive programming | Intermediate | 18–22 h | Solo
+i: Ad tech · fraud prevention
+p: An ad network must reject duplicate clicks and known-bad device IDs among billions of events a day, without storing them all in memory. Build probabilistic structures (Bloom filter, counting Bloom filter, Count-Min Sketch, HyperLogLog), use them to detect duplicate clicks and estimate unique users, and measure memory against accuracy.
+v: Fraudulent clicks filtered cheaply, so advertisers pay only for real ones. Measure: false-positive rate against theory, memory used compared with an exact set, and events processed per second.
+s: C++ or Java, MurmurHash or xxHash, unit tests, a synthetic click stream generator, plotting for results
+g: Derive filter size and hash count from the target error rate.
+g: Compare measured error with the theoretical value.
+g: Compare memory with an exact hash set.
+g: Explain where each structure fits and its limits.
+- Implement the Bloom filter and test its error rate.
+- Implement the counting Bloom filter and deletion.
+- Implement Count-Min Sketch for frequent devices.
+- Implement HyperLogLog for unique counts.
+- Build the click-stream pipeline using them.
+- Measure memory, speed and accuracy.
+- Write the business case.
+d: Repository, measurements and business case.
+x: Add a sliding-window version that forgets old clicks.
+a: AI: off for the data structures; review only after solving
+
+@ Inventory reservation system for flash sales
+m: Phase 2 · Low-level design (LLD / OOD) | Intermediate | 20–25 h | Pair
+i: E-commerce · inventory
+p: During a flash sale, 50,000 shoppers try to buy 1,000 units, and the system must never sell more than it has or hold stock for carts that are abandoned. Design and build an inventory reservation service with reservations that expire, confirmation, release, and correct behaviour under heavy concurrency.
+v: No overselling and no stock stuck in abandoned carts. Measure in a load test: oversold units (target 0), reservations expired correctly, and throughput.
+s: Java with Spring Boot or C++ with a small HTTP library, PostgreSQL, Redis, a load tool (k6 or Gatling)
+g: Write the class design and state diagram before coding.
+g: Compare approaches: database row locks, optimistic versioning, Redis atomic counters.
+g: Expire reservations reliably with a scheduled sweep or a delay queue.
+g: Test with heavy concurrent load.
+- Write the design: classes, states and sequence diagrams.
+- Build the reservation model and API.
+- Implement two concurrency approaches.
+- Build expiry and release.
+- Load-test both approaches.
+- Choose one and document the trade-offs.
+- Write the business case.
+d: Repository, design document, load-test results and business case.
+x: Add per-customer purchase limits.
+
+@ Feature flag and experimentation SDK
+m: Phase 2 · Low-level design (LLD / OOD) | Intermediate | 18–22 h | Solo
+i: Consumer apps · product experimentation
+p: A consumer app team wants to release features gradually and run A/B tests without app releases. Build a feature-flag SDK: rules for targeting (country, app version, user segment), percentage rollouts with consistent hashing so users keep the same variant, local caching with background refresh, and exposure logging for experiments.
+v: Safer releases and faster product learning. Measure: evaluation time per flag, consistency of assignment across restarts, and correct split percentages in simulation.
+s: Java or C++, a JSON configuration served by a small server, MurmurHash, JUnit or Google Test, a simulation script
+g: Evaluate flags locally with no network call per check.
+g: Use deterministic hashing of user ID and flag key for buckets.
+g: Fall back to safe defaults if configuration cannot load.
+g: Design a clean, small public interface.
+- Design the rule language and SDK interface.
+- Build rule parsing and evaluation.
+- Build percentage rollout with hashing.
+- Build caching with background refresh and safe defaults.
+- Build exposure logging.
+- Simulate a million users to check splits and measure speed.
+- Write the business case.
+d: Repository, interface documentation, simulation results and business case.
+x: Add a statistical significance calculator for experiment results.
+
+@ Log search engine with an inverted index
+m: Phase 2 · Advanced DSA and competitive programming | Intermediate | 20–25 h | Solo
+i: Observability · developer tools
+p: Engineers search gigabytes of logs during incidents, and grep is too slow. Build a log search engine: an inverted index over tokens with compressed posting lists, time-range filtering, boolean and phrase queries, and incremental indexing as new logs arrive, compared with grep on speed.
+v: Faster incident investigation. Measure: query latency compared with grep on the same data, index size compared with raw logs, and indexing throughput.
+s: C++ or Java, variable-byte or delta encoding for postings, memory-mapped files, a synthetic log generator, benchmarks
+g: Use delta encoding with variable-byte compression for posting lists.
+g: Partition the index by time so time filters skip whole segments.
+g: Support AND, OR, NOT and phrase queries.
+g: Measure against grep fairly (warm and cold cache).
+- Generate a large synthetic log set.
+- Build tokenisation and the inverted index.
+- Add compression and measure index size.
+- Build the query parser and execution.
+- Add time partitioning and incremental indexing.
+- Benchmark against grep.
+- Write the business case.
+d: Repository, benchmarks and business case.
+x: Add segment merging in the background.
+a: AI: off for the index and query engine; review only after solving
+
+@ Write-ahead-logged key-value store with crash recovery
+m: Phase 2 · High-level design (HLD) basics | Advanced | 30–40 h | Solo
+i: Infrastructure · databases
+p: Every payment or order system depends on storage that never loses acknowledged data, even if the machine crashes. Build a key-value store on a log-structured merge tree: write-ahead log, memtable, sorted string tables, compaction and crash recovery, and prove durability with crash tests.
+v: Understanding of how real databases keep data safe and fast. Measure: acknowledged writes lost in crash tests (target 0), write and read throughput, and read amplification before and after compaction.
+s: C++ or Java, file I/O with fsync, a skip list (built by the student), Bloom filters for each table, a crash-test harness (kill -9 during writes)
+g: Write to the log and sync before acknowledging.
+g: Build the memtable as a skip list.
+g: Use Bloom filters to skip tables on reads.
+g: Test recovery by killing the process at random points.
+- Design the file formats and the write path.
+- Build the write-ahead log and recovery.
+- Build the skip-list memtable and flushing to tables.
+- Build reads across memtable and tables with Bloom filters.
+- Build compaction.
+- Run crash tests and benchmarks.
+- Write the design document and business case.
+d: Repository, design document, crash-test results, benchmarks and business case.
+x: Add snapshots and range scans.
+a: AI: off for the storage engine; review only after solving
+
+@ Distributed cache with consistent hashing and replication
+m: Phase 2 · High-level design (HLD) basics | Advanced | 30–40 h | Pair
+i: Consumer internet · infrastructure
+p: A consumer app's database cannot handle its read traffic, and a single cache server is a single point of failure. Build a distributed cache cluster: consistent hashing with virtual nodes, replication to a second node, LRU eviction, failure detection by heartbeats and rebalancing when nodes join or leave.
+v: Fast reads that survive the loss of a cache node. Measure: cache hit rate, latency percentiles, keys moved when a node joins, and availability when a node is killed.
+s: Java (Netty or plain sockets) or C++ (Boost.Asio), Docker Compose for the cluster, a simple text protocol, a load generator
+g: Use virtual nodes to spread keys evenly.
+g: Implement LRU with a hash map and a doubly linked list.
+g: Detect failures with heartbeats and timeouts.
+g: Measure key movement on membership changes.
+- Design the protocol, hashing and replication.
+- Build a single cache node with LRU.
+- Build the client with consistent hashing.
+- Add replication and failure detection.
+- Add rebalancing on join and leave.
+- Run load tests and kill nodes during them.
+- Write the design document and business case.
+d: Repository, design document, test results and business case.
+x: Add a read-repair mechanism for stale replicas.
+a: AI: off for the core structures; review only after solving
+
+@ Ride-hailing dispatch and surge pricing system
+m: Phase 2 · High-level design (HLD) basics | Advanced | 30–40 h | Pair
+i: Mobility · marketplaces
+p: A ride-hailing company must match riders and drivers in seconds and set surge prices that bring drivers to busy areas without driving riders away. Design the system end to end (HLD), then build its core: geospatial driver index with geohashes, matching, a surge calculation per area, and a simulator that tests behaviour on a busy evening.
+v: More rides completed and shorter waits at peak times. Measure in simulation: average pickup time, unfulfilled requests, and driver utilisation with and without surge.
+s: Java or C++, geohash (implemented by the student), a discrete-event simulator, Redis (optional), draw.io for the design
+g: Write the HLD first: requirements, capacity estimates, components, data flows.
+g: Implement geohash and neighbour search yourself.
+g: Keep the surge formula simple and capped.
+g: Make the simulator configurable for demand patterns.
+- Write requirements, estimates and the HLD.
+- Build the geohash index and nearby-driver search.
+- Build matching.
+- Build surge calculation by area.
+- Build the simulator with demand spikes.
+- Compare outcomes with and without surge.
+- Write the business case.
+d: Design document, repository, simulation results and business case.
+x: Add ride pooling for riders going the same way.
+a: AI: off for the core algorithms; review only after solving
+
+@ Payment ledger with double-entry and idempotent APIs
+m: Phase 2 · Low-level design (LLD / OOD) | Advanced | 30–40 h | Pair
+i: Fintech · payments
+p: A wallet company's balances sometimes go wrong when requests are retried or two transfers hit the same account at once. Design and build a ledger service with double-entry bookkeeping, idempotency keys, safe concurrent transfers, balance snapshots and a reconciliation report, and prove correctness with property-based tests.
+v: Money is never created or lost by the system. Measure: invariant violations under concurrent load (target 0), duplicate transfers on retry (target 0), and transfers per second.
+s: Java with Spring Boot or C++ with a small HTTP library, PostgreSQL, jqwik or RapidCheck (property-based testing), a load tool
+g: Model every transfer as balanced debit and credit entries.
+g: Use idempotency keys stored with the result.
+g: Lock accounts in a fixed order to prevent deadlocks.
+g: Check the invariant (total balance unchanged) in tests.
+- Write the design: classes, tables and states.
+- Build accounts, entries and transfers.
+- Add idempotency keys.
+- Add safe concurrency with ordered locking.
+- Write property-based tests for the invariants.
+- Load-test with concurrent transfers and retries.
+- Write the business case.
+d: Repository, design document, test results and business case.
+x: Add multi-currency with exchange-rate entries.
+
+@ Search autocomplete service at scale
+m: Phase 2 · High-level design (HLD) basics | Advanced | 30–40 h | Solo
+i: E-commerce · search
+p: Shoppers expect search suggestions after the first two letters, within 50 milliseconds, ranked by popularity and personalised slightly. Design and build an autocomplete service: a compressed trie with top-k suggestions cached at each node, popularity updates from search logs, typo tolerance and sharding by prefix.
+v: Faster product discovery and more searches turning into sales. Measure: latency percentiles, memory per million terms, and suggestion quality on a set of real-style queries.
+s: C++ or Java, a radix trie (built by the student), a search-log generator, benchmarks, a small HTTP server
+g: Store top-k suggestions at each node to answer in constant time per prefix.
+g: Rebuild or update popularity from logs in batches.
+g: Add edit-distance-1 typo tolerance within limits.
+g: Estimate memory and plan sharding in the design.
+- Write the HLD with capacity estimates.
+- Build the radix trie with top-k at nodes.
+- Build popularity updates from logs.
+- Add typo tolerance.
+- Wrap it in an HTTP service.
+- Benchmark latency and memory.
+- Write the business case.
+d: Design document, repository, benchmarks and business case.
+x: Add Hindi transliteration suggestions.
+a: AI: off for the trie and ranking; review only after solving
+
+@ Notification platform with priorities and quiet hours
+m: Phase 2 · High-level design (HLD) basics | Advanced | 30–40 h | Pair
+i: Consumer apps · engagement
+p: A consumer app sends too many notifications, users switch them off, and important alerts such as OTPs sometimes arrive late behind marketing messages. Design and build a notification platform: priority queues, per-user rate limits and quiet hours, templates, channel fallback (push, SMS, email), retries and delivery tracking.
+v: Critical messages arrive fast and fewer users switch notifications off. Measure in simulation: OTP delivery latency under marketing load, messages suppressed by limits, and delivery success after retries.
+s: Java with Spring Boot, Kafka or RabbitMQ, Redis, PostgreSQL, provider simulators, a load tool
+g: Separate priority classes so transactional messages never wait behind marketing.
+g: Enforce per-user limits and quiet hours (except critical messages).
+g: Retry with backoff and fall back to another channel.
+g: Track delivery status end to end.
+- Write the HLD and capacity estimates.
+- Build intake, templates and priority queues.
+- Build rate limits and quiet hours.
+- Build channel workers with retries and fallback.
+- Build delivery tracking.
+- Load-test with mixed traffic.
+- Write the business case.
+d: Design document, repository, load-test results and business case.
+x: Add send-time optimisation based on when each user opens messages.
+
+@ Bug-hunting and performance audit of an open-source project
+m: Phase 2 · AI-Assisted Engineering (AI module, part 2) | Advanced | 30–40 h | Solo
+i: Open source · software quality
+p: Product companies value engineers who can work in a large codebase they did not write. Choose an active open-source Java or C++ project, find and fix a real bug or performance problem, write tests and benchmarks, and get the change reviewed and (ideally) merged, using AI tools to navigate the code and review the change.
+v: Proof of the most valued skill in product companies: improving code you did not write. Measure: issue resolved, benchmark improvement (for performance work), and review outcome.
+s: An active open-source project (with a contributing guide), Git, the project's build and test tools, a profiler (perf, async-profiler or VisualVM), an AI coding assistant
+g: Pick an issue labelled for newcomers or a measured performance problem.
+g: Follow the project's contributing rules exactly.
+g: Write a test that fails before your fix.
+g: Disclose AI assistance if the project asks.
+- Choose the project and issue, with trainer approval.
+- Build the project and run its tests.
+- Reproduce the bug or measure the performance problem.
+- Find the cause and write a failing test.
+- Fix it and run the full test suite.
+- Submit the pull request and respond to review.
+- Write up what you learned and the business case.
+d: Pull request link, write-up, tests and benchmark results.
+x: Take on a second, larger issue in the same project.
+
+@ Design review board: three systems at interview depth
+m: Phase 2 · High-level design (HLD) basics | Advanced | 25–35 h | Team of 3
+i: Product companies · system design
+p: Senior engineers at product companies are judged on design reviews: clear requirements, estimates, trade-offs and failure handling. Produce full design documents for three systems (a payments gateway, a video streaming service and a food delivery platform), present each to a review board of peers and trainers, and revise from feedback.
+v: Interview-ready system design depth for product-company roles. Measure: rubric scores from the review board before and after revision, and design questions answered.
+s: draw.io or Excalidraw, a design document template, capacity estimation sheets, a review rubric
+g: Start from functional and non-functional requirements with numbers.
+g: Show capacity estimates and how they drive the design.
+g: Discuss at least two alternatives for each major choice.
+g: Cover failure modes, data consistency and monitoring.
+- Agree the template and rubric.
+- Write requirements and estimates for each system.
+- Design the architecture and data model.
+- Write trade-offs and failure handling.
+- Present to the review board.
+- Revise the designs from feedback.
+- Write the reflection and business case.
+d: Three design documents (before and after review), review scores and reflection.
+x: Build a working prototype of one critical component.
+
+@ High-throughput event ingestion service
+m: Phase 2 · High-level design (HLD) basics | Advanced | 30–40 h | Pair
+i: Analytics · data infrastructure
+p: A mobile analytics company receives millions of app events a minute and must store them without losing any, even during spikes. Build an ingestion service: batching, back-pressure, a durable append-only log with partitions, at-least-once delivery to consumers with offsets, and deduplication downstream.
+v: No lost analytics data and stable costs at peak. Measure: events per second sustained, end-to-end latency, data lost in crash tests (target 0), and duplicates after deduplication.
+s: Java (Netty) or C++ (Boost.Asio), memory-mapped files, a load generator, Docker Compose, benchmarks
+g: Batch writes and use sequential disk I/O.
+g: Apply back-pressure instead of dropping events.
+g: Track consumer offsets so consumers can restart safely.
+g: Deduplicate with event IDs and a time-bounded set.
+- Write the HLD with throughput estimates.
+- Build the receiver with batching and back-pressure.
+- Build the partitioned append-only log.
+- Build consumers with offsets.
+- Add deduplication.
+- Benchmark and run crash tests.
+- Write the business case.
+d: Design document, repository, benchmarks and business case.
+x: Add retention and compaction of old segments.
+a: AI: off for the log and protocol code; review only after solving
+
+@ Collaborative spreadsheet engine
+m: Capstone · Product engineering | Capstone | 60–80 h | Team of 3–4
+i: SaaS · productivity software
+p: Build the core of a collaborative spreadsheet like those used by millions of businesses: a formula parser and evaluator, a dependency graph with incremental recalculation and cycle detection, multi-user editing with conflict handling, undo and redo, and a simple web front end.
+v: A product with direct commercial parallels, showing deep engineering. Measure: recalculation time for 100,000 cells after a change, correctness on a formula test suite, and convergence under concurrent edits.
+s: Java or C++ for the engine, WebSockets, a simple JavaScript front end, JUnit or Google Test
+g: Parse formulas into an expression tree with a hand-written parser.
+g: Recalculate only affected cells in topological order.
+g: Detect and report circular references.
+g: Handle concurrent edits with a server-ordered operation log.
+- Write the design document.
+- Build the formula parser and evaluator.
+- Build the dependency graph and incremental recalculation.
+- Build undo and redo.
+- Build multi-user editing over WebSockets.
+- Build the front end and run performance tests.
+- Present the product and business case.
+d: Repository, design document, performance results and presentation.
+x: Add charts and conditional formatting.
+a: AI: off for the parser and recalculation engine; assisted for the front end, with an AI log
+
+@ Stock exchange simulation platform
+m: Capstone · Product engineering | Capstone | 60–80 h | Team of 3–4
+i: Capital markets · trading infrastructure
+p: Build a complete exchange simulation: order entry gateway with risk checks, matching engine for many instruments, market data feed (order book snapshots and trades), clearing of positions at day end, and a trader front end, tested with simulated traders at high load.
+v: A demanding, realistic system that mirrors fintech and trading roles. Measure: orders per second end to end, latency percentiles, correctness of positions after clearing, and fairness (time priority respected).
+s: C++ or Java, a binary or text protocol over TCP, a market data feed over UDP multicast or WebSockets, PostgreSQL for clearing, simulated trader bots
+g: Keep each component single-responsibility with clear interfaces.
+g: Apply pre-trade risk checks (order size, credit limits).
+g: Make clearing reconcile exactly with the trade log.
+g: Test with many simulated traders and random orders.
+- Write the HLD and protocols.
+- Build the gateway with risk checks.
+- Build multi-instrument matching.
+- Build the market data feed.
+- Build end-of-day clearing.
+- Build trader bots and the front end; run load tests.
+- Present the system and business case.
+d: Repository, design document, load-test results and presentation.
+x: Add circuit breakers that halt trading on large price moves.
+a: AI: off for the matching engine and risk checks; assisted for the front end and bots, with an AI log
+
+@ Multi-tenant job queue and workflow engine
+m: Capstone · Product engineering | Capstone | 60–80 h | Team of 3–4
+i: SaaS · developer infrastructure
+p: Many SaaS companies need a reliable way to run background workflows (send invoices, generate reports, retry failed steps) for thousands of customers without one customer slowing down the rest. Build a workflow engine: workflows as step graphs, durable state, retries with backoff, timeouts, fair scheduling across tenants and a dashboard.
+v: Reliable background processing with fairness between customers. Measure: workflows completed under injected failures, fairness (one heavy tenant's effect on others), and throughput.
+s: Java with Spring Boot, PostgreSQL (with SKIP LOCKED queues), a React or plain dashboard, Docker Compose, a load generator
+g: Persist workflow state after each step so crashes do not lose progress.
+g: Make steps idempotent and retries safe.
+g: Use weighted fair scheduling across tenants.
+g: Inject failures (worker crashes, timeouts) in tests.
+- Write the design document.
+- Build workflow definitions and state storage.
+- Build workers with retries and timeouts.
+- Build fair scheduling across tenants.
+- Build the dashboard.
+- Test with failures and a heavy tenant.
+- Present the product and business case.
+d: Repository, design document, test results and presentation.
+x: Add scheduled (cron) workflows and human approval steps.
+
+@ Video streaming backend with adaptive playback
+m: Capstone · Product engineering | Capstone | 60–80 h | Team of 3–4
+i: Media · OTT streaming
+p: An OTT platform must start videos fast and avoid buffering on India's varied mobile networks. Build a streaming backend: upload and transcoding to several bitrates, HLS packaging, a caching edge server, a player with an adaptive bitrate algorithm, and a network simulator to compare algorithms on startup time and buffering.
+v: Fewer viewers leaving because of buffering. Measure in simulation: startup time, rebuffering ratio and average bitrate for two adaptive algorithms under different networks.
+s: FFmpeg, Java or C++ (edge cache and services), hls.js or a custom player, tc/netem or a network simulator, Docker Compose
+g: Transcode into a bitrate ladder suited to mobile networks.
+g: Implement two adaptive algorithms (throughput-based and buffer-based).
+g: Cache segments at the edge with LRU and measure hit rate.
+g: Test on simulated slow and unstable networks.
+- Write the design document.
+- Build upload and transcoding jobs.
+- Build HLS packaging and the origin server.
+- Build the edge cache.
+- Build the player with two adaptive algorithms.
+- Simulate networks and compare.
+- Present the results and business case.
+d: Repository, design document, simulation results and presentation.
+x: Add download-for-offline with expiry.

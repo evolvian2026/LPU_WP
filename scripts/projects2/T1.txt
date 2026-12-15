@@ -1,0 +1,400 @@
+# T1 Java Full Stack: set 2, projects 21-40
+@ Loan EMI and eligibility API for a lending company
+m: Phase 2 · Spring Boot, JPA, REST | Intermediate | 15–20 h | Solo
+i: BFSI · NBFC lending
+p: A non-banking finance company quotes personal loans by spreadsheet, so branch staff take a day to tell customers what they can borrow and the EMI schedules sometimes contain rounding errors. Build an API that checks eligibility from income, existing obligations and credit score, offers loan amounts and tenures, and generates exact amortisation schedules.
+v: Customers get an answer in seconds instead of a day, and schedules are accurate to the paisa. Measure: quote turnaround time, and schedule differences against a reference calculator (target: zero).
+s: Java 21, Spring Boot 3, Spring Web, Bean Validation, BigDecimal and MathContext, PostgreSQL, springdoc-openapi, JUnit 5, Postman
+g: Do all money arithmetic in BigDecimal with an explicit rounding mode, and round each instalment the way the lender's policy says.
+g: Keep eligibility rules (FOIR limit, minimum score, age at maturity) in configuration, not code.
+g: Make the final instalment absorb rounding differences so the schedule closes exactly at zero.
+g: Return the reasons for any decline, so staff can explain it.
+- Write the rules: FOIR (fixed obligations to income ratio) of at most 50%, minimum credit score 700, and age at loan maturity of 60 or less.
+- Implement the EMI formula and the month-by-month amortisation schedule (interest, principal, balance).
+- Implement eligibility: the maximum EMI the customer can afford, then the maximum loan amount for each tenure.
+- Expose POST /quotes and GET /quotes/{id}/schedule and store quotes for audit.
+- Add prepayment: recalculate the schedule with reduced tenure or reduced EMI.
+- Test against a reference calculator for 50 random loans and for the boundary cases.
+- Document the API and write the one-page business case.
+d: Repository, API documentation, test report against the reference and the business case.
+x: Add floating-rate loans whose rate changes mid-tenure, and export the schedule as a PDF.
+
+@ GST e-invoice generator and validator
+m: Phase 2 · Spring Boot, JPA, REST | Intermediate | 18–22 h | Solo
+i: Retail and SMB · tax compliance
+p: Businesses above the GST turnover threshold must report B2B invoices to the Invoice Registration Portal (IRP) and print the signed QR code it returns. A distributor's invoices are often rejected for format errors, which delays dispatch. Build a service that turns orders into e-invoice JSON in the government schema, validates it before submission, sends it to a mock IRP and prints invoices with the QR code.
+v: Fewer rejected invoices and no dispatch delays caused by invoice errors. Measure: validation errors caught before submission, and first-time acceptance rate at the mock IRP.
+s: Java 21, Spring Boot 3, JSON Schema validation (networknt json-schema-validator), PostgreSQL, OpenPDF or iText, ZXing (QR codes), WireMock as the mock IRP, JUnit 5
+g: Model the published e-invoice schema (INV-01) and validate against it before any submission.
+g: Calculate tax per line: CGST and SGST within a state, IGST between states, by HSN code and rate.
+g: Store the IRN and acknowledgement and make submission idempotent, so a retry does not register an invoice twice.
+g: Never call the real government portal; use the mock.
+- Study the e-invoice schema and list the mandatory fields.
+- Model orders, customers (GSTIN, state code), items (HSN, rate) and invoices.
+- Generate the e-invoice JSON from an order with tax calculations.
+- Validate with the JSON schema plus business rules (GSTIN format, state-code match, totals add up).
+- Submit to the WireMock IRP, which returns an IRN and signed QR data or an error.
+- Generate the PDF invoice with the QR code.
+- Test with 30 orders, including deliberately wrong ones, and report what was caught.
+d: Repository, sample invoices, validation report and business case.
+x: Add credit notes and cancellation within the allowed window.
+
+@ Appointment reminders to reduce no-shows
+m: Phase 2 · Spring Boot | Intermediate | 15–20 h | Solo
+i: Healthcare · clinic operations
+p: A diagnostics chain loses revenue when patients miss booked slots, and its staff phone patients one by one to remind them. Build a reminder service that sends messages at configurable times before each appointment, lets patients confirm, cancel or reschedule by link, and releases cancelled slots to the waiting list.
+v: Fewer empty slots and less staff time spent on reminder calls. Measure, on simulated data: share of cancelled slots refilled, confirmation rate, and staff calls avoided.
+s: Java 21, Spring Boot 3, Spring Scheduler or Quartz, PostgreSQL, Thymeleaf message templates, an email sandbox (Mailtrap) and an SMS or WhatsApp sandbox (for example Twilio trial), Azure Container Apps
+g: Schedule reminders from appointment data; never send twice (idempotency key per appointment and reminder type).
+g: Use signed, expiring links for confirm and cancel; no login needed.
+g: Respect quiet hours (no messages between 21:00 and 08:00) and the patient's language choice.
+g: Keep patient data minimal in messages: no test names or results.
+- Model appointments, patients, reminder rules and message logs.
+- Implement reminder rules: 24 hours and 2 hours before, configurable per branch.
+- Build the scheduler that finds due reminders and queues messages.
+- Send through the sandbox providers and record delivery status.
+- Build signed links for confirm, cancel and reschedule.
+- Offer released slots to the waiting list automatically.
+- Simulate a month of appointments and report the measures; deploy to Azure.
+d: Repository, message templates, simulation report, deployment and business case.
+x: Add a no-show risk score from history and send an extra reminder to high-risk patients.
+
+@ Inventory reorder-point and stock alert service
+m: Phase 2 · Spring Boot, JPA, REST | Intermediate | 18–22 h | Solo
+i: Retail · supply chain
+p: A chain of 20 pharmacy stores both runs out of fast-moving medicines and holds expired stock of slow ones, because reorder decisions are made by feel. Build a service that computes reorder points and safety stock per item and store from sales history, raises reorder suggestions every night and flags items nearing expiry.
+v: Fewer stock-outs and less expired stock. Measure on 6 months of synthetic data: stock-out days and units expired with the rules compared with the current "order when it looks low" baseline.
+s: Java 21, Spring Boot 3, Spring Batch, PostgreSQL, React for the dashboard, JUnit 5, Azure
+g: Calculate safety stock from demand variability and lead time (for example Z × σ × √lead time), and explain the formula in the README.
+g: Run the nightly calculation as a restartable Spring Batch job.
+g: Use FEFO (first expiry, first out) logic for batch-tracked items.
+g: Let store managers override suggestions, and record why.
+- Generate 6 months of synthetic sales with seasonality for 500 items across 20 stores.
+- Compute average daily demand, its variability and the reorder point per item and store.
+- Build the nightly batch job that writes reorder suggestions.
+- Add expiry tracking by batch and near-expiry alerts (90, 60 and 30 days).
+- Build the dashboard: suggestions, overrides and alerts.
+- Simulate the period with and without the rules and compare stock-outs and expiry.
+- Write the business case with the comparison.
+d: Repository, simulation results, dashboard and business case.
+x: Suggest transfers of near-expiry stock to stores where it sells faster.
+
+@ Employee expense claims with policy checks
+m: Phase 2 · Spring Boot, Spring Security | Intermediate | 18–22 h | Solo
+i: Enterprise · finance operations
+p: An IT services firm processes thousands of travel and expense claims a month by email. Finance staff check each one against policy by hand, and violations slip through. Build a claims system with receipt uploads, automatic policy checks (limits by grade and city tier, duplicate receipts, weekend claims), multi-level approval and payout export.
+v: Faster reimbursement and fewer policy violations paid out. Measure: claims auto-approved within policy, violations caught by rules in a seeded test set, and approval turnaround time.
+s: Java 21, Spring Boot 3, Spring Security, PostgreSQL, Azure Blob Storage for receipts, React, JUnit 5, Azure Container Apps
+g: Express policy as data (limits by grade, category and city tier) so finance can change it without a release.
+g: Detect duplicate receipts with a hash of the file plus amount and date.
+g: Route approvals by amount and exceptions; record every decision.
+g: Export approved claims in a bank bulk-payment file format (CSV layout).
+- Model employees, grades, policies, claims, line items, receipts and approvals.
+- Build claim entry with receipt upload to Blob Storage.
+- Implement the policy engine and show each violation with the rule that failed.
+- Implement duplicate detection.
+- Implement approval routing: manager, then finance for exceptions or large amounts.
+- Generate the payout file for approved claims.
+- Seed 300 claims with known violations, measure detection and present.
+d: Repository, policy configuration, test results, deployment and business case.
+x: Read receipt amounts automatically with an OCR or vision API and compare with the entered amount.
+
+@ Feature-flag service with gradual rollouts
+m: Phase 2 · Spring Boot microservices intro | Intermediate | 18–22 h | Pair
+i: SaaS · release engineering
+p: A SaaS company's risky features go to all users at once, and turning one off needs a redeploy. Build a feature-flag service: flags with targeting rules (user, tenant, percentage), a low-latency evaluation SDK for Java services, an admin UI and an audit trail, so features can be released gradually and switched off in seconds.
+v: Smaller blast radius for bad releases, and recovery without redeploying. Measure: time to switch off a feature (target: under 30 seconds to all instances) and evaluation latency added per request.
+s: Java 21, Spring Boot 3, PostgreSQL, server-sent events or polling for updates, Caffeine cache, React admin UI, JUnit 5, Docker Compose, Azure
+g: Evaluate flags in the client SDK from a local cache; never make a network call per check.
+g: Use consistent hashing on user id so a user stays in the same percentage bucket.
+g: Push changes to SDKs and fall back to the last known values if the service is down.
+g: Audit every flag change with who, when and why.
+- Design the flag model: key, variants, targeting rules, percentage rollout, kill switch.
+- Build the flag service and admin API with audit logging.
+- Build the Java SDK with a local cache and streaming updates.
+- Implement bucketing with consistent hashing and test its distribution.
+- Build the admin UI to create flags and change rollouts.
+- Integrate the SDK into a demo service and run a gradual rollout from 5% to 100%.
+- Measure update propagation time and evaluation latency.
+d: Repository (service, SDK, UI), propagation and latency measurements, business case.
+x: Add an automatic kill switch triggered by an error-rate alarm.
+
+@ Personal-data access and erasure service for DPDP compliance
+m: Phase 2 · Spring Boot, JPA | Intermediate | 18–22 h | Solo
+i: Compliance · data protection
+p: Under India's Digital Personal Data Protection Act 2023, users can ask what personal data a company holds and ask for it to be corrected or erased. An e-commerce company handles these requests by emailing teams, and requests get lost. Build a service that receives requests, verifies identity, finds the user's data across services, exports or erases it, and tracks each request to closure.
+v: Requests answered on time, with an auditable record of each one. Measure: request turnaround time, share of systems covered automatically, and audit-trail completeness.
+s: Java 21, Spring Boot 3, Hibernate Envers (audit history), PostgreSQL, Spring Security, a mock set of 3 downstream services, JUnit 5
+g: Keep a registry of where personal data lives (service, table, fields) and use it to drive export and erasure.
+g: Erase or anonymise depending on legal retention needs (for example invoices kept for tax law, with personal fields masked).
+g: Require identity verification before acting, and log every step.
+g: Use synthetic users only.
+- Build the data registry for the 3 mock services.
+- Build request intake with identity verification by one-time code.
+- Implement export: gather data from each service into a JSON and PDF bundle.
+- Implement erasure and anonymisation with retention exceptions.
+- Track each request's status and deadline, with escalation.
+- Keep an audit trail with Envers and a report for the data protection officer.
+- Test on 50 synthetic users and verify that no personal field remains after erasure.
+d: Repository, data registry, test evidence, audit report and business case.
+x: Add consent management (record, withdraw and check consent per purpose).
+
+@ Double-entry payment ledger with reconciliation
+m: Phase 2 · Spring Boot, JPA | Advanced | 25–35 h | Solo
+i: Fintech · payments
+p: A payments start-up keeps balances as a single number per wallet, and when money goes missing nobody can explain why. Build a double-entry ledger in which every movement is a balanced journal entry, balances are derived from entries, and a daily reconciliation matches the ledger against the bank's settlement file and lists every mismatch.
+v: Every rupee can be explained, and finance stops spending days on manual reconciliation. Measure: unreconciled items found and explained in a seeded test, reconciliation run time, and ledger invariants holding under concurrent load.
+s: Java 21, Spring Boot 3, PostgreSQL (SERIALIZABLE or row locking), Flyway, Spring Batch for reconciliation, Testcontainers, k6 or Gatling
+g: Enforce the invariant that debits equal credits for every journal entry, in code and with a database check.
+g: Make entries immutable; correct mistakes with reversing entries.
+g: Require idempotency keys on every API that moves money.
+g: Reconcile on amount, date and reference, and classify mismatches (missing in bank, missing in ledger, amount differs).
+- Design the chart of accounts (customer wallets, settlement, fees, suspense).
+- Implement journal entries and derived balances.
+- Implement wallet top-up, transfer, refund and fee posting as balanced entries.
+- Add idempotency and concurrency control; prove no lost updates with 500 parallel transfers.
+- Generate a synthetic bank settlement file with planted mismatches.
+- Build the reconciliation batch and the exceptions report.
+- Write the business case with the reconciliation results.
+d: Repository, invariant tests, load-test results, reconciliation report and business case.
+x: Add month-end closing with a trial balance and a locked period.
+
+@ Event-driven order pipeline with Kafka and the outbox pattern
+m: Phase 2 · Spring Boot microservices | Advanced | 30–40 h | Pair
+i: E-commerce · order processing
+p: During sales, an online store loses orders and occasionally ships twice, because its services call each other directly and a failure halfway leaves them out of step. Rebuild the order flow as events on Kafka: the order, payment, inventory and shipping services react to events, with the transactional outbox pattern so no event is lost and idempotent consumers so none is applied twice.
+v: No lost or duplicate orders during peak traffic. Measure under load with injected failures: orders lost (target 0), duplicate side effects (target 0), and end-to-end throughput.
+s: Java 21, Spring Boot 3, Spring for Apache Kafka, PostgreSQL per service, the transactional outbox (Debezium or a polling publisher), Docker Compose, Testcontainers, Gatling
+g: Write the business change and the outbox record in the same database transaction.
+g: Make every consumer idempotent with a processed-message table keyed by event id.
+g: Model the order as a saga with compensating actions (release stock, refund payment).
+g: Send messages that keep failing to a dead-letter topic and alert on it.
+- Define the events and their schemas (OrderPlaced, PaymentCaptured, StockReserved, OrderShipped and the failure events).
+- Build the four services with their own databases.
+- Implement the outbox and the relay to Kafka.
+- Implement idempotent consumers and the saga with compensations.
+- Add dead-letter topics and a replay tool.
+- Load-test while killing services and brokers at random, then count lost and duplicate effects.
+- Present the architecture, the failure tests and the business case.
+d: Repository, event catalogue, failure-test report and business case.
+x: Add an order-status projection (CQRS read model) for customer queries.
+
+@ Multi-tenant subscription billing service
+m: Phase 2 · Spring Boot, JPA | Advanced | 30–40 h | Solo
+i: SaaS · billing
+p: A B2B SaaS company bills its customers by hand from a spreadsheet: plan changes in mid-month, seat counts and usage charges cause errors and disputes. Build a multi-tenant billing service with plans, seats, usage metering, proration on upgrades and downgrades, monthly invoices with GST, and dunning for failed payments.
+v: Accurate invoices and fewer billing disputes. Measure: invoice accuracy against hand-calculated cases (target 100%), and time to generate a month's invoices for 1,000 tenants.
+s: Java 21, Spring Boot 3, Hibernate tenant filters or a tenant-id discriminator, PostgreSQL, Spring Batch, a payment gateway sandbox, JUnit 5
+g: Isolate tenants at the data layer and prove it with tests.
+g: Prorate by day with clear rounding rules, and explain each charge on the invoice.
+g: Meter usage as immutable events and aggregate them at billing time.
+g: Retry failed payments on a schedule and suspend after the grace period.
+- Model tenants, plans, subscriptions, seats, usage events and invoices.
+- Implement plan changes with proration.
+- Implement usage metering and aggregation.
+- Generate monthly invoices with GST as a batch job for 1,000 tenants.
+- Integrate sandbox payments and implement dunning.
+- Write 40 hand-calculated test cases, including mid-month changes, and check every invoice.
+- Write the business case.
+d: Repository, test cases, batch performance results and business case.
+x: Add annual plans with discounts and credit notes for downgrades.
+
+@ Real-time card fraud rules with Kafka Streams
+m: Phase 2 · Spring Boot microservices | Advanced | 30–40 h | Pair
+i: BFSI · fraud prevention
+p: A card issuer reviews suspicious transactions the next day, after the money has gone. Build a streaming service that scores each card transaction within milliseconds using windowed rules (velocity, impossible travel, unusual amount for the customer, new merchant category), blocks or flags it and sends alerts to an analyst queue.
+v: Fraud is caught at authorisation time instead of the next day. Measure on a synthetic stream with labelled fraud: detection rate, false-positive rate and p99 decision latency.
+s: Java 21, Kafka, Kafka Streams (windowed aggregations, state stores), Spring Boot, PostgreSQL for alerts, a Python or Java transaction generator, Grafana (optional)
+g: Keep per-card state in Kafka Streams state stores with windowing.
+g: Make rules configurable and version them, and record which rule fired.
+g: Tune thresholds on a validation stream, then report on a separate test stream.
+g: Generate synthetic data only.
+- Build a generator with normal customer behaviour and planted fraud patterns.
+- Implement rules: more than 5 transactions in 10 minutes, two cities too far apart for the time between them, amount above 5× the customer's average, first use in a risky category.
+- Combine rule outputs into a score with block, review and allow decisions.
+- Write alerts to an analyst queue with the evidence.
+- Measure latency at 1,000 transactions per second.
+- Tune on the validation stream and report detection and false positives on the test stream.
+- Present results and the business case.
+d: Repository, generator, results report and business case.
+x: Add a machine-learning score as one more input and compare the results.
+
+@ Product search with relevance tuning in OpenSearch
+m: Phase 2 · Spring Boot, JPA, REST | Advanced | 25–35 h | Solo
+i: E-commerce · search
+p: An Indian fashion marketplace finds that many searches return nothing ("kurti cotton blue", "jutti", misspellings, Hinglish), and shoppers leave. Build a search service on OpenSearch (or Elasticsearch) with synonyms, typo tolerance, facets and boosting by popularity and stock, and measure relevance with a judged query set.
+v: Fewer searches with no results and more relevant results. Measure: zero-result rate and NDCG@10 on a judged set of 100 queries, before and after tuning.
+s: Java 21, Spring Boot 3, OpenSearch or Elasticsearch (Docker), the OpenSearch Java client, PostgreSQL as the source of truth, a change-data sync job
+g: Keep PostgreSQL as the source of truth and sync the index from it.
+g: Build the judged query set before tuning, so improvements are measured, not felt.
+g: Tune one thing at a time: analysers, synonyms, fuzziness, boosts.
+g: Show facets with counts and keep them fast.
+- Load 50,000 synthetic fashion products with attributes.
+- Create the index mapping and the sync job.
+- Build the search API with filters, facets and pagination.
+- Write 100 test queries and judge the top 10 results for each.
+- Measure the baseline zero-result rate and NDCG@10.
+- Add synonyms (including Hindi-English pairs), fuzziness and popularity and stock boosting; re-measure after each.
+- Report the improvements in the business case.
+d: Repository, judged query set, before-and-after metrics and business case.
+x: Add autocomplete with completion suggesters.
+
+@ High-volume policy statements with Spring Batch
+m: Phase 2 · Spring Boot | Advanced | 25–35 h | Solo
+i: Insurance · operations
+p: An insurer must produce annual statements for 2 million policies within a nightly window, and its current job takes 14 hours and must restart from scratch if it fails. Build a Spring Batch pipeline that reads policies, calculates premiums, bonuses and tax certificates, writes PDFs to storage and can restart from where it stopped.
+v: Statements produced inside the window, with no reruns from scratch. Measure: total run time for 2 million records, throughput per partition, and recovery time after a failure in the middle of the run.
+s: Java 21, Spring Batch 5, PostgreSQL, partitioned steps, OpenPDF, Azure Blob Storage, a data generator
+g: Use chunk-oriented processing with a sensible commit interval.
+g: Partition by policy range and run partitions in parallel.
+g: Make writers idempotent so a restart does not duplicate output.
+g: Skip and log bad records instead of failing the job.
+- Generate 2 million synthetic policies.
+- Build a single-threaded job and measure its throughput.
+- Add calculation logic with tests.
+- Add partitioning and tune chunk size and thread count.
+- Write PDFs to Blob Storage with deterministic names.
+- Kill the job halfway, restart it and prove it resumes without duplicates.
+- Report the run-time improvements in the business case.
+d: Repository, performance results, restart evidence and business case.
+x: Add an email-delivery step with tracking of bounces.
+
+@ API gateway with rate limiting and observability
+m: Phase 2 · Spring Boot microservices intro | Advanced | 25–35 h | Pair
+i: Platform engineering · APIs
+p: A company exposes several internal services to partners, each with its own authentication and no limits, and one partner's bug once took the platform down. Build an API gateway that authenticates partners, applies per-partner rate limits and quotas, routes to services, and traces every request end to end.
+v: One misbehaving partner can no longer take the platform down, and problems can be traced quickly. Measure: requests blocked during a simulated abusive client, p95 latency added by the gateway, and time to find the failing service from a trace.
+s: Spring Cloud Gateway, Redis (request rate limiter), Spring Security (OAuth2 client credentials), OpenTelemetry, Jaeger or Azure Application Insights, Docker Compose, Azure Container Apps
+g: Authenticate partners with OAuth 2.0 client credentials and scopes.
+g: Rate-limit per partner with a token bucket in Redis, and return 429 with Retry-After.
+g: Propagate trace context to every service.
+g: Keep the gateway stateless so it can scale out.
+- Build two downstream services and an authorisation server (or use Keycloak).
+- Configure the gateway routes and token validation.
+- Add per-partner rate limits and monthly quotas.
+- Add OpenTelemetry tracing across the gateway and services.
+- Simulate an abusive client and show it is throttled while others are unaffected.
+- Measure the latency the gateway adds.
+- Deploy to Azure and write the business case.
+d: Repository, configuration, test results, trace screenshots and business case.
+x: Add a developer portal page where partners see their usage.
+
+@ Performance turnaround of a slow Spring Boot service
+m: Phase 2 · Spring Boot, JPA, REST | Advanced | 25–35 h | Solo
+i: Any industry · performance engineering
+p: A trainer-provided order-history service has p95 latency of several seconds under load and times out at peak. Find and fix the causes using profiling and measurement, not guesswork: N+1 queries, missing indexes, oversized responses, a badly sized connection pool and missing caching.
+v: Faster pages and fewer timeouts at peak on the same hardware. Measure: p95 latency and throughput at a fixed load before and after, and the error rate at peak.
+s: Java 21, Spring Boot 3, JDK Flight Recorder and JDK Mission Control or async-profiler, Hibernate statistics, PostgreSQL EXPLAIN ANALYZE, HikariCP metrics, Gatling or k6, Spring Boot Actuator and Micrometer
+g: Establish a repeatable load test and baseline before touching code.
+g: Change one thing at a time and re-measure.
+g: Use profiles and query plans as evidence for each change.
+g: Keep functional tests green throughout.
+- Run the load test and record the baseline.
+- Profile with JFR and find the hot spots.
+- Turn on Hibernate statistics and fix N+1 queries with fetch joins or entity graphs.
+- Add the missing indexes after checking query plans.
+- Tune the connection pool and thread settings with metrics.
+- Add caching where reads dominate, with correct eviction.
+- Re-measure after each step and present the improvements in the business case.
+d: Repository with the fix history, a measurements table, profiles and business case.
+x: Use virtual threads and compare.
+
+@ Resilient integration with an unreliable logistics partner API
+m: Phase 2 · Spring Boot, Cloud Deployment Essentials (Azure) | Advanced | 25–35 h | Solo
+i: Logistics · shipping integration
+p: An e-commerce company books shipments with a courier partner whose API times out often and sends duplicate or out-of-order tracking webhooks. Orders get stuck and customers see wrong statuses. Build an integration layer with queues, retries, a circuit breaker, webhook deduplication and ordering, and a dashboard for stuck shipments.
+v: Fewer stuck shipments and fewer "where is my order" support tickets. Measure in a simulation with a faulty mock partner: shipments booked successfully, status accuracy, and manual interventions needed.
+s: Java 21, Spring Boot 3, Resilience4j, Azure Service Bus (queues, dead-lettering), WireMock (faulty partner), PostgreSQL, Azure Container Apps
+g: Book shipments asynchronously through a queue so the order flow never waits on the partner.
+g: Deduplicate webhooks by event id and apply status changes only in a valid order.
+g: Dead-letter messages that keep failing and give operations a re-drive tool.
+g: Make the partner's faults configurable in the mock.
+- Build the mock partner with configurable timeouts, errors and duplicate or out-of-order webhooks.
+- Build the booking worker reading from Service Bus with retries and a circuit breaker.
+- Build the webhook receiver with signature check, deduplication and a status state machine.
+- Build the dead-letter handling and re-drive tool.
+- Build the dashboard of stuck shipments by reason.
+- Run 10,000 simulated orders with faults and measure.
+- Write the business case.
+d: Repository, simulation report, dashboard and business case.
+x: Add a second courier and fail over to it when the first is down.
+
+@ B2B procurement portal
+m: Capstone · Java Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Manufacturing · procurement
+p: A mid-size auto-components manufacturer buys from 300 suppliers through email and spreadsheets: requests for quotation go out by email, quotes are compared by hand and purchase orders are typed up. Build a procurement portal for requisitions, RFQs, supplier quotes, comparison, approvals, purchase orders and goods receipt, with a supplier-facing side.
+v: Shorter purchase cycles, better prices from real competition, and an audit trail. Measure in a demo with seeded data: requisition-to-PO cycle time, number of quotes per RFQ, and savings against the last purchase price.
+s: React, Spring Boot 3, Spring Security (internal and supplier roles), PostgreSQL, Azure Blob Storage, an email sandbox, Azure, GitHub Actions
+g: Separate internal and supplier portals with strict data isolation between suppliers.
+g: Build approval workflows by amount and category.
+g: Make three-way matching (PO, goods receipt, invoice) the basis for payment approval.
+g: Run discovery with the trainer as head of procurement.
+- Run discovery and write the process maps and stories.
+- Build requisitions with budget checks.
+- Build RFQs and the supplier portal for quotes.
+- Build the quote comparison with scoring (price, delivery, quality rating).
+- Build approvals and purchase-order generation.
+- Build goods receipt and three-way matching.
+- Build reports on cycle time and savings; deploy and present the business case.
+d: Live demo, repository, process maps, measurements and presentation.
+x: Add supplier performance ratings from delivery and quality data.
+
+@ Multi-warehouse order management system
+m: Capstone · Java Full Stack | Capstone | 60–80 h | Team of 3–4
+i: E-commerce and logistics · fulfilment
+p: A D2C brand ships from three warehouses but always fulfils from the main one, so delivery is slow and shipping costs are high. Build an order management system that allocates each order to the best warehouse by stock and distance, splits orders when needed, drives pick, pack and ship, integrates a mock courier and handles returns.
+v: Faster delivery and lower shipping cost per order. Measure on 10,000 simulated orders: average shipping distance or zone, split-shipment rate and promised-date accuracy, compared with the single-warehouse baseline.
+s: React, Spring Boot 3, PostgreSQL, Kafka or Azure Service Bus, a mock courier API, Azure, GitHub Actions
+g: Make allocation a pluggable strategy and compare at least two.
+g: Reserve stock at allocation and release it on cancellation.
+g: Model order and shipment states explicitly.
+g: Simulate realistic order geography with PIN codes.
+- Model warehouses, stock, orders, allocations, shipments and returns.
+- Build the allocation engine with two strategies.
+- Build pick, pack and ship screens for warehouse staff.
+- Integrate the mock courier for labels and tracking.
+- Build returns with restocking rules.
+- Simulate 10,000 orders and compare with the baseline.
+- Deploy and present the business case.
+d: Live demo, repository, simulation report and presentation.
+x: Add same-day delivery promises based on cut-off times.
+
+@ Digital lending platform from application to disbursal
+m: Capstone · Java Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Fintech · digital lending
+p: A fintech partnering with an NBFC wants a digital personal-loan journey: application, KYC, credit check, offer, e-agreement, disbursal and repayments, all in under 15 minutes for good applicants, while following the RBI digital lending guidelines (for example, disbursal only to the borrower's own account and a key fact statement before signing).
+v: Faster loan journeys with compliance built in. Measure in a demo: end-to-end time for an approved applicant, drop-off at each step in a simulated funnel, and compliance checks passed.
+s: React, Spring Boot 3, Spring Security, PostgreSQL, mock KYC, credit bureau and payment APIs (WireMock), Azure Blob Storage, Azure, GitHub Actions
+g: Model the journey as a state machine with resumable steps.
+g: Show a key fact statement with all charges and the annual percentage rate before acceptance.
+g: Log every decision with the data used, for audit.
+g: Use mock external services only; no real KYC or bureau calls.
+- Run discovery and map the journey and compliance requirements.
+- Build the application form and KYC step against the mock.
+- Build the credit decision using bureau data and the rules engine.
+- Build the offer, key fact statement and e-agreement acceptance.
+- Build disbursal to a verified account and the repayment schedule.
+- Build the operations console for manual review cases.
+- Simulate 1,000 applicants, measure the funnel and present the business case.
+d: Live demo, repository, compliance checklist, funnel report and presentation.
+x: Add collections: reminders, overdue tracking and bucket reports.
+
+@ Restaurant chain POS with kitchen display and central analytics
+m: Capstone · Java Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Food and beverage · retail operations
+p: A 15-outlet quick-service restaurant chain uses separate billing software in each outlet, kitchens work from paper tickets, and head office sees sales a day late. Build a POS for counter and table orders, a kitchen display that shows tickets in real time, and a central dashboard with live sales, item mix and preparation times.
+v: Faster kitchen service and same-day visibility for head office. Measure in a simulated lunch rush: average ticket preparation time, orders delayed beyond target, and delay of data reaching head office.
+s: React, Spring Boot 3, WebSocket (STOMP), PostgreSQL, Azure Service Bus or Kafka for outlet-to-head-office events, Azure, GitHub Actions
+g: Keep each outlet working if the head-office link drops; queue events and sync later.
+g: Push tickets to the kitchen display instantly and track each item's status.
+g: Calculate GST correctly on bills and handle split payments.
+g: Simulate a lunch rush with an order generator.
+- Run discovery with the trainer as operations head.
+- Build the menu, modifiers and pricing by outlet.
+- Build the POS with GST billing and split payment.
+- Build the kitchen display with live tickets and bump actions.
+- Build outlet-to-head-office event sync with offline queueing.
+- Build the central dashboard.
+- Simulate a rush across 3 outlets, measure and present the business case.
+d: Live demo, repository, simulation report and presentation.
+x: Add stock deduction by recipe and low-ingredient alerts.

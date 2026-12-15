@@ -1,0 +1,401 @@
+# T5 Data Analytics & Engineering: set 2, projects 21-40
+n: Projects 21–22 suit both lanes. Analyst lane: 23–25, 28–31 and capstones 37–38. Engineer lane: 26–27, 32–36 and capstones 39–40, on Azure by default. The analyst lane needs no cloud.
+@ Margin leakage analysis for a retail chain
+m: Phase 2 · Advanced SQL | Intermediate | 18–22 h | Solo
+i: Retail and FMCG · profitability
+p: A supermarket chain's sales grow but margins fall, and management suspects leakage: unauthorised discounts, price overrides at the till, returns without receipts, and promotions that run past their end dates. Find and size the leakage with SQL on a year of transaction data and recommend controls.
+v: Recovering even a small share of revenue lost to leakage goes straight to profit. Measure: leakage found by type and store in rupees, with the queries that prove it, and the estimated recovery from each recommended control.
+s: PostgreSQL, SQL (window functions, CTEs), a synthetic transaction dataset with planted leakage, Power BI or Excel for the summary
+g: Define each leakage type precisely before querying.
+g: Compare each store and cashier with peers to find outliers.
+g: Separate likely errors from likely abuse, and be careful with accusations.
+g: Quantify everything in rupees.
+- Generate a year of transactions for 30 stores with planted leakage patterns.
+- Write queries for discounts above policy, overrides, returns without receipts and promotions out of date range.
+- Rank stores and cashiers by leakage against peers.
+- Size total leakage by type.
+- Recommend controls (approval thresholds, return rules, promotion end-date checks).
+- Estimate recovery for each control with stated assumptions.
+- Present findings to a "CFO" panel.
+d: SQL scripts, findings report, summary dashboard and business case.
+x: Build a daily exception report that flags new cases automatically.
+
+@ Credit card spend analysis for customer insights
+m: Phase 2 · Python for data, Advanced SQL | Intermediate | 18–22 h | Solo
+i: BFSI · cards
+p: A bank's card team wants to grow spending by understanding customers: who spends on what, when, and who is drifting away. Analyse a year of synthetic card transactions to build spend profiles, find life events (new city, new baby, travel), detect declining customers and propose targeted offers.
+v: Better-targeted offers that lift spend at lower cost than blanket campaigns. Measure: segments found and their size and value, customers flagged as declining, and projected uplift with stated response-rate assumptions.
+s: Python (pandas), SQL, merchant category codes, Seaborn or Plotly, a synthetic transaction generator
+g: Use merchant category codes to group spending meaningfully.
+g: Detect change, not just levels: compare recent months with each customer's own history.
+g: Protect privacy: aggregated, synthetic data only.
+g: Turn insights into specific offers with an expected cost and return.
+- Generate transactions for 20,000 customers with realistic patterns and planted life events.
+- Build monthly spend profiles by category.
+- Segment customers by spend mix and value.
+- Detect declining customers and likely life events.
+- Propose offers per segment and event.
+- Estimate campaign return with stated assumptions.
+- Present the findings and the business case.
+d: Notebook, segment profiles, offer proposals and business case.
+x: Design an A/B test to validate the top offer.
+
+@ Store performance scorecard and target setting
+m: Phase 2 · Analyst lane · Power BI and DAX in depth | Intermediate | 18–22 h | Solo
+i: Retail · operations management
+p: A fashion retailer sets the same growth target for every store, so strong stores coast and weak ones give up. Build a Power BI scorecard that compares stores fairly (adjusting for size, location type and footfall), sets targets from each store's potential and shows managers where they stand each week.
+v: Fairer targets that motivate and lift sales across the network. Measure: spread of target achievement under the old and new method on historical data, and adoption of the scorecard in a user test.
+s: Power BI (DAX, what-if parameters, row-level security), SQL, Excel for target modelling, a synthetic store dataset
+g: Compare like with like: group stores by format and location type.
+g: Use sales per square foot, conversion rate (bills ÷ footfall) and average bill value, not only total sales.
+g: Show managers their own store with peer benchmarks under row-level security.
+g: Explain the target method so managers trust it.
+- Build the store data model with sales, footfall, area and attributes.
+- Create peer groups and KPIs.
+- Design the target method (for example peer-group percentile of the KPIs).
+- Back-test it on last year: how many stores would have hit target.
+- Build the scorecard with store, region and national views and row-level security.
+- Test with two "store managers" and improve.
+- Present and write the business case.
+d: Power BI file, target model, back-test results and business case.
+x: Add weekly commentary generated from the data for each store.
+
+@ OTIF supply performance dashboard
+m: Phase 2 · Analyst lane · Analytics cases and storytelling | Intermediate | 18–22 h | Solo
+i: Manufacturing · supply chain
+p: A consumer-goods manufacturer's biggest retail customer fines it for orders not delivered on time and in full (OTIF). Build an OTIF analysis and dashboard that measures performance by customer, plant, product and carrier, finds the root causes of failures and estimates the penalties avoided by fixing them.
+v: Lower penalties and better standing with key customers. Measure: OTIF by dimension, failures broken down by cause, and penalties at stake per cause.
+s: SQL, Python or Power Query, Power BI, a synthetic order and shipment dataset
+g: Agree definitions: on time by which date (requested or promised), in full by line or by order.
+g: Classify each failure by cause (stock-out, late dispatch, carrier delay, order change).
+g: Use a Pareto view to focus on the few causes behind most failures.
+g: Quantify penalties per cause.
+- Generate a year of orders, lines and shipments with cause patterns.
+- Calculate OTIF at line and order level.
+- Classify failures and build the Pareto analysis.
+- Build the dashboard with drill-down by customer, plant, SKU and carrier.
+- Estimate penalties and the savings from fixing the top causes.
+- Write recommendations.
+- Present the business case.
+d: Dashboard, analysis, recommendations and business case.
+x: Add a forecast of next month's OTIF risk by customer.
+
+@ Hospital bed occupancy and patient flow analysis
+m: Phase 2 · Analyst lane · Python analytics | Intermediate | 18–22 h | Solo
+i: Healthcare · hospital operations
+p: A hospital's emergency patients wait hours for a bed while some wards have empty beds by evening, because discharges happen late in the day. Analyse admission and discharge data to show occupancy by hour, the cost of late discharges and the effect of a "discharge before noon" policy.
+v: Shorter emergency waits and more admissions with the same beds. Measure: average emergency boarding time and bed-hours lost, now and under the simulated policy.
+s: Python (pandas, Matplotlib), SimPy for a simple simulation (optional), Power BI, a synthetic admissions dataset
+g: Model occupancy by the hour, not just daily averages.
+g: Link emergency waiting times to bed availability.
+g: Simulate the policy change with stated assumptions.
+g: Use synthetic patient data only.
+- Generate a year of admissions and discharges by ward with realistic timing.
+- Build hourly occupancy curves by ward and weekday.
+- Measure emergency boarding times and relate them to bed availability.
+- Simulate earlier discharges and estimate the effect.
+- Estimate extra admissions possible and their value.
+- Build a dashboard for the medical superintendent.
+- Present the business case.
+d: Notebook, simulation, dashboard and business case.
+x: Add a next-day bed demand forecast.
+
+@ Data contracts between product and data teams
+m: Phase 2 · Engineer lane · Data modelling and warehousing | Intermediate | 18–22 h | Solo
+i: E-commerce · data platform
+p: An e-commerce company's dashboards break every few weeks when product engineers rename or retype fields in their events. Introduce data contracts: schemas agreed between producers and the data team, checked automatically in the producers' pipelines and at ingestion, with clear rules for evolving them.
+v: Fewer broken dashboards and less firefighting by the data team. Measure: breaking changes blocked before release in a demo, and incidents caused by schema changes before and after (simulated).
+s: JSON Schema or Avro, a schema registry (Confluent Schema Registry or a Git-based registry), Python, pytest, GitHub Actions, PostgreSQL or Delta tables
+g: Version every schema and define compatibility rules (backward compatible changes allowed).
+g: Check contracts in the producer's CI and again at ingestion.
+g: Quarantine events that break the contract.
+g: Give ownership of each contract to a named team.
+- Pick three event types and write their contracts.
+- Set up the registry and compatibility rules.
+- Add contract checks to a producer's CI.
+- Add validation at ingestion with quarantine.
+- Demonstrate a blocked breaking change and an allowed compatible change.
+- Write the contract process for teams.
+- Write the business case.
+d: Contracts, registry set-up, CI checks, demo and business case.
+x: Generate documentation and sample data from the contracts.
+
+@ Storage layout optimisation for a data lake
+m: Phase 2 · Engineer lane · Databricks with a cloud data lake | Intermediate | 18–22 h | Solo
+i: Any industry · data platform cost
+p: A company's data-lake queries are slow and its cloud bill is rising, because data is stored as many small CSV files with no partitioning. Redesign the storage layout with columnar formats, partitioning, file sizing, compaction and Z-ordering, and measure the effect on query time and cost.
+v: Faster queries and lower compute and storage costs. Measure: query time and data scanned for 10 benchmark queries, storage size, and estimated monthly cost before and after.
+s: Azure Data Lake Storage Gen2, Databricks or Spark, Delta Lake (OPTIMIZE, Z-ORDER), Parquet, a benchmark query set
+g: Choose partition columns from how data is queried, and avoid too many small partitions.
+g: Aim for file sizes in the hundreds of megabytes.
+g: Benchmark the same queries each time.
+g: Set a budget alert and delete resources after the review.
+- Load a large dataset as many small CSV files.
+- Run 10 benchmark queries and record time and data scanned.
+- Convert to Parquet and then Delta; re-run.
+- Add partitioning and re-run.
+- Compact files and apply Z-ordering; re-run.
+- Estimate costs from the measurements.
+- Write the business case.
+d: Notebooks, benchmark table, cost estimate and business case.
+x: Add liquid clustering and compare with partitioning.
+
+@ Price elasticity and markdown optimisation
+m: Phase 2 · Analyst lane · Machine learning for analysts | Advanced | 25–35 h | Solo
+i: Retail · pricing
+p: A fashion retailer clears end-of-season stock with deep blanket discounts and still ends up with unsold inventory. Estimate price elasticity by category from sales history and build a markdown plan that sells through the stock by season end at the highest possible margin.
+v: Higher margin on end-of-season stock and less left unsold. Measure: margin and sell-through of the optimised plan against the blanket-discount baseline, in a simulation using the estimated elasticities.
+s: Python (pandas, statsmodels, SciPy optimisation), a synthetic sales and price history, Power BI or Plotly
+g: Estimate elasticity with log-log regression controlling for seasonality and promotions.
+g: Check estimates for sense (negative, plausible size) before using them.
+g: Optimise markdown depth and timing under stock and season-end constraints.
+g: State assumptions and limits clearly.
+- Generate sales history with price changes and known elasticities.
+- Estimate elasticities by category and check them against the known values.
+- Build the demand model under price changes.
+- Optimise a weekly markdown schedule per category.
+- Simulate the season under the baseline and the optimised plan.
+- Compare margin and sell-through.
+- Present the business case to a "merchandising head".
+d: Notebook, elasticity estimates, markdown plan, simulation and business case.
+x: Add store clusters with different elasticities.
+
+@ Marketing mix modelling for a D2C brand
+m: Phase 2 · Analyst lane · Machine learning for analysts | Advanced | 25–35 h | Solo
+i: D2C · marketing analytics
+p: A D2C skincare brand spends across search, social, influencers and TV, and each channel claims credit for the same sales. Build a marketing mix model from weekly spend and sales to estimate each channel's contribution and return, and recommend how to reallocate next quarter's budget.
+v: Better return on marketing spend through evidence-based allocation. Measure: estimated return per channel with uncertainty, and projected sales from the reallocated budget versus the current split.
+s: Python, statsmodels or PyMC (or Meta's Robyn or Google's Meridian as references), pandas, Plotly, a synthetic weekly dataset with known effects
+g: Model carry-over (adstock) and diminishing returns (saturation) for each channel.
+g: Control for seasonality, price and promotions.
+g: Validate the model by recovering known effects in the synthetic data and with a hold-out period.
+g: Show uncertainty; do not present point estimates as facts.
+- Generate 3 years of weekly data with known channel effects.
+- Transform spend with adstock and saturation.
+- Fit the regression (or Bayesian) model.
+- Check recovered effects against the known values and the hold-out fit.
+- Compute contribution and return per channel.
+- Optimise the budget split under constraints.
+- Present the recommendation and the business case.
+d: Notebook, model validation, budget recommendation and business case.
+x: Compare with a simple last-click attribution and explain the differences.
+
+@ Credit scorecard with weight of evidence
+m: Phase 2 · Analyst lane · Machine learning for analysts | Advanced | 25–35 h | Solo
+i: BFSI · credit risk
+p: A small-finance bank wants an application scorecard for two-wheeler loans that its credit team can understand and regulators can review. Build a points-based scorecard with weight of evidence (WoE) and information value (IV), validate it properly and set cut-offs that balance approval rate and bad rate.
+v: Faster, consistent credit decisions with controlled default risk. Measure: Gini and KS statistic on a hold-out set, stability over time (PSI), and the approval-rate versus bad-rate trade-off at the chosen cut-off.
+s: Python (pandas, scikit-learn, optbinning or your own binning), a public credit dataset (for example the German credit or Home Credit dataset), Matplotlib
+g: Bin variables monotonically and check that WoE trends make business sense.
+g: Select variables by IV and correlation, and keep the model simple.
+g: Validate out of time, not just out of sample.
+g: Check for variables that could discriminate unfairly, and exclude protected attributes.
+- Explore the data and define "bad" (for example 90+ days past due).
+- Bin variables and compute WoE and IV.
+- Select variables and fit logistic regression on WoE values.
+- Scale to points (for example 600 points at 50:1 odds, 20 points to double the odds).
+- Validate with Gini, KS and PSI on an out-of-time sample.
+- Set cut-offs with an approval and bad-rate table.
+- Write the model document and business case.
+d: Notebook, scorecard table, validation report, model document and business case.
+x: Compare with a gradient-boosting model and discuss explainability.
+
+@ SKU-store demand forecasting with machine learning
+m: Phase 2 · Analyst lane · Python analytics | Advanced | 30–40 h | Solo
+i: FMCG · demand planning
+p: A beverage company must forecast weekly demand for 200 products across 500 outlets to plan production and distribution. Classical models per series are slow and weak for sparse series. Build a global machine-learning forecast with promotions, holidays and weather as features, and compare it with classical baselines.
+v: Better forecasts mean fewer stock-outs and less excess stock. Measure: weighted MAPE and bias against seasonal-naive and exponential-smoothing baselines on a time-based hold-out, by product segment.
+s: Python, pandas, LightGBM, statsmodels, a public multi-series dataset (for example the M5 Walmart dataset, sampled) or synthetic data
+g: Use time-based validation with several cut-off dates.
+g: Build lag and rolling features carefully to avoid leaking future data.
+g: Report accuracy by segment (fast movers, slow movers, new items).
+g: Translate accuracy into stock implications.
+- Prepare the data and calendar, promotion and holiday features.
+- Build seasonal-naive and exponential-smoothing baselines.
+- Build lag and rolling features without leakage.
+- Train the global LightGBM model with rolling-origin validation.
+- Compare accuracy and bias by segment.
+- Estimate the effect on safety stock.
+- Present the business case to a "supply chain head".
+d: Notebook, accuracy comparison, stock impact estimate and business case.
+x: Add prediction intervals with quantile regression.
+
+@ Change data capture pipeline with Debezium and Kafka
+m: Phase 2 · Engineer lane · Spark and PySpark | Advanced | 30–40 h | Pair
+i: E-commerce · data engineering
+p: An e-commerce company's analytics refreshes once a night from full database dumps, which take hours and load the production database. Replace it with change data capture: stream row-level changes from PostgreSQL with Debezium into Kafka and merge them into Delta tables within minutes.
+v: Near-real-time analytics with much less load on production. Measure: end-to-end latency from database change to Delta table, correctness against the source after inserts, updates and deletes, and load on the source database compared with full dumps.
+s: PostgreSQL (logical replication), Debezium, Kafka (Docker), Spark Structured Streaming, Delta Lake (MERGE), Docker Compose
+g: Handle inserts, updates and deletes, including the order of changes per key.
+g: Use Delta MERGE with deduplication by the latest change.
+g: Checkpoint streams so restarts do not lose or repeat changes.
+g: Verify correctness by comparing the target with the source.
+- Run PostgreSQL, Kafka and Debezium with Docker Compose.
+- Configure the Debezium connector for the orders tables.
+- Read change events with Structured Streaming.
+- Merge changes into Delta tables, handling deletes.
+- Generate a workload of inserts, updates and deletes.
+- Verify the target matches the source and measure latency.
+- Write the business case.
+d: Repository, compose file, correctness and latency results, and business case.
+x: Handle a schema change in the source table without stopping the pipeline.
+
+@ Predictive maintenance pipeline for factory sensors
+m: Phase 2 · Engineer lane · Cloud for data pipelines | Advanced | 30–40 h | Pair
+i: Manufacturing · Industry 4.0
+p: A plant's machines fail without warning and each breakdown stops a production line. Build a pipeline that ingests sensor readings (vibration, temperature, current) from simulated machines through Azure Event Hubs, computes rolling features in Spark, flags anomalies and serves a maintenance dashboard.
+v: Fewer unplanned breakdowns through early warnings. Measure on simulated data with planted failures: failures flagged in advance and how far in advance, false alerts per week, and end-to-end latency.
+s: Python simulator, Azure Event Hubs (Kafka endpoint), Spark Structured Streaming (Databricks), Delta Lake, Power BI or Grafana
+g: Simulate realistic sensors with noise and gradual degradation before failures.
+g: Compute rolling features over event-time windows with watermarks.
+g: Start with simple statistical thresholds, then compare with an isolation forest.
+g: Set a budget alert and delete resources after the review.
+- Build the simulator for 50 machines with planted degradation.
+- Stream readings to Event Hubs.
+- Process with Structured Streaming into bronze and silver Delta tables.
+- Compute rolling features and anomaly flags.
+- Build the maintenance dashboard.
+- Measure lead time, false alerts and latency.
+- Write the business case.
+d: Repository, simulator, dashboards, results and business case.
+x: Add a remaining-useful-life estimate per machine.
+
+@ Data governance with Unity Catalog
+m: Phase 2 · Engineer lane · Databricks with a cloud data lake | Advanced | 25–35 h | Solo
+i: BFSI · data governance
+p: A bank's data lake has grown without control: anyone can read customer data, nobody knows where a report's numbers come from, and auditors are asking. Put governance in place with Unity Catalog: catalogs and schemas by domain, role-based access, column masking for personal data, row filters, lineage and an access audit.
+v: Audit-ready data access and faster answers to "where does this number come from". Measure: personal columns masked for unauthorised roles (tested), lineage coverage for key reports, and time to answer an auditor's access question.
+s: Azure Databricks with Unity Catalog, Delta Lake, SQL (GRANT, column masks, row filters), system tables for audit
+g: Design the catalog structure by domain and environment.
+g: Grant access to groups, never to individuals.
+g: Tag personal data and apply masks by tag.
+g: Test access as each role.
+- Design catalogs, schemas and groups.
+- Load customer, account and transaction tables.
+- Tag personal columns and apply column masks.
+- Apply row filters (for example branch managers see only their branch).
+- Build a report and check its lineage.
+- Query the audit system tables to answer sample auditor questions.
+- Write the business case.
+d: Governance design, configuration scripts, access tests, lineage screenshots and business case.
+x: Add data-quality expectations to the governed tables.
+
+@ Spark performance tuning on telecom call records
+m: Phase 2 · Engineer lane · Spark and PySpark | Advanced | 25–35 h | Solo
+i: Telecom · big data
+p: A telecom operator's daily job that joins billions of call detail records with subscriber and tower data misses its time window. Take a scaled-down version of the job, find the bottlenecks in the Spark UI (skew, shuffles, spills, small files) and tune it, recording the effect of each change.
+v: The job finishes inside its window at lower compute cost. Measure: run time, shuffle size and cluster cost per run, before and after each change.
+s: PySpark (Databricks or local), Spark UI, a synthetic call-record generator with skew (a few towers with heavy traffic)
+g: Read the Spark UI before changing anything.
+g: Tackle skew with salting or adaptive query execution, and small tables with broadcast joins.
+g: Change one setting at a time and record its effect.
+g: Keep results identical; check with row counts and checksums.
+- Generate skewed call records and dimension tables.
+- Run the baseline job and record the metrics.
+- Find the bottleneck stages in the Spark UI.
+- Apply broadcast joins, adaptive query execution and skew handling.
+- Tune shuffle partitions, caching and file output sizes.
+- Verify results match after each change.
+- Present the change table and business case.
+d: Notebooks, change table, Spark UI evidence and business case.
+x: Rewrite the job with Spark SQL and compare plans.
+
+@ Feature pipeline and MLOps for churn prediction
+m: Phase 2 · Engineer lane · Airflow and dbt | Advanced | 30–40 h | Pair
+i: Telecom · MLOps
+p: A data science team's churn model was built in a notebook and has never been refreshed, so its predictions have drifted. Build the engineering around it: a feature pipeline with point-in-time correct features, model training and registration with MLflow, batch scoring on a schedule and drift monitoring.
+v: Predictions that stay accurate and arrive on time for the retention team. Measure: pipeline reliability over repeated runs, model performance over time windows, and drift detected when it is planted in the data.
+s: Python, Spark or pandas, Delta Lake, MLflow (tracking and model registry), Airflow or Databricks Workflows, Evidently (drift reports)
+g: Compute features as of each prediction date to avoid leakage.
+g: Track every training run and register models with stages.
+g: Score in batch on a schedule and write results with the model version.
+g: Monitor data and prediction drift and alert on thresholds.
+- Build the feature pipeline from usage, billing and complaints data.
+- Create point-in-time training sets.
+- Train and register the model with MLflow.
+- Build scheduled batch scoring.
+- Add drift reports and alerts.
+- Plant drift in the data and show it detected and the model retrained.
+- Write the business case.
+d: Repository, pipeline runs, MLflow screenshots, drift reports and business case.
+x: Add a champion-challenger comparison before promoting a new model.
+
+@ Customer 360 and retention strategy for a bank
+m: Capstone · Analyst lane | Capstone | 60–80 h | Team of 3–4
+i: BFSI · retail banking
+p: A private bank's product teams each see only their own product, so a customer with a home loan, a card and a falling savings balance gets three unrelated sales calls. Build a customer 360 view from synthetic data, find customers at risk of leaving, size the value at risk and design a retention strategy with a test plan.
+v: Retain high-value customers and cut wasted outreach. Measure: value at risk identified, model lift in the top decile, and projected retention gain with stated assumptions.
+s: SQL, Python (pandas, scikit-learn), Power BI, PowerPoint, a synthetic multi-product banking dataset
+g: Build a single customer view with consistent identifiers across products.
+g: Define attrition clearly (for example balance falling by 80% or account closure).
+g: Prioritise customers by value at risk, not just probability.
+g: Design the retention test before claiming results.
+- Run discovery with the trainer as head of retail banking.
+- Build the customer 360 data model and dashboard.
+- Analyse attrition patterns and early signals.
+- Build and validate an attrition-risk model.
+- Size value at risk by segment.
+- Design retention actions and an A/B test plan.
+- Present to a panel with the business case.
+d: Dashboard, model, analysis, strategy deck and presentation.
+x: Add next-best-product recommendations.
+
+@ Category management and assortment optimisation
+m: Capstone · Analyst lane | Capstone | 60–80 h | Team of 3–4
+i: Retail · category management
+p: A supermarket chain stocks too many slow-selling variants in some categories and runs out of best-sellers in others, with limited shelf space. Analyse category performance, find products that could be removed with little lost sales, and recommend an assortment and shelf-space plan by store cluster.
+v: Higher sales per shelf metre and fewer stock-outs. Measure: projected sales and margin per shelf metre after the change, sales at risk from delisting (with demand transfer), and stock-out reduction for best-sellers.
+s: SQL, Python, Power BI, a synthetic transaction dataset with store attributes and product hierarchy
+g: Estimate demand transfer: when a product is removed, some buyers switch to similar products.
+g: Cluster stores by customer profile and sales mix.
+g: Balance sales, margin, customer loyalty to products and supplier terms.
+g: Present recommendations with clear trade-offs.
+- Run discovery with the trainer as category manager.
+- Analyse category performance and product rankings.
+- Estimate demand transfer from basket and substitution patterns.
+- Cluster stores.
+- Recommend delistings, additions and shelf space by cluster.
+- Project the results with stated assumptions.
+- Present to a panel with the business case.
+d: Analysis, recommendations, projections, dashboard and presentation.
+x: Design a pilot in a few stores to test the plan.
+
+@ Lakehouse migration from an on-premises warehouse
+m: Capstone · Engineer lane | Capstone | 60–80 h | Team of 3–4
+i: Manufacturing · data modernisation
+p: A manufacturer's reporting runs on an ageing on-premises SQL Server warehouse with nightly SSIS jobs that often fail. Plan and execute a migration of a representative slice to an Azure lakehouse: inventory the existing objects, migrate the data and transformations, run both in parallel, reconcile results and cut over.
+v: More reliable, scalable reporting at a known running cost. Measure: reconciliation results between old and new (target: exact match), job reliability, run time and the estimated monthly cost.
+s: SQL Server (Docker) as the source, Azure Data Lake Storage Gen2, Azure Databricks or Synapse, Delta Lake, dbt (optional), Azure Data Factory or Databricks Workflows, Power BI
+g: Inventory and prioritise before migrating anything.
+g: Run old and new in parallel and reconcile automatically.
+g: Keep infrastructure and jobs in source control.
+g: Plan the cut-over and rollback.
+- Build a source warehouse with representative tables and stored procedures.
+- Inventory objects, dependencies and reports.
+- Design the target lakehouse layers.
+- Migrate data loads and transformations.
+- Run in parallel and reconcile daily outputs.
+- Rewire a report to the new platform.
+- Present the cut-over plan, results and business case.
+d: Repository, inventory, reconciliation reports, cost estimate and presentation.
+x: Add automated regression tests for every migrated transformation.
+
+@ Real-time operations analytics for a delivery platform
+m: Capstone · Engineer lane | Capstone | 60–80 h | Team of 3–4
+i: Food delivery · operations
+p: A food-delivery platform's city operations team needs to see, minute by minute, where orders are piling up, which restaurants are slow and where riders are short, so it can act during the dinner peak. Build a streaming analytics platform with live metrics, alerts and a historical store for analysis.
+v: Faster operational decisions during peaks, fewer late deliveries. Measure in a simulated dinner peak: metric latency, alerts raised before late-delivery spikes, and the late-delivery rate with and without simulated interventions.
+s: Python event simulator, Azure Event Hubs, Spark Structured Streaming (Databricks), Delta Lake, a low-latency serving store (Azure SQL or Redis), Power BI or Grafana
+g: Design the event model (order placed, accepted, prepared, picked up, delivered; rider location).
+g: Compute live metrics in short windows with watermarks.
+g: Serve current metrics from a fast store; keep history in Delta.
+g: Make alerts actionable (zone, restaurant, suggested action).
+- Run discovery with the trainer as city operations head.
+- Build the simulator with a dinner peak and planted problems.
+- Build the streaming pipeline and live metrics.
+- Build alerts and the operations dashboard.
+- Store history and build a post-peak analysis.
+- Run the simulation, measure and test interventions.
+- Present the platform and business case.
+d: Repository, simulator, dashboards, results and presentation.
+x: Add a demand forecast for the next 30 minutes by zone.

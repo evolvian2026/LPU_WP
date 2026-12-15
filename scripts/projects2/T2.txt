@@ -1,0 +1,400 @@
+# T2 .NET Full Stack: set 2, projects 21-40
+@ Motor insurance premium quote engine
+m: Phase 2 · ASP.NET Core, EF Core | Intermediate | 18–22 h | Solo
+i: Insurance · motor
+p: A general insurer's agents quote motor premiums from rate tables in spreadsheets, and quotes differ between branches. Build a quote engine that calculates own-damage and third-party premiums from the vehicle's insured declared value (IDV), depreciation by age, zone, no-claim bonus and add-ons, with versioned rate tables and a full breakdown on every quote.
+v: Consistent, explainable quotes in seconds across all branches. Measure: quote time, and agreement with a set of hand-calculated reference quotes (target 100%).
+s: .NET 8, ASP.NET Core Web API, EF Core, SQL Server or PostgreSQL, xUnit, Angular for the quote screen
+g: Keep rate tables as versioned data with effective dates; a quote records the version it used.
+g: Use decimal throughout and apply rounding exactly where the rate manual says.
+g: Return a line-by-line breakdown (base rate, discounts, loadings, add-ons, GST).
+g: Validate inputs strictly (registration year, cubic capacity bands, zone).
+- Write the rating rules from a sample rate manual (trainer-provided or modelled on the public IRDAI tariff structure).
+- Model vehicles, rate tables, discounts, add-ons and quotes.
+- Implement IDV with age-based depreciation.
+- Implement own-damage, third-party, NCB, add-on and GST calculations.
+- Version the rate tables and prove an old quote still reproduces after a rate change.
+- Test against 40 hand-calculated quotes.
+- Build the Angular quote screen and write the business case.
+d: Repository, reference test results, the quote screen and business case.
+x: Add a comparison of three add-on bundles side by side.
+
+@ Bank statement analyser for credit underwriting
+m: Phase 2 · ASP.NET Core | Intermediate | 18–22 h | Solo
+i: Lending · underwriting
+p: Credit analysts at a small-business lender read 6 months of bank statements per application to estimate income, spot bounced cheques and check EMI obligations. It takes an hour per file. Build a service that parses statement exports, categorises transactions and produces an underwriting summary.
+v: Analysts spend minutes instead of an hour per application, with consistent checks. Measure: time per application (manual baseline vs tool) and categorisation accuracy on a labelled sample.
+s: .NET 8, ASP.NET Core, CsvHelper, a rules engine (your own or RulesEngine library), EF Core, xUnit, Angular
+g: Support at least two bank export formats through a parser interface.
+g: Categorise by rules first (narration keywords, counterparties) and let analysts correct categories; learn from corrections.
+g: Show the evidence behind each summary figure.
+g: Use synthetic statements only.
+- Generate synthetic statements in two formats with salary, EMIs, bounces and cash deposits.
+- Implement the parsers and a common transaction model.
+- Implement categorisation rules and an override mechanism.
+- Compute the summary: average monthly balance, monthly credits, EMI outflows, bounces, cash share.
+- Flag risks (bounces, large cash deposits, circular transfers).
+- Label 500 transactions and measure categorisation accuracy.
+- Build the analyst screen and write the business case.
+d: Repository, accuracy report, sample summaries and business case.
+x: Add PDF statement parsing for one bank's layout.
+
+@ School fee collection with payment gateway and reconciliation
+m: Phase 2 · ASP.NET Core, EF Core | Intermediate | 18–22 h | Solo
+i: Education · finance operations
+p: A group of schools collects fees by cash and bank transfer, and the accounts team spends days matching payments to students. Build fee collection with fee structures, concessions, online payment through a gateway sandbox, automatic receipts and daily reconciliation against the gateway's settlement report.
+v: Payments matched automatically and parents get receipts instantly. Measure: share of payments reconciled automatically and time spent on reconciliation per day.
+s: .NET 8, ASP.NET Core, EF Core, PostgreSQL, a payment gateway sandbox (for example Razorpay test mode), QuestPDF for receipts, Angular, AWS Elastic Beanstalk
+g: Create payment orders on the server and verify webhook signatures.
+g: Handle partial payments, late fees and concessions with clear rules.
+g: Reconcile by gateway payment id, amount and date, and list exceptions.
+g: Never store card data.
+- Model schools, classes, students, fee heads, concessions and dues.
+- Build the parent payment page with server-created orders.
+- Handle webhooks idempotently and generate PDF receipts.
+- Apply late fees by a scheduled job.
+- Import a sandbox settlement report and reconcile it.
+- Build the accounts dashboard with dues, collections and exceptions.
+- Simulate a term's payments, measure and write the business case.
+d: Repository, reconciliation report, deployment and business case.
+x: Add instalment plans with reminders before each due date.
+
+@ Field-service work-order scheduling
+m: Phase 2 · ASP.NET Core, EF Core | Intermediate | 18–22 h | Solo
+i: Utilities and consumer durables · field service
+p: An air-conditioner service company assigns technicians by phone, so some technicians drive across the city while others sit idle, and many visits miss the promised slot. Build work-order scheduling that assigns jobs by skill, location and availability, sequences each technician's day and tracks job status from a mobile-friendly page.
+v: More jobs per technician per day and more visits on time. Measure on a simulated day: jobs completed per technician, travel distance, and slots met, compared with first-come assignment.
+s: .NET 8, ASP.NET Core, EF Core, PostgreSQL with PostGIS (or haversine distance), Angular, SignalR for live status
+g: Separate the assignment algorithm behind an interface so different strategies can be compared.
+g: Start with a greedy heuristic (nearest qualified technician with a free slot) and measure it before improving.
+g: Respect constraints: skills, shift hours, slot windows.
+g: Generate realistic job locations across a city.
+- Model technicians, skills, shifts, jobs, slots and visits.
+- Implement first-come assignment as the baseline.
+- Implement the greedy heuristic with distance and skill matching.
+- Sequence each technician's route with a nearest-neighbour ordering.
+- Build the technician page to start, complete and add notes and photos.
+- Push live status to the dispatcher screen with SignalR.
+- Simulate a day of 200 jobs, compare strategies and write the business case.
+d: Repository, simulation comparison, screens and business case.
+x: Improve routes with 2-opt and measure the extra gain.
+
+@ Vendor onboarding with document verification
+m: Phase 2 · ASP.NET Core, Identity / JWT | Intermediate | 18–22 h | Solo
+i: Enterprise · procurement and compliance
+p: A large company takes weeks to onboard a new supplier because forms, GST and PAN documents, bank details and approvals go back and forth by email. Build a vendor onboarding portal with self-registration, document upload, format and consistency checks, a multi-department approval workflow and status tracking for the vendor.
+v: Suppliers onboarded in days rather than weeks, with fewer incomplete files. Measure: onboarding cycle time and the share of submissions needing rework, in a simulated batch.
+s: .NET 8, ASP.NET Core, Identity, EF Core, SQL Server or PostgreSQL, Amazon S3, Angular, AWS
+g: Validate GSTIN and PAN formats and check that the PAN embedded in the GSTIN matches the PAN given.
+g: Route approvals in parallel (finance, compliance, procurement) and record each decision.
+g: Keep documents private in S3 with presigned access.
+g: Mask bank account numbers except for finance users.
+- Map the onboarding process and the checks each department makes.
+- Build vendor self-registration and document upload.
+- Implement the format and consistency checks with clear messages.
+- Build the parallel approval workflow with comments and rework requests.
+- Build the vendor status page and email notifications.
+- Simulate 50 vendors, some with errors, and measure.
+- Write the business case.
+d: Repository, deployment, simulation results and business case.
+x: Add periodic re-verification and document expiry reminders.
+
+@ Real-time notification hub with SignalR
+m: Phase 2 · ASP.NET Core | Intermediate | 18–22 h | Solo
+i: SaaS · platform services
+p: A SaaS product sends notifications from five services in five different ways, and users complain about noise and missed alerts. Build one notification hub that receives events, applies user preferences and quiet hours, delivers in-app (SignalR), by email and by push, and shows delivery and read status.
+v: Fewer missed alerts and less notification noise, from one place to manage. Measure: delivery success rate, read rate, and duplicate notifications (target 0).
+s: .NET 8, ASP.NET Core, SignalR, Amazon SQS, EF Core, PostgreSQL, an email sandbox, Angular
+g: Accept events through a queue so producers never wait on delivery.
+g: Deduplicate by event id and batch low-priority notifications into digests.
+g: Respect per-user channel preferences and quiet hours.
+g: Scale SignalR with a backplane if running more than one instance.
+- Define the event contract and priority levels.
+- Build the consumer that reads SQS and applies preferences.
+- Implement in-app delivery with SignalR and read receipts.
+- Implement email delivery and daily digests.
+- Build the preferences page.
+- Load-test with 10,000 events and check duplicates and delivery.
+- Write the business case.
+d: Repository, load-test results and business case.
+x: Add a per-tenant template editor with previews.
+
+@ Lab results portal with secure sharing
+m: Phase 2 · ASP.NET Core, Identity / JWT | Intermediate | 18–22 h | Solo
+i: Healthcare · diagnostics
+p: A diagnostics lab sends reports as email attachments, which get forwarded and lost, and doctors call the lab for old reports. Build a portal where patients see their reports, share them with a doctor through a time-limited link, and doctors see the trend of a test over time, with every access logged.
+v: Fewer phone calls for reports and safer sharing of medical data. Measure: reports accessed through the portal versus calls in a simulated month, and access-log completeness.
+s: .NET 8, ASP.NET Core, Identity with two-factor authentication, EF Core, PostgreSQL, Amazon S3 with server-side encryption, Angular with charts
+g: Treat medical data as sensitive: encrypt at rest, use short-lived share links, log every view.
+g: Let patients revoke a share at any time.
+g: Show trends only for tests with comparable units and reference ranges.
+g: Use synthetic patients only.
+- Model patients, reports, test results, reference ranges and shares.
+- Build patient login with OTP or authenticator-app two-factor authentication.
+- Build report listing, PDF download from S3 and abnormal-value highlighting.
+- Build time-limited share links with revocation.
+- Build the doctor view with trend charts.
+- Build the access log and a patient-facing "who viewed my report" page.
+- Test access rules thoroughly and write the business case.
+d: Repository, security test results, deployment and business case.
+x: Add consent-based sharing with a hospital system via a FHIR-style API.
+
+@ Stock exchange order-matching engine
+m: Phase 2 · C# and .NET performance | Advanced | 30–40 h | Solo
+i: Capital markets · trading
+p: Exchanges and brokers match buy and sell orders in microseconds. Build a limit order book and matching engine in C# with price-time priority, market and limit orders, cancellations and partial fills, publish trades and market-data updates, and measure throughput and latency.
+v: Shows the low-latency engineering that capital-markets employers hire for. Measure: orders per second and p99 matching latency, with correctness proven by tests.
+s: .NET 8, C# (structs, Span<T>, SortedDictionary or custom price levels), System.Threading.Channels, BenchmarkDotNet, xUnit
+g: Get correctness first with exhaustive tests, then optimise with measurements.
+g: Use one thread for matching per instrument to avoid locks; feed it through a channel.
+g: Avoid allocations in the hot path and measure them with BenchmarkDotNet.
+g: Record every event so the order book can be rebuilt by replay.
+- Implement price levels with FIFO queues and the order book.
+- Implement limit and market orders, partial fills and cancellations.
+- Write tests for matching rules, including tricky sequences.
+- Publish trades and top-of-book updates.
+- Build an order generator and measure throughput and latency.
+- Profile and reduce allocations; re-measure.
+- Implement event logging and replay, and present the results.
+d: Repository, tests, benchmark results and a write-up.
+x: Add stop orders and an auction at the open.
+
+@ Multi-tenant payroll SaaS with statutory deductions
+m: Phase 2 · ASP.NET Core, EF Core | Advanced | 30–40 h | Pair
+i: HR tech · payroll
+p: Small companies in India struggle with payroll compliance: PF, ESI, professional tax by state, TDS under the chosen tax regime. Build a multi-tenant payroll service that runs monthly payroll for many companies, calculates statutory deductions, produces payslips and statutory reports, and keeps tenants strictly isolated.
+v: Accurate, compliant payroll for many small companies on one platform. Measure: accuracy against hand-calculated payslips, payroll run time for 50 tenants × 200 employees, and tenant-isolation tests passing.
+s: .NET 8, ASP.NET Core, EF Core global query filters for tenancy, PostgreSQL, a background job library (Hangfire or Quartz.NET), QuestPDF, xUnit
+g: Enforce tenancy with global query filters and test that no query can cross tenants.
+g: Keep statutory rates and slabs as dated configuration (they change by year and state).
+g: Make a payroll run reviewable and reversible before it is locked.
+g: Document every rule with its source and the year it applies to.
+- Model tenants, employees, salary structures, attendance and statutory settings.
+- Implement gross pay from components and attendance (loss of pay).
+- Implement PF, ESI, professional tax by state and a simplified TDS calculation.
+- Build the payroll run: preview, approve, lock.
+- Generate payslips and statutory summary reports.
+- Test with hand-calculated payslips and tenant-isolation tests.
+- Run 50 tenants, measure and write the business case.
+d: Repository, test evidence, performance results and business case.
+x: Add full-and-final settlement for leavers.
+
+@ Order processing microservices with MassTransit and Amazon SQS
+m: Phase 2 · ASP.NET Core, Cloud Deployment Essentials on AWS | Advanced | 30–40 h | Pair
+i: E-commerce · order processing
+p: An online grocery's monolith fails at peak and a slow payment provider blocks order placement. Split order processing into services that communicate through messages on Amazon SQS and SNS, coordinate with a saga, and keep working when one service is slow or down.
+v: Orders keep flowing at peak even when a dependency is slow. Measure under load with a slowed payment service: orders accepted per minute, orders completed, and orders lost (target 0).
+s: .NET 8, MassTransit (with the Amazon SQS/SNS transport), ASP.NET Core, EF Core, PostgreSQL per service, LocalStack for local AWS, Docker Compose, AWS
+g: Use a MassTransit saga state machine for the order lifecycle.
+g: Use the transactional outbox so database changes and messages commit together.
+g: Make consumers idempotent and configure retries and error queues.
+g: Run locally with LocalStack before touching real AWS.
+- Design the services (order, payment, inventory, delivery slots) and the messages.
+- Implement the saga with compensations (release stock, cancel slot).
+- Add the outbox and idempotent consumers.
+- Run everything locally with LocalStack.
+- Load-test with the payment service slowed and then stopped.
+- Deploy to AWS with real SQS and SNS and repeat a smaller test.
+- Write the business case.
+d: Repository, saga diagram, load-test report and business case.
+x: Add a delivery-slot service with capacity per slot and overbooking protection.
+
+@ Medicine batch traceability and recall
+m: Phase 2 · ASP.NET Core, EF Core | Advanced | 25–35 h | Solo
+i: Pharma · supply chain
+p: When a drug batch fails a quality test, a manufacturer must find every distributor, stockist and pharmacy that received it, fast. Today it takes days of phone calls. Build a traceability system that records batch movements through the supply chain and, given a batch number, produces the full recall list and tracks recall acknowledgements.
+v: Recalls reach every holder of a bad batch in hours, not days. Measure in a simulated network: time to produce the complete recall list and the share of holders that acknowledged within 24 hours.
+s: .NET 8, ASP.NET Core, EF Core, PostgreSQL (recursive CTEs), Angular, an email or SMS sandbox, AWS
+g: Record every movement (dispatch, receipt, return, transfer) as an event with quantities.
+g: Trace forward through the network with recursive queries and test them on deep chains.
+g: Track quantities, so the recall shows how much each holder should still have.
+g: Simulate a realistic network.
+- Model products, batches, parties and movement events.
+- Generate a network: 1 plant, 20 distributors, 300 stockists, 3,000 pharmacies.
+- Implement forward and backward tracing with recursive CTEs.
+- Build recall initiation, notifications and acknowledgement tracking.
+- Build the recall dashboard with outstanding quantities.
+- Measure trace time on the full network.
+- Write the business case.
+d: Repository, trace performance results, dashboard and business case.
+x: Add serialised unit-level tracking with QR codes on packs.
+
+@ Bulk data import pipeline with validation
+m: Phase 2 · ASP.NET Core, EF Core | Advanced | 25–35 h | Solo
+i: Enterprise · data operations
+p: Business teams upload large spreadsheets (price lists, customer masters) that take hours to import and fail on one bad row with no explanation. Build an import pipeline that accepts files of a million rows, validates them row by row, imports good rows fast, and gives users a clear error report they can fix and re-upload.
+v: Large imports finish in minutes, and business users fix errors themselves instead of raising tickets. Measure: import time for one million rows, and the share of errors explained clearly enough to fix without help.
+s: .NET 8, ASP.NET Core, a background job library (Hangfire), CsvHelper and ClosedXML, EF Core with bulk insert (EFCore.BulkExtensions or SqlBulkCopy / PostgreSQL COPY), Amazon S3, SignalR for progress
+g: Stream files; never load a million rows into memory.
+g: Validate in two passes: structure and types, then business rules and references.
+g: Insert in bulk, in batches, inside transactions that can be retried.
+g: Report errors per row with the column, the value and the rule broken.
+- Define the import templates and validation rules.
+- Build upload to S3 and a background import job.
+- Implement streaming parsing and validation.
+- Implement bulk insert and upsert in batches.
+- Show progress with SignalR and produce the error report as Excel.
+- Measure time for one million rows with naive inserts and with bulk inserts.
+- Write the business case.
+d: Repository, performance comparison, sample error report and business case.
+x: Add a dry-run mode and a rollback of the last import.
+
+@ Analytics API with caching and materialised views
+m: Phase 2 · ASP.NET Core, EF Core | Advanced | 25–35 h | Solo
+i: Retail · business intelligence
+p: A retail chain's management dashboard runs heavy queries on the live sales database each time someone opens it, slowing the stores' billing. Build an analytics API that serves dashboard data from pre-aggregated materialised views and a Redis cache, refreshed on a schedule, with response times that stay low as data grows.
+v: Fast dashboards that no longer slow down store billing. Measure: dashboard API p95 latency and load on the transactional database, before and after, on 50 million sales rows.
+s: .NET 8, ASP.NET Core, PostgreSQL materialised views, Dapper or EF Core raw SQL, Redis (Amazon ElastiCache or local), output caching, k6
+g: Separate analytical reads from transactional writes.
+g: Choose cache keys and expiry deliberately, and invalidate after refreshes.
+g: Refresh materialised views concurrently so reads are not blocked.
+g: Measure with realistic data volumes.
+- Generate 50 million synthetic sales rows.
+- Build the dashboard queries directly on raw tables and measure them.
+- Create materialised views for daily, store and category aggregates.
+- Schedule concurrent refreshes.
+- Add Redis caching with sensible keys and expiry.
+- Load-test again and compare latency and database load.
+- Write the business case.
+d: Repository, performance comparison and business case.
+x: Add incremental refresh for the current day's data.
+
+@ Hardening an ASP.NET Core API to OWASP ASVS Level 2
+m: Phase 2 · ASP.NET Core, Identity / JWT | Advanced | 25–35 h | Solo
+i: BFSI · application security
+p: A bank's partner API must pass a security assessment against the OWASP Application Security Verification Standard (ASVS) Level 2 before going live. Take a trainer-provided API with planted weaknesses, assess it against selected ASVS requirements, fix what fails, and produce the evidence an assessor would ask for.
+v: The API passes its security review the first time, avoiding launch delays. Measure: ASVS requirements checked, failures found and fixed, and scanner findings before and after.
+s: .NET 8, ASP.NET Core, OWASP ASVS 4.0, OWASP ZAP, dotnet list package --vulnerable, Security Code Scan or Roslyn analysers, xUnit
+g: Pick the relevant ASVS chapters (authentication, session, access control, validation, cryptography, error handling, logging).
+g: Write a failing test for each weakness before fixing it.
+g: Check dependencies for known vulnerabilities.
+g: Keep an evidence table: requirement, test, result, fix.
+- Select 40 ASVS Level 2 requirements that apply.
+- Assess the API manually and with ZAP; record failures.
+- Fix broken object-level authorisation with resource-based checks.
+- Fix input validation, error leakage, weak token settings and missing security headers.
+- Add security logging without sensitive data.
+- Update vulnerable packages and add analysers to CI.
+- Re-assess and write the evidence report and business case.
+d: Repository, evidence table, scan reports before and after, and business case.
+x: Add mutual TLS for the partner connection.
+
+@ Serverless policy document generation on AWS Lambda
+m: Phase 2 · Cloud Deployment Essentials on AWS | Advanced | 25–35 h | Solo
+i: Insurance · document operations
+p: An insurer generates policy documents on its main application servers, which slows everything at month end when volumes spike tenfold. Move document generation to a serverless pipeline: requests go to a queue, .NET Lambda functions render PDFs from templates, store them in S3 and notify the requesting system.
+v: Month-end spikes no longer slow the core system, and cost follows volume. Measure: documents per minute at peak, end-to-end time per document, and cost per thousand documents.
+s: .NET 8 on AWS Lambda, Amazon SQS, Amazon S3, Amazon SNS, QuestPDF, AWS SAM, CloudWatch
+g: Use SQS with batch processing and partial-batch failure reporting.
+g: Make generation idempotent by deterministic document keys.
+g: Tune memory size and measure cold starts; consider Native AOT if cold starts matter.
+g: Set a budget alert and delete everything after the review.
+- Design templates for two policy types.
+- Write the Lambda that renders a PDF from a JSON request.
+- Connect SQS to Lambda with batching and a dead-letter queue.
+- Store PDFs in S3 and publish completion to SNS.
+- Deploy with AWS SAM.
+- Load-test with 10,000 requests and measure throughput, latency and cost.
+- Write the business case.
+d: SAM template, code, load-test and cost report, business case.
+x: Add digital signing of the PDFs.
+
+@ Observability and SLOs for a .NET service on AWS
+m: Phase 2 · Cloud Deployment Essentials on AWS | Advanced | 25–35 h | Solo
+i: SaaS · reliability engineering
+p: A SaaS team finds out about outages from customers. Define service level objectives for its .NET API, instrument it with OpenTelemetry, build dashboards and alerts on error-budget burn rate in CloudWatch, and run a game day to test that alerts fire for real problems and stay quiet for noise.
+v: Problems are detected before customers report them, with fewer false alarms. Measure in the game day: time to detect each injected fault, and alerts that fired without a real problem.
+s: .NET 8, OpenTelemetry .NET, AWS Distro for OpenTelemetry, Amazon CloudWatch (metrics, Logs Insights, alarms, dashboards), AWS X-Ray, Amazon SNS
+g: Define SLIs from the user's view: availability and latency of key endpoints.
+g: Alert on burn rate over two windows, not on single spikes.
+g: Use structured logs with trace ids.
+g: Write runbooks for each alert.
+- Agree SLOs (for example 99.5% of requests succeed and 95% complete under 400 ms, over 28 days).
+- Instrument the API with OpenTelemetry traces, metrics and logs.
+- Export to CloudWatch and X-Ray.
+- Build SLO dashboards and burn-rate alarms.
+- Write runbooks.
+- Run a game day with injected latency, errors and a dependency outage.
+- Record detection times and write the business case.
+d: Repository, dashboards, alarm definitions, runbooks, game-day report and business case.
+x: Add a synthetic canary for the login journey.
+
+@ Core banking lite
+m: Capstone · .NET Full Stack | Capstone | 60–80 h | Team of 3–4
+i: BFSI · cooperative and small finance banks
+p: Small cooperative banks need affordable core banking: customer onboarding, savings and fixed-deposit accounts, daily interest accrual, standing instructions, end-of-day processing and statements. Build a "core banking lite" with correct accounting, maker-checker controls and an audit trail.
+v: Correct, auditable banking operations at small-bank scale. Measure: end-of-day run time for 100,000 accounts, interest accuracy against reference calculations, and audit checks passed.
+s: Angular, ASP.NET Core 8, EF Core, PostgreSQL, a background job library, QuestPDF, AWS (ECS or Elastic Beanstalk, RDS), GitHub Actions
+g: Use double-entry accounting for every transaction.
+g: Apply maker-checker (two people) for sensitive operations.
+g: Make end-of-day processing restartable and idempotent.
+g: Calculate interest daily on balances and credit it quarterly, matching reference calculations.
+- Run discovery with the trainer as the bank's operations head.
+- Build customer onboarding with KYC fields and document upload.
+- Build savings and fixed-deposit accounts and transactions with double entry.
+- Build daily interest accrual and quarterly crediting.
+- Build standing instructions and end-of-day processing.
+- Build statements and the maker-checker approval screens.
+- Run end of day for 100,000 synthetic accounts, test accuracy and present the business case.
+d: Live demo, repository, accuracy and performance results, and presentation.
+x: Add recurring deposits and premature withdrawal rules.
+
+@ Hospital information system with insurance billing
+m: Capstone · .NET Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Healthcare · hospital operations
+p: A 100-bed hospital runs registration, OPD, pharmacy and billing on separate systems, and cashless insurance claims are delayed by missing paperwork. Build a hospital information system covering patient registration, OPD visits, prescriptions, pharmacy dispensing with stock, billing, and pre-authorisation and claims to insurance third-party administrators (TPAs).
+v: Shorter patient waits and faster cashless claims. Measure in a simulated day: registration-to-consultation time, pharmacy stock-outs, and claims submitted complete the first time.
+s: Angular, ASP.NET Core 8, EF Core, SQL Server or PostgreSQL, Identity with roles, Amazon S3 for documents, AWS, GitHub Actions
+g: Give every patient one record across departments.
+g: Use role-based access (front desk, doctor, pharmacist, billing, insurance desk) and log access to medical data.
+g: Build the claim checklist from the TPA's required documents.
+g: Use synthetic patients only.
+- Run discovery and map patient flows.
+- Build registration and OPD queueing.
+- Build doctor consultation with prescriptions.
+- Build pharmacy dispensing with batch and expiry stock.
+- Build billing with packages and insurance pre-authorisation.
+- Build claim submission with document checklist and status tracking.
+- Simulate a day, measure and present the business case.
+d: Live demo, repository, simulation results and presentation.
+x: Add inpatient admission, bed management and discharge summaries.
+
+@ Fleet management for a logistics company
+m: Capstone · .NET Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Logistics · fleet operations
+p: A trucking company with 200 vehicles tracks trips, fuel, tolls and maintenance on paper, and cannot tell which trucks or routes make money. Build a fleet management system with trip planning, a driver API for trip events and expenses, fuel and maintenance tracking, and profitability by truck and route.
+v: Visibility of cost and profit per truck and route, and fewer breakdowns through planned maintenance. Measure on 3 months of simulated data: cost per kilometre by truck, maintenance overdue counts, and profit by route.
+s: Angular, ASP.NET Core 8, EF Core, PostgreSQL, a minimal API for the driver app, Amazon S3 for receipts, SignalR, AWS, GitHub Actions
+g: Record trip events (start, checkpoints, delivery, expenses) through an API a mobile app could use.
+g: Flag fuel anomalies (litres per kilometre outside the truck's normal range).
+g: Schedule maintenance by kilometres and by date, whichever comes first.
+g: Simulate realistic trips and costs.
+- Run discovery and define trip, cost and maintenance rules.
+- Build vehicles, drivers, customers and trip planning.
+- Build the driver API for trip events and expense receipts.
+- Build fuel tracking with anomaly flags.
+- Build maintenance schedules and alerts.
+- Build profitability reports by truck, route and customer.
+- Simulate 3 months, measure and present the business case.
+d: Live demo, repository, simulation results and presentation.
+x: Add live location tracking on a map from simulated GPS pings.
+
+@ Property management and rent collection SaaS
+m: Capstone · .NET Full Stack | Capstone | 60–80 h | Team of 3–4
+i: Real estate · property management
+p: Property managers handling hundreds of flats track leases, rent, deposits and maintenance requests in spreadsheets and chase tenants by phone. Build a multi-tenant SaaS for property managers: properties and units, leases with escalation, monthly rent invoices and online payment, maintenance tickets and owner statements.
+v: Rent collected on time with less chasing, and owners get clear monthly statements. Measure in a simulated portfolio: on-time collection rate, days to resolve maintenance tickets, and time to produce owner statements.
+s: Angular, ASP.NET Core 8, EF Core with tenant filters, PostgreSQL, a payment gateway sandbox, QuestPDF, Amazon S3, AWS, GitHub Actions
+g: Isolate each property-management company's data and test it.
+g: Generate rent invoices on schedule with lease escalation and late fees.
+g: Keep deposits as liabilities and handle move-out deductions.
+g: Produce owner statements that reconcile with collections and expenses.
+- Run discovery and define lease and billing rules.
+- Build properties, units, tenants and leases.
+- Build monthly invoicing, online payment and reminders.
+- Build the maintenance ticket flow with vendor assignment and photos.
+- Build owner statements and payouts.
+- Build the manager dashboard: occupancy, collections and arrears.
+- Simulate a year for 300 units, measure and present the business case.
+d: Live demo, repository, simulation results and presentation.
+x: Add lease renewal workflows with reminders 60 days before expiry.

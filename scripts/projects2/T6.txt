@@ -1,0 +1,401 @@
+# T6 Enterprise Platforms & Solutions Consulting: set 2, projects 21-40
+n: Project 21 suits both lanes. Salesforce developer lane: 22–24, 28–32 and capstones 37–38. ServiceNow lane: 25–27, 33–36 and capstones 39–40. Free Salesforce Developer Edition orgs and ServiceNow personal developer instances are enough; where a licensed product is not available in them, the project builds a simpler custom version.
+@ Fit-gap analysis and solution blueprint for a platform rollout
+m: Phase 2 · Consulting and solutioning | Intermediate | 18–22 h | Pair
+i: Consulting · pre-sales
+p: A mid-size insurer wants to replace its home-grown service-desk and customer-complaints tools with an enterprise platform, and has asked for a fit-gap analysis and solution blueprint. Gather requirements, test the key ones in a developer org or instance, classify each as standard, configuration, customisation or gap, and recommend an approach with effort and risks.
+v: A client decides on facts, and the project starts with a realistic scope and budget. Measure: requirements classified, key requirements proved in a demo, and an effort estimate with stated assumptions.
+s: Salesforce Developer Edition org and/or ServiceNow personal developer instance, a requirements spreadsheet, draw.io, slide software
+g: Write requirements so they can be tested, with acceptance criteria.
+g: Prefer standard features; justify every customisation.
+g: Prove the riskiest requirements hands-on instead of assuming.
+g: State assumptions behind every estimate; do not invent licence prices.
+- Run requirement workshops with the trainer as the client.
+- Write 40 requirements with priorities and acceptance criteria.
+- Classify each as standard, configuration, customisation or gap.
+- Build proof-of-concept demos for the 5 riskiest requirements.
+- Draw the target architecture and integration points.
+- Estimate effort and phases, and list risks with mitigations.
+- Present the blueprint to the client panel.
+d: Requirements and fit-gap sheet, proof-of-concept demos, blueprint document and presentation.
+x: Add a data-migration approach for the legacy tools.
+
+@ B2B sales pipeline with forecasting and territories
+m: Phase 2 · Salesforce developer lane · Salesforce administration and declarative build | Intermediate | 18–22 h | Solo
+i: Manufacturing · B2B sales
+p: An industrial-equipment maker's sales heads cannot trust the quarterly forecast because each region tracks deals differently. Configure Salesforce for consistent B2B selling: opportunity stages with entry criteria, products and price books, territory-based access, collaborative forecasting and a pipeline-health dashboard.
+v: A forecast management can rely on, and fewer surprises at quarter end. Measure in a demo dataset: share of opportunities with complete required fields at each stage, forecast versus actual on a simulated quarter, and stale deals flagged.
+s: Salesforce Developer Edition (opportunities, products and price books, Collaborative Forecasts, Enterprise Territory Management where available), Flow, validation rules, reports and dashboards
+g: Define stage entry criteria and enforce them with validation rules or guided paths.
+g: Use price books per region and currency where needed.
+g: Flag stale opportunities (no activity in 30 days) automatically.
+g: Build dashboards around decisions, not vanity numbers.
+- Run discovery with the trainer as sales head.
+- Configure stages, sales processes and paths with guidance.
+- Set up products, price books and discount approvals.
+- Configure territories (or role-based access if territories are not enabled).
+- Enable forecasting by territory or role.
+- Build automation for stale deals and pipeline-health dashboards.
+- Load a simulated quarter, measure and write the business case.
+d: Configuration documentation, dashboards, simulation results and business case.
+x: Add opportunity scoring from a simple formula of deal attributes.
+
+@ Dealer portal on Experience Cloud
+m: Phase 2 · Salesforce developer lane · Salesforce development: Apex and LWC | Intermediate | 18–22 h | Solo
+i: Automotive · dealer network
+p: A two-wheeler manufacturer's 200 dealers order spare parts and raise warranty claims by email and phone, and the head office keeps re-typing them. Build a dealer portal on Experience Cloud where dealers place parts orders, submit warranty claims with photos and see status, with each dealer seeing only its own records.
+v: Less manual re-entry at head office and faster responses to dealers. Measure: processing steps removed per order or claim, and claim turnaround in a simulated month.
+s: Salesforce Developer Edition, Experience Cloud (a customer or partner site as the edition allows), Lightning Web Components, Apex, sharing sets or sharing rules, Flow
+g: Design the external sharing model first and test it with two dealer users.
+g: Build forms as LWCs with validation and file upload.
+g: Route warranty claims through an approval process.
+g: Keep the portal simple and mobile-friendly.
+- Model dealers, parts, orders and warranty claims.
+- Create the Experience Cloud site and dealer users.
+- Configure sharing so each dealer sees only its own records.
+- Build the order and claim LWCs.
+- Build claim approval and status notifications.
+- Test as two dealers and an internal user.
+- Write the business case.
+d: Site, components, sharing test results and business case.
+x: Add a parts catalogue with stock availability from an external API.
+
+@ Data migration into Salesforce with quality controls
+m: Phase 2 · Salesforce developer lane · Integrations and APIs | Intermediate | 18–22 h | Solo
+i: Insurance · data migration
+p: An insurer is moving 50,000 customers, policies and claims from a legacy system into Salesforce. Legacy data has duplicates, missing fields and inconsistent formats. Plan and run the migration with cleansing, deduplication, external ids for upserts, load order, error handling and reconciliation.
+v: A clean start on the new system without lost or duplicated records. Measure: records loaded versus expected, duplicates removed, error rate per load, and reconciliation results.
+s: Salesforce Developer Edition, Data Loader or Salesforce CLI (data import bulk), Python (pandas) for cleansing, external id fields, a synthetic legacy extract
+g: Map every source field to a target field, with transformation rules.
+g: Load in dependency order (accounts, contacts, policies, claims) using external ids.
+g: Turn off or bypass automation during loads where appropriate, and turn it back on.
+g: Reconcile counts and key totals after each load.
+- Profile the legacy extract and list quality issues.
+- Write the mapping and transformation rules.
+- Cleanse and deduplicate with Python.
+- Do a trial load of 5% and fix errors.
+- Run the full load with the Bulk API.
+- Reconcile counts and totals, and resolve errors.
+- Write the runbook and business case.
+d: Mapping document, cleansing scripts, load logs, reconciliation report and business case.
+x: Add a delta load for records changed after the main load.
+
+@ Change management with risk assessment and CAB approval
+m: Phase 2 · ServiceNow lane · ServiceNow administration and development | Intermediate | 18–22 h | Solo
+i: BFSI · IT operations
+p: A bank's IT changes are approved by a weekly meeting that reviews every change in the same way, so routine changes wait and risky ones get little attention. Configure change management with standard, normal and emergency changes, an automatic risk score, conflict detection and approval by the change advisory board (CAB) only where the risk calls for it.
+v: Routine changes move faster and risky changes get proper review, with fewer change-related incidents. Measure in a simulated month: approval lead time by change type, conflicts detected, and the share of changes needing CAB review.
+s: ServiceNow Change Management, change models, risk assessment, Flow Designer, CAB Workbench (if available), reports
+g: Define change types and which approvals each needs.
+g: Calculate risk from the services affected, timing and change history.
+g: Detect conflicts with blackout windows and other changes on the same items.
+g: Keep standard changes in a catalogue of pre-approved templates.
+- Run discovery with the trainer as head of IT operations.
+- Configure change types and states.
+- Build the risk assessment and approval rules.
+- Create standard change templates.
+- Configure conflict detection and blackout windows.
+- Build reports on lead time and change success.
+- Simulate a month of changes, measure and write the business case.
+d: Update set, configuration document, simulation results and business case.
+x: Link failed changes to the incidents they caused and report it.
+
+@ CMDB with service mapping and impact analysis
+m: Phase 2 · ServiceNow lane · ServiceNow administration and development | Intermediate | 18–22 h | Solo
+i: Enterprise IT · configuration management
+p: When a database server fails, a company's IT team cannot tell which business services are affected, so the wrong people are woken up. Build a configuration management database (CMDB) for a sample estate: configuration item classes, relationships from servers to applications to business services, data loaded and reconciled, and impact shown on incidents.
+v: Faster diagnosis and the right people informed during outages. Measure: CIs with complete relationships, time to identify affected services for test incidents, and duplicate CIs after reconciliation.
+s: ServiceNow CMDB, CI classes, relationships, Import Sets and Transform Maps, Identification and Reconciliation Engine, dependency views
+g: Model only what supports decisions; do not load everything.
+g: Use identification rules so imports do not create duplicates.
+g: Keep relationships from infrastructure up to business services.
+g: Assign an owner to every business service.
+- Define the scope: business services, applications, servers and databases.
+- Prepare import files for a sample estate of 300 CIs.
+- Load them with import sets and identification rules.
+- Create relationships and check them in dependency views.
+- Show affected services on incidents.
+- Build CMDB health reports (completeness, duplicates, staleness).
+- Test with outage scenarios and write the business case.
+d: Update set, import files, health reports, test results and business case.
+x: Add a scheduled import that updates CIs from a mock discovery feed.
+
+@ HR case management as a scoped application
+m: Phase 2 · ServiceNow lane · ServiceNow administration and development | Intermediate | 18–22 h | Solo
+i: HR shared services
+p: A company's HR team answers payroll, leave-policy and document requests from a shared mailbox, and employees chase replies. Build an HR case management scoped application with request types, confidential handling, assignment by topic, SLAs, knowledge articles and an employee portal.
+v: Faster answers for employees and less HR time spent on repeat questions. Measure in a simulated month: case resolution time, cases answered by knowledge articles, and SLA breaches.
+s: ServiceNow App Engine Studio or Studio, scoped tables, ACLs, Flow Designer, SLAs, Knowledge Management, Service Portal
+g: Build in a scoped application with its own roles.
+g: Restrict confidential case types (for example grievances) to named HR staff with ACLs.
+g: Suggest knowledge articles before a case is raised.
+g: Test access as employees and HR staff.
+- Run discovery with the trainer as HR head.
+- Design case types, fields and confidentiality rules.
+- Build the tables, forms and ACLs in a scoped app.
+- Build assignment flows and SLAs.
+- Build the portal with knowledge suggestions.
+- Test access rules thoroughly.
+- Simulate a month, measure and write the business case.
+d: Scoped application, access test results, simulation and business case.
+x: Add employee document generation (for example an employment letter) from a template.
+
+@ Loan origination with Flow Orchestration
+m: Phase 2 · Salesforce developer lane · Salesforce development: Apex and LWC | Advanced | 30–40 h | Pair
+i: BFSI · lending
+p: A housing-finance company's loan applications pass through sales, credit, legal, technical valuation and operations, and nobody can see where a file is stuck. Build loan origination in Salesforce with Flow Orchestration (or a custom stage engine), parallel work items, document checklists, credit rules in Apex, turnaround-time tracking and an escalation path.
+v: Shorter loan turnaround and fewer lost applications. Measure in a simulated batch: average turnaround, time spent waiting at each stage, and files escalated before their deadline.
+s: Salesforce Developer Edition, Flow Orchestration (where available) or record-triggered flows with a stage object, Apex, LWC, approval processes, reports
+g: Model the process as stages with parallel steps and clear owners.
+g: Keep credit rules in Apex with tests, and policy values in Custom Metadata.
+g: Track the time each file spends in each stage.
+g: Show every user only the work that is theirs.
+- Map the loan process with the trainer as operations head.
+- Model applications, applicants, documents, valuations and decisions.
+- Build the orchestration with parallel steps for legal and technical checks.
+- Implement credit rules in Apex with Custom Metadata.
+- Build an LWC timeline showing stage, owner and time spent.
+- Add escalations for files at risk.
+- Simulate 200 applications, measure and write the business case.
+d: Metadata in a Salesforce DX project, tests, simulation results and business case.
+x: Add a customer-facing status page on Experience Cloud.
+
+@ Event-driven integration with Platform Events and Change Data Capture
+m: Phase 2 · Salesforce developer lane · Integrations and APIs | Advanced | 25–35 h | Solo
+i: Retail · order management integration
+p: A retailer's Salesforce and its order system disagree about customer and order data because they sync by nightly batch. Build near-real-time integration: Change Data Capture streams customer changes out of Salesforce to a Node.js or Java subscriber, and the order system publishes order events into Salesforce as Platform Events, handled reliably.
+v: Both systems agree within seconds, and service agents see current orders. Measure: end-to-end latency, events lost or duplicated in a failure test (target 0), and records out of sync after a day of simulated traffic.
+s: Salesforce Change Data Capture, Platform Events, the Pub/Sub API (gRPC) or CometD, Apex triggers on platform events, Node.js or Java subscriber, a mock order system
+g: Use replay ids so a subscriber that restarts picks up where it left off.
+g: Make event handlers idempotent.
+g: Handle errors in platform-event triggers with retries and an error log.
+g: Respect event allocation limits.
+- Enable Change Data Capture for contacts and accounts.
+- Build the external subscriber with replay-id storage.
+- Define the order Platform Event and publish from the mock order system.
+- Build the Apex trigger that upserts orders idempotently.
+- Run a day of simulated traffic with subscriber restarts.
+- Measure latency and check consistency.
+- Write the business case.
+d: Repository (Salesforce DX and subscriber), test results and business case.
+x: Add a reconciliation job that detects and repairs drift.
+
+@ Configure-price-quote for configurable equipment
+m: Phase 2 · Salesforce developer lane · Salesforce development: Apex and LWC | Advanced | 30–40 h | Pair
+i: Manufacturing · sales operations
+p: An HVAC equipment maker's sales engineers build quotes in spreadsheets; invalid configurations reach the factory and discounts are inconsistent. Build a configure-price-quote tool in Salesforce: guided configuration with compatibility rules, pricing with volume tiers and discount approvals, and PDF quotes.
+v: No invalid configurations reaching the factory, consistent pricing and faster quotes. Measure: invalid configurations blocked in tests, quote creation time, and discounts outside policy caught.
+s: Salesforce Developer Edition, Apex (rule engine), LWC (configurator), Custom Metadata for rules, approval processes, Visualforce or a PDF service for quote documents
+g: Express compatibility and pricing rules as data in Custom Metadata.
+g: Validate configurations on the server, not only in the UI.
+g: Route discounts above thresholds to the right approver.
+g: Version price lists with effective dates.
+- Model products, options, rules, price tiers and quotes.
+- Build the rule engine in Apex with tests.
+- Build the guided configurator LWC.
+- Implement pricing with tiers and discounts.
+- Add approvals for discounts above policy.
+- Generate PDF quotes.
+- Test 50 configurations, measure and write the business case.
+d: Salesforce DX project, rule tests, demo and business case.
+x: Add a margin calculation visible only to sales managers.
+
+@ Salesforce DevOps pipeline with scratch orgs and quality gates
+m: Phase 2 · Salesforce developer lane · Salesforce development: Apex and LWC | Advanced | 25–35 h | Solo
+i: Any industry · Salesforce delivery
+p: A Salesforce team makes changes directly in production and copies them between orgs by hand, so releases break things. Set up source-driven development: a Salesforce DX project in Git, scratch orgs or sandboxes for each feature, static analysis, automatic Apex tests and validation deployments in GitHub Actions.
+v: Fewer broken releases and faster, repeatable deployments. Measure: deployment success rate in demo releases, defects caught by the pipeline, and deployment time compared with manual change sets.
+s: Salesforce CLI, Salesforce DX, a Dev Hub (Developer Edition), GitHub Actions, PMD (Apex rules) or Salesforce Code Analyzer, Jest for LWC
+g: Keep all metadata in source control and treat orgs as disposable.
+g: Run static analysis and all tests on every pull request.
+g: Use validation-only deployments before real deployments.
+g: Store authentication securely (JWT flow with a connected app and a secret in GitHub).
+- Convert an existing org's metadata into a Salesforce DX project.
+- Set up the Dev Hub and scratch-org definitions.
+- Write the pull-request workflow: create scratch org, deploy, test, analyse.
+- Add the deployment workflow with validation and quick deploy.
+- Plant a failing test and a code-quality issue and show them blocked.
+- Compare times with manual change sets.
+- Write the business case.
+d: Repository, workflows, pipeline runs and business case.
+x: Add unlocked packages for a modular structure.
+
+@ Large-data-volume performance in Salesforce
+m: Phase 2 · Salesforce developer lane · Salesforce development: Apex and LWC | Advanced | 25–35 h | Solo
+i: Telecom · customer service
+p: A telecom operator's Salesforce org holds millions of service records, and agents' pages and reports have become slow, with some Apex jobs hitting governor limits. Load a large dataset into a developer org (within its storage limit, scaled down), find the slow queries and processes, and fix them with selective queries, indexing strategy, asynchronous processing and archiving.
+v: Faster agent screens and jobs that complete reliably as data grows. Measure: query and page times, governor-limit failures, and batch-job completion before and after.
+s: Salesforce Developer Edition, Query Plan tool, Apex (Batch, Queueable), Bulk API, debug logs, Big Objects (overview)
+g: Make queries selective: filter on indexed fields and avoid leading wildcards.
+g: Move heavy processing to asynchronous Apex.
+g: Avoid data skew (too many child records under one parent or owner).
+g: Archive old records with a clear policy.
+- Load the largest dataset the org's storage allows, with realistic skew.
+- Find slow queries with the Query Plan tool and debug logs.
+- Rewrite non-selective queries and request custom indexes conceptually (external ids, filters).
+- Refactor a synchronous process into Batch and Queueable Apex.
+- Fix ownership and parent skew.
+- Design archiving and test it.
+- Measure before and after and write the business case.
+d: Analysis, code changes, measurements and business case.
+x: Prototype archiving to a Big Object.
+
+@ Customer complaints management with regulatory timelines
+m: Phase 2 · ServiceNow lane · ServiceNow administration and development | Advanced | 30–40 h | Pair
+i: BFSI · customer grievance redressal
+p: Under the RBI Integrated Ombudsman Scheme, a bank customer can escalate to the Ombudsman if a complaint is not resolved within 30 days. A bank wants every complaint logged from every channel, classified, resolved inside internal targets, escalated in time and reported. Build this as a scoped ServiceNow application.
+v: Fewer complaints escalated to the Ombudsman and complete reporting for the regulator. Measure in a simulated quarter: complaints resolved within internal targets, complaints reaching day 30 unresolved, and reporting effort.
+s: ServiceNow scoped application, Flow Designer, SLAs, inbound email actions, a Scripted REST API for other channels, Service Portal, reports and dashboards
+g: Capture complaints from email, portal and API into one record type.
+g: Classify by category and set internal SLAs well inside the 30-day limit.
+g: Escalate through levels automatically and record every action.
+g: Produce regulator-style reports by category and turnaround.
+- Run discovery with the trainer as head of customer service.
+- Build the complaint model, categories and channels.
+- Build intake from email, portal and API.
+- Build assignment, SLAs and escalation flows.
+- Build root-cause tagging and reports.
+- Simulate a quarter of complaints, measure and adjust.
+- Write the business case.
+d: Scoped application, simulation results, reports and business case.
+x: Add sentiment tagging of complaint text with an AI service.
+
+@ Event management and alert noise reduction
+m: Phase 2 · ServiceNow lane · Integrations and APIs | Advanced | 25–35 h | Solo
+i: IT operations · monitoring
+p: A company's monitoring tools send thousands of alerts a day, mostly duplicates and symptoms of the same problem, and the operations team creates incidents by hand. Build event handling in ServiceNow: receive events through an API, deduplicate and correlate them using CMDB relationships, and create one incident per real problem.
+v: Less alert fatigue and faster response to real problems. Measure in a replayed alert stream: events per incident (compression), incidents created for planted real problems, and problems missed.
+s: ServiceNow Scripted REST API, scoped tables, business rules or Flow Designer, script includes, the CMDB from project 26 (or a sample one), a Python alert generator
+g: Deduplicate by a message key (source, node, metric).
+g: Correlate alerts that share an upstream CI within a time window.
+g: Create incidents only when correlated events cross a severity threshold.
+g: Keep the raw events for analysis.
+- Build the event table and the intake API.
+- Build the alert generator with storms and planted real problems.
+- Implement deduplication and counting.
+- Implement correlation through CMDB relationships and time windows.
+- Implement incident creation and auto-close when alerts clear.
+- Replay the stream and measure compression and misses.
+- Write the business case.
+d: Scoped application or update set, generator, results and business case.
+x: Add a maintenance-window rule that suppresses alerts during planned changes.
+
+@ ServiceNow quality pipeline with ATF and instance scans
+m: Phase 2 · ServiceNow lane · ServiceNow administration and development | Advanced | 25–35 h | Solo
+i: Any industry · platform governance
+p: A company's ServiceNow upgrades and releases keep breaking customisations because nothing is tested automatically. Set up a quality process: an Automated Test Framework (ATF) regression suite for key processes, instance scan checks for bad practices, update-set rules and a release checklist.
+v: Safer releases and upgrades with less manual testing. Measure: processes covered by ATF, defects caught by ATF and instance scan in a planted-defect exercise, and regression time manually versus automated.
+s: ServiceNow Automated Test Framework, Instance Scan, update sets or application repository, the ServiceNow CI/CD REST API (optional) with GitHub Actions
+g: Cover the most critical processes end to end first.
+g: Make tests independent and self-contained with their own data.
+g: Write instance scan checks for your team's rules (for example no hard-coded sys_ids).
+g: Run the suite before every release.
+- List the critical processes (incident, request, change, a custom app).
+- Build ATF tests and suites with test data.
+- Configure instance scan checks and run a scan.
+- Plant defects in a copy of the configuration and measure detection.
+- Write the release checklist and update-set rules.
+- Optionally trigger ATF runs from GitHub Actions.
+- Write the business case.
+d: ATF suites, scan results, release checklist and business case.
+x: Add performance checks for slow business rules.
+
+@ Software asset and licence compliance
+m: Phase 2 · ServiceNow lane · ServiceNow administration and development | Advanced | 25–35 h | Solo
+i: Enterprise IT · asset management
+p: A company pays for software licences nobody uses and risks penalties in vendor audits for others it is under-licensed for. Build a software asset management application: entitlements, installations from a discovery feed, normalisation of software names, a compliance position per product and reclamation of unused licences.
+v: Lower licence spend and readiness for vendor audits. Measure on sample data: products with a known compliance position, unused licences identified for reclamation, and audit-report preparation time.
+s: ServiceNow scoped application, Import Sets and Transform Maps, scheduled jobs, Flow Designer, reports and dashboards, a synthetic installation feed
+g: Normalise software names and versions before counting.
+g: Compare entitlements with installations by licence metric (per user, per device).
+g: Reclaim licences through an approval flow with the user's manager.
+g: Never delete installation data; keep history.
+- Design entitlement, installation and product tables.
+- Load a synthetic installation feed with messy names.
+- Build normalisation rules.
+- Calculate compliance per product.
+- Find unused installations (no use in 90 days) and run reclamation flows.
+- Build the compliance dashboard and audit report.
+- Write the business case.
+d: Scoped application, data, dashboard, audit report and business case.
+x: Add renewal reminders 90 days before contracts expire.
+
+@ Field service and warranty management on Salesforce
+m: Capstone · Salesforce developer lane | Capstone | 60–80 h | Team of 3–4
+i: Consumer durables · after-sales service
+p: A home-appliance brand's customers wait days for a technician and warranty checks are done by phone. Build after-sales service on Salesforce: service requests from web and a call centre, automatic warranty validation, technician scheduling by skill and area, spare-parts tracking, a technician mobile view and customer feedback.
+v: Faster repairs, fewer repeat visits and controlled warranty costs. Measure in a simulated month: time to first visit, first-time fix rate, and invalid warranty claims caught.
+s: Salesforce Developer Edition, Service Cloud features available in it, Flow, Apex, LWC (mobile-friendly technician view), Experience Cloud or Web-to-Case, an integration with a mock serial-number API
+g: Validate warranty from product serial numbers through an integration.
+g: Schedule technicians with a simple, explainable assignment rule.
+g: Track parts used per job for warranty cost reporting.
+g: Run discovery and user acceptance testing with the "client".
+- Run discovery with the trainer as service head.
+- Build request intake and warranty validation.
+- Build technician assignment and scheduling.
+- Build the technician mobile view for job updates and parts.
+- Build feedback surveys and service dashboards.
+- Run UAT and fix issues.
+- Simulate a month, measure and present the business case.
+d: Org, Salesforce DX project, UAT log, simulation results and presentation.
+x: Add preventive maintenance contracts with scheduled visits.
+
+@ Student lifecycle CRM from enquiry to alumni
+m: Capstone · Salesforce developer lane | Capstone | 60–80 h | Team of 3–4
+i: Higher education · student engagement
+p: A private university manages enquiries, admissions, student support and alumni in separate systems, and cannot see a student's whole journey. Build a student lifecycle CRM: enquiry capture and nurturing, application and admission, student support cases, placement tracking and alumni engagement, with dashboards for leadership.
+v: Higher enquiry-to-admission conversion and better student support. Measure in a simulated cycle: conversion by source and stage, case resolution time, and alumni engagement rates.
+s: Salesforce Developer Edition, Flow, Apex, LWC, Experience Cloud (student portal where available), reports and dashboards, email templates
+g: Keep one person record across the whole lifecycle.
+g: Automate nurturing journeys by programme interest.
+g: Protect student data with a clear sharing model.
+g: Design dashboards for the decisions leaders make.
+- Run discovery with the trainer as registrar.
+- Design the data model across the lifecycle.
+- Build enquiry capture and nurturing automation.
+- Build application, admission and enrolment.
+- Build student support cases and placement tracking.
+- Build alumni engagement and leadership dashboards.
+- Simulate a cycle, measure and present the business case.
+d: Org, Salesforce DX project, simulation results and presentation.
+x: Add an AI agent that answers programme questions from approved content.
+
+@ IT service management rollout for a mid-size company
+m: Capstone · ServiceNow lane | Capstone | 60–80 h | Team of 3–4
+i: Enterprise IT · ITSM implementation
+p: A 2,000-employee company runs IT support on email and spreadsheets. Act as the implementation partner: run discovery, design and configure incident, request, problem, change and knowledge management, a self-service portal, SLAs and reporting, migrate open tickets, train users and run a go-live with hypercare.
+v: Measurable IT service levels and less effort per ticket. Measure in a simulated month after go-live: SLA attainment, tickets resolved through self-service and knowledge, and backlog trend.
+s: ServiceNow personal developer instance (ITSM applications), Service Portal, Knowledge, SLAs, Import Sets, ATF, update sets, slide software
+g: Follow ITIL practices and keep configuration close to standard.
+g: Migrate only open tickets and recent history, with a clear mapping.
+g: Train users with short role-based guides.
+g: Use ATF tests as the go-live gate.
+- Run discovery and write the design document.
+- Configure incident, request, problem and change.
+- Build the catalogue, knowledge base and portal.
+- Configure SLAs, notifications and dashboards.
+- Migrate open tickets from a spreadsheet.
+- Run UAT, ATF regression and training sessions.
+- Run a simulated go-live and hypercare month, and present the business case.
+d: Design document, update sets, migration log, training guides, results and presentation.
+x: Add a continual-improvement register with the first three improvements.
+
+@ Third-party vendor risk assessment application
+m: Capstone · ServiceNow lane | Capstone | 60–80 h | Team of 3–4
+i: BFSI · governance, risk and compliance
+p: Banks must manage the risks of outsourcing to vendors (IT providers, collection agencies, cloud services) under RBI outsourcing guidelines. A bank tracks vendor assessments in spreadsheets. Build a vendor risk application: vendor inventory, risk tiering, questionnaires sent to vendors, evidence review, issues and remediation, periodic reassessment and board reports.
+v: Complete, timely oversight of vendor risk that stands up to inspection. Measure in a simulated year: vendors assessed on schedule, high-risk issues tracked to closure, and time to produce the board report.
+s: ServiceNow scoped application, Survey or Assessment designer (or custom questionnaire tables), Flow Designer, Service Portal for vendors, reports and dashboards
+g: Tier vendors by criticality and data access, and set assessment depth by tier.
+g: Give vendors a portal to answer questionnaires and upload evidence, seeing only their own records.
+g: Track issues with owners and deadlines through to closure.
+g: Schedule reassessments automatically.
+- Run discovery with the trainer as chief risk officer.
+- Design vendor, tier, questionnaire, response, issue and review tables.
+- Build tiering rules and the questionnaire engine.
+- Build the vendor portal with evidence upload.
+- Build review, issue and remediation flows.
+- Build reassessment scheduling and board reports.
+- Simulate a year for 100 vendors, measure and present the business case.
+d: Scoped application, simulation results, reports and presentation.
+x: Add continuous monitoring signals (for example certificate expiry dates) that trigger reviews.
