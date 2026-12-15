@@ -3,7 +3,7 @@
 **Prepared by:** Hitbullseye, for Lovely Professional University (LPU)
 **Date:** December 2026
 **Delivery model:** 340 instructional hours per track, in two phases: **Phase 1: 200 h** and **Phase 2: 140 h**
-**Companion to:** *LPU Technical Training Mandate: Track Review* (`LPU_Track_Review.md`)
+**Companion to:** *LPU Technical Training Mandate: Track Review* (`LPU_Track_Review.md`) and *Addendum: Cloud Scope (Deployment-Focused): Azure or AWS* (`LPU_Cloud_Deployment_Addendum.md`)
 
 ---
 
@@ -19,7 +19,7 @@
 
 The overload has the same cause every time: **Cloud + DevOps + API Lifecycle is added on top of a complete stack**, and tracks that drop DSA to make room fail the coding screen.
 
-**Recommendation:** adopt the **revised portfolio of 11 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. Pilot the three new tracks (Enterprise Platforms, Cloud/DevOps, Embedded) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
+**Recommendation:** adopt the **revised portfolio of 11 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. Pilot the three new tracks (Enterprise Platforms, Cloud Deployment & DevOps, Embedded) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
 
 ---
 
@@ -37,6 +37,7 @@ For each track, the hours were estimated for a student starting at the typical L
 1. **Aptitude, verbal and soft skills sit outside the 340 h**, delivered as a parallel placement-readiness stream. If they must come out of the 340 h, each track loses ~40 h of Phase 1 track content (see §6).
 2. The 340 h are instructor-led sessions with labs, not self-paced content.
 3. Phase 2 finishes before the final-year campus drive season starts.
+4. **Cloud content is deployment-focused and runs on Azure or AWS**, chosen for each batch. Hours and outcomes are the same on both (see the cloud scope addendum).
 
 ---
 
@@ -67,7 +68,7 @@ For each track, the hours were estimated for a student starting at the typical L
 |---|---|---|---|
 | **Technical Placement Core** (shared) | 1 | **70** | DSA fundamentals in the track's language (45), SQL & DBMS (15), CS fundamentals, Git/Linux and AI-assisted development (10) |
 | **Track foundation** | 1 | **130** | The language and base stack of the job lane |
-| **Track specialisation** | 2 | **95** | Job-specific depth (including the shared 20 h Cloud-Native Delivery module in development tracks) |
+| **Track specialisation** | 2 | **95** | Job-specific depth (including the shared 30 h Cloud Deployment Essentials module, on Azure or AWS, in the development tracks) |
 | **Capstone** | 2 | **30** | One deployed, reviewable project on GitHub |
 | **Interview & certification readiness** | 2 | **15** | Mock technical interviews, company-pattern tests, certification prep |
 | **Total** | | **340** | Phase 1 = 200, Phase 2 = 140 |
@@ -78,38 +79,39 @@ For each track, the hours were estimated for a student starting at the typical L
 
 **T1 Java Full Stack (+ .NET variant)**: *Volume*
 - **Phase 1 (200):** Core 70 · Core Java & OOP 60 · HTML/CSS/JavaScript 40 · React 30
-- **Phase 2 (140):** Spring Boot, JPA, REST, Security 60 · microservices basics 15 · Cloud-Native Delivery 20 · capstone 30 · interview/cert 15
+- **Phase 2 (140):** Spring Boot, JPA, REST, Security 55 · microservices basics 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview/cert 15
 - *.NET variant:* C#/.NET replaces Java/Spring hour for hour. Teach Angular instead of React only where the anchor recruiters ask for it.
 
 **T2 JavaScript Full Stack (MERN + TypeScript)**: *Volume*
 - **Phase 1 (200):** Core 70 · JavaScript & TypeScript 50 · HTML/CSS 20 · React 60
-- **Phase 2 (140):** Node/Express 35 · MongoDB + PostgreSQL 20 · Next.js 10 · testing 10 · Cloud-Native Delivery 20 · capstone 30 · interview/cert 15
+- **Phase 2 (140):** Node/Express 35 · MongoDB + PostgreSQL 20 · testing 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview/cert 15 *(Next.js as an elective)*
 
 **T3 Software Testing & SDET with AI**: *Volume*
 - **Phase 1 (200):** Core 70 · Java for testers 40 · testing fundamentals & agile 20 · Selenium/Playwright web automation 70
-- **Phase 2 (140):** framework design (POM, TestNG/BDD) 30 · API testing (Postman, RestAssured) 30 · CI/CD & Docker for test 15 · performance & mobile basics 10 · AI-assisted testing 10 · capstone 30 · ISTQB/interview 15
+- **Phase 2 (140):** framework design (POM, TestNG/BDD) 30 · API testing (Postman, RestAssured) 30 · CI/CD & cloud test environments (Azure or AWS) 15 · performance & mobile basics 10 · AI-assisted testing 10 · capstone 30 · ISTQB/interview 15
 
 **T4 Data Analytics & Engineering (two lanes, shared Phase 1)**: *Volume*
 - **Phase 1 (200):** Core 70 · Python for data 40 · advanced SQL 30 · statistics 20 · Excel & Power BI 40
-- **Phase 2, Analyst lane (140):** Power BI/DAX depth 30 · analytics cases & storytelling 25 · Python analytics 25 · ML for analysts 15 · capstone 30 · PL-300/interview 15
-- **Phase 2, Engineer lane (140):** data modelling & warehousing 20 · Spark/PySpark 35 · Azure Data Factory/Databricks 30 · Airflow/dbt 10 · capstone 30 · DP-900/Databricks/interview 15
+- **Phase 2, Analyst lane (140):** Power BI/DAX depth 30 · analytics cases & storytelling 20 · Python analytics 25 · ML for analysts 15 · cloud data sources 5 · capstone 30 · PL-300/interview 15
+- **Phase 2, Engineer lane (140):** data modelling & warehousing 20 · Spark/PySpark 35 · Databricks with a cloud data lake 20 · cloud for data pipelines 10 · Airflow/dbt 10 · capstone 30 · Databricks/interview 15
 
 **T5 Enterprise Platforms & Solutions Consulting** *(new)*: *Volume*
 - **Phase 1 (200):** Core 70 · Java/OOP 40 · web & JavaScript basics 25 · CRM/ITSM business processes 15 · Salesforce admin & declarative build 50
 - **Phase 2 (140):** **one** platform lane chosen by recruiter pipeline: Salesforce developer (Apex, LWC) *or* ServiceNow (admin + scripting) 70 · integrations/APIs 15 · consulting & solutioning skills 10 · capstone 30 · certification 15
 - *SAP only if a delivery partner provides system access.*
 
-**T6 Cloud, DevOps & SRE** *(new)*: *Specialist*
-- **Phase 1 (200):** Core 70 · Linux & networking 40 · Python & Bash scripting 25 · Git & CI fundamentals 15 · Azure administration (AZ-900 → AZ-104 core) 50
-- **Phase 2 (140):** Docker & Kubernetes 40 · Terraform 20 · CI/CD pipelines 20 · monitoring & SRE practice 15 · capstone 30 · certification/interview 15
+**T6 Cloud Deployment & DevOps (Azure or AWS)** *(new)*: *Specialist*
+- **Phase 1 (200):** Core 70 · Linux & networking fundamentals 35 · Python & Bash scripting 25 · Git & CI fundamentals 15 · Docker 20 · cloud deployment foundations (identity, VMs, storage, managed database) 35
+- **Phase 2 (140):** container registry & hosting 30 · managed app platform 10 · serverless deployment 15 · CI/CD to the cloud 20 · monitoring & release practices 20 · capstone 30 · certification/interview 15
+- *Certifications:* AZ-900 → AZ-204 (Azure batches) or AWS Cloud Practitioner → Developer – Associate (AWS batches). Kubernetes and Terraform are electives outside the 340 h.
 
 **T7 Cybersecurity & Secure Cloud**: *Specialist*
 - **Phase 1 (200):** Core 70 · networking 40 · Linux & scripting 25 · security fundamentals (crypto, threats, OWASP) 30 · SOC & SIEM 35
-- **Phase 2 (140):** VAPT (web & network) 50 · cloud security 25 · GRC & incident response 20 · capstone (SOC lab / CTF) 30 · Security+/interview 15
+- **Phase 2 (140):** VAPT (web & network) 50 · securing cloud deployments (Azure or AWS) 25 · GRC & incident response 20 · capstone (SOC lab / CTF) 30 · Security+/interview 15
 
 **T8 Python Backend & AI Applications**: *Specialist*
 - **Phase 1 (200):** Core 70 · Python 50 · advanced Python & OOP 20 · web basics 20 · Django/FastAPI 40
-- **Phase 2 (140):** REST, auth & ORM depth 25 · LLM API integration & RAG basics 35 · async tasks & testing 15 · Cloud-Native Delivery 20 · capstone 30 · interview 15
+- **Phase 2 (140):** REST, auth & ORM depth 25 · LLM API integration & RAG basics 30 · async tasks & testing 10 · Cloud Deployment Essentials (Azure or AWS) 30 · capstone 30 · interview 15
 
 **T9 Embedded Systems, IoT & Semiconductor** *(new, ECE/EEE)*: *Specialist*
 - **Phase 1 (200):** Core 70 (DSA in C) · advanced C 40 · digital electronics & MCU architecture 30 · embedded C on ARM Cortex-M 60
@@ -121,7 +123,7 @@ For each track, the hours were estimated for a student starting at the typical L
 
 **T11 Applied GenAI & Agentic AI (+ Forward Deployed specialisation)**: *Premium, entry by assessment*
 - **Phase 1 (200):** Core 70 · advanced Python & data libraries 30 · math for ML 20 · ML fundamentals 50 · deep learning & transformers 30
-- **Phase 2 (140):** LLM APIs & prompting 15 · RAG & vector databases 30 · agents & tool use 25 · evals, guardrails & LLMOps 15 · forward-deployed / AI solutioning 10 · capstone 30 · interview 15
+- **Phase 2 (140):** LLM APIs & prompting 15 · RAG & vector databases 25 · agents & tool use 25 · evals & guardrails 10 · forward-deployed / AI solutioning 10 · deploying AI apps on Azure or AWS 10 · capstone 30 · interview 15
 
 **Every revised track totals 340 h (200 + 140)**, with DSA, a capstone and interview prep protected in each.
 
@@ -131,15 +133,15 @@ For each track, the hours were estimated for a student starting at the typical L
 
 | Original track | Fits 340 h? | Revised track | Fits 340 h? | Change |
 |---|---|---|---|---|
-| 1 Java FS + (DSA / Cloud) | ✗ 119% | **T1 Java Full Stack (+ .NET)** | ✓ 340 | DSA mandatory via Core; Cloud cut to a 20 h delivery module |
+| 1 Java FS + (DSA / Cloud) | ✗ 119% | **T1 Java Full Stack (+ .NET)** | ✓ 340 | DSA mandatory via Core; cloud becomes a 30 h deployment module on Azure or AWS |
 | 2 Python FS + (DSA / Cloud) | ~ 107% | **T8 Python Backend & AI Apps** | ✓ 340 | Repositioned toward AI integration, where Python demand is |
-| 3 DSA + DevOps + Cloud + API | ✗ not viable | **Dissolved → T6 Cloud, DevOps & SRE** | ✓ 340 | Becomes a real job lane; DSA moves to Core |
+| 3 DSA + DevOps + Cloud + API | ✗ not viable | **Dissolved → T6 Cloud Deployment & DevOps** | ✓ 340 | Becomes a real job lane; DSA moves to Core |
 | 4 MERN + DevOps + Cloud + API | ✗ 129% | **T2 JavaScript Full Stack** | ✓ 340 | DevOps/Cloud/API add-on removed; DSA added |
 | 5 QA/SDET using AI | ✓ 97% | **T3 Software Testing & SDET** | ✓ 340 | Kept; sequenced into the phase template |
 | 6 Adv. DSA + SD + Cloud + API | ✗ 121% | **T10 Product Engineering** | ✓ 340 | Cloud/API removed; entry by assessment |
 | 7 GenAI & Agentic AI | ~ 103% | **T11 Applied GenAI & Agentic AI** | ✓ 340 | Python entry gate; FDE added as a 10 h specialisation |
 | 8 Forward Deployed & Solutions | ✗ not viable | **Split → T11 (FDE) + T5 Enterprise Platforms** | ✓ 340 | Solutions work goes where fresher seats exist |
-| 9 Cybersecurity & Secure Cloud | ✓ 97% | **T7 Cybersecurity & Secure Cloud** | ✓ 340 | Kept; cloud security scoped to 25 h |
+| 9 Cybersecurity & Secure Cloud | ✓ 97% | **T7 Cybersecurity & Secure Cloud** | ✓ 340 | Kept; cloud security scoped to securing deployments (25 h) |
 | 10 Data Eng. & Analytics | ✗ 115% | **T4 Data Analytics & Engineering** | ✓ 340 | Shared Phase 1, two Phase 2 lanes |
 | (none) | n/a | **T5 Enterprise Platforms** *(new)* | ✓ 340 | New volume lane |
 | (none) | n/a | **T9 Embedded, IoT & Semiconductor** *(new)* | ✓ 340 | Covers ECE/EEE |
@@ -153,7 +155,7 @@ For each track, the hours were estimated for a student starting at the typical L
 | Addition | What it changes | Metric to track (baseline against the previous batch) | Expected impact |
 |---|---|---|---|
 | **T5 Enterprise Platforms & Solutions Consulting** | Opens the Salesforce/ServiceNow practice hiring at Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4, with a lower coding barrier | Certification pass rate (Salesforce Admin/PD1, ServiceNow CSA) · offers from platform practices · placement rate of non-CSE students | **High:** adds offers rather than redistributing them |
-| **T6 Cloud, DevOps & SRE** | Replaces the unviable #3 with a cloud-operations job lane, Azure first | AZ-900/AZ-104 pass rate · offers into cloud and DevOps roles | **High** |
+| **T6 Cloud Deployment & DevOps** | Replaces the unviable #3 with a cloud deployment job lane, on Azure or AWS | Certification pass rate (AZ-900/AZ-204 or AWS Cloud Practitioner/Developer – Associate) · offers into cloud and DevOps roles | **High** |
 | **T9 Embedded, IoT & Semiconductor** | Gives ECE/EEE students a core-engineering lane, where LPU's top 2025 offers came from | Core-sector offers to ECE/EEE · ECE/EEE share of total offers | **High for non-CS branches** |
 | **Tier-Upgrade Sprint** *(add-on, ~40 h, not a track)* | A short pre-drive programme run just before the drives, aimed at premium-band tests (GenC Next/Pro, Infosys DSE/SP, TCS Digital/Prime, Accenture AASE, Capgemini Senior Analyst) | % of students clearing premium-band rounds · average CTC | **Highest on average CTC:** a band move roughly doubles a fresher offer |
 
@@ -167,7 +169,7 @@ The list is capped at 11 tracks. More would stretch the supply of specialist tra
 2. **Self-practice:** plan ~1 h of practice per instructional hour for coding-heavy blocks, tracked on a practice platform with weekly contests.
 3. **Timing:** run Phase 1 in the pre-final year and Phase 2 so it **ends before the final-year drive season**. Hold the phase-gate assessment between them.
 4. **Entry gates:** T10 and T11 by assessment, sized at ~5–8% of the cohort each. T11 also needs Python fluency.
-5. **Batch size and labs:** ≤ 60 per batch. Labs needed: cloud sandbox credits (T1, T2, T6, T7, T8), free Salesforce/ServiceNow developer instances (T5), MCU and sensor kits (T9), a cyber range (T7).
+5. **Batch size and labs:** ≤ 60 per batch. Labs needed: student cloud accounts with spending limits on the batch's chosen cloud, Azure or AWS (T1, T2, T3, T4, T6, T7, T8, T11), free Salesforce/ServiceNow developer instances (T5), MCU and sensor kits (T9), a cyber range (T7).
 6. **Trainer supply:** T5, T9 and T11 have the scarcest trainers. Pilot them with smaller batches in the first cohort and scale on results.
 7. **Track outcomes by band**, not only by placement %: offers per band, premium-band clear rate, certification pass rate and CTC uplift for each track.
 

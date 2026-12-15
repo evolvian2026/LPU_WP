@@ -102,7 +102,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <header class="w">
   <p class="meta">Hitbullseye × Lovely Professional University · Track review · December 2026</p>
   <h1>Keep six, fix four, add three: organise LPU's tracks by job, not by tech stack</h1>
-  <p class="lede">Seven of the ten proposed tracks match real fresher hiring lanes. To lift placement outcomes, LPU needs a mandatory Placement Core, Cloud and API taught once instead of in five tracks, and new tracks for enterprise platforms, cloud operations and electronics graduates.</p>
+  <p class="lede">Seven of the ten proposed tracks match real fresher hiring lanes. To lift placement outcomes, LPU needs a mandatory Placement Core, Cloud and API taught once instead of in five tracks, and new tracks for enterprise platforms, cloud deployment and electronics graduates.</p>
 </header>
 <nav><div class="w scroll">
   <a href="#map">Recommended map</a><a href="#verdicts">Verdicts</a><a href="#flaws">What's wrong</a><a href="#reality">Hiring reality</a><a href="#fixes">Structural fixes</a><a href="#add">New tracks</a><a href="#mapping">Old → new</a><a href="#mix">Cohort mix</a><a href="#next">Next steps</a>
@@ -136,7 +136,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
   <p class="note">Segments are built from LPU's published recruiter lists and public coverage. Check the weights against the Division of Career Services drive data.</p>
   <div class="two">
     <div>
-      <h3>Python and SQL lead; Azure is ahead of AWS</h3>
+      <h3>Python and SQL lead; Azure and AWS are close</h3>
       <div class="bars" id="sk"></div>
       <p class="note">Share of tech job postings asking for each skill, Sep–Oct 2026 (PrepNPlaced, via Careers360).</p>
     </div>
@@ -203,7 +203,7 @@ const L=[
   ['T4 Data Analytics & Engineering','Analyst/BI lane + engineer lane'],
   ['T5 Enterprise Platforms & Solutions','Salesforce, ServiceNow, SAP, Power Platform',1]]},
  {c:'var(--blue)',n:'Tier 2 · Specialist',cls:'',s:[
-  ['T6 Cloud, DevOps & SRE','Azure-first, AWS second',1],
+  ['T6 Cloud Deployment & DevOps','Azure or AWS, chosen per batch',1],
   ['T7 Cybersecurity & Secure Cloud','SOC, VAPT, GRC, cloud security'],
   ['T8 Python Backend & AI Applications','FastAPI/Django + LLM integration'],
   ['T9 Embedded, IoT & Semiconductor','For ECE / EEE / Robotics',1]]},
@@ -212,7 +212,7 @@ const L=[
   ['T11 Applied GenAI & Agentic AI','+ Forward Deployed / AI Solutions specialisation',0,1]]}];
 $('lines').innerHTML=L.map(l=>`<div class="ln ${l.cls}" style="--c:${l.c}"><h3>${l.n}</h3>${l.s.map(s=>`<div class="st"><div>${s[0]}${s[2]?'<span class="new">new</span>':''}${s[3]?'<span class="gate">by assessment</span>':''}<small>${s[1]}</small></div></div>`).join('')}</div>`).join('');
 
-$('figs').innerHTML=[['1 + 11','Core plus tracks, up from 10 tracks'],['3','New tracks: platforms, cloud ops, embedded'],['5 of 10','Proposed tracks repeat Cloud/API'],['2','Tracks with no clear fresher job: #3 and #8']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('figs').innerHTML=[['1 + 11','Core plus tracks, up from 10 tracks'],['3','New tracks: platforms, cloud deployment, embedded'],['5 of 10','Proposed tracks repeat Cloud/API'],['2','Tracks with no clear fresher job: #3 and #8']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 
 const V={k:['k','Keep'],kf:['k','Keep · flagship'],kg:['k','Keep · by assessment'],ks:['k','Keep · split lanes'],r:['r','Restructure'],rf:['r','Keep · refocus'],d:['d','Dissolve'],x:['x','Reposition']};
 const T=[
@@ -225,7 +225,7 @@ const T=[
  ['7 · Applied GenAI & Agentic AI','High signal','Low','kg','Requires Python + ML basics. Outcome: AI application engineer (RAG, agents, evals). Takes in Forward Deployed Engineering as a specialisation.'],
  ['8 · Forward Deployed & Solutions Eng.','Low','Very low','x','"FDE" has few campus seats in India. Split: FDE → specialisation inside GenAI; solutions engineering → the new Enterprise Platforms track.'],
  ['9 · Cybersecurity & Secure Cloud','Medium–high','Medium','k','Build around SOC analyst, VAPT, GRC and cloud security roles. Lab-heavy, aligned to Security+/CEH. Networking + Linux are prerequisites.'],
- ['10 · Data Engineering & Analytics','High, rising','High','ks','Two lanes: Analyst/BI (SQL, Power BI, Python, statistics; open to non-CSE) and Engineer (Spark, Databricks, ADF/Snowflake, Airflow, dbt).']];
+ ['10 · Data Engineering & Analytics','High, rising','High','ks','Two lanes: Analyst/BI (SQL, Power BI, Python, statistics; open to non-CSE) and Engineer (Spark, Databricks, Snowflake, Airflow, dbt).']];
 $('vt').innerHTML=T.map(t=>`<tr><td>${t[0]}</td><td class="fit">${t[1]}</td><td>${t[2]}</td><td><span class="chip ${V[t[3]][0]}">${V[t[3]][1]}</span></td><td>${t[4]}</td></tr>`).join('');
 
 $('fl').innerHTML=[
@@ -233,7 +233,7 @@ $('fl').innerHTML=[
  ['DSA is optional','Tracks 1 and 2 offer "DSA or Cloud". DSA, aptitude and SQL are the first filter in nearly every LPU campus drive, so every student needs them.'],
  ['Two tracks have no clear job','#3 bundles a skill (DSA) with ops work. #8 names a role with very few campus seats in India.'],
  ['No shared Placement Core','Aptitude, coding tests, CS fundamentals and communication decide most offers, and no track owns them.'],
- ['Major lanes missing','No standalone cloud ops, no enterprise platforms (a large consulting intake), and nothing for ECE/EEE, the branches behind LPU\'s top 2025 offers.']
+ ['Major lanes missing','No standalone cloud deployment track, no enterprise platforms (a large consulting intake), and nothing for ECE/EEE, the branches behind LPU\'s top 2025 offers.']
 ].map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 
 $('sg').innerHTML=[
@@ -251,7 +251,7 @@ $('sh').innerHTML=[['IT services',32,24,'var(--red)'],['GCCs',8,11,'var(--blue)'
 
 $('rc').innerHTML=[
  ['R1','Add a mandatory Placement Core','Aptitude, DSA fundamentals, one language, SQL, OOP/DBMS/OS/CN, Git & Linux, communication, and AI-assisted coding. Map it to the test patterns of the top mass recruiters.'],
- ['R2','Teach Cloud, DevOps and APIs once','A short shared "Cloud-Native Delivery" module for every development track: Docker, CI/CD, deploying to Azure/AWS, REST/OpenAPI. In-depth cloud lives in its own track.'],
+ ['R2','Teach Cloud, DevOps and APIs once','A shared 30-hour "Cloud Deployment Essentials" module for every development track, on Azure or AWS chosen per batch: deployment and hosting only, from VMs and managed databases to containers, serverless, monitoring and push-to-deploy. In-depth pipelines live in their own track.'],
  ['R3','Organise by job lane and tier','Volume tracks for most students, Specialist tracks for smaller well-defined demand, Premium tracks by assessment for product/GCC and AI roles.'],
  ['R4','Place students with a diagnostic','Use the Core assessment plus branch and interest. Premium tracks are entered on merit, with a mid-programme chance to move up.'],
  ['R5','Retire "API Lifecycle"','Replace it with API Design, Testing & Integration inside each development track. Recruiters screen freshers on building and testing APIs, not lifecycle governance.'],
@@ -261,7 +261,7 @@ $('rc').innerHTML=[
 
 $('ad').innerHTML=[
  ['Enterprise Platforms & Solutions Consulting','Salesforce, ServiceNow, SAP and Microsoft Power Platform practices at Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4 take freshers in large numbers. The lower coding barrier opens it to BCA/B.Sc students, and it takes over the solutions-engineering aim of #8.','Platform developer/admin, SAP associate consultant, implementation engineer','Salesforce Admin/PD1, ServiceNow CSA, SAP associate, PL-200','High'],
- ['Cloud, DevOps & SRE','Replaces incoherent #3 with a real job. Cloud and DevOps rank among the top fresher hiring priorities, and demand data favours Azure first.','Cloud operations associate, DevOps trainee, cloud support engineer','AZ-900/AZ-104, AWS CCP/SAA, Terraform Associate','High'],
+ ['Cloud Deployment & DevOps','Replaces incoherent #3 with a real job. Cloud and DevOps rank among the top fresher hiring priorities. Delivered on Azure or AWS, chosen per batch, with the same hours and outcomes.','DevOps / deployment engineer trainee, cloud support associate, build & release engineer','AZ-900 → AZ-204, or AWS Cloud Practitioner → Developer – Associate','High'],
  ['Embedded Systems, IoT & Semiconductor','LPU\'s top 2025 offers went to ECE and robotics students, and India\'s semiconductor and automotive-electronics build-out is creating fresher demand. No current track serves these branches.','Embedded software, verification trainee, automotive software (AUTOSAR), IoT engineer','Vendor MCU/RTOS certificates, VLSI tool exposure','High for non-CS branches']
 ].map(a=>`<article><h3>${a[0]}<span class="new">new</span></h3><p style="margin:6px 0 0;font-size:15.5px">${a[1]}</p><dl><dt>Roles</dt><dd>${a[2]}</dd><dt>Certifications</dt><dd>${a[3]}</dd><dt>Impact</dt><dd><b>${a[4]}</b></dd></dl></article>`).join('');
 
@@ -276,11 +276,11 @@ $('mp').innerHTML=[
  ['8 Forward Deployed & Solutions Eng.','Split: FDE → specialisation in T11; Solutions → T5'],
  ['9 Cybersecurity & Secure Cloud','T7 Cybersecurity & Secure Cloud'],
  ['10 Data Engineering & Analytics','T4 Data Analytics & Engineering (two lanes)'],
- ['New','T5 Enterprise Platforms · T6 Cloud, DevOps & SRE · T9 Embedded, IoT & Semiconductor']
+ ['New','T5 Enterprise Platforms · T6 Cloud Deployment & DevOps · T9 Embedded, IoT & Semiconductor']
 ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 
 const R='var(--red)',B='var(--blue)',A='var(--amber)';
-$('cm').innerHTML=bar([['T1 Java Full Stack',20,R],['T4 Data Analytics & Eng.',12,R],['T2 JavaScript Full Stack',10,R],['T3 Testing & SDET',10,R],['T5 Enterprise Platforms',10,R],['T6 Cloud, DevOps & SRE',8,B],['T8 Python & AI Apps',7,B],['T7 Cybersecurity',6,B],['T9 Embedded & IoT',5,B],['T10 Product Engineering',6,A],['T11 GenAI & Agentic AI',6,A]],22);
+$('cm').innerHTML=bar([['T1 Java Full Stack',20,R],['T4 Data Analytics & Eng.',12,R],['T2 JavaScript Full Stack',10,R],['T3 Testing & SDET',10,R],['T5 Enterprise Platforms',10,R],['T6 Cloud Deployment & DevOps',8,B],['T8 Python & AI Apps',7,B],['T7 Cybersecurity',6,B],['T9 Embedded & IoT',5,B],['T10 Product Engineering',6,A],['T11 GenAI & Agentic AI',6,A]],22);
 
 $('sr').innerHTML=[
  ['LPU Placements (official)','https://www.lpu.in/placements'],

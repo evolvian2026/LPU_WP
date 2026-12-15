@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPU cloud deployment scope</title>
+<meta name="claude:search" content="An addendum that scopes the cloud component of a university technical training programme to application deployment and hosting, deliverable on either Microsoft Azure or AWS. It maps eight deployment capabilities to their AWS and Azure services, shows which capabilities each training track covers, a 30-hour deployment module, where the hours come from, a rebuilt DevOps track and a capstone deployment standard. Also known as a cloud curriculum scope note or multi-cloud training module plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mute:light-dark(#555b66,#a3a9b4);--line:light-dark(#e3e5e9,#262b33);--soft:light-dark(#f5f6f8,#161a21);
+--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--trunk:light-dark(#111,#eef0f3);--sky:light-dark(#b9d0ff,#2c4f99);--aws:light-dark(#b36b00,#ffb400);--az:light-dark(#0a5cff,#6e9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+a{color:var(--blue)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 24px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px}
+h3{font-size:19px;margin:0 0 6px}
+.lede{font-size:18px;max-width:72ch;color:var(--mute);margin:0 0 18px}
+.meta{font-size:14px;color:var(--mute)}
+nav{border-block:1px solid var(--line);background:var(--bg);z-index:5}
+nav .scroll{display:flex;gap:22px;padding:12px 0;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--blue)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section>.w>p{max-width:74ch}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+.changes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--trunk);margin-top:22px}
+.changes div{padding:14px 18px 6px;border-right:1px solid var(--line)}
+.changes div:first-child{padding-left:0}.changes div:last-child{border-right:0}
+.changes b{display:block;font-size:34px;font-weight:800;line-height:1.05}
+.changes span{font-size:14.5px;color:var(--mute)}
+@media(max-width:700px){.changes{grid-template-columns:repeat(2,minmax(0,1fr))}.changes div{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}}
+/* equivalence map */
+.eq{margin-top:22px;display:grid;gap:0}
+.eqh,.eqr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14em) minmax(0,1fr);align-items:stretch}
+.eqh{font-weight:800;font-size:15px;padding-bottom:8px;border-bottom:2px solid var(--trunk)}
+.eqh .l{color:var(--aws);text-align:right;padding-right:16px}.eqh .r{color:var(--az);padding-left:16px}.eqh .m{text-align:center;color:var(--mute);font-weight:600;font-size:13.5px}
+.eqr{border-bottom:1px solid var(--line)}
+.eqr>div{padding:10px 0}
+.eqr .l{text-align:right;padding-right:16px;border-right:6px solid var(--aws)}
+.eqr .r{padding-left:16px;border-left:6px solid var(--az)}
+.eqr .m{background:var(--soft);text-align:center;font-weight:800;padding:10px 8px;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.eqr b{display:block;font-size:16px}
+.eqr small{display:block;color:var(--mute);font-size:13.5px;line-height:1.3}
+@media(max-width:640px){.eqh{display:none}.eqr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.eqr .m{grid-column:1/-1;justify-content:flex-start}.eqr .l{text-align:left;border-right:0;border-left:6px solid var(--aws);padding-left:10px}.eqr .r{padding-left:10px}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
+.rules div{border-top:5px solid var(--blue);padding-top:10px}
+.rules p{margin:0;color:var(--mute);font-size:15px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
+th{text-align:left;font-size:13.5px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--trunk);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:11px 12px 11px 0;vertical-align:top}
+td:first-child{font-weight:800}
+th.aw{color:var(--aws)}th.az{color:var(--az)}
+.grid table{min-width:720px}
+.cov th.s{text-align:center;padding:8px 2px;width:8.5%}
+.cov td{vertical-align:middle;padding:4px 8px 4px 0;line-height:1.25}
+.cov td.c{padding:4px 3px}
+.cov td.c i{display:block;height:24px;border-radius:4px}
+.f{background:var(--blue)}.a{background:var(--sky)}.n{background:var(--soft)}
+.cov td.h{font-weight:800;text-align:right;white-space:nowrap;padding-right:14px}
+.cov tr.dim td:first-child{color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:10px}
+.key span{display:inline-flex;gap:8px;align-items:center}.key i{width:22px;height:14px;border-radius:3px;display:inline-block}
+.mod{display:flex;margin-top:22px;border-radius:8px;overflow:hidden;min-height:96px}
+.mod div{padding:10px 8px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;border-right:2px solid var(--bg);font-size:13.5px;font-weight:600;line-height:1.2;overflow:hidden}
+.mod div:last-child{border-right:0}
+.mod b{font-size:20px;font-weight:800;white-space:nowrap}
+@media(max-width:700px){.mod{flex-wrap:wrap}.mod div{flex:1 1 30%!important;min-height:64px;border-bottom:2px solid var(--bg)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:22px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border-top:5px solid var(--c);padding-top:12px}
+.box ul{margin:8px 0 0;padding-left:20px;font-size:15.5px}
+.box li{margin-bottom:5px}
+.hrs td:nth-child(3){color:var(--mute)}
+.hrs b{color:var(--blue)}
+.t6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+@media(max-width:820px){.t6{grid-template-columns:minmax(0,1fr)}}
+.t6 article{background:var(--soft);border-radius:12px;padding:18px}
+.t6 h3 small{font-weight:600;color:var(--mute);font-size:13.5px}
+.t6 p{margin:8px 0 0;font-size:15px}
+.t6 del{color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;max-width:82ch}
+.steps li{padding-left:44px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--trunk);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:14px}
+.aside{margin-top:22px;font-size:15px;color:var(--mute);max-width:82ch}
+footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="w">
+  <p class="meta">Hitbullseye × Lovely Professional University · Addendum to the 340-hour feasibility review · December 2026</p>
+  <h1>Cloud in every track is for deploying apps, on Azure or AWS</h1>
+  <p class="lede">Cloud content covers only application deployment and hosting, built on eight capabilities that both clouds provide. LPU chooses Azure or AWS for each batch; the hours, outcomes, labs and capstone standard are the same either way. Every track still totals 200 + 140 = 340 hours.</p>
+  <div class="changes" id="chg"></div>
+</header>
+<nav><div class="w scroll">
+  <a href="#equivalence">Azure ↔ AWS</a><a href="#choose">Choosing a cloud</a><a href="#coverage">Coverage by track</a><a href="#module">30 h module</a><a href="#hours">Where hours come from</a><a href="#t6">DevOps track</a><a href="#standard">Capstone standard</a><a href="#labs">Labs</a>
+</div></nav>
+
+<section id="equivalence"><div class="w">
+  <h2>The same eight capabilities on either cloud</h2>
+  <p>Students learn the capability through one cloud's service. Each row is one learning outcome, taught to the same depth whichever cloud the batch uses.</p>
+  <div class="eq"><div class="eqh"><div class="l">AWS</div><div class="m">Capability</div><div class="r">Microsoft Azure</div></div><div id="eqb"></div></div>
+  <table class="stack"><thead><tr><th>Supporting topic</th><th class="aw">AWS</th><th class="az">Azure</th></tr></thead><tbody id="sp"></tbody></table>
+  <p class="note">Supporting topics are taught only as far as deployment needs them.</p>
+</div></section>
+
+<section id="choose"><div class="w">
+  <h2>Pick one cloud per batch, matched to its target recruiters</h2>
+  <div class="rules" id="ru"></div>
+</div></section>
+
+<section id="coverage"><div class="w">
+  <h2>Which capabilities each track covers</h2>
+  <div class="key"><span><i class="f"></i>In depth</span><span><i class="a"></i>Applied, for this role only</span><span><i class="n"></i>Not covered</span></div>
+  <div class="grid scroll"><table class="cov"><thead id="ch"></thead><tbody id="cb"></tbody></table></div>
+  <p class="note">Cloud hours are within each track's 340 hours and are the same on Azure and AWS. T4's engineer lane also uses object storage inside its Databricks block. T7 adds audit logging (CloudTrail on AWS, Activity Log on Azure), the one addition to the eight capabilities.</p>
+  <h3 style="margin-top:28px">Out of scope on both clouds</h3>
+  <table class="stack"><thead><tr><th>Excluded area</th><th class="aw">AWS examples</th><th class="az">Azure examples</th></tr></thead><tbody id="ex"></tbody></table>
+</div></section>
+
+<section id="module"><div class="w">
+  <h2>Cloud Deployment Essentials: 30 hours, deploying the student's own app</h2>
+  <p>Taught in T1 Java, T2 JavaScript and T8 Python, in Phase 2 after the backend framework. One set of lab guides, with an AWS and an Azure version of each lab in Java, Node and Python.</p>
+  <div class="mod" id="mb"></div>
+  <table class="stack"><thead><tr><th>Block</th><th>Hours</th><th class="aw">AWS batch</th><th class="az">Azure batch</th><th>Lab outcome</th></tr></thead><tbody id="mt"></tbody></table>
+  <p class="note">Optional certification: AWS Certified Cloud Practitioner or AZ-900 Azure Fundamentals. The deployment practical below is the real assessment.</p>
+</div></section>
+
+<section id="hours"><div class="w">
+  <h2>Where the extra hours come from: every track stays at 340</h2>
+  <table class="stack hrs"><thead><tr><th>Track</th><th>Phase 2 after the change</th><th>Net change</th></tr></thead><tbody id="hr"></tbody></table>
+  <div class="two">
+    <div class="box" style="--c:var(--blue)"><h3>Shorter cloud blocks</h3><ul id="lt"></ul></div>
+    <div class="box" style="--c:var(--line)"><h3>No cloud module</h3><ul>
+      <li><b>T5 Enterprise Platforms:</b> Salesforce and ServiceNow are hosted SaaS.</li>
+      <li><b>T9 Embedded & IoT:</b> the IoT block uses its own MQTT broker.</li>
+      <li><b>T10 Product Engineering:</b> the focus is interviews and system design. Students may deploy their capstone on the managed app platform with the T1 lab guides, self-paced.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="t6"><div class="w">
+  <h2>T6 becomes Cloud Deployment & DevOps, on Azure or AWS</h2>
+  <p>Infrastructure administration, Kubernetes, Terraform and SRE operations come out. The track teaches deployment pipelines on the eight capabilities.</p>
+  <div class="t6">
+    <article><h3>Before <small>Cloud, DevOps & SRE</small></h3>
+      <p><b>Phase 1 · 200</b> Core 70 · Linux & networking 40 · Python & Bash 25 · Git & CI 15 · <del>Azure administration 50</del></p>
+      <p><b>Phase 2 · 140</b> <del>Docker & Kubernetes 40 · Terraform 20</del> · CI/CD 20 · <del>monitoring & SRE 15</del> · capstone 30 · cert 15</p></article>
+    <article style="border-left:8px solid var(--blue)"><h3>After <small>Cloud Deployment & DevOps</small></h3>
+      <p><b>Phase 1 · 200</b> Core 70 · Linux & networking fundamentals 35 · Python & Bash 25 · Git & CI 15 · <b>Docker 20</b> · <b>cloud deployment foundations: identity, VMs, storage, managed database 35</b></p>
+      <p><b>Phase 2 · 140</b> <b>container registry & hosting 30 · managed app platform 10 · serverless 15 · CI/CD to the cloud 20 · monitoring & release practices (blue/green, rollback) 20</b> · capstone 30 · cert/interview 15</p></article>
+  </div>
+  <table class="stack"><thead><tr><th>Certification</th><th class="aw">AWS batch</th><th class="az">Azure batch</th></tr></thead><tbody>
+    <tr><td>Foundation</td><td>AWS Certified Cloud Practitioner</td><td>AZ-900 Azure Fundamentals</td></tr>
+    <tr><td>Stretch (deployment-centred)</td><td>AWS Certified Developer – Associate</td><td>AZ-204 Developing Solutions for Microsoft Azure</td></tr></tbody></table>
+  <p class="aside"><b>Role outcomes:</b> DevOps or deployment engineer trainee, cloud support associate (application side), build & release engineer. The stretch exams focus on deployment, so they fit this scope better than architect or administrator exams. <b>Electives outside the 340 h:</b> Kubernetes and Terraform.</p>
+</div></section>
+
+<section id="standard"><div class="w">
+  <h2>A capstone counts only when it is live on the batch's cloud</h2>
+  <p>Applies to T1, T2, T6, T8 and T11. Assessed by a 90-minute practical: deploy a provided app version, diagnose one planted fault from the logs, and roll back.</p>
+  <ol class="steps" id="st"></ol>
+</div></section>
+
+<section id="labs" style="border-bottom:0"><div class="w">
+  <h2>Labs need student accounts and spending guardrails on either cloud</h2>
+  <table class="stack"><thead><tr><th>Need</th><th class="aw">AWS batches</th><th class="az">Azure batches</th></tr></thead><tbody id="lb"></tbody></table>
+  <p class="aside">Students must never need a personal payment card. One set of lab guides with AWS and Azure versions keeps T1, T2 and T8 consistent: about 37% of the suggested cohort mix.</p>
+  <p class="aside"><b>Effect on earlier recommendations.</b> All 11 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T2, microservices (T1) and LLM/RAG (T8) each lose 5 hours, and T6 no longer prepares students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
+</div></section>
+<footer class="w">Prepared by Hitbullseye for LPU. Amends the 340-hour feasibility review and the track review.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+$('chg').innerHTML=[['Azure or AWS','Chosen per batch; same hours and outcomes'],['20 → 30 h','Deployment module in T1, T2 and T8'],['T6','Rebuilt around deployment pipelines'],['340 h','Every track total, unchanged']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+
+$('eqb').innerHTML=[
+ ['Identity & access','IAM','users, roles, policies','Entra ID + Azure RBAC','managed identities for apps'],
+ ['Virtual machines','EC2','Elastic IP, security groups','Virtual Machines','static public IP, network security groups'],
+ ['Object storage & static hosting','S3','pre-signed URLs, bucket policies','Blob Storage','static website, SAS tokens'],
+ ['Managed relational database','RDS','MySQL / PostgreSQL','Azure Database','for PostgreSQL / MySQL, flexible server'],
+ ['Container registry & hosting','ECR + ECS','on Fargate','ACR + Container Apps','serverless containers'],
+ ['Managed app platform','Elastic Beanstalk','rolling deploys','App Service','deployment slots'],
+ ['Serverless functions','Lambda','API Gateway as HTTP trigger','Azure Functions','HTTP and Blob triggers'],
+ ['Monitoring & logs','CloudWatch','logs, dashboards, alarms','Azure Monitor','Log Analytics, Application Insights']
+].map(r=>`<div class="eqr"><div class="l"><b>${r[1]}</b><small>${r[2]}</small></div><div class="m">${r[0]}</div><div class="r"><b>${r[3]}</b><small>${r[4]}</small></div></div>`).join('');
+$('sp').innerHTML=[['Networking basics','Default VPC, security groups','Default virtual network, network security groups'],['Load balancing','Application Load Balancer basics','Container Apps / App Service built-in ingress'],['Cost guardrails','AWS Budgets, billing alarms','Cost Management budgets and alerts'],['CI/CD sign-in','GitHub Actions with OIDC to an IAM role','GitHub Actions with workload identity federation to Entra ID']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+$('ru').innerHTML=[
+ ['One cloud per batch','Each batch learns one cloud in depth; 340 hours has no room for both. Different batches and tracks may use different clouds.'],
+ ['Match the target recruiters','Azure suits batches aimed at services and consulting firms with large Microsoft practices, and pairs with the T1 .NET variant. AWS suits batches aimed at product companies, startups and GCCs on AWS.'],
+ ['Demand is comparable','2026 postings show Azure at 19.2% and AWS at 17.1%. Neither choice disadvantages students.'],
+ ['Check labs and trainers first','Confirm student lab accounts and certified trainers for the chosen cloud before the batch starts.'],
+ ['Hand out the equivalence table','Every student can then name the matching service on the other cloud in interviews. Deployment skills transfer well.']
+].map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+
+const S=['Identity','VMs','Storage','Database','Containers','App platform','Serverless','Monitoring'];
+$('ch').innerHTML=`<tr><th>Track</th><th style="text-align:right;padding-right:14px">Cloud hours</th>${S.map(s=>`<th class="s">${s}</th>`).join('')}</tr>`;
+const R=[
+ ['T1 Java Full Stack','30','ffffffff'],['T2 JavaScript Full Stack','30','ffffffff'],['T8 Python Backend & AI Apps','30','ffffffff'],
+ ['T6 Cloud Deployment & DevOps','~130','ffffffff'],
+ ['T7 Cybersecurity & Secure Cloud','25','fafaa-af'],
+ ['T3 Software Testing & SDET','15','aaa--a-a'],
+ ['T4 Data, engineer lane','10','a-fa--aa'],
+ ['T11 Applied GenAI & Agentic AI','10','a-a-a-fa'],
+ ['T4 Data, analyst lane','5','a-aa----'],
+ ['T5 Enterprise Platforms','0','--------'],['T9 Embedded, IoT & Semiconductor','0','--------'],['T10 Product Engineering','0','--------']];
+const M={f:'f',a:'a','-':'n'},L={f:'in depth',a:'applied','-':'not covered'};
+$('cb').innerHTML=R.map(r=>`<tr class="${r[1]=='0'?'dim':''}"><td>${r[0]}</td><td class="h">${r[1]} h</td>${[...r[2]].map((c,i)=>`<td class="c"><i class="${M[c]}" title="${S[i]}: ${L[c]}" aria-label="${S[i]}: ${L[c]}"></i></td>`).join('')}</tr>`).join('');
+
+$('ex').innerHTML=[
+ ['Cloud architecture design','Multi-region HA/DR, Well-Architected reviews','Multi-region HA/DR, Well-Architected reviews'],
+ ['Network engineering','Custom VPC design, Transit Gateway, VPN, Direct Connect','Custom VNet design, Virtual WAN, VPN Gateway, ExpressRoute'],
+ ['Infrastructure administration','Organizations, multi-account set-up, Systems Manager at scale','Management groups, landing zones, Arc / Update Manager at scale'],
+ ['Orchestration beyond the managed service','EKS / Kubernetes','AKS / Kubernetes'],
+ ['Infrastructure as Code in depth','Terraform, advanced CloudFormation / CDK','Terraform, advanced Bicep / ARM'],
+ ['Data and analytics platforms','Redshift, EMR, Glue, Kinesis in depth','Synapse, Data Factory, HDInsight, Event Hubs in depth'],
+ ['Cost and governance programmes','FinOps, Control Tower','FinOps, Azure Policy at scale']
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const B=[['Account, guardrails & identity',3,'IAM, Budgets','Entra ID, RBAC, Cost Management','Sandbox with MFA, a least-privilege deploy identity and a budget alert','#0b1f4d'],
+ ['Virtual machine',4,'EC2','Virtual Machines','Backend behind Nginx on a fixed public address','#0a5cff'],
+ ['Static & files',3,'S3','Blob Storage','React build hosted; uploads with time-limited links','#2f74ff'],
+ ['Database',3,'RDS','Azure Database for PostgreSQL/MySQL','App connected; backup taken and restored','#0a5cff'],
+ ['App platform',3,'Elastic Beanstalk','App Service','Deployed without servers; rolling update and rollback (slot swap on Azure)','#2f74ff'],
+ ['Containers',6,'Docker, ECR, ECS (Fargate)','Docker, ACR, Container Apps','Image pushed; service running behind ingress; new version rolled out','#0a5cff'],
+ ['Serverless',3,'Lambda (+ API Gateway trigger)','Azure Functions','HTTP- and storage-triggered functions with scoped permissions','#2f74ff'],
+ ['Monitor',2,'CloudWatch','Azure Monitor, Application Insights','Dashboard, error alert, a broken deployment debugged from logs','#0a5cff'],
+ ['CI/CD',3,'GitHub Actions → Beanstalk / ECS','GitHub Actions → App Service / Container Apps','Push-to-deploy pipeline with short-lived credentials','#00a05a']];
+$('mb').innerHTML=B.map(b=>`<div style="flex:${b[1]};background:${b[5]}"><span>${b[0]}</span><b>${b[1]} h</b></div>`).join('');
+$('mt').innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td><td>${b[4]}</td></tr>`).join('')+'<tr><td>Total</td><td>30</td><td></td><td></td><td></td></tr>';
+
+$('hr').innerHTML=[
+ ['T1 Java Full Stack','Spring Boot 55 · microservices 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Spring −5, microservices −5, cloud +10'],
+ ['T2 JavaScript Full Stack','Node 35 · databases 20 · testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','Next.js becomes an elective; cloud +10'],
+ ['T8 Python Backend & AI','REST/auth/ORM 25 · LLM & RAG 30 · async & testing 10 · <b>Cloud Deployment Essentials 30</b> · capstone 30 · interview 15','LLM −5, async −5, cloud +10'],
+ ['T3 SDET','… <b>CI/CD & cloud test environments 15</b> …','Same hours, on the chosen cloud'],
+ ['T4 Data, engineer lane','modelling 20 · Spark 35 · <b>Databricks with cloud data lake 20</b> · <b>cloud for data pipelines 10</b> · Airflow/dbt 10 · capstone 30 · cert 15','Data Factory removed; same total'],
+ ['T4 Data, analyst lane','Power BI 30 · cases 20 · Python analytics 25 · ML 15 · <b>cloud data sources 5</b> · capstone 30 · cert 15','Cases −5, cloud +5'],
+ ['T7 Cybersecurity','VAPT 50 · <b>Securing cloud deployments 25</b> · GRC & IR 20 · capstone 30 · cert 15','Same hours, scoped to deployments'],
+ ['T11 GenAI & Agentic AI','LLM APIs 15 · RAG 25 · agents 25 · evals 10 · FDE 10 · <b>cloud deployment 10</b> · capstone 30 · interview 15','RAG −5, evals −5, cloud +10']
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+$('lt').innerHTML=[
+ ['T3 SDET (15 h)','Docker 3 · GitHub Actions test pipelines 4 · app under test on a VM or app platform 3 · reports to object storage 1 · log triage 2 · identity for CI 2'],
+ ['T7 Cybersecurity (25 h)','Identity & least privilege 6 · network security groups 4 · storage security & encryption 4 · database access & encryption 3 · securing containers and functions (secrets, registry scanning) 4 · logging, audit and alerts 4'],
+ ['T4 engineer lane (10 h)','Object storage as data lake, managed database as source, functions for event ingestion, pipeline identities and alerts. Warehouse and ETL services stay out.'],
+ ['T4 analyst lane (5 h)','Object storage and the managed database as reporting sources, with read-only access'],
+ ['T11 GenAI (10 h)','RAG or agent app as a container or function, documents in object storage, scoped identity, monitoring for latency, errors and usage']
+].map(l=>`<li><b>${l[0]}:</b> ${l[1]}</li>`).join('');
+
+$('st').innerHTML=[
+ ['Hosting.','Backend on the managed app platform (Beanstalk / App Service), container hosting (ECS / Container Apps) or serverless (Lambda / Functions). VM-only is accepted for T1/T2 only with a load balancer or a documented restart process.'],
+ ['Data.','Relational data on the managed database; files and static assets in object storage (S3 / Blob Storage).'],
+ ['Security.','A least-privilege identity per component (IAM role / managed identity), no keys or connection secrets in the repository, database not publicly accessible.'],
+ ['Pipeline.','A push to main deploys automatically through GitHub Actions with short-lived credentials (OIDC / workload identity federation).'],
+ ['Observability.','A monitoring dashboard and at least one alert (CloudWatch / Azure Monitor), shown firing.'],
+ ['Cost hygiene.','Budget alert set; resources tagged, then stopped or deleted after assessment.']
+].map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join('');
+$('lb').innerHTML=[
+ ['Student accounts','AWS Academy Learner Labs, or institution-managed sandbox accounts with spending limits','Azure for Students credits, or institution-managed subscriptions with spending limits'],
+ ['Guardrails','Budgets, auto-stop schedules for EC2/RDS, nightly clean-up script','Cost Management budgets, VM auto-shutdown, database stop schedule, nightly clean-up script'],
+ ['Trainer level','AWS Developer – Associate or equivalent deployment experience','AZ-204 or equivalent deployment experience']
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

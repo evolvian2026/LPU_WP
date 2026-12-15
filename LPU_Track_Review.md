@@ -47,7 +47,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 
 **What this means for the track design:**
 1. DSA, aptitude and SQL are still the gate, so every track needs them.
-2. Teach Azure first and AWS second.
+2. Azure and AWS demand is close, so either cloud works. Choose one per batch to match its target recruiters, and keep the content to deployment and hosting (see the cloud scope addendum).
 3. Data and AI demand is real, but fresher seats sit mostly in analytics and data engineering, not in "AI engineer" roles.
 4. AI fluency is now a baseline skill in every track, not only the GenAI track.
 
@@ -59,14 +59,14 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 |---|---|---|---|---|---|
 | 1 | Core Java + Java Full Stack (Spring Boot) + (DSA / Cloud) | **High** | Very high | **Keep: flagship** | Make DSA mandatory (remove the DSA/Cloud choice). Add a React or Angular front end, SQL/JPA, REST, microservices basics, JUnit, Git, Docker. Offer a **.NET variant** for the .NET + Azure demand at services firms. Cloud only as deployment exposure. |
 | 2 | Python + Python Full Stack + (DSA / Cloud) | Medium | Medium–low | **Restructure** | Python full stack (Django) has thin campus demand next to Java full stack. Python demand comes from data and AI. Reposition as **Python Backend & AI Applications** (FastAPI/Django, SQL, REST, LLM API integration), feeding the GenAI and Data tracks. |
-| 3 | DSA + DevOps + Cloud Computing + API Lifecycle | **Low as a bundle** | n/a | **Dissolve** | DSA is a skill, not a job. Move it to the Placement Core (everyone) and Product Engineering (advanced level). DevOps + Cloud become a **standalone Cloud, DevOps & SRE** track. API work goes inside each development track. |
+| 3 | DSA + DevOps + Cloud Computing + API Lifecycle | **Low as a bundle** | n/a | **Dissolve** | DSA is a skill, not a job. Move it to the Placement Core (everyone) and Product Engineering (advanced level). DevOps + Cloud become a **standalone Cloud Deployment & DevOps** track (Azure or AWS). API work goes inside each development track. |
 | 4 | MERN Stack + DevOps + Cloud + API Lifecycle | Medium–high | Medium | **Keep and refocus** | Reframe as **JavaScript Full Stack (MERN + TypeScript/Next.js)**. Drop the Cloud/API add-on; add TypeScript, testing, containerised deployment, basic CI. React is also the front end used in Track 1. |
 | 5 | Software Testing: QA Automation & SDET Using AI | **High** | High, steady | **Keep** | Position as **SDET**, not manual QA: Java/Python + Selenium/Playwright + API testing (RestAssured/Postman) + CI. AI-assisted test generation sets it apart. Align to ISTQB Foundation. |
 | 6 | Advanced DSA + System Design + Cloud + API Lifecycle | High (product/GCC) | Low | **Keep: entry by assessment, sharpen** | Rename **Product Engineering (Advanced DSA + System Design)**. Remove Cloud/API. Add CS fundamentals (OS, DBMS, CN), LLD/OOD, competitive programming, mock interviews. Entry by assessment (top ~5–8%). |
 | 7 | Applied Generative AI & Agentic AI Engineering | High signal | Low (fresher) | **Keep: entry by assessment** | Require Python + ML basics. Outcome: AI application engineer (RAG, agents, evals, LLMOps). **Absorb Forward Deployed Engineering as a specialisation.** AI fluency also goes into every other track. |
 | 8 | Forward Deployed & Solutions Engineering | **Low as titled** | Very low | **Reposition (split)** | "FDE" is a niche title with few campus seats in India. Similar roles that hire in volume are solutions, implementation, pre-sales and technical consultant roles on enterprise platforms. **FDE → specialisation of #7; Solutions engineering → new Enterprise Platforms track.** |
 | 9 | Cybersecurity & Secure Cloud | Medium–high | Medium | **Keep** | Build it around **SOC analyst, VAPT, GRC and cloud security** roles (Big 4, MSSPs, security product firms). Make it lab-heavy and align to Security+/CEH/cloud-security certifications. Networking + Linux are prerequisites. |
-| 10 | Data Engineering & Analytics | **High, rising** | High | **Keep: split into two lanes** | **Analyst/BI lane:** SQL, Excel, Power BI, Python, statistics. High volume and open to non-CSE students. **Engineer lane:** Spark, Databricks, Azure Data Factory/Snowflake, Airflow, dbt. |
+| 10 | Data Engineering & Analytics | **High, rising** | High | **Keep: split into two lanes** | **Analyst/BI lane:** SQL, Excel, Power BI, Python, statistics. High volume and open to non-CSE students. **Engineer lane:** Spark, Databricks, Snowflake, Airflow, dbt, on Azure or AWS. |
 
 **Scorecard:** 6 keep (2 of them with entry by assessment) · 2 restructure / refocus · 1 dissolve · 1 reposition.
 
@@ -78,7 +78,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 aptitude & reasoning · DSA fundamentals (arrays → graphs, easy–medium) · solid skill in one language · SQL · CS fundamentals (OOP, DBMS, OS, CN basics) · Git & Linux · communication & interview readiness · AI-assisted development (Copilot/LLM tools, used responsibly).
 Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, Accenture, Infosys, TCS, Wipro).
 
-**R2. Turn Cloud + DevOps + API into one shared "Cloud-Native Delivery" module** taught once, not added to every track. Every development track gets the same short block: Docker, CI/CD, deploying to Azure/AWS, and REST/OpenAPI design and testing. In-depth cloud moves to the dedicated Cloud, DevOps & SRE track. Teach Azure first, in line with demand data.
+**R2. Turn Cloud + DevOps + API into one shared "Cloud Deployment Essentials" module** taught once, not added to every track. Every development track gets the same 30 h block on **Azure or AWS, chosen per batch**: identity, virtual machines, object storage, managed database, containers, managed app platform, serverless, monitoring and push-to-deploy CI/CD. The scope is deployment and hosting only, not architecture or infrastructure administration. API design and testing is taught inside each track (R5). Deployment pipelines in depth move to the dedicated Cloud Deployment & DevOps track. The cloud scope addendum maps each capability to its Azure and AWS service.
 
 **R3. Organise tracks by job lane and tier, not by technology stack:**
 - **Tier 1 (Volume):** mass-recruiter lanes, sized for most students.
@@ -99,7 +99,7 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 
 | New track | Why it matters for LPU | Typical roles & recruiters | Anchor certifications | Impact |
 |---|---|---|---|---|
-| **Cloud, DevOps & SRE** (Azure-first) | Cloud and DevOps rank among the top fresher hiring priorities; it replaces incoherent #3 with a real job | Cloud operations associate, DevOps trainee, cloud support engineer: services cloud practices, MSPs, GCCs | AZ-900/AZ-104, AWS CCP/SAA, Terraform Associate | **High** |
+| **Cloud Deployment & DevOps** (Azure or AWS, chosen per batch) | Cloud and DevOps rank among the top fresher hiring priorities; it replaces incoherent #3 with a real job | DevOps / deployment engineer trainee, cloud support associate, build & release engineer: services cloud practices, MSPs, GCCs | AZ-900 → AZ-204, or AWS Cloud Practitioner → Developer – Associate | **High** |
 | **Enterprise Platforms & Solutions Consulting** (Salesforce, ServiceNow, SAP, Microsoft Power Platform/Dynamics) | Large fresher intake in the platform practices of Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4; lower coding barrier opens it to BCA/B.Sc students; takes over the solutions-engineering aim of #8 | Salesforce/ServiceNow developer or admin, SAP associate consultant, functional/technical consultant, implementation engineer | Salesforce Admin/PD1, ServiceNow CSA, SAP associate, PL-200 | **High** |
 | **Embedded Systems, IoT & Semiconductor** (for ECE/EEE/Robotics) | LPU's top 2025 offers went to ECE/robotics students; India's semiconductor and automotive-electronics build-out is creating fresher demand; today no track covers these branches | Embedded software engineer, verification trainee, automotive software (AUTOSAR), IoT engineer | Vendor MCU/RTOS certificates; VLSI tool exposure | **High for non-CS branches** |
 
@@ -118,7 +118,7 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
                                          │
      ┌───────────────────────────────────┼────────────────────────────────────┐
  TIER 1: VOLUME                   TIER 2: SPECIALIST                 TIER 3: PREMIUM (by assessment)
- T1 Java Full Stack (+.NET)       T6 Cloud, DevOps & SRE   [new]     T10 Product Engineering
+ T1 Java Full Stack (+.NET)       T6 Cloud Deploy & DevOps [new]     T10 Product Engineering
  T2 JavaScript Full Stack         T7 Cybersecurity & Secure Cloud        (Adv. DSA + System Design)
  T3 Software Testing & SDET + AI  T8 Python Backend & AI Apps        T11 Applied GenAI & Agentic AI
  T4 Data Analytics & Engineering  T9 Embedded, IoT & Semiconductor       (+ Forward Deployed / AI
@@ -139,7 +139,7 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 | 8 Forward Deployed & Solutions Eng. | **Split:** FDE → specialisation in T11; Solutions → **T5** |
 | 9 Cybersecurity & Secure Cloud | **T7 Cybersecurity & Secure Cloud** |
 | 10 Data Engineering & Analytics | **T4 Data Analytics & Engineering** (analyst + engineer lanes) |
-| (none) | **New: T5 Enterprise Platforms, T6 Cloud/DevOps/SRE, T9 Embedded/IoT/Semiconductor** |
+| (none) | **New: T5 Enterprise Platforms, T6 Cloud Deployment & DevOps, T9 Embedded/IoT/Semiconductor** |
 
 ### Suggested cohort mix (a starting proposal, to be adjusted with DCS offer data)
 
@@ -150,7 +150,7 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 | T2 JavaScript Full Stack | 10% |
 | T3 Software Testing & SDET | 10% |
 | T5 Enterprise Platforms | 10% |
-| T6 Cloud, DevOps & SRE | 8% |
+| T6 Cloud Deployment & DevOps | 8% |
 | T8 Python Backend & AI Apps | 7% |
 | T7 Cybersecurity | 6% |
 | T10 Product Engineering (by assessment) | 6% |
