@@ -32,6 +32,8 @@ DOCS = [
     ("LPU_Track_Weekly_Schedules.pdf", "Week-by-week schedules", "content", "Pacing at about 10 hours a week, with milestones."),
     ("LPU_Daily_Lecture_Plans.xlsx", "Daily lecture plans (Excel)", "content",
      "Hour-by-hour plan per track with dates; change a start date or add a holiday in the Settings sheet and every date moves."),
+    ("LPU_Track_Evaluation_Rubrics.pdf", "Evaluation rubrics and performance buckets", "content",
+     "Phase 1 and Phase 2 rubrics for every track, and the rules that place each student in the Higher or Lower bucket after each phase."),
     ("LPU_Track_Project_Recommendations.pdf", "Projects, set 1 (foundation to capstone)", "projects",
      "20 projects per track with problem statements, guidelines and step-by-step instructions."),
     ("LPU_Track_Project_Recommendations_Set2.pdf", "Projects, set 2 (industry, intermediate to advanced)", "projects",

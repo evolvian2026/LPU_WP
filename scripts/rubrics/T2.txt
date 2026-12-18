@@ -1,0 +1,52 @@
+# T2 .NET Full Stack
+lang: C#
+gate: C# and .NET fundamentals, LINQ, ADO.NET, HTML/CSS/TypeScript and Angular
+dep: deployed on AWS through a GitHub Actions pipeline, with a managed database and a health check
+iv: C#, OOP, LINQ, ASP.NET Core, Entity Framework Core and SQL questions, with one live coding problem in C#
+c: A strong T2 capstone runs end to end on AWS: an Angular front end, an ASP.NET Core Web API with Identity or JWT and role-based access, EF Core migrations over SQL Server or PostgreSQL, xUnit tests, audit logging where the domain needs it, and a CI pipeline that deploys on merge.
+a1: Set 2 projects from week 1 of Phase 2; a second bounded context in their API; AWS practice exam early.
+b1: C# and LINQ drills, the ADO.NET CRUD app rebuilt with xUnit tests, the Angular catalogue rebuilt with services and routing, and a weekly AI-off DSA set.
+a2: Higher-band and .NET-focused drives; Tier-Upgrade Sprint on system design and advanced DSA.
+b2: ASP.NET Core API rebuilt from a spec with EF Core and tests, two extra AI-off mock coding rounds and a second technical mock interview.
+
+@ p1 mt 14 | C# and .NET fundamentals | C# and LINQ module test: MCQ plus coding (AI-off, 90 min)
+4: Models problems with classes, interfaces and records; writes correct LINQ queries and async code; handles exceptions; code passes hidden tests.
+3: Correct C# and LINQ for standard tasks; small slips with value/reference types, async or exceptions.
+2: Basic C# works; LINQ queries need help; code needs fixes to pass tests.
+1: Cannot complete a basic C# task without help.
+
+@ p1 mt 8 | HTML, CSS, JavaScript and TypeScript | Web module test: layout task plus TypeScript questions (AI-off, 60 min)
+4: Responsive, semantic layout; typed TypeScript with interfaces and generics; async calls with error handling.
+3: Working responsive page and typed code; minor gaps in types or async handling.
+2: Layout works on one screen size; types used loosely (any); async confused.
+1: Cannot complete the layout or a basic typed function.
+
+@ p1 mt 8 | Angular | Angular mini-project review: product catalogue against a mock API
+4: Components, services, routing, reactive forms and HTTP with error handling; observables used correctly; explains the design.
+3: Working app with components and services; forms or error handling thin.
+2: App works partly; logic sits in components; little error handling.
+1: App does not run, or the student cannot explain it.
+
+@ p1 mp 15 | Phase 1 mini-projects | Inventory console app with LINQ, ADO.NET CRUD app with xUnit tests, responsive site in TypeScript; each by pull request with an AI-use note
+4: All projects complete, tested and documented with clear commits; goes beyond the brief.
+3: All projects complete and working; tests or documentation light.
+2: One project missing or incomplete; happy path only.
+1: Two or more projects missing, or work the student cannot explain.
+
+@ p2 pr 13 | ASP.NET Core API practical | Build and test a Web API from a written spec in 3 hours
+4: All endpoints correct with EF Core, validation, Identity/JWT, role checks and xUnit tests; clean layering; finishes in time.
+3: Endpoints work and are secured; a few tests or validations missing.
+2: Some endpoints work; security or persistence incomplete.
+1: API does not start, or fewer than half the endpoints work.
+
+@ p2 pr 12 | AWS deployment practical | 90-minute practical on AWS: deploy the student's API and Angular app with a managed database and CI
+4: Front end on S3/CloudFront or equivalent, API on Elastic Beanstalk or ECS, RDS, least-privilege IAM, secrets out of code, CI deploy and rollback.
+3: Full app deployed with CI; one manual step or broad permissions.
+2: Part of the app deployed, or deployed by hand.
+1: Nothing reachable at the end.
+
+@ p2 tr 5 | AWS Cloud Practitioner practice exam | Full practice exam (the certification itself is optional)
+4: 85% or more.
+3: 75–84%.
+2: 60–74%.
+1: Below 60%.

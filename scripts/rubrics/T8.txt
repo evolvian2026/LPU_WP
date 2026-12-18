@@ -1,0 +1,64 @@
+# T8 Cybersecurity & Secure Cloud
+lang: Python
+gate: networking, Linux and scripting, security fundamentals, and SOC operations and SIEM
+dep: delivered in the cyber range or a cloud lab account, with evidence, findings and fixes documented and reproducible
+iv: Networking, the OWASP Top 10, SOC triage, SIEM queries, cloud security and incident-response questions, with a short live investigation
+c: A strong T8 capstone shows professional judgement: findings verified rather than copied from a scanner, risk rated sensibly, fixes that work, and a client-ready report or a working SOC pipeline with tuned rules and a tested playbook.
+a1: Set 2 projects from week 1 of Phase 2; CTF participation; Security+ practice exam early.
+b1: Subnetting and packet-capture drills, Linux and scripting practice, ten more alert triages with written findings, and a weekly AI-off DSA set in Python.
+a2: SOC, VAPT and cloud-security drives at higher bands; Tier-Upgrade Sprint on cloud security and detection engineering.
+b2: The VAPT report rewritten after review, a second SIEM investigation, a Security+ revision plan and a second mock interview.
+
+@ p1 mt 10 | Networking | Networking and subnetting test (AI-off, 60 min)
+4: Subnets quickly and correctly; explains TCP/IP, DNS, HTTP/TLS and common attacks on them; reads packet captures.
+3: Mostly correct; slow or minor errors.
+2: Basic concepts; subnetting errors.
+1: Major gaps.
+
+@ p1 mt 5 | Linux and scripting | Practical: log-parsing script that flags suspicious logins
+4: Correct, robust script with clear output; uses Linux tools well.
+3: Working script; minor gaps.
+2: Works partly.
+1: Not working.
+
+@ p1 mt 5 | Security fundamentals | Threat model for a sample web app
+4: Clear assets, trust boundaries and threats (STRIDE or similar) with sensible mitigations.
+3: Sound model with minor gaps.
+2: Threats listed without structure.
+1: Incomplete.
+
+@ p1 mt 10 | SOC operations and SIEM | SIEM investigation practical (60 min)
+4: Writes correct queries, correlates events, separates true from false positives and writes clear findings with next steps.
+3: Correct triage on most alerts; findings brief.
+2: Finds some signals; misses correlations.
+1: Cannot run a basic investigation.
+
+@ p1 mp 15 | Phase 1 lab portfolio | Packet-capture investigations, triage of 20 simulated alerts with written findings; each with an AI-use note
+4: All complete; findings precise, evidence attached, written for an analyst who reads them next.
+3: All complete; write-ups brief.
+2: One missing or findings vague.
+1: Two or more missing, or work the student cannot explain.
+
+@ p2 pr 12 | VAPT report review | Full VAPT of a deliberately vulnerable lab with a client-ready report
+4: Methodical testing within scope; findings verified with evidence; sensible risk ratings; clear remediation; an executive summary a client could act on.
+3: Sound findings and report; minor gaps in evidence or ratings.
+2: Scanner output with little verification; weak report.
+1: Little testing or no usable report.
+
+@ p2 pr 8 | Cloud security review practical | Review and fix a misconfigured cloud deployment
+4: Finds identity, network, storage and logging issues; fixes them with least privilege; documents before and after.
+3: Finds and fixes most issues.
+2: Finds some issues; fixes partial.
+1: Few issues found.
+
+@ p2 pr 5 | GRC and incident response | Risk register and incident-response playbook review
+4: Risks rated and owned; a playbook with clear roles, steps and communications; maps to a standard (ISO 27001, NIST).
+3: Sound with minor gaps.
+2: Generic or incomplete.
+1: Missing.
+
+@ p2 tr 5 | Security+ mock exam | Full CompTIA Security+ practice exam
+4: 85% or more.
+3: 75–84%.
+2: 60–74%.
+1: Below 60%.

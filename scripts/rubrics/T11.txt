@@ -1,0 +1,64 @@
+# T11 Applied GenAI & Agentic AI Engineering
+lang: Python
+gate: advanced Python and data libraries, math for ML, machine learning fundamentals, and deep learning and transformers
+dep: deployed on the batch's cloud (AWS default) with an evaluation run in CI, cost and latency monitoring, and secrets out of code
+iv: ML fundamentals, transformers, RAG, agents, evaluation and LLMOps questions, a live Python problem, and a walkthrough of the take-home build
+c: A strong T11 capstone is measured, not just demonstrated: a RAG system, agent workflow or fine-tuned model with an evaluation set, numbers on quality, cost and latency, guardrails against prompt injection and tool misuse, human approval where actions matter, and a cloud deployment.
+a1: Set 2 projects from week 1 of Phase 2; an MCP server or a fine-tuning comparison in the capstone; open-source contribution.
+b1: ML fundamentals revision with two worked models (one tabular, one text), pandas and NumPy drills, the transformer classifier rebuilt with an evaluation, and a weekly AI-off DSA set in Python.
+a2: AI-engineering and product-company drives; Tier-Upgrade Sprint on LLM system design.
+b2: The RAG or agent practical repeated with an evaluation, a second take-home build and a second mock interview; FDE-style or Python backend roles as alternatives.
+
+@ p1 mt 5 | Advanced Python and data libraries | Review: data-processing package with tests
+4: Clean, typed, vectorised NumPy and pandas code; packaged with tests.
+3: Working package; minor gaps.
+2: Works but slow or untested.
+1: Not working.
+
+@ p1 mt 5 | Math for ML | Gradient descent implemented from scratch, with a short viva
+4: Correct implementation; explains gradients, learning rate and convergence clearly.
+3: Correct implementation; explanation partly clear.
+2: Implementation needs help.
+1: Cannot implement or explain.
+
+@ p1 mt 12 | Machine learning fundamentals | ML fundamentals test plus an end-to-end model with a written evaluation (AI-off test, 60 min)
+4: Chooses models and metrics for the problem; avoids leakage; validates properly; explains bias, variance and error analysis.
+3: Correct pipeline and evaluation; minor gaps.
+2: Model trained but validation or metrics wrong.
+1: Major gaps.
+
+@ p1 mt 8 | Deep learning and transformers | Deep-learning lab review: text classifier with a pretrained transformer
+4: Fine-tunes correctly with a held-out evaluation; explains attention, tokenisation and overfitting; reports results honestly.
+3: Working classifier with evaluation; minor gaps.
+2: Runs a notebook without understanding.
+1: Not working.
+
+@ p1 mp 15 | Phase 1 mini-projects | Data-processing package, gradient-descent notebook, end-to-end model, text classifier; each with an AI-use note
+4: All complete, reproducible and clearly written up with results and limits.
+3: All complete; write-ups light.
+2: One missing or results not reproducible.
+1: Two or more missing, or work the student cannot explain.
+
+@ p2 pr 9 | RAG evaluation review | RAG over a real document set, measured against an evaluation set
+4: Good chunking and retrieval choices backed by measurements; answers cited; failure cases analysed; guardrails in place.
+3: Working RAG with an evaluation; analysis thin.
+2: Works on demo questions only.
+1: Not working.
+
+@ p2 pr 9 | Agent build practical | Agent that completes a multi-step task through MCP tools (timed)
+4: Reliable tool use with clear schemas, error handling, limits and human approval on risky actions; evaluated on several runs.
+3: Completes the task most of the time; guardrails partial.
+2: Works once, fragile.
+1: Does not complete the task.
+
+@ p2 pr 7 | Fine-tuning and LLMOps | A LoRA-tuned small model compared with prompting and RAG on the same task
+4: Clean dataset, sound training run, fair comparison on quality, cost and latency, model versioned and served.
+3: Working comparison; minor gaps.
+2: Training ran but the comparison is not fair.
+1: Not done.
+
+@ p2 tr 5 | Take-home build | A take-home AI build reviewed in the mock interview
+4: Working, evaluated and well explained; handles follow-up changes live.
+3: Working; some follow-ups need hints.
+2: Partly working.
+1: Not working.

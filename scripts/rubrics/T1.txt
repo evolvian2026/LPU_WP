@@ -1,0 +1,52 @@
+# T1 Java Full Stack
+lang: Java
+gate: Core Java and OOP, collections and streams, JDBC, HTML/CSS/JavaScript and React
+dep: deployed on the batch's cloud (Azure or AWS) through a GitHub Actions pipeline, with a managed database and a health check
+iv: Core Java, OOP, collections, Spring Boot, REST, JPA and SQL questions, with one live coding problem in Java
+c: A strong T1 capstone runs end to end on the cloud: a React front end, a Spring Boot API secured with JWT and role-based access, JPA over PostgreSQL with sensible relationships, tests with JUnit and MockMvc, Swagger docs and a CI pipeline that deploys on merge.
+a1: Set 2 projects from week 1 of Phase 2; a microservice split of their Phase 1 app; cloud practice exam early.
+b1: OOP and collections drills, two re-built mini-projects (JDBC CRUD app with tests and the React task manager) and a weekly AI-off DSA set at easy-to-medium level.
+a2: Higher-band drives (GenC Next/Pro, Digital, Prime, DSE/SP); Tier-Upgrade Sprint on system design and advanced DSA.
+b2: Spring Boot API rebuilt from a spec with tests, two extra AI-off mock coding rounds and a second technical mock interview.
+
+@ p1 mt 14 | Core Java and OOP | Java module test: MCQ plus coding (AI-off, 90 min)
+4: Designs classes with clear responsibilities; uses interfaces, collections, generics and streams correctly; handles exceptions and resources; code compiles and passes hidden tests.
+3: Writes correct OOP code with collections and streams for standard tasks; small slips with generics, equals/hashCode or exception handling.
+2: Can write classes and loops but misuses inheritance or collections; code needs fixes to compile or pass tests.
+1: Struggles to model a problem in classes; frequent syntax and logic errors.
+
+@ p1 mt 8 | HTML, CSS and JavaScript | Web module test: layout task plus JavaScript questions (AI-off, 60 min)
+4: Builds a responsive, semantic layout with flexbox or grid; uses closures, modules and async/await correctly; handles fetch errors.
+3: Builds a working responsive page; JavaScript correct for common tasks; minor gaps in async handling or accessibility.
+2: Page works on one screen size only; JavaScript works with help; confusion over scope or promises.
+1: Cannot complete the layout or a basic DOM interaction without help.
+
+@ p1 mt 8 | React | React mini-project review: task-manager front end against a mock API
+4: Clean component structure, controlled forms, routing, loading and error states, a custom hook and a few tests; explains every design choice.
+3: Working app with sensible components and state; error states or tests thin.
+2: App works partly; state duplicated or lifted badly; no error handling.
+1: App does not run, or the student cannot explain how it works.
+
+@ p1 mp 15 | Phase 1 mini-projects | Library-management console app, JDBC CRUD app with unit tests, responsive portfolio site; each submitted by pull request with an AI-use note
+4: All projects complete, tested, readable and on GitHub with clear commits and READMEs; goes beyond the brief (validation, pagination, accessibility).
+3: All projects complete and working; tests or documentation light in places.
+2: One project missing or incomplete; code works only on the happy path.
+1: Two or more projects missing, or work the student cannot explain.
+
+@ p2 pr 13 | Spring Boot API practical | Build and test an endpoint set in 3 hours from a written spec
+4: All endpoints correct with DTOs, validation, JPA relationships, JWT security and MockMvc tests; clean layering; finishes in time.
+3: Endpoints work and are secured; a few tests or validation rules missing.
+2: Some endpoints work; security or persistence incomplete; few tests.
+1: API does not start, or fewer than half the endpoints work.
+
+@ p2 pr 12 | Cloud deployment practical | 90-minute practical on the batch's cloud: deploy the student's API and front end with a managed database and CI
+4: Deploys front end, API and database with least-privilege identity, secrets out of code, a CI deploy and a working rollback; explains costs.
+3: Deploys the full app with CI; one manual step or broad permissions.
+2: Deploys part of the app (for example the API only) or deploys by hand.
+1: Nothing reachable at the end of the practical.
+
+@ p2 tr 5 | Cloud certification practice exam | AZ-900 (Azure batches) or AWS Cloud Practitioner (AWS batches) full practice exam
+4: 85% or more: ready to sit the exam.
+3: 75–84%: ready after a short review.
+2: 60–74%: needs a focused revision plan.
+1: Below 60%.

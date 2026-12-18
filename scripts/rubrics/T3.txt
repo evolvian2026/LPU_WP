@@ -1,0 +1,52 @@
+# T3 JavaScript Full Stack (MERN + TypeScript)
+lang: JavaScript
+gate: JavaScript and TypeScript, HTML and CSS, React with routing, state and tests
+dep: deployed on the batch's cloud (Azure or AWS) through a GitHub Actions pipeline, with a managed database and a health check
+iv: JavaScript (closures, the event loop, promises), TypeScript, React, Node.js, Express and database questions, with one live coding problem in JavaScript
+c: A strong T3 capstone runs end to end on the cloud: a typed React front end, a Node and Express API with authentication, a well-chosen database (MongoDB or PostgreSQL) with a reason, real-time or payment features working where the project needs them, tests in CI and a deploy on merge.
+a1: Set 2 projects from week 1 of Phase 2; Next.js elective; cloud practice exam early.
+b1: JavaScript fundamentals drills (scope, closures, async), the React app rebuilt with typed props and tests, and a weekly AI-off DSA set in JavaScript.
+a2: Higher-band and product-company drives; Tier-Upgrade Sprint on system design and advanced DSA.
+b2: Node API rebuilt from a spec with tests, two extra AI-off mock coding rounds and a second technical mock interview.
+
+@ p1 mt 13 | JavaScript and TypeScript | Module test: questions plus coding (AI-off, 90 min)
+4: Explains and uses closures, prototypes, the event loop and async/await; writes typed functions with interfaces and generics; passes hidden tests.
+3: Correct JavaScript and TypeScript for standard tasks; small gaps on async ordering or advanced types.
+2: Basic JavaScript works; async and types confused; code needs fixes.
+1: Cannot complete basic tasks without help.
+
+@ p1 mt 5 | HTML and CSS | Accessible, responsive landing page review
+4: Semantic, accessible (labels, contrast, keyboard) and responsive across sizes; clean CSS.
+3: Responsive and mostly accessible; minor issues.
+2: Works on one screen size; accessibility gaps.
+1: Layout incomplete or broken.
+
+@ p1 mt 12 | React | React project review: multi-page React and TypeScript app with Redux and tests
+4: Clear component and state design, typed props, routing, Redux used where it helps, loading and error states, meaningful tests; explains choices.
+3: Working typed app with routing and state; tests or error states thin.
+2: App works partly; state tangled; types loose.
+1: App does not run, or the student cannot explain it.
+
+@ p1 mp 15 | Phase 1 mini-projects | Utility library with tests, interactive DOM app in TypeScript, landing page; each by pull request with an AI-use note
+4: All projects complete, tested and documented with clear commits; goes beyond the brief.
+3: All projects complete and working; tests or documentation light.
+2: One project missing or incomplete; happy path only.
+1: Two or more projects missing, or work the student cannot explain.
+
+@ p2 pr 13 | Node API practical | Authenticated REST API with Express, a database and tests, built from a written spec in 3 hours
+4: All endpoints correct with validation, authentication, a sensible data model, error handling and tests running in CI; explains MongoDB vs PostgreSQL for the case.
+3: Endpoints work and are secured; tests or validation partial.
+2: Some endpoints work; authentication or persistence incomplete.
+1: API does not start, or fewer than half the endpoints work.
+
+@ p2 pr 12 | Cloud deployment practical | 90-minute practical on the batch's cloud: deploy the student's API and front end with a managed database and CI
+4: Front end, API and database deployed with least-privilege identity, secrets out of code, a CI deploy and a rollback.
+3: Full app deployed with CI; one manual step or broad permissions.
+2: Part of the app deployed, or deployed by hand.
+1: Nothing reachable at the end.
+
+@ p2 tr 5 | Cloud certification practice exam | AZ-900 or AWS Cloud Practitioner full practice exam
+4: 85% or more.
+3: 75–84%.
+2: 60–74%.
+1: Below 60%.

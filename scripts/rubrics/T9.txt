@@ -1,0 +1,64 @@
+# T9 Python Backend & AI Applications
+lang: Python
+gate: Python, advanced Python and OOP, web basics, and FastAPI and Django
+dep: deployed on the batch's cloud (AWS default) through a GitHub Actions pipeline, with a managed database and a health check
+iv: Python (data model, generators, typing), OOP, FastAPI or Django, REST, SQL and LLM-integration questions, with one live coding problem in Python
+c: A strong T9 capstone is a production-style backend: typed FastAPI or Django code, authentication and roles, a sound data model, background jobs where needed, an LLM or RAG feature with an evaluation set and guardrails, tests in CI and a cloud deploy on merge.
+a1: Set 2 projects from week 1 of Phase 2; an agent or MCP feature in the capstone; cloud practice exam early.
+b1: Python fundamentals and OOP drills, the expense tracker rebuilt with types and tests, the FastAPI CRUD API rebuilt from a spec, and a weekly AI-off DSA set in Python.
+a2: Python backend and AI-application drives at higher bands; Tier-Upgrade Sprint on system design and advanced DSA.
+b2: The API practical repeated with tests, two extra AI-off mock coding rounds and a second technical mock interview.
+
+@ p1 mt 12 | Python | Python module test: questions plus coding (AI-off, 90 min)
+4: Idiomatic Python with comprehensions, generators, exceptions, files and the standard library; code passes hidden tests.
+3: Correct Python for standard tasks; small slips.
+2: Basic Python works; gaps in data structures or exceptions.
+1: Cannot complete basic tasks.
+
+@ p1 mt 5 | Advanced Python and OOP | Review: refactor the expense tracker into typed classes
+4: Clear classes, type hints, dataclasses and tests; mypy clean; explains design choices.
+3: Sound refactor with minor gaps.
+2: Classes added but design muddled; few types.
+1: No real refactor.
+
+@ p1 mt 3 | Web basics | Simple front end that calls an API
+4: Working page with error handling and clean JavaScript.
+3: Working page; minor gaps.
+2: Works partly.
+1: Not working.
+
+@ p1 mt 10 | FastAPI and Django | FastAPI / Django practical: CRUD API and admin site from a spec (3 hours)
+4: Correct endpoints with Pydantic models, validation, ORM relationships, error handling and tests; Django admin configured.
+3: Working API and admin; tests or validation partial.
+2: Some endpoints work; persistence or validation incomplete.
+1: Does not run.
+
+@ p1 mp 15 | Phase 1 mini-projects | Command-line expense tracker with tests, typed refactor, front end that calls an API; each by pull request with an AI-use note
+4: All complete, tested and documented with clear commits; goes beyond the brief.
+3: All complete; tests or documentation light.
+2: One missing or incomplete.
+1: Two or more missing, or work the student cannot explain.
+
+@ p2 pr 8 | REST, authentication and ORM | Practical: secured, cached API with role-based access
+4: JWT or OAuth flows, role checks, caching, pagination and migrations done correctly, with tests.
+3: Working and secured; minor gaps.
+2: Partly secured or untested.
+1: Not working.
+
+@ p2 pr 9 | RAG service review | Document Q&A service with citations, reviewed with its evaluation results
+4: Sensible chunking and retrieval, cited answers, an evaluation set with measured accuracy, prompt-injection and cost guardrails.
+3: Working service with an evaluation; guardrails partial.
+2: Works on demo questions only; no measurement.
+1: Not working.
+
+@ p2 pr 8 | Cloud deployment practical | 90-minute practical on the batch's cloud: deploy the API with a managed database and CI
+4: Deployed with least-privilege identity, secrets out of code, a CI deploy and a rollback.
+3: Deployed with CI; one manual step or broad permissions.
+2: Partly deployed or by hand.
+1: Nothing reachable at the end.
+
+@ p2 tr 5 | Cloud certification practice exam | AWS Cloud Practitioner (or AZ-900 on Azure batches) full practice exam
+4: 85% or more.
+3: 75–84%.
+2: 60–74%.
+1: Below 60%.

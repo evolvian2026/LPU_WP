@@ -1,0 +1,58 @@
+# T10 Product Engineering (Advanced DSA + System Design)
+lang: C++ or Java
+gate: DSA to advanced level, C++ or Java, CS fundamentals (OS, networks, DBMS, OOP) and SQL
+dep: runs from a clean checkout with one command, with CI running the tests (cloud deployment optional)
+iv: Product-company loop: two DSA rounds at medium-to-hard level, a CS fundamentals round and a low-level design round
+c: A strong T10 capstone is built to its low-level design: clear classes and interfaces, the right data structures, concurrency handled where the brief needs it (for example seat locking or rate limits), tests for the hard cases and a short HLD note on how it would scale.
+a1: Rated-contest targets raised; HLD reading list; mentoring a Lower-bucket peer for one hour a week.
+b1: A personal problem list by weak topic (graphs, DP, trees), upsolving every contest, a CS fundamentals revision plan with weekly viva, and a move back to a Tier 1 or 2 track if the gap is large and the student agrees.
+a2: Product-company and GCC drives first; Tier-Upgrade Sprint on hard DSA and HLD.
+b2: Extra mock loops, two LLD case studies redone after review, and drives matched to the student's level.
+
+@ p1 mt 15 | Proctored DSA tests | Two proctored DSA tests in Phase 1 (AI-off, 120 min each)
+4: Solves medium and most hard problems with optimal complexity; proves correctness; clean code.
+3: Solves mediums reliably and some hard problems.
+2: Solves easy and some medium problems.
+1: Few problems solved.
+
+@ p1 mt 10 | CS fundamentals | CS fundamentals viva (OS, networks, DBMS, OOP)
+4: Precise answers with examples; connects concepts (for example how a database uses locks and indexes).
+3: Correct on most questions; depth uneven.
+2: Recall without understanding.
+1: Major gaps.
+
+@ p1 mt 5 | Language and SQL | C++ or Java and SQL test (AI-off, 60 min)
+4: Uses the language's library and idioms well; SQL with joins, windows and CTEs correct.
+3: Mostly correct.
+2: Basic only.
+1: Major gaps.
+
+@ p1 mp 15 | Practice record | About 350 graded problems, 50 SQL problems, contest upsolving and the contest template library
+4: At least 90% of the graded list solved, every contest upsolved, a tidy template library and a problem log with notes on patterns.
+3: 75–89% solved; most contests upsolved.
+2: 50–74% solved; upsolving irregular.
+1: Below 50%, or solutions the student cannot explain.
+
+@ p2 pr 10 | Advanced DSA | Two proctored DSA tests in Phase 2 and the student's rated-contest target
+4: Solves hard problems under time; meets or beats the rating target.
+3: Solves mediums and some hard problems; close to the target.
+2: Mediums partial; well below the target.
+1: Few problems solved.
+
+@ p2 pr 9 | Low-level design | Four LLD case studies coded and reviewed
+4: Clean classes, interfaces and patterns where they help; SOLID respected; extensible; concurrency handled; tests.
+3: Sound designs with minor issues.
+2: Works but rigid or tangled.
+1: No coherent design.
+
+@ p2 pr 6 | High-level design | Three HLD write-ups with diagrams
+4: Clear requirements and estimates, sensible components, data stores, caching and scaling choices, with trade-offs stated.
+3: Sound designs; trade-offs thin.
+2: Component lists without reasoning.
+1: Incomplete.
+
+@ p2 tr 5 | Product-company mock loop | An extra full loop: one DSA round and one design round with an industry interviewer
+4: Would be a hire at a product company: optimal code, clear reasoning, good design.
+3: Lean hire: correct with hints.
+2: Lean no-hire: partial.
+1: No-hire.

@@ -1,0 +1,88 @@
+# T5 Data Analytics & Engineering
+lang: Python
+gate: Python for data, advanced SQL, statistics, and Excel and Power BI
+dep: analyst lane: a published Power BI report with refresh and row-level security; engineer lane: a scheduled pipeline on the batch's cloud with data-quality checks
+iv: SQL (joins, windows, CTEs), statistics, Python and pandas, and either Power BI and business cases (analyst) or Spark, data modelling and pipelines (engineer)
+c: A strong T5 capstone answers a real business question with trustworthy numbers: clean, documented data, results validated against known figures, and either a dashboard with a clear recommendations deck (analyst) or a tested, scheduled lakehouse pipeline with data-quality checks (engineer).
+a1: Set 2 projects from week 1 of Phase 2; the engineer lane is open to strong analysts who want it; certification practice early.
+b1: Daily SQL practice (joins, window functions, CTEs), the sales analysis rebuilt in pandas, statistics refresher, and lane advice: students weak in programming but strong in business cases are guided to the analyst lane.
+a2: Higher-band analyst and data-engineering drives; Tier-Upgrade Sprint on case interviews or Spark optimisation.
+b2: A second SQL and case round, the lane practical repeated on a new dataset, and a certification revision plan.
+
+@ p1 mt 12 | Advanced SQL | Advanced SQL test (AI-off, 90 min)
+4: Correct joins, subqueries, window functions and CTEs on unfamiliar business questions; readable queries; spots data-quality traps.
+3: Correct on most questions; small errors in windows or edge cases.
+2: Simple joins and aggregates correct; struggles with windows and subqueries.
+1: Basic SELECT only.
+
+@ p1 mt 8 | Python for data | Python and pandas test: clean and analyse a new dataset (AI-off, 60 min)
+4: Cleans, reshapes, merges and aggregates correctly; handles missing values deliberately; clear plots.
+3: Correct analysis with minor cleaning gaps.
+2: Partial analysis; mistakes in grouping or merges.
+1: Cannot load and clean the data without help.
+
+@ p1 mt 5 | Statistics | Statistics test (AI-off, 45 min)
+4: Chooses and interprets descriptive statistics, distributions, confidence intervals and tests correctly; explains limits.
+3: Correct on standard questions; interpretation sometimes loose.
+2: Computes but misinterprets results.
+1: Major gaps in basic statistics.
+
+@ p1 mt 5 | Excel and Power BI | Power BI dashboard review
+4: Clean data model, correct measures, clear visuals that answer the brief, consistent formatting.
+3: Working dashboard with minor modelling or design issues.
+2: Visuals present but measures wrong or the story unclear.
+1: Dashboard incomplete.
+
+@ p1 mp 15 | Phase 1 mini-projects | Sales dataset analysis, three SQL business case studies, experiment summary and sales dashboard; each with an AI-use note
+4: All complete, validated against known figures and clearly written up for a business reader.
+3: All complete; write-ups or validation light.
+2: One missing or incomplete; numbers not checked.
+1: Two or more missing, or work the student cannot explain.
+
+@ p2[Analyst lane] pr 10 | Power BI and DAX | Executive dashboard with row-level security
+4: Star-schema model, correct DAX (time intelligence, context), row-level security working, performance-aware and clear to an executive.
+3: Correct dashboard with minor DAX or design issues.
+2: Dashboard works but measures fragile or security missing.
+1: Dashboard incomplete or wrong.
+
+@ p2[Analyst lane] pr 9 | Case presentation | Lane practical: case presentation to a panel
+4: Frames the question, shows the analysis, recommends with numbers and trade-offs, answers challenges calmly.
+3: Sound analysis and recommendation; some questions handled weakly.
+2: Analysis present but the recommendation is vague.
+1: No clear analysis or recommendation.
+
+@ p2[Analyst lane] pr 6 | Python analytics and ML for analysts | Customer-segmentation notebook and churn model review
+4: Sound features, correct validation, results explained in business terms with limits.
+3: Working notebook and model; explanation thin in places.
+2: Model runs but validation or interpretation is wrong.
+1: Incomplete.
+
+@ p2[Engineer lane] pr 6 | Data modelling and warehousing | Dimensional model for a retail dataset
+4: Correct facts and dimensions, grain stated, slowly changing dimensions handled, documented.
+3: Sound model with minor issues.
+2: Model mixes grain or misses keys.
+1: No usable model.
+
+@ p2[Engineer lane] pr 12 | Spark and Databricks pipeline build | Lane practical: bronze-silver-gold pipeline over a large dataset
+4: Correct, efficient PySpark (partitioning, joins), idempotent layers, data-quality checks and clear documentation.
+3: Working pipeline with minor inefficiency or gaps in checks.
+2: Pipeline runs partly; no checks.
+1: Pipeline does not run.
+
+@ p2[Engineer lane] pr 7 | Orchestration and cloud ingestion | Event-driven ingestion plus a scheduled Airflow and dbt run with tests
+4: Files land in the lake on arrival; the pipeline runs on schedule; dbt tests pass; failures alert.
+3: Scheduling and ingestion work; tests partial.
+2: Runs by hand only.
+1: Not working.
+
+@ p2[Analyst lane] tr 5 | PL-300 practice exam | Microsoft Power BI Data Analyst full practice exam
+4: 85% or more.
+3: 70–84% (above the pass mark).
+2: 55–69%.
+1: Below 55%.
+
+@ p2[Engineer lane] tr 5 | Databricks Data Engineer Associate practice exam | Full practice exam
+4: 85% or more.
+3: 70–84% (above the pass mark).
+2: 55–69%.
+1: Below 55%.

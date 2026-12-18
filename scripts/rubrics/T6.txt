@@ -1,0 +1,76 @@
+# T6 Enterprise Platforms & Solutions Consulting
+lang: Java
+gate: Java and OOP, web and JavaScript basics, CRM and ITSM processes, and Salesforce administration
+dep: delivered in a developer org or instance with source control, a deployment (change set, SFDX or update set) and test data
+iv: Platform questions (data model, security, automation, Apex or ServiceNow scripting), a short design scenario and Java or JavaScript basics
+c: A strong T6 capstone solves a client's process on the platform: a clean data model and security, declarative automation first and code where it is needed, an integration that works, tests above the platform's coverage bar, and a solution design that a client could sign off.
+a1: Set 2 projects from week 1 of Phase 2; superbadges beyond the minimum; the Administrator exam scheduled early.
+b1: Admin practice in a developer org (data model, security, flows), Trailhead modules on weak areas, Java OOP drills and a weekly AI-off DSA set.
+a2: Higher-band Salesforce or ServiceNow drives and consulting roles; Tier-Upgrade Sprint on solution design and certification.
+b2: The lane practical repeated on a new scenario, a certification revision plan and a second mock interview.
+
+@ p1 mt 7 | Java and OOP | Java module test: MCQ plus coding (AI-off, 60 min)
+4: Correct OOP design with classes, interfaces and collections; code passes hidden tests.
+3: Correct for standard tasks; small slips.
+2: Basic Java with help; OOP shaky.
+1: Cannot complete a basic task.
+
+@ p1 mt 4 | Web and JavaScript basics | Short practical: web form that calls a REST API
+4: Working form with validation and error handling; clean JavaScript.
+3: Working form; minor gaps.
+2: Works partly.
+1: Not working.
+
+@ p1 mt 5 | CRM, ITSM and business processes | Process map and user stories for a sample client
+4: Accurate process map, clear user stories with acceptance criteria, and sensible platform fit.
+3: Sound map and stories with minor gaps.
+2: Map or stories vague.
+1: Incomplete.
+
+@ p1 mt 14 | Salesforce administration | Salesforce Administrator practice exam (AI-off)
+4: 85% or more: ready to sit the exam.
+3: 70–84%.
+2: 55–69%.
+1: Below 55%.
+
+@ p1 mp 15 | Org configuration practical and mini-projects | A configured org for a sample client with flows and dashboards, Trailhead superbadges, the OOP project; each with an AI-use note
+4: Clean data model and security, working flows, useful dashboards; superbadges done; explains every configuration choice.
+3: Working configuration with minor gaps.
+2: Configuration partly works; security or automation missing.
+1: Incomplete, or work the student cannot explain.
+
+@ p2[Salesforce developer lane] pr 13 | Apex and LWC build | Lane practical: custom app with triggers, batch Apex, tests and LWCs
+4: Bulk-safe triggers with a handler pattern, batch Apex, LWCs that call Apex, tests above 85% coverage with assertions, governor limits respected.
+3: Working app; coverage met; minor design issues.
+2: Works partly; not bulk-safe or tests weak.
+1: Does not deploy, or coverage well below 75%.
+
+@ p2[ServiceNow lane] pr 13 | ServiceNow scripting task | Lane practical: ITSM process with a catalogue item, flows and scripts
+4: Catalogue item, flows and business rules or script includes work correctly; scoped app; follows best practice; tested.
+3: Working process with minor issues.
+2: Works partly; scripts fragile.
+1: Not working.
+
+@ p2 pr 5 | Integrations and APIs | Integration with an external REST service
+4: Authenticated callout or inbound API with error handling and logging; tested.
+3: Integration works; error handling partial.
+2: Works on the happy path only.
+1: Not working.
+
+@ p2 pr 7 | Solution-design presentation | Solution design document and client demo to a panel
+4: Clear requirements, platform-appropriate design (declarative first), data and security model, risks and estimate; a confident demo.
+3: Sound design and demo with minor gaps.
+2: Design thin or the demo unclear.
+1: No coherent design.
+
+@ p2[Salesforce developer lane] tr 5 | Platform Developer I mock exam | Full Salesforce Platform Developer I practice exam
+4: 85% or more.
+3: 70–84%.
+2: 55–69%.
+1: Below 55%.
+
+@ p2[ServiceNow lane] tr 5 | CSA mock exam | Full ServiceNow Certified System Administrator practice exam
+4: 85% or more.
+3: 70–84%.
+2: 55–69%.
+1: Below 55%.

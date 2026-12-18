@@ -1,0 +1,64 @@
+# T7 DSA, DevOps & Cloud
+lang: Python or Java
+gate: DSA to intermediate level, SQL and CS fundamentals, Linux and shell scripting, Git and CI, and Docker
+dep: shipped through a push-to-deploy pipeline on the batch's cloud with scans, monitoring, alerts and a tested rollback
+iv: DSA (a medium problem live), Linux, networking, Docker, CI/CD and cloud questions, and a short troubleshooting scenario
+c: A strong T7 capstone is a delivery system, not just an app: build, test, scan and deploy on every merge, infrastructure that can be recreated, dashboards and alerts, a runbook, and a rollback shown live.
+a1: Set 2 projects from week 1 of Phase 2; Kubernetes or Terraform elective; stretch certification (AZ-204 or AWS Developer – Associate).
+b1: A weekly graded DSA set at easy-to-medium level, Linux and scripting drills, the Compose app rebuilt from scratch, and CI practice on a sample repository.
+a2: Product-company and DevOps / cloud-engineer drives; Tier-Upgrade Sprint on advanced DSA and system design.
+b2: Two extra AI-off mock coding rounds, the deployment practical repeated, and a DevOps mock interview.
+
+@ p1 mt 10 | Proctored DSA test | Proctored DSA test (AI-off, 120 min)
+4: Solves easy and medium problems with optimal or near-optimal complexity; clean code.
+3: Solves easy and most mediums; minor inefficiency.
+2: Solves the easy problems; mediums partial.
+1: Few problems solved.
+
+@ p1 mt 8 | Linux and shell scripting | Linux and scripting practical: set up a server and automate a task
+4: Users, permissions, services, cron and log rotation set up correctly; robust scripts with error handling.
+3: Working set-up and scripts with minor gaps.
+2: Partial set-up; fragile scripts.
+1: Cannot complete basic tasks.
+
+@ p1 mt 7 | Docker | Docker Compose practical: run a three-tier app
+4: Small, layered images; Compose with networks, volumes, health checks and environment config; explains each choice.
+3: Working Compose app; minor image or config issues.
+2: Runs partly; images bloated or config hard-coded.
+1: Not working.
+
+@ p1 mt 5 | SQL and CS fundamentals | SQL and networking test (AI-off, 45 min)
+4: Correct joins, aggregation and windows; explains TCP/IP, DNS and HTTP clearly.
+3: Mostly correct.
+2: Basic queries and concepts only.
+1: Major gaps.
+
+@ p1 mp 15 | Phase 1 lab portfolio | Server set-up and log-rotation scripts, a CI pipeline that lints and tests a sample app, the three-tier Compose app; each with an AI-use note
+4: All complete, reproducible from the README and versioned with clear commits.
+3: All complete; documentation light.
+2: One missing or not reproducible.
+1: Two or more missing, or work the student cannot explain.
+
+@ p2 pr 10 | Cloud deployment practical | 90-minute practical on the batch's cloud: VM, containers or app platform with a managed database
+4: Deploys with least-privilege identity, a load balancer or app platform, managed database, secrets out of code and a working rollback.
+3: Full deployment; one manual step or broad permissions.
+2: Partial deployment.
+1: Nothing reachable at the end.
+
+@ p2 pr 8 | CI/CD to the cloud | Push-to-deploy pipeline with tests, scans and an approval step
+4: Pipeline builds, tests, scans and deploys with short-lived credentials, environments and an approval gate; fails safely.
+3: Working pipeline; minor gaps.
+2: Pipeline builds but deploys by hand.
+1: No working pipeline.
+
+@ p2 pr 7 | Monitoring and release practices | Dashboard, alerts and runbook review
+4: Useful dashboards and alerts on symptoms users feel; a runbook someone else could follow; blue-green or rolling release shown.
+3: Dashboards and alerts present; runbook thin.
+2: Basic metrics only.
+1: None.
+
+@ p2 tr 5 | Cloud certification practice exam | AZ-900 or AWS Cloud Practitioner full practice exam
+4: 85% or more.
+3: 75–84%.
+2: 60–74%.
+1: Below 60%.

@@ -1,0 +1,58 @@
+# T12 Forward Deployed Engineering (FDE)
+lang: Python
+gate: advanced Python and data libraries, applied ML and deep learning, web front ends for AI, and data integration (SQL, APIs and files)
+dep: deployed into a separate 'customer' cloud account (AWS default) with access agreed, monitoring, cost limits and a handover runbook
+iv: FDE loop: a live build on an unfamiliar codebase, a customer case (discovery and scoping with a panellist as the client), and RAG, agents and integration questions
+c: A strong T12 capstone is an engagement a customer would pay for: a clear problem and success measure from discovery, a prototype on the customer's data that a business user can use, integration with their systems through APIs or MCP with approval on actions, measured results against the manual process, deployment in their environment and a clean handover.
+a1: Set 2 projects from week 1 of Phase 2; lead role in the simulated engagement; a real partner organisation for the capstone where available.
+b1: Python and pandas drills, the data-integration pipeline rebuilt with tests, the React front end rebuilt for a non-technical user, a communication clinic (writing a one-page brief, running a demo), and a weekly AI-off DSA set in Python.
+a2: FDE, solutions-engineering and AI-deployment drives; Tier-Upgrade Sprint on customer cases and LLM system design.
+b2: A second simulated engagement as a supporting engineer, the RAG and agent practical repeated, and a second customer-case round; T6 solutions roles or Python backend roles as alternatives.
+
+@ p1 mt 10 | Python and ML | Python and ML test plus an end-to-end model on a business dataset (AI-off test, 60 min)
+4: Clean Python and pandas; model and metric chosen for the business question; results explained to a non-technical reader with limits.
+3: Correct analysis and model; explanation partly technical.
+2: Model trained but validation or explanation weak.
+1: Major gaps.
+
+@ p1 mt 5 | Deep learning and transformers (applied) | Lab review: text classifier with a pretrained transformer
+4: Working classifier with a held-out evaluation; explains when to use it rather than an API model.
+3: Working with evaluation; minor gaps.
+2: Runs a notebook without understanding.
+1: Not working.
+
+@ p1 mt 15 | Front-end and data-integration practical | Build a React front end for a model API and a pipeline that pulls an API and a spreadsheet into PostgreSQL (timed)
+4: A front end a non-technical tester completes tasks in without help; the pipeline is idempotent, validated and tested; errors are visible to the user.
+3: Both work; usability or validation gaps.
+2: One part works; the other partial.
+1: Neither works.
+
+@ p1 mp 15 | Phase 1 mini-projects | Data-processing package, business-dataset model with a non-technical write-up, front end used by a tester, data-integration pipeline; each with an AI-use note
+4: All complete; tester feedback acted on; write-ups clear to a business reader.
+3: All complete; minor gaps.
+2: One missing or untested with a user.
+1: Two or more missing, or work the student cannot explain.
+
+@ p2 pr 10 | RAG and agent build practical | RAG over a customer's documents plus an agent that updates a CRM or ticketing sandbox through MCP tools, with approval (timed)
+4: Measured retrieval quality, cited answers, reliable tool calls with approval on writes, error handling and an evaluation run.
+3: Working RAG and agent; evaluation or guardrails partial.
+2: One part works; fragile.
+1: Not working.
+
+@ p2 pr 10 | Simulated customer engagement | Two-week simulated engagement reviewed: discovery, demo, handover
+4: Discovery notes turn a vague ask into a scoped problem with success measures; regular updates; a demo the 'customer' accepts; a clean handover with a runbook.
+3: Sound engagement; communication or scoping uneven.
+2: Builds without real discovery; demo unclear.
+1: Engagement not completed.
+
+@ p2 pr 5 | Deploying into the customer's environment | Prototype deployed into a separate 'customer' cloud account
+4: Least-privilege access agreed with the 'customer', secrets managed, monitoring and cost limits, documented and reproducible.
+3: Deployed with minor gaps.
+2: Deployed with broad access or by hand.
+1: Not deployed.
+
+@ p2 tr 5 | Customer case round | Live discovery and scoping with a panellist playing the client
+4: Asks the right questions, finds the real problem, proposes a scoped first step with a measure, and explains trade-offs in plain language.
+3: Sound questions and proposal; some jargon or gaps.
+2: Jumps to a solution; misses the real need.
+1: Cannot run the conversation.

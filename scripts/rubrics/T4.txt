@@ -1,0 +1,58 @@
+# T4 Software Testing & SDET with AI
+lang: Java
+gate: Java for testers, testing fundamentals and test design, and Selenium / Playwright automation
+dep: runs on every push in CI against a cloud test environment, with reports published
+iv: Test design, the testing life cycle, Selenium and Playwright, API testing, framework design and Java questions, with one live automation or coding task
+c: A strong T4 capstone is a framework another team could adopt: UI and API suites with page objects or BDD, stable locators, data-driven tests, contract or load tests where the brief asks, reports, and a CI run on every push against a cloud environment.
+a1: Set 2 projects from week 1 of Phase 2; contract testing and a performance test early; ISTQB mock exam early.
+b1: Test-design drills (boundary values, equivalence classes, decision tables), the regression suite rebuilt with stable locators, Java collections practice and a weekly AI-off DSA set.
+a2: SDET and automation-engineer drives at higher bands; Tier-Upgrade Sprint on framework design and DSA.
+b2: Framework rebuilt from a spec with API tests, an ISTQB revision plan and a second technical mock interview.
+
+@ p1 mt 8 | Java for testers | Java module test: coding for test utilities (AI-off, 60 min)
+4: Writes clean Java with collections, file reading and exceptions to drive test data; passes hidden tests.
+3: Correct Java for standard utility tasks; small slips.
+2: Basic Java works with help; collections or file handling shaky.
+1: Cannot complete a basic Java task.
+
+@ p1 mt 10 | Testing fundamentals and agile | Test-design exercise, ISTQB style (AI-off, 60 min)
+4: Applies boundary values, equivalence classes, decision tables and state transitions correctly; writes clear, prioritised cases and well-formed defect reports.
+3: Designs sound cases with most techniques; minor gaps in coverage or priority.
+2: Cases cover the happy path mainly; techniques applied unevenly.
+1: Cases are vague or miss the requirement.
+
+@ p1 mt 12 | Selenium and Playwright web automation | Automation suite review: about 60 Selenium tests and a Playwright subset
+4: Stable locators, explicit waits, page objects, data-driven tests and readable reports; the suite passes reliably; the Playwright port is clean.
+3: Suite runs with a few flaky tests or brittle locators; structure mostly sound.
+2: Many tests flaky or hard-coded; little structure.
+1: Suite does not run, or covers very little.
+
+@ p1 mp 15 | Phase 1 mini-projects | Data-driven Java utility, test plan with 40 designed cases and defects logged in Jira; each submitted with an AI-use note
+4: Complete, well-prioritised test plan; defects reproducible and well-written; utility tested and documented.
+3: Complete work with minor gaps in coverage or defect detail.
+2: Plan or defect log incomplete; utility partly works.
+1: Major pieces missing, or work the student cannot explain.
+
+@ p2 pr 9 | Framework design | Review of the student's hybrid POM and BDD framework
+4: Clear layers (pages, steps, data, utilities), configuration by environment, reusable components, reports; easy for someone else to extend.
+3: Sound framework with minor duplication or hard-coding.
+2: Framework works but is tangled or hard to extend.
+1: No real framework: scripts only.
+
+@ p2 pr 9 | API testing practical | Timed practical: test a sample API in Postman and RestAssured
+4: Covers status codes, schemas, authentication, negative cases and chained requests; assertions are meaningful; runs from the command line.
+3: Good positive and some negative coverage; a few weak assertions.
+2: Happy-path checks only; weak assertions.
+1: Cannot build a working collection or test class.
+
+@ p2 pr 7 | CI pipeline practical | Make the suite run on every push against a cloud test environment
+4: Pipeline runs UI and API suites in parallel, publishes reports, uses secrets correctly and fails the build on test failure.
+3: Pipeline runs the suite and reports; minor gaps.
+2: Pipeline runs only part of the suite, or needs manual steps.
+1: No working pipeline.
+
+@ p2 tr 5 | ISTQB CTFL mock exam | Full ISTQB Certified Tester Foundation Level practice exam
+4: 85% or more.
+3: 70–84% (above the pass mark).
+2: 55–69%.
+1: Below 55%.
