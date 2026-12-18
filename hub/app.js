@@ -679,7 +679,7 @@ function openProject(p, P) {
     <p class="small mute" style="margin-top:14px">Link to this project: <a href="#/projects?p=${p.id}">#/projects?p=${p.id}</a> · PDF: <a href="files/${p.set === '1' ? 'LPU_Track_Project_Recommendations.pdf' : 'LPU_Track_Project_Recommendations_Set2.pdf'}" target="_blank">set ${p.set}</a></p></div>`);
 }
 async function projects(_, q) {
-  main().innerHTML = `${pageHead('Content', 'Projects', '440 projects: set 1 builds skills from foundation to capstone (01–20 in each track); set 2 adds intermediate-to-advanced industry projects with a measurable business value (21–40). Click a project for the full brief.',
+  main().innerHTML = `${pageHead('Content', 'Projects', '480 projects: set 1 builds skills from foundation to capstone (01–20 in each track); set 2 adds intermediate-to-advanced industry projects with a measurable business value (21–40). Click a project for the full brief.',
     `<a class="btn" href="files/LPU_Track_Project_Recommendations.pdf" target="_blank">${ic('file', 16)}Set 1 PDF</a><a class="btn" href="files/LPU_Track_Project_Recommendations_Set2.pdf" target="_blank">${ic('file', 16)}Set 2 PDF</a>`)}<div id="pv"></div>`;
   await projectsView($('#pv'), { q });
 }
@@ -904,7 +904,7 @@ async function openSearch() {
   const inp = $('#searchIn');
   inp.value = '';
   inp.focus();
-  $('#searchRes').innerHTML = '<p class="small mute" style="padding:10px">Type to search 11 tracks, every module and topic, 440 projects and all documents.</p>';
+  $('#searchRes').innerHTML = '<p class="small mute" style="padding:10px">Type to search 12 tracks, every module and topic, 480 projects and all documents.</p>';
   await buildIndex();
 }
 function runSearch() {

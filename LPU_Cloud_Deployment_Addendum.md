@@ -15,7 +15,7 @@
 In practice:
 
 1. **A 30 h "Cloud Deployment Essentials" module** runs in the four development tracks (T1 Java, T2 .NET, T3 JavaScript, T9 Python), on the chosen cloud. **T2 .NET Full Stack uses AWS**, as specified for that track. It replaces the earlier 20 h "Cloud-Native Delivery" module. The extra 10 h comes out of each track's Phase 2, so every track still totals **340 h**.
-2. **Four other tracks get a shorter, role-specific cloud block inside their existing hours:** T4 SDET, T5 Data (engineer lane only), T8 Cybersecurity and T11 GenAI.
+2. **Five other tracks get a shorter, role-specific cloud block inside their existing hours:** T4 SDET, T5 Data (engineer lane only), T8 Cybersecurity, T11 GenAI and T12 Forward Deployed Engineering.
 3. **T7 is "DSA, DevOps & Cloud", the original #3 rescoped to fit 340 h.** Alongside 95 h of DSA and the 30 h AI module it teaches deployment pipelines on the chosen cloud (~65 h). API Lifecycle, infrastructure administration, Kubernetes, Terraform and SRE operations are out.
 4. **T6, T10 and the T5 analyst lane have no cloud module.** Their job lanes don't need one.
 5. **Every development capstone must be live on the chosen cloud** and meet one deployment standard (§7).
@@ -45,7 +45,8 @@ A starting point, not a rule: switch a batch to the other cloud when its target 
 | T7 DSA, DevOps & Cloud | **AWS** | Aimed at product companies, startups and GCCs, many of which run on AWS. |
 | T8 Cybersecurity | **Either** | Match the batch's target employers: Big 4 and Microsoft-heavy clients point to Azure; product firms and GCCs point to AWS. |
 | T9 Python Backend & AI | **AWS** | Aimed at product companies, startups and GCCs. |
-| T11 Applied GenAI & Agentic AI | **AWS** | Same target employers as T9. |
+| T11 Applied GenAI & Agentic AI Engineering | **AWS** | Same target employers as T9. |
+| T12 Forward Deployed Engineering | **AWS** | Same as T11, which it shares most labs with. Switch to Azure when the partner organisation for the capstone runs on Microsoft. |
 
 ---
 
@@ -122,7 +123,8 @@ Used in **T1 Java Full Stack, T2 .NET Full Stack (on AWS), T3 JavaScript Full St
 | T8 Cybersecurity & Secure Cloud | **25** | ● | ◐ | ● | ◐ | ◐ | | ◐ | ● |
 | T4 Software Testing & SDET | **15** | ◐ | ◐ | ◐ | | | ◐ | | ◐ |
 | T5 Data, engineer lane | **10** + storage inside Databricks block | ◐ | | ● | ◐ | | | ◐ | ◐ |
-| T11 Applied GenAI & Agentic AI | **10** | ◐ | | ◐ | | ◐ | | ● | ◐ |
+| T11 Applied GenAI & Agentic AI Engineering | **10** | ◐ | | ◐ | | ◐ | | ● | ◐ |
+| T12 Forward Deployed Engineering | **10** | ● | | ◐ | | ◐ | | ◐ | ◐ |
 | T6 Enterprise Platforms | 0 | | | | | | | | |
 | T5 Data, analyst lane | 0 | | | | | | | | |
 | T10 Product Engineering | 0 | | | | | | | | |
@@ -133,6 +135,7 @@ Used in **T1 Java Full Stack, T2 .NET Full Stack (on AWS), T3 JavaScript Full St
 - **T5 engineer lane (10 h + storage within the Databricks block).** Object storage as the data lake and the managed database as a source system, serverless functions for event-triggered ingestion, identities for pipelines, alerts for pipeline failures. Databricks runs on both clouds (Databricks on AWS / Azure Databricks). Each cloud's data warehouse and ETL services stay out of scope.
 - **T8 Cybersecurity: "Securing cloud deployments" (25 h).** Identity & least privilege 6 · network security groups and exposure 4 · storage security & encryption 4 · database access & encryption 3 · securing container and serverless deployments (secrets, registry image scanning) 4 · logging and alerts for detection 4. *Audit logging uses CloudTrail on AWS or the Activity Log on Azure, the one addition to the eight capabilities. Security work needs it.*
 - **T11 GenAI: "Deploying AI applications" (10 h).** A RAG or agent app packaged as a container or serverless function, documents in object storage, scoped identity, and monitoring for latency, errors and usage.
+- **T12 FDE: "Deploying into the customer's environment" (10 h).** Containers and serverless 3 · private networking, secrets and scoped identity, including cross-account access to a separate "customer" account 3 · infrastructure as code basics (Terraform) 2 · monitoring, alerts and usage reporting 2. *Terraform appears only here, because forward-deployed engineers hand over environments the customer can rebuild.*
 - **T5 analyst lane, T6, T10.** No module. Analyst recruiters screen on SQL, Excel and Power BI, so the analyst lane spends those hours on Power BI/DAX instead. Enterprise platforms are hosted SaaS. T10's focus is interviews and system design; its students may deploy their capstone on the managed app platform using the T1 lab guides, self-paced.
 
 ---
@@ -151,7 +154,8 @@ Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**, the same for
 | **T5 Data, engineer** | modelling 15 · Spark 30 · **Databricks with cloud data lake 20** · **cloud for data pipelines 10** · Airflow/dbt 5 · AI-Assisted Engineering 15 · capstone 30 · cert 15 | **10** + storage inside Databricks; Data Factory removed |
 | **T5 Data, analyst** | Power BI/DAX 30 · cases 15 · Python analytics 20 · ML 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15 | **0**: no cloud block |
 | **T8 Cybersecurity** | VAPT 40 · **Securing cloud deployments 25** · GRC & IR 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15 | **25**, unchanged, scoped to deployments |
-| **T11 GenAI** | LLM APIs 10 · RAG 20 · agents 20 · evals 10 · FDE 10 · **cloud deployment 10** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | 0 → **10** |
+| **T11 GenAI** | LLM APIs 10 · RAG 20 · agents 20 · evals 10 · fine-tuning & LLMOps 10 · **cloud deployment 10** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | 0 → **10** |
+| **T12 FDE** | LLM APIs 10 · RAG 15 · agents & integrations 15 · evals 10 · forward-deployed practice 20 · **deploying into the customer's environment 10** · AI-Assisted Engineering 15 · capstone 30 · interview 15 | **10** from the start |
 
 ### T7: DSA, DevOps & Cloud (the rescoped #3, Azure or AWS)
 
@@ -182,7 +186,7 @@ Every track stays at **200 h (Phase 1) + 140 h (Phase 2) = 340 h**, the same for
 
 ## 7. Deployment standard for capstones (either cloud)
 
-Each capstone in T1, T2, T3, T7, T9 and T11 counts as complete only when it is **live on the batch's cloud** and meets all of the following:
+Each capstone in T1, T2, T3, T7, T9, T11 and T12 counts as complete only when it is **live on the batch's cloud** and meets all of the following:
 
 1. **Hosting:** the backend runs on the managed app platform (Beanstalk / App Service), container hosting (ECS / Container Apps) or serverless (Lambda / Functions). A VM-only deployment is accepted for T1/T3 only if it also has a load balancer or a documented restart process.
 2. **Data:** relational data is on the managed database, and files and static assets are in object storage (S3 / Blob Storage).
@@ -210,7 +214,7 @@ Each capstone in T1, T2, T3, T7, T9 and T11 counts as complete only when it is *
 
 ## 9. Effect on earlier recommendations
 
-- **Feasibility is unchanged:** all 11 tracks still fit 340 h exactly, on either cloud.
+- **Feasibility is unchanged:** all 12 tracks still fit 340 h exactly, on either cloud.
 - **Gain:** a deeper, more consistent cloud component in the development tracks (30 h, against 20 h before), the freedom to match each batch's cloud to its target recruiters, and one deployment standard that recruiters can see in each student's GitHub capstone.
 - **Trade-offs:**
   - Next.js moves to an elective in T3.

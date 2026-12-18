@@ -1,4 +1,4 @@
-# T11 Applied GenAI & Agentic AI: set 2, projects 21-40
+# T11 Applied GenAI & Agentic AI Engineering: set 2, projects 21-40
 n: Every project needs an LLM API key with a spending limit set by the trainer (Claude, OpenAI or Gemini), and cloud deployment uses AWS by default. Use public or synthetic data only; never send real personal or customer data to an external model. Each project reports cost per task alongside quality.
 @ Customer call summarisation and QA scoring
 m: Phase 2 · LLM APIs and prompting | Intermediate | 18–22 h | Solo
@@ -301,7 +301,7 @@ d: Repository, tool documentation, test results and business case.
 x: Add an approval step for tools that change data.
 
 @ Voice agent for appointment booking
-m: Phase 2 · Forward-deployed / AI solutioning | Advanced | 30–40 h | Pair
+m: Phase 2 · Agents and tool use | Advanced | 30–40 h | Pair
 i: Healthcare · patient access
 p: A chain of diagnostic labs misses calls at busy times, and patients book elsewhere. Build a voice agent that answers calls, understands Hindi-English speech, books, reschedules and cancels test appointments through the booking API, confirms details back to the caller, and transfers to staff when needed.
 v: Fewer missed calls and more bookings. Measure in scripted calls: tasks completed, booking errors (target 0), transfers, average call length and cost per call.
@@ -380,22 +380,22 @@ g: Version every analysis and decision.
 d: Repository, deployed product, evaluation and presentation.
 x: Add an alert digest for leadership.
 
-@ Forward-deployed engagement: AI for a partner MSME
+@ Self-hosted LLM platform for a data-sensitive bank
 m: Capstone · Applied GenAI | Capstone | 60–80 h | Team of 3–4
-i: MSME · operations (partner organisation)
-p: Work as a forward-deployed team with a real small business or college department arranged by LPU. Discover where AI can save time or money, agree success measures, build and deploy a solution on the partner's own (non-personal or consented) data, train their staff, and measure results after two weeks of use.
-v: A measured improvement for a real organisation, the strongest proof of forward-deployed skill. Measure: the success measures agreed with the partner, compared before and after two weeks of use.
-s: Chosen to fit the partner: an LLM API, a vector store or tools, a simple front end, deployment on AWS or the partner's systems
-g: Agree scope, data handling and success measures in writing with the partner.
-g: Use only data the partner is allowed to share; remove personal data.
-g: Build the smallest solution that moves the agreed measure.
-g: Train users and collect feedback during use.
-- Run discovery interviews and map the process.
-- Choose the use case and agree success measures.
-- Build a prototype and test it with users.
-- Deploy and train staff.
-- Run two weeks of real use and collect measurements.
-- Improve from feedback.
-- Present results to the partner and LPU.
-d: Discovery notes, agreement, deployed solution, results report and presentation.
-x: Write a handover guide so the partner can run it without the team.
+i: Banking · AI platform and LLMOps
+p: A bank's risk policy does not allow customer documents to leave its network, so teams cannot use public AI APIs and each builds its own workaround. Build an internal LLM platform: open-weight models served behind one gateway, a shared RAG service, prompt and model versioning, evaluation before every release, usage tracking per team and guardrails for sensitive data.
+v: One governed way for teams to use AI, instead of many unsafe ones. Measure on a simulated set of three internal teams: time for a new team to ship a use case, evaluation pass rate before release, cost per 1,000 requests against a public API, and sensitive-data leaks blocked in a red-team test.
+s: Python, vLLM or Ollama, open-weight models, FastAPI gateway, PostgreSQL with pgvector, an evaluation harness, OpenTelemetry tracing, Docker, AWS (inside a private network), synthetic bank documents
+g: Treat prompts, models and evaluation sets as versioned releases.
+g: Block releases that fail evaluation, automatically.
+g: Mask account numbers and personal data before anything is logged.
+g: Report usage and cost per team.
+- Design the platform and agree the gateway API with the trainer.
+- Serve two open-weight models behind the gateway with quotas.
+- Build the shared RAG service over synthetic bank policies.
+- Add prompt and model versioning with an evaluation gate in CI.
+- Add guardrails for sensitive data and run a red-team test.
+- Onboard three simulated team use cases and measure.
+- Present the platform, the results and the business case.
+d: Repository, architecture document, evaluation reports, red-team report, usage dashboard and business case.
+x: Add automatic routing that sends simple requests to a smaller model and measure the saving.

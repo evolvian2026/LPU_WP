@@ -1,4 +1,4 @@
-"""Generate the detailed course plans for the 11 finalised tracks.
+"""Generate the detailed course plans for the 12 finalised tracks.
 
 Writes LPU_Track_Course_Plans.md and site-plans/index.html from the data below.
 Every module's topic hours must add up to the module, every phase to 200 / 140,
@@ -519,8 +519,8 @@ T.append(dict(code="T10", name="Product Engineering (Advanced DSA + System Desig
             "Design classes and apply patterns in LLD rounds", "Reason about scale in HLD rounds", "Show a strong contest record and a well-designed project"],
   note="Phase 1 replaces the standard Placement Core with a deeper version. No cloud module; students may deploy the capstone using the T1 lab guides, self-paced."))
 
-T.append(dict(code="T11", name="Applied GenAI & Agentic AI (+ Forward Deployed specialisation)", tier=3, share=6, cloud="AWS (default) · 10 h",
-  roles="AI application engineer trainee (RAG, agents, evaluation); forward-deployed / AI solutions engineer", recruiters="GCCs and product firms with AI teams; services firms' AI practices",
+T.append(dict(code="T11", name="Applied GenAI & Agentic AI Engineering", tier=3, share=3, cloud="AWS (default) · 10 h",
+  roles="AI application engineer trainee: RAG, agents, evaluation, fine-tuning and LLMOps", recruiters="GCCs and product firms with AI teams; services firms' AI practices",
   entry="By assessment, with Python fluency required.", cert="None required: a deployed, evaluated AI application is the proof",
   tools="Python, NumPy, pandas, scikit-learn, PyTorch, Hugging Face, LLM APIs (Claude, OpenAI, Gemini), LangChain / LlamaIndex, LangGraph, MCP, pgvector / Chroma, FastAPI, Docker",
   p1=[S("core", "Placement Core (DSA in Python)"), S("ai1"),
@@ -545,19 +545,76 @@ T.append(dict(code="T11", name="Applied GenAI & Agentic AI (+ Forward Deployed s
         ("Human-in-the-loop and guardrails", 2)], "Agent that completes a multi-step task through MCP tools."),
       M("Evaluation and guardrails", 10, "spc", [("Evaluation sets and metrics", 3), ("LLM-as-judge and regression testing", 3),
         ("Guardrails, prompt injection, safety", 2), ("Observability and tracing", 2)], "Evaluation harness run in CI."),
-      M("Forward-deployed / AI solutioning", 10, "spc", [("Customer discovery and scoping AI use cases", 3), ("Prototyping with the customer's data", 3),
-        ("ROI, cost and latency trade-offs", 2), ("Demos and stakeholder communication", 2)], "Client-style proposal and live demo."),
+      M("Fine-tuning, open-weight models and LLMOps", 10, "spc", [("When to prompt, retrieve or fine-tune", 2), ("Dataset preparation and LoRA / QLoRA fine-tuning", 3),
+        ("Serving open-weight models (vLLM, Ollama)", 2), ("Prompt and model versioning, LLMOps and monitoring", 3)],
+        "A LoRA-tuned small model compared with prompting and RAG on the same task."),
       M("Deploying AI applications", 10, "cld", [("Packaging as a container or serverless function", 4), ("Documents in object storage", 2),
         ("Scoped identity", 2), ("Monitoring latency, errors and usage", 2)], "RAG or agent app deployed on AWS or Azure."),
       S("ai2"), S("cap"), S("int", extra="AI engineer rounds: Python, ML concepts, RAG and agent design, a take-home build.")],
   ai3="Connect agents to tools through MCP; build and test an MCP server for the capstone.",
   capstones=["Domain RAG assistant (for example, policy or product documents) with evaluation and guardrails", "Agentic workflow that completes a business task through MCP tools with human approval",
-             "Forward-deployed prototype built with a partner organisation's data"],
+             "Fine-tuned open-weight model for a domain task, served and compared with an API model on quality, cost and latency"],
   assess=["ML fundamentals test", "Deep-learning lab review", "RAG evaluation review", "Agent build practical", "AI module practical",
           "Capstone review and demo", "Mock interviews with a take-home build"],
   outcomes=["Build and evaluate classical ML and transformer models", "Build RAG systems and measure their quality",
             "Build agents with tool use and MCP, with guardrails", "Deploy and monitor AI applications on AWS or Azure",
-            "Scope an AI use case with a customer and demo a working prototype"]))
+            "Fine-tune and serve open-weight models, and run LLM applications with versioning and monitoring"],
+  note="Shares about three-quarters of its content with T12 Forward Deployed Engineering: the Placement Core, the AI module, Python, ML, LLM APIs, RAG, "
+       "agents and evaluation. T11 goes deeper into the models (Math for ML, deep learning, fine-tuning and LLMOps); T12 goes into customer delivery."))
+
+T.append(dict(code="T12", name="Forward Deployed Engineering (FDE)", tier=3, share=3, cloud="AWS (default) · 10 h",
+  roles="Forward-deployed engineer, AI deployment / solutions engineer, customer engineer trainee",
+  recruiters="AI product companies and start-ups with forward-deployed or solutions roles; GCC AI-enablement teams; services firms' AI and consulting practices",
+  entry="By assessment: Python fluency plus a short problem-solving and communication interview. Shares its selection test with T11.",
+  cert="None required: a customer-style engagement with a deployed, measured prototype is the proof",
+  tools="Python, pandas, scikit-learn, Hugging Face, FastAPI, React + TypeScript, PostgreSQL, LLM APIs (Claude, OpenAI, Gemini), LangChain / LlamaIndex, LangGraph, MCP, pgvector, Docker, Terraform (basics), GitHub Actions",
+  p1=[S("core", "Placement Core (DSA in Python)"), S("ai1"),
+      M("Advanced Python and data libraries", 25, "fnd", [("Python idioms, type hints, OOP review", 4), ("NumPy", 4), ("pandas", 6), ("Visualisation", 2),
+        ("APIs, async and HTTP clients", 4), ("Packaging, testing, Git hygiene", 3), ("FastAPI for model serving", 2)], "Data-processing package with tests."),
+      M("Machine learning fundamentals (applied)", 35, "fnd", [("ML workflow and problem framing", 3), ("Preprocessing and feature engineering", 5),
+        ("Linear and logistic regression", 4), ("Decision trees and ensembles: random forest, XGBoost", 5), ("Clustering and dimensionality reduction", 3),
+        ("Evaluation, cross-validation, metrics", 5), ("Bias, overfitting, regularisation", 2), ("scikit-learn pipelines", 4), ("End-to-end ML project", 4)],
+        "End-to-end model on a business dataset, explained to a non-technical reader."),
+      M("Deep learning and transformers (applied)", 20, "fnd", [("Neural networks and backpropagation", 3), ("PyTorch basics", 3),
+        ("Attention and the transformer architecture", 5), ("Tokenisation and embeddings", 3), ("Pretrained models with Hugging Face", 4), ("Fine-tuning overview (LoRA)", 2)],
+        "Text classifier with a pretrained transformer."),
+      M("Web front ends for AI applications", 20, "fnd", [("HTML, CSS and responsive layout essentials", 3), ("JavaScript and TypeScript essentials", 5),
+        ("React components, state and hooks", 5), ("Forms, tables and charts for business users", 3), ("Calling APIs and streaming responses into the UI", 3),
+        ("Accessibility and usability basics", 1)], "A React front end for a model API, used by a non-technical tester."),
+      M("Data integration: SQL, APIs and files", 15, "fnd", [("Working with a customer's database: SQL in practice", 3),
+        ("REST and GraphQL APIs, webhooks, OAuth clients", 4), ("Spreadsheets, PDFs and messy files", 3), ("Small ETL pipelines and scheduling", 3),
+        ("Data privacy: masking, minimisation and access", 2)], "Pipeline that pulls from an API and a spreadsheet into PostgreSQL.")],
+  p2=[M("LLM APIs and prompting", 10, "spc", [("Messages API, parameters, streaming", 3), ("Structured outputs and tool calling", 3),
+        ("Prompt engineering and context management", 2), ("Open-weight models and local inference", 2)], "Structured-extraction service."),
+      M("RAG and vector databases", 15, "spc", [("Embeddings and similarity", 2), ("Vector databases: pgvector, Chroma, Pinecone", 2),
+        ("Chunking and document parsing", 3), ("Hybrid search and reranking", 3), ("RAG pipelines with LangChain / LlamaIndex", 3),
+        ("RAG failure modes and fixes", 2)], "RAG over a customer's documents, measured against an evaluation set."),
+      M("Agents, tool use and integrations", 15, "spc", [("Agent patterns: ReAct, planner-executor", 3), ("Tool use and function calling", 3),
+        ("MCP: servers, clients, tool connections", 4), ("Multi-step workflows and state with LangGraph", 3), ("Human-in-the-loop and guardrails", 2)],
+        "Agent that updates a CRM or ticketing sandbox through MCP tools, with approval."),
+      M("Evaluation and guardrails", 10, "spc", [("Evaluation sets and metrics", 3), ("LLM-as-judge and regression testing", 3),
+        ("Guardrails, prompt injection, safety", 2), ("Observability and tracing", 2)], "Evaluation harness run in CI."),
+      M("Forward-deployed engineering practice", 20, "spc", [("Customer discovery, problem framing and success measures", 4),
+        ("Working inside the customer's systems: access, data and security reviews", 4), ("Rapid prototyping and iteration with the customer's data", 4),
+        ("Hardening a prototype: logging, error handling, cost and latency", 3), ("Solution design documents, ROI and trade-offs", 2),
+        ("Demos, stakeholder updates, handover and training", 3)], "A two-week simulated customer engagement, from discovery call to handover."),
+      M("Deploying into the customer's environment", 10, "cld", [("Containers and serverless deployment", 3),
+        ("Private networking, secrets and scoped identity", 3), ("Infrastructure as code basics (Terraform)", 2), ("Monitoring, alerts and usage reporting", 2)],
+        "Prototype deployed into a separate 'customer' account on AWS or Azure."),
+      S("ai2"), S("cap"),
+      S("int", extra="FDE rounds: Python and SQL, a live build against an API, a customer case interview, and a take-home prototype.")],
+  ai3="Use an agent on an unfamiliar customer codebase: read it, plan an integration, make a reviewed change and connect it to an MCP tool.",
+  capstones=["Forward-deployed engagement with a partner organisation: discovery, prototype on their data, deployment and handover",
+             "AI integration into an existing business system (CRM, ticketing or ERP sandbox) through APIs and MCP, with human approval",
+             "Document-processing pipeline for a back office, with a business-user front end, measured against the manual process"],
+  assess=["Python and ML test", "Front-end and data-integration practical", "RAG and agent build practical", "Simulated customer engagement review: discovery, demo, handover",
+          "AI module practical", "Capstone review and demo with the partner", "Mock interviews: live build and customer case"],
+  outcomes=["Turn a vague customer problem into a scoped AI use case with success measures", "Build full-stack AI prototypes (React, FastAPI, LLM APIs, RAG, agents) on a customer's data",
+            "Integrate securely with existing systems through APIs, webhooks and MCP", "Deploy, monitor and hand over the solution in the customer's cloud (AWS or Azure)",
+            "Explain trade-offs, cost and results to technical and business stakeholders"],
+  note="Kept as a separate track at LPU's request. It shares about three-quarters of its content with T11 (Placement Core, AI module, Python, ML, LLM APIs, RAG, "
+       "agents, evaluation, capstone format). In place of Math for ML, deep-learning depth and fine-tuning, T12 adds web front ends, data integration, "
+       "forward-deployed practice and deployment into the customer's environment."))
 
 # ---------------------------------------------------------------- checks
 def check():
@@ -575,7 +632,7 @@ def check():
             assert sum(m["hours"] for m in mods) == 140, (t["code"], ln, sum(m["hours"] for m in mods))
             ai = sum(m["hours"] for m in t["p1"] + mods if m["kind"] == "ai")
             assert ai == 30, (t["code"], ln, "AI hours", ai)
-    assert len(T) == 11 and sum(t["share"] for t in T) == 100
+    assert len(T) == 12 and sum(t["share"] for t in T) == 100
 
 
 def lanes_of(t):
@@ -589,7 +646,7 @@ def kind_totals(mods):
     return out
 
 # ---------------------------------------------------------------- Part A text
-INTRO = ("This document turns the agreed track structure into course plans. Each of the 11 tracks runs for 340 instructional hours: "
+INTRO = ("This document turns the agreed track structure into course plans. Each of the 12 tracks runs for 340 instructional hours: "
          "200 in Phase 1 and 140 in Phase 2. Every module is broken into topics with hours, and every total has been checked: "
          "modules add up to their topics, phases to 200 and 140, and each track (and each Phase 2 lane) to 340.")
 DELIVERY = [
@@ -620,7 +677,7 @@ def units_md(units):
 def md():
     o = ["# LPU Technical Training Tracks: Detailed Course Plans", "",
          "**Prepared by:** Hitbullseye, for Lovely Professional University (LPU)  ", "**Date:** December 2026  ",
-         "**Scope:** Module-by-module plans for the 11 finalised tracks, each 340 hours (Phase 1: 200 h, Phase 2: 140 h).", "", "---", "",
+         "**Scope:** Module-by-module plans for the 12 finalised tracks, each 340 hours (Phase 1: 200 h, Phase 2: 140 h).", "", "---", "",
          "## How to read this document", "", INTRO, "",
          "- **Part A** sets out what all tracks share: the delivery model, the assessment framework and the shared modules (Placement Core, AI module, "
          "Cloud Deployment Essentials, capstone, interview readiness). They are defined once and referenced in each plan.",
@@ -741,7 +798,7 @@ def page():
     h = [f"<header><div class='w'><div class='stripe'><i style='background:#D42A1E'></i><i style='background:#0A5CFF'></i>"
          f"<i style='background:#B87D00'></i><i style='background:#6A35E8'></i></div>"
          f"<p class='eb'>Hitbullseye × Lovely Professional University</p><h1>Technical training tracks: detailed course plans</h1>"
-         f"<p class='lede'>Module-by-module plans for the 11 finalised tracks · 340 hours each (Phase 1: 200 h, Phase 2: 140 h) · December 2026</p></div></header>",
+         f"<p class='lede'>Module-by-module plans for the 12 finalised tracks · 340 hours each (Phase 1: 200 h, Phase 2: 140 h) · December 2026</p></div></header>",
          f"<section id='intro'><div class='w'><h2>How to read this document</h2><p>{E(INTRO)}</p>"
          "<ul><li><b>Part A</b> sets out what all tracks share: the delivery model, the assessment framework and the shared modules, defined once.</li>"
          "<li><b>Part B</b> has one plan per track: profile, hours bar, Phase 1 and Phase 2 module tables with topic hours and labs, assessments, capstone options and outcomes.</li>"

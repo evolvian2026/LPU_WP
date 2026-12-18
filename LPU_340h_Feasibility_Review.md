@@ -19,7 +19,7 @@
 
 The overload has the same cause every time: **Cloud + DevOps + API Lifecycle is added on top of a complete stack**, and tracks that drop DSA to make room fail the coding screen.
 
-**Recommendation:** adopt the **revised portfolio of 11 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. #3 stays, rescoped as **T7 DSA, DevOps & Cloud**. Every track includes a mandatory **30 h AI Literacy & AI-Assisted Engineering module** (15 h per phase) inside the 340 h. Pilot the new and rescoped tracks (T2 .NET, T6 Enterprise Platforms, T7 DSA, DevOps & Cloud) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
+**Recommendation:** adopt the **revised portfolio of 12 tracks**. Each one is designed to fit exactly 200 h + 140 h, with a shared technical core in Phase 1 and a capstone plus interview block in Phase 2. #3 stays, rescoped as **T7 DSA, DevOps & Cloud**. #8 stays as a separate track at LPU's request, rescoped as **T12 Forward Deployed Engineering (FDE)**: it fits 340 h by sharing about three-quarters of its content with **T11 Applied GenAI & Agentic AI Engineering**. Every track includes a mandatory **30 h AI Literacy & AI-Assisted Engineering module** (15 h per phase) inside the 340 h. Pilot the new and rescoped tracks (T2 .NET, T6 Enterprise Platforms, T7 DSA, DevOps & Cloud) in smaller batches. Add a short **Tier-Upgrade Sprint** before the drives, the most direct lever on average CTC.
 
 ---
 
@@ -80,7 +80,7 @@ For each track, the hours were estimated for a student starting at the typical L
 
 ### 4.2 The AI Literacy & AI-Assisted Engineering module (30 h, every track)
 
-Mandatory in all 11 tracks and **inside the 340 h**: 15 h in Phase 1 and 15 h in Phase 2. Phase 1 builds AI literacy while students learn their stack; Phase 2 teaches agentic coding workflows with Claude Code (Anthropic), Codex (OpenAI) and Google Antigravity on the track's own codebase, so students use them on the capstone. It replaces the few hours of "AI-assisted development" that used to sit inside the Core.
+Mandatory in all 12 tracks and **inside the 340 h**: 15 h in Phase 1 and 15 h in Phase 2. Phase 1 builds AI literacy while students learn their stack; Phase 2 teaches agentic coding workflows with Claude Code (Anthropic), Codex (OpenAI) and Google Antigravity on the track's own codebase, so students use them on the capstone. It replaces the few hours of "AI-assisted development" that used to sit inside the Core.
 
 | Part | Block | Hours | What students can do by the end |
 |---|---|---|---|
@@ -92,7 +92,7 @@ Mandatory in all 11 tracks and **inside the 340 h**: 15 h in Phase 1 and 15 h in
 | **Part 2: AI-Assisted Engineering** (Phase 2, on the track's codebase) | Agentic coding tools | 3 | Set up Claude Code, Codex and Google Antigravity with scoped permissions and a project instruction file (AGENTS.md / CLAUDE.md) |
 |  | Plan → build → verify | 4 | Give an agent a spec, review its plan and diff, and use tests as the guardrail before accepting a change |
 |  | Git workflow with agents | 2 | Work in branches and small commits; open and review pull requests for AI-written changes |
-|  | Agent work for the track | 3 | For example: test generation and repair (T4), Dockerfile and pipeline changes (T7), SQL and notebooks (T5), Apex and flows (T6), log triage (T8), MCP tool connections (T11) |
+|  | Agent work for the track | 3 | For example: test generation and repair (T4), Dockerfile and pipeline changes (T7), SQL and notebooks (T5), Apex and flows (T6), log triage (T8), MCP tool connections (T11), changes to an unfamiliar customer codebase (T12) |
 |  | Risks and limits | 2 | Handle secrets, prompt injection, invented dependencies, cost and rate limits; know when not to use an agent |
 |  | Practical assessment | 1 | A timed task on an unfamiliar repository with an agent, graded on correctness, tests and the student's review notes |
 | **Total** | | **30** | |
@@ -157,10 +157,16 @@ Mandatory in all 11 tracks and **inside the 340 h**: 15 h in Phase 1 and 15 h in
 - **Phase 2 (140):** advanced DSA & competitive programming 45 · LLD/OOD 25 · HLD basics 20 · **AI-Assisted Engineering** (module part 2) 15 · capstone 20 · mocks 15
 - *Phase 1 replaces the standard Core with a deeper version.* DSA practice and mocks stay AI-off, as product-company coding rounds are.
 
-**T11 Applied GenAI & Agentic AI (+ Forward Deployed specialisation)**: *Premium, entry by assessment*
+**T11 Applied GenAI & Agentic AI Engineering**: *Premium, entry by assessment*
 - **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · advanced Python & data libraries 25 · math for ML 15 · ML fundamentals 45 · deep learning & transformers 30
-- **Phase 2 (140):** LLM APIs & prompting 10 · RAG & vector databases 20 · agents & tool use 20 · evals & guardrails 10 · forward-deployed / AI solutioning 10 · deploying AI apps on Azure or AWS 10 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview 15
+- **Phase 2 (140):** LLM APIs & prompting 10 · RAG & vector databases 20 · agents & tool use 20 · evals & guardrails 10 · fine-tuning, open-weight models & LLMOps 10 · deploying AI apps on Azure or AWS 10 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview 15
 - *Python fluency is an entry requirement.* The AI module here goes further into MCP and tool connections, which the agents block builds on.
+
+**T12 Forward Deployed Engineering (FDE)** *(kept as a separate track at LPU's request)*: *Premium, entry by assessment*
+- **Phase 1 (200):** Core 70 · **AI Literacy** (module part 1) 15 · advanced Python & data libraries 25 · ML fundamentals (applied) 35 · deep learning & transformers (applied) 20 · web front ends for AI apps (React, TypeScript) 20 · data integration (SQL, APIs, files) 15
+- **Phase 2 (140):** LLM APIs & prompting 10 · RAG & vector databases 15 · agents, tool use & integrations 15 · evals & guardrails 10 · forward-deployed engineering practice 20 · deploying into the customer's cloud (Azure or AWS) 10 · **AI-Assisted Engineering** (module part 2) 15 · capstone 30 · interview 15
+- *Shared with T11:* 260 of 340 h are the same modules (Core, AI module, Python, LLM APIs, evaluation, capstone format, interview block), plus most of ML, deep learning, RAG and agents: about three-quarters of the track. T12 drops math for ML, deep-learning depth and fine-tuning, and adds front ends, data integration, customer discovery and deployment into a customer's environment. As proposed, #8 needed ~400 h because it carried a full stack *and* GenAI; T12 keeps only the front-end layer a prototype needs.
+- *Entry:* Python fluency plus a short problem-solving and communication interview, on the same selection test as T11. Solutions, implementation and pre-sales roles that hire in volume stay with T6.
 
 ### 4.4 Where the 30 hours came from
 
@@ -179,6 +185,7 @@ Protected in every track: the 70 h Core (or the deeper DSA block in T7 and T10, 
 | T9 Python & AI | Python −5 · advanced Python −5 · web basics −5 | REST/ORM −5 · LLM & RAG −5 · async & testing −5 |
 | T10 Product Engineering | C++/Java −5 · DSA −5 · CS fundamentals −5 | Advanced DSA −5 · LLD −5 · HLD −5 |
 | T11 GenAI | Advanced Python −5 · math −5 · ML −5 | LLM APIs −5 · RAG −5 · agents −5 |
+| T12 FDE | Advanced Python −5 · ML −5 · web front ends −5 | RAG −5 · agents −5 · forward-deployed practice −5 |
 
 **Every revised track totals 340 h (200 + 140)**, with DSA, the AI module, a capstone and interview prep in each.
 
@@ -194,14 +201,14 @@ Protected in every track: the 70 h Core (or the deeper DSA block in T7 and T10, 
 | 4 MERN + DevOps + Cloud + API | ✗ 129% | **T3 JavaScript Full Stack** | ✓ 340 | DevOps/Cloud/API add-on removed; DSA added |
 | 5 QA/SDET using AI | ✓ 97% | **T4 Software Testing & SDET** | ✓ 340 | Kept; sequenced into the phase template |
 | 6 Adv. DSA + SD + Cloud + API | ✗ 121% | **T10 Product Engineering** | ✓ 340 | Cloud/API removed; entry by assessment |
-| 7 GenAI & Agentic AI | ~ 103% | **T11 Applied GenAI & Agentic AI** | ✓ 340 | Python entry gate; FDE added as a 10 h specialisation |
-| 8 Forward Deployed & Solutions | ✗ not viable | **Split → T11 (FDE) + T6 Enterprise Platforms** | ✓ 340 | Solutions work goes where fresher seats exist |
+| 7 GenAI & Agentic AI | ~ 103% | **T11 Applied GenAI & Agentic AI Engineering** | ✓ 340 | Python entry gate; adds fine-tuning and LLMOps |
+| 8 Forward Deployed & Solutions | ✗ not viable | **T12 Forward Deployed Engineering** *(kept separate, rescoped)* | ✓ 340 | Shares ~75% with T11; full stack cut to a front-end layer; volume solutions roles go to T6 |
 | 9 Cybersecurity & Secure Cloud | ✓ 97% | **T8 Cybersecurity & Secure Cloud** | ✓ 340 | Kept; cloud security scoped to securing deployments (25 h) |
 | 10 Data Eng. & Analytics | ✗ 115% | **T5 Data Analytics & Engineering** | ✓ 340 | Shared Phase 1, two Phase 2 lanes |
 | (none) | n/a | **T2 .NET Full Stack** *(new)* | ✓ 340 | New volume lane for .NET practices; deployed on AWS |
 | (none) | n/a | **T6 Enterprise Platforms** *(new)* | ✓ 340 | New volume lane |
 
-**Result:** feasible tracks go from **2 of 10 to 11 of 11**, and every student gets DSA, a deployed capstone and interview prep inside the 340 h.
+**Result:** feasible tracks go from **2 of 10 to 12 of 12**, and every student gets DSA, a deployed capstone and interview prep inside the 340 h.
 
 ---
 
@@ -214,7 +221,7 @@ Protected in every track: the 70 h Core (or the deeper DSA block in T7 and T10, 
 | **T7 DSA, DevOps & Cloud** *(rescoped #3)* | Keeps #3's intent but fits it to 340 h: DSA at depth for coding rounds, plus deployment-focused DevOps on Azure or AWS | Coding-round clear rate · certification pass rate (AZ-900/AWS Cloud Practitioner) · offers into DevOps and cloud roles | **High** |
 | **Tier-Upgrade Sprint** *(add-on, ~40 h, not a track)* | A short pre-drive programme run just before the drives, aimed at premium-band tests (GenC Next/Pro, Infosys DSE/SP, TCS Digital/Prime, Accenture AASE, Capgemini Senior Analyst) | % of students clearing premium-band rounds · average CTC | **Highest on average CTC:** a band move roughly doubles a fresher offer |
 
-The list is capped at 11 tracks. More would stretch the supply of specialist trainers and the lab set-up past what can be delivered well in the first cycle.
+The list is capped at 12 tracks; T11 and T12 share most of their content and one trainer pool. More would stretch the supply of specialist trainers and the lab set-up past what can be delivered well in the first cycle.
 
 ---
 
@@ -223,9 +230,9 @@ The list is capped at 11 tracks. More would stretch the supply of specialist tra
 1. **Keep aptitude, verbal and soft skills outside the 340 h.** If they must sit inside, take them from Phase 1 track foundation (130 → ~90 h) and accept shallower stack depth. Don't cut DSA, the capstone or mocks.
 2. **Self-practice:** plan ~1 h of practice per instructional hour for coding-heavy blocks, tracked on a practice platform with weekly contests.
 3. **Timing:** run Phase 1 in the pre-final year and Phase 2 so it **ends before the final-year drive season**. Hold the phase-gate assessment between them.
-4. **Entry gates:** T10 and T11 by assessment, sized at ~5–8% of the cohort each. T11 also needs Python fluency.
-5. **Batch size and labs:** ≤ 60 per batch. Labs needed: student cloud accounts with spending limits on the batch's chosen cloud, Azure or AWS (T1, T3, T4, T5, T7, T8, T9, T11; AWS for T2), free Salesforce/ServiceNow developer instances (T6), a cyber range (T8).
-6. **Trainer supply:** T6 and T11 have the scarcest trainers. Pilot them with smaller batches in the first cohort and scale on results.
+4. **Entry gates:** T10 by assessment, sized at ~5–8% of the cohort. T11 and T12 share one selection test and are sized at ~3% each; both need Python fluency, and T12 adds a short communication interview.
+5. **Batch size and labs:** ≤ 60 per batch. Labs needed: student cloud accounts with spending limits on the batch's chosen cloud, Azure or AWS (T1, T3, T4, T5, T7, T8, T9, T11, T12; AWS for T2), free Salesforce/ServiceNow developer instances (T6), a cyber range (T8).
+6. **Trainer supply:** T6, T11 and T12 have the scarcest trainers. Pilot them with smaller batches in the first cohort and scale on results. T11 and T12 share their common modules, so one AI trainer pool can serve both, with a forward-deployed practitioner for T12's customer-facing modules.
 7. **AI tool access:** every student needs accounts on the module's tools (Claude Code (Anthropic), Codex (OpenAI) and Google Antigravity). Arrange institutional seats or credits before Phase 1, and keep each lab runnable on any one of the three so a batch isn't blocked if a tool is unavailable.
 8. **AI-off assessment:** keep DSA practice, the Core assessments and mock coding rounds AI-off, matching proctored campus tests, and assess agent use separately through the module's practical.
 9. **Track outcomes by band**, not only by placement %: offers per band, premium-band clear rate, certification pass rate and CTC uplift for each track.

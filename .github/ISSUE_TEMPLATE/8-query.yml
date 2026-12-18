@@ -26,7 +26,8 @@ body:
     - T8 · Cybersecurity & Secure Cloud
     - T9 · Python Backend & AI Applications
     - T10 · Product Engineering (Advanced DSA + System Design)
-    - T11 · Applied GenAI & Agentic AI (+ Forward Deployed specialisation)
+    - T11 · Applied GenAI & Agentic AI Engineering
+    - T12 · Forward Deployed Engineering (FDE)
   validations:
     required: true
 - type: textarea

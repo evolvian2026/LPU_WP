@@ -1,0 +1,387 @@
+# T12 Forward Deployed Engineering (FDE): set 2, projects 21-40
+n: Each project is framed as a customer engagement: discovery, a build inside the customer's systems, deployment, measurement and handover. Every project needs an LLM API key with a spending limit set by the trainer (Claude, OpenAI or Gemini), and cloud deployment uses AWS by default. Use public or synthetic data only; never send real personal or customer data to an external model. Each project reports cost per task alongside quality.
+@ Lead qualification assistant for a real-estate agency
+m: Phase 2 · LLM APIs and prompting | Intermediate | 18–22 h | Solo
+i: Real estate · sales operations
+p: A real-estate agency gets 600 web enquiries a month and agents call them in arrival order, so serious buyers wait behind casual ones. Build an assistant that reads each enquiry and the follow-up chat, extracts budget, location, timeline and financing status, scores the lead, and writes it into the agency's lead sheet with a suggested next step.
+v: Agents call the best leads first. Measure on 150 synthetic enquiries labelled by an "agent": agreement on hot, warm and cold, time to first call for hot leads in a simulated day, and cost per lead.
+s: Python, an LLM API with structured output, Pydantic, FastAPI, Google Sheets API or a mock CRM, synthetic enquiries
+g: Agree the scoring rules with the "agency" in writing before prompting.
+g: Extract facts first, then score with rules the agency can read.
+g: Flag missing information instead of guessing it.
+g: Track cost per lead.
+- Interview the "agency" (trainer) and write the scoring rules.
+- Create and label 150 synthetic enquiries.
+- Build extraction with structured output.
+- Build rule-based scoring on the extracted facts.
+- Write results to the lead sheet through its API.
+- Measure agreement, missing-information flags and cost.
+- Write the business case.
+d: Repository, labelled set, evaluation and business case.
+x: Draft a personalised first reply for each hot lead.
+
+@ Purchase-order matching for a manufacturer's accounts team
+m: Phase 2 · LLM APIs and prompting | Intermediate | 20–25 h | Pair
+i: Manufacturing · accounts payable
+p: Before paying a supplier, the accounts team matches the invoice against the purchase order and the goods receipt, line by line. Units, part names and quantities never quite match, so each three-way match takes ten minutes. Build a matching service that reads all three documents, matches lines, explains every difference and routes only real mismatches to a person.
+v: Faster supplier payments with fewer errors. Measure on 200 synthetic document sets with known mismatches: correct matches, mismatches caught, false alarms and minutes saved per set against the timed manual process.
+s: Python, an LLM API with vision and structured output, pandas, PostgreSQL, FastAPI, React, synthetic POs, receipts and invoices
+g: Use the LLM to read and normalise documents; use code to compare numbers.
+g: Allow tolerances the finance team sets (for example ±2% on price).
+g: Show the reason for every mismatch next to the source lines.
+- Time the manual match on 10 sets.
+- Create 200 synthetic sets with planted mismatches.
+- Build document reading and line normalisation.
+- Build the matching logic with configurable tolerances.
+- Build the review screen for mismatches.
+- Measure accuracy, false alarms and time saved.
+- Write the business case.
+d: Repository, test sets, evaluation and business case.
+x: Learn supplier-specific part-name mappings from the team's corrections.
+
+@ Front-desk policy assistant for a hospital
+m: Phase 2 · RAG and vector databases | Intermediate | 18–22 h | Solo
+i: Healthcare · hospital administration
+p: Front-desk staff at a hospital answer patients' questions on visiting hours, admission documents, insurance desks and billing rules from a binder of circulars that changes every month. Build an assistant for staff (not patients) that answers from the current circulars with citations, shows the effective date, and never answers medical questions.
+v: Faster, consistent answers at the desk. Measure on 80 staff questions: correct answers with the right circular, refusals of medical questions, and answer time against looking it up in the binder.
+s: Python, an LLM API, pgvector or Chroma, document parsing, FastAPI, React, synthetic hospital circulars
+g: Retrieve only the latest version of each circular; keep older ones out of answers.
+g: Refuse medical advice and route it to clinical staff.
+g: Show the circular, section and effective date with every answer.
+- Write 30 synthetic circulars with versions and effective dates.
+- Write 80 test questions, including medical ones that must be refused.
+- Build ingestion with version tracking.
+- Build retrieval and grounded answers with citations.
+- Add the refusal rules and test them.
+- Measure correctness, refusals and answer time.
+- Write the business case and a staff guide.
+d: Repository, evaluation set and results, staff guide and business case.
+x: Add an "what changed this month" summary for staff.
+
+@ Order assistant for a restaurant chain on a chat channel
+m: Phase 2 · Agents, tool use and integrations | Intermediate | 20–25 h | Pair
+i: Food service · online ordering
+p: A restaurant chain takes phone and chat orders by hand, with mistakes on items, addresses and payments. Build a chat ordering assistant (on a simulated messaging channel) that checks the live menu and stock, builds the order, confirms the total and address, and places it in the chain's order system through its API.
+v: More orders handled at peak hours with fewer mistakes. Measure in 100 scripted conversations: orders placed correctly, items or addresses wrong, hand-offs to staff and average time per order.
+s: Python, an LLM API with tool calling, FastAPI, a mock order and menu API, a web chat widget standing in for the messaging channel, PostgreSQL
+g: Read prices and stock from the system, never from the model.
+g: Read the full order back and get a clear yes before placing it.
+g: Hand over to a person on complaints or anything unclear.
+- Build the mock menu, stock and order APIs.
+- Define the tools and the conversation flow.
+- Build the assistant with confirmation before ordering.
+- Add hand-off to staff.
+- Write 100 test conversations, including changes of mind and out-of-stock items.
+- Measure order accuracy, hand-offs and time per order.
+- Write the business case.
+d: Repository, test conversations, evaluation and business case.
+x: Add Hindi and one regional language, tested by native speakers.
+
+@ Spreadsheet automation for an MSME owner
+m: Phase 2 · Forward-deployed engineering practice | Intermediate | 18–22 h | Solo
+i: MSME · finance and operations
+p: The owner of a small trading business spends Sunday evenings copying sales, stock and payment data from three spreadsheets into a summary for the week. Sit with the "owner", automate the weekly summary, add a plain-language commentary written by an LLM from the numbers, and send it to the owner's inbox every Monday.
+v: Hours back every week for the owner, and fewer copy errors. Measure: time spent before and after, errors found when the automated summary was compared with the manual one for four weeks of data, and running cost per month.
+s: Python, pandas, openpyxl, an LLM API, a scheduler (GitHub Actions or cron), email sending, synthetic spreadsheets
+g: Watch the owner do it once and write down every step.
+g: Compute every number in code; the LLM only writes the commentary.
+g: Keep it simple enough for the owner to run without the team.
+- Shadow the "owner" and document the manual process and its time.
+- Build reading and validation of the three spreadsheets.
+- Build the summary tables and charts.
+- Add the LLM commentary grounded in the numbers.
+- Schedule the weekly email.
+- Compare four weeks of automated and manual summaries.
+- Write the business case and a one-page guide for the owner.
+d: Repository, comparison results, owner's guide and business case.
+x: Add an alert when stock of a fast-moving item falls below two weeks of sales.
+
+@ Pilot measurement plan and ROI model for an AI assistant
+m: Phase 2 · Forward-deployed engineering practice | Intermediate | 15–20 h | Pair
+i: Professional services · AI adoption
+p: Many AI pilots end with "people liked it" and no decision. For an assistant built in an earlier project, design the pilot the way a customer's leadership would want it: baseline measurements, success criteria agreed in advance, a usage and quality log, a cost model, and a decision memo at the end of a simulated four-week pilot.
+v: A clear go or no-go decision based on evidence. Measure: whether the memo's numbers can be traced to logged data, the cost per task against the cost of the manual process, and the break-even volume.
+s: Python, pandas, a usage-logging table in PostgreSQL, a simple dashboard (Streamlit or React), a spreadsheet cost model
+g: Agree success criteria and the baseline before the pilot starts.
+g: Log every use with outcome, time and cost.
+g: Show the assumptions in the cost model so leadership can change them.
+- Interview the "sponsor" and write the success criteria.
+- Measure the baseline for the manual process.
+- Add usage, outcome and cost logging to the assistant.
+- Simulate four weeks of use with realistic volumes.
+- Build the dashboard and the cost model.
+- Calculate the break-even point and sensitivity.
+- Write the one-page decision memo.
+d: Measurement plan, dashboard, cost model and decision memo.
+x: Add a model of what changes if the AI API price falls by half.
+
+@ Review tagging and weekly insight report for a D2C brand
+m: Phase 2 · LLM APIs and prompting | Intermediate | 18–22 h | Solo
+i: Retail · direct-to-consumer brand
+p: A direct-to-consumer brand gets 5,000 reviews and support messages a month across its website and marketplaces, and nobody reads most of them. Build a pipeline that tags each review by product, issue and sentiment, groups recurring issues, and sends the product team a weekly report with quotes and counts.
+v: Product problems found in weeks instead of quarters. Measure on 500 labelled synthetic reviews: tagging accuracy, issues correctly grouped, and the cost of tagging a month of reviews.
+s: Python, an LLM API with structured output, embeddings for grouping, pandas, PostgreSQL, an HTML or email report, public or synthetic reviews
+g: Fix the list of issue tags with the product team, and allow "other".
+g: Quote real reviews as evidence in the report.
+g: Batch requests to keep the monthly cost low.
+- Agree the tag list with the "product team".
+- Label 500 reviews and keep 200 for testing.
+- Build tagging with structured output and measure it.
+- Group recurring issues with embeddings.
+- Build the weekly report with counts, trends and quotes.
+- Measure accuracy and monthly cost.
+- Write the business case.
+d: Repository, labelled set, sample report and business case.
+x: Alert the product team the same day when complaints about one product spike.
+
+@ ERP purchase-request agent with an approval workflow
+m: Phase 2 · Agents, tool use and integrations | Advanced | 30–40 h | Pair
+i: Enterprise · procurement
+p: Employees raise purchase requests by email and the procurement team re-types them into the ERP, checks the budget, finds an approved supplier and chases approvals. Build an agent that turns a request email into a complete ERP purchase request, checks budget and supplier rules through MCP tools, and routes it for approval with a clear summary.
+v: Faster purchase cycles and fewer policy breaches. Measure on 120 synthetic requests: complete and correct requests, policy breaches caught, approvals routed to the right person and cycle time against the manual process.
+s: Python, an LLM API with tool calling, MCP servers, LangGraph, a mock ERP API (or an open-source ERP sandbox), PostgreSQL, FastAPI
+g: Put budget and supplier rules in code, not in the prompt.
+g: Give the agent read tools for checks and one write tool for drafts.
+g: Show approvers a one-screen summary with the rule checks.
+g: Log every step for audit.
+- Model the procurement rules and the approval matrix.
+- Build MCP tools for budget, supplier and catalogue lookups and draft creation.
+- Build the agent flow from email to draft request.
+- Add the approval routing and summary.
+- Test on 120 requests, including policy breaches and missing details.
+- Measure correctness, breaches caught and cycle time.
+- Write the business case and the audit notes.
+d: Repository, MCP servers, test results, audit notes and business case.
+x: Add three-quote comparison for purchases above a set value.
+
+@ Contract intake and clause extraction for a legal team
+m: Phase 2 · RAG and vector databases | Advanced | 30–40 h | Pair
+i: Legal · contract management
+p: An in-house legal team receives 80 supplier contracts a month and checks each one against its playbook (liability caps, payment terms, termination, data protection). Build an intake tool that extracts key clauses, compares each with the playbook position, highlights deviations with the clause text, and prepares a review summary for the lawyer.
+v: Lawyers spend their time on deviations, not on reading. Measure on 40 synthetic contracts with planted deviations: clauses found, deviations caught, false flags and review time against reading the whole contract.
+s: Python, an LLM API, a vector store, document parsing (PDF and Word), FastAPI, React, synthetic contracts and a playbook
+g: Cite the clause text and page for every finding.
+g: Mark findings as suggestions for the lawyer, never as legal advice.
+g: Measure misses as carefully as false flags.
+- Write the playbook and 40 synthetic contracts with known deviations.
+- Build parsing and clause segmentation.
+- Build clause classification and playbook comparison.
+- Build the review screen with clause text side by side.
+- Measure clauses found, deviations caught and false flags.
+- Time reviews with and without the tool.
+- Write the business case.
+d: Repository, test contracts, evaluation and business case.
+x: Suggest fallback wording from the playbook for each deviation.
+
+@ Trade-finance document checking for a bank's operations team
+m: Phase 2 · LLM APIs and prompting | Advanced | 30–40 h | Pair
+i: Banking · trade finance operations
+p: When an exporter presents documents under a letter of credit, bank staff check the invoice, bill of lading, packing list and certificate of origin against the credit's terms and against each other. Discrepancies cause delays and fees. Build a checker that extracts the key fields from every document, compares them with the credit and each other, and lists discrepancies with evidence for the checker to confirm.
+v: Faster, more consistent document checks. Measure on 50 synthetic document sets with planted discrepancies: discrepancies found, false flags and checking time against the manual process.
+s: Python, an LLM API with vision and structured output, Pydantic, PostgreSQL, FastAPI, React, synthetic trade documents
+g: Encode the comparison rules (names, amounts, dates, ports, quantities) in code.
+g: Show each discrepancy with the two conflicting values and their sources.
+g: Leave the final decision to the bank's checker.
+- Create 50 synthetic document sets with known discrepancies.
+- Define the fields and rules for each document type.
+- Build extraction for each document type and measure it.
+- Build the cross-document and credit-terms checks.
+- Build the checker's review screen.
+- Measure discrepancies found, false flags and time saved.
+- Write the business case.
+d: Repository, test sets, evaluation and business case.
+x: Add a sanctions-list screening step for parties and ports.
+
+@ Multi-tenant deployment for three client organisations
+m: Phase 2 · Deploying into the customer's environment | Advanced | 30–40 h | Pair
+i: SaaS · AI solutions delivery
+p: A small AI solutions company has sold the same document assistant to three clients. Each client's data must stay separate, each wants its own branding and settings, and each needs its own usage report and bill. Turn a single-customer assistant into a multi-tenant deployment with isolated data, per-tenant configuration, usage metering and one-command onboarding of a new client.
+v: New clients onboarded in hours, not weeks, with no data leaking between them. Measure: time to onboard a fourth client, isolation test results, and the accuracy of per-tenant usage and cost reports.
+s: Python, FastAPI, PostgreSQL with row-level security or a schema per tenant, a vector store with per-tenant collections, Terraform, Docker, AWS, an LLM API
+g: Decide the isolation model and write down why.
+g: Test isolation by trying to read another tenant's data on purpose.
+g: Meter usage per tenant at the gateway.
+- Choose and document the isolation model.
+- Add tenant identity to every request, query and index.
+- Add per-tenant configuration and branding.
+- Build usage metering and a monthly report per tenant.
+- Script onboarding of a new tenant.
+- Run isolation tests and onboard a fourth tenant.
+- Write the business case and the operations guide.
+d: Repository, isolation test report, usage reports, onboarding script and business case.
+x: Let a tenant bring its own LLM API key and region.
+
+@ Private-network deployment for a regulated customer
+m: Phase 2 · Deploying into the customer's environment | Advanced | 30–40 h | Pair
+i: Insurance · IT and security
+p: An insurer will allow an AI assistant only if nothing is reachable from the internet, data stays in its account and region, and its security team can review everything. Deploy an assistant into a simulated customer account with private subnets, private endpoints for storage and the model service, no public IPs, encrypted storage, audit logging and access through the company's single sign-on.
+v: An AI solution that passes the customer's security review instead of stalling in it. Measure: the security checklist items passed, the time to answer the security team's questionnaire, and the monthly running cost.
+s: Terraform, AWS (VPC, private subnets, VPC endpoints, ECS Fargate, S3 with encryption, CloudTrail, IAM Identity Center) or the Azure equivalents, Docker, an LLM service reachable privately (Amazon Bedrock or Azure OpenAI) or a self-hosted open-weight model
+g: Start from the customer's security checklist and design to it.
+g: Prove "no public access" with a scan, not a statement.
+g: Keep costs within the training budget; destroy the environment after the review.
+- Write the customer's security checklist and the architecture to meet it.
+- Build the network and private endpoints with Terraform.
+- Deploy the assistant with encryption and audit logging.
+- Set up single sign-on for users.
+- Scan for public exposure and fix findings.
+- Answer a standard vendor security questionnaire with evidence.
+- Write the business case and the handover pack.
+d: Terraform code, architecture diagram, scan results, completed questionnaire and handover pack.
+x: Add a break-glass access procedure and test it.
+
+@ Security review pack for an enterprise AI rollout
+m: Phase 2 · Forward-deployed engineering practice | Advanced | 25–35 h | Pair
+i: Enterprise · information security and compliance
+p: Enterprise AI projects often wait months for security and privacy approval. For an assistant built in an earlier project, prepare the pack a customer's security, privacy and risk teams expect: architecture and data-flow diagrams, a threat model including prompt injection, a data-protection impact assessment under India's DPDP Act, access controls, logging, an incident plan, and evidence from tests.
+v: Shorter approval time for AI projects. Measure: the questions in a sample enterprise security review that the pack answers with evidence, the findings from a red-team test that were fixed, and reviewer feedback from a faculty or industry panel.
+s: Threat-modelling templates (STRIDE), draw.io, an LLM red-teaming tool (for example promptfoo or garak), the assistant's repository, a DPIA template
+g: Trace every claim in the pack to a test, a config file or a log.
+g: Include AI-specific threats: prompt injection, data leakage, tool misuse.
+g: Be plain about what is not yet controlled.
+- Draw the architecture and data flows, marking personal data.
+- Run a threat model and list controls.
+- Red-team the assistant and fix the top findings.
+- Write the DPIA and the data-retention rules.
+- Document access control, logging and the incident plan.
+- Answer a sample security questionnaire from the pack.
+- Present the pack to a review panel.
+d: The security review pack, red-team results, fixes and panel feedback.
+x: Map the controls to ISO 27001 Annex A or SOC 2 criteria.
+
+@ Integration layer over legacy systems for a logistics firm
+m: Phase 2 · Agents, tool use and integrations | Advanced | 30–40 h | Pair
+i: Logistics · IT integration
+p: A logistics firm wants an assistant that answers "where is my shipment and when will it arrive?", but the answers live in a 15-year-old SOAP service, a SQL Server database and a carrier's REST API. Build an integration layer that exposes these systems as clean, permissioned MCP tools, with caching and error handling, and an agent that uses them to answer staff and customer questions.
+v: One assistant over many systems, without rewriting them. Measure on 100 test questions: correct answers, answer time against a staff member checking three screens, and behaviour when one system is down.
+s: Python, zeep (SOAP), SQLAlchemy, httpx, the MCP Python SDK, an LLM API, Redis, Docker, mock legacy services (provided or built by the team)
+g: Do not change the legacy systems; wrap them.
+g: Give each tool a clear contract and permissions; read-only first.
+g: Handle a slow or failed system without a wrong answer.
+- Build or set up the mock SOAP service, database and carrier API.
+- Write a typed client for each system.
+- Expose them as MCP tools with permissions.
+- Add caching and timeouts with clear "not available" results.
+- Build the agent and test it on 100 questions.
+- Test with each system switched off in turn.
+- Write the business case and the integration guide.
+d: Repository, MCP servers, test results, failure tests and business case.
+x: Add proactive delay alerts when the carrier's ETA changes.
+
+@ Production evaluation and drift monitoring for a deployed assistant
+m: Phase 2 · Evaluation and guardrails | Advanced | 25–35 h | Pair
+i: Enterprise · AI operations
+p: After go-live, a customer's assistant slowly gets worse: documents change, users ask new kinds of questions and the model provider updates its model. Build the monitoring a forward-deployed team leaves behind: sampled online evaluation, user feedback, topic drift detection, cost and latency tracking, and a weekly health report with alerts.
+v: Problems found by the team before the customer finds them. Measure in a simulated month with planted changes (stale documents, a new question type, a model change): problems detected, days to detection and false alarms.
+s: Python, an LLM-as-judge rubric, embeddings for drift detection, PostgreSQL, OpenTelemetry, Grafana or a simple dashboard, scheduled jobs
+g: Sample production traffic; do not judge every request.
+g: Calibrate the judge against human labels before using it.
+g: Alert on trends, not single bad answers.
+- Define health measures and thresholds with the "customer".
+- Log requests, answers, feedback, cost and latency.
+- Build sampled online evaluation with a calibrated judge.
+- Build topic drift detection on question embeddings.
+- Build the weekly report and alerts.
+- Simulate a month with planted changes and measure detection.
+- Write the business case and the runbook.
+d: Repository, dashboard, simulation results, runbook and business case.
+x: Add automatic regression tests from every confirmed bad answer.
+
+@ Adoption and usage analytics for an AI rollout
+m: Phase 2 · Forward-deployed engineering practice | Advanced | 25–35 h | Pair
+i: Enterprise · change management
+p: A company has rolled out an AI assistant to 2,000 employees and leadership asks whether anyone uses it and whether it helps. Build the analytics: adoption by team and role, repeat use, tasks completed, time saved from in-app feedback, and the reasons people stop using it, with a plan to raise adoption in the teams that lag.
+v: Decisions on where to expand, fix or stop. Measure on simulated usage data for 2,000 users over 8 weeks: the questions leadership asked that the dashboard answers, segments correctly identified as lagging, and the cost per active user.
+s: Python, pandas, PostgreSQL, a dashboard tool (Metabase, Superset or Streamlit), an LLM API to group free-text feedback, synthetic usage logs
+g: Define "active user" and "task completed" with the sponsor before building.
+g: Protect privacy: report by team, never by named employee.
+g: Pair numbers with the reasons from feedback.
+- Agree the definitions and leadership's questions.
+- Generate realistic synthetic usage and feedback data.
+- Build the data model and the adoption measures.
+- Group feedback themes with an LLM and check them.
+- Build the dashboard.
+- Find the lagging teams and write an adoption plan.
+- Present to "leadership" with the business case.
+d: Repository, dashboard, adoption plan and business case.
+x: Design an A/B test of in-app tips to raise repeat use.
+
+@ Forward-deployed engagement: AI for a partner MSME
+m: Capstone · Forward Deployed Engineering | Capstone | 60–80 h | Team of 3–4
+i: MSME · operations (partner organisation)
+p: Work as a forward-deployed team with a real small business or college department arranged by LPU. Discover where AI can save time or money, agree success measures, build and deploy a solution on the partner's own (non-personal or consented) data, train their staff, and measure results after two weeks of use.
+v: A measured improvement for a real organisation, the strongest proof of forward-deployed skill. Measure: the success measures agreed with the partner, compared before and after two weeks of use.
+s: Chosen to fit the partner: an LLM API, a vector store or tools, a simple front end, deployment on AWS or the partner's systems
+g: Agree scope, data handling and success measures in writing with the partner.
+g: Use only data the partner is allowed to share; remove personal data.
+g: Build the smallest solution that moves the agreed measure.
+g: Train users and collect feedback during use.
+- Run discovery interviews and map the process.
+- Choose the use case and agree success measures.
+- Build a prototype and test it with users.
+- Deploy and train staff.
+- Run two weeks of real use and collect measurements.
+- Improve from feedback.
+- Present results to the partner and LPU.
+d: Discovery notes, agreement, deployed solution, results report and presentation.
+x: Write a handover guide so the partner can run it without the team.
+
+@ Collections assistant for an NBFC with compliance checks
+m: Capstone · Forward Deployed Engineering | Capstone | 60–80 h | Team of 3–4
+i: Financial services · NBFC collections
+p: A non-banking finance company's collections team contacts thousands of borrowers a month. Messages must follow the RBI's fair-practices rules (timing, tone, no threats, correct amounts), and agents lose time writing them and looking up account details. Build an assistant inside the team's workflow that prioritises accounts, drafts compliant messages and call notes from account data, checks every draft against the rules, and logs approved actions to the loan system.
+v: More borrowers contacted on time with fewer compliance breaches. Measure on a synthetic portfolio of 2,000 accounts: drafts passing compliance checks, breaches caught, agent time per account and the share of accounts contacted in the right window.
+s: Python, an LLM API, a rules engine for compliance checks, FastAPI, PostgreSQL, React, a mock loan-management API, Docker, AWS, synthetic borrower data
+g: Encode timing, amount and wording rules in code and test them.
+g: Every message is approved by an agent before it is sent.
+g: Keep an audit trail that a compliance officer can review.
+g: Use synthetic data only; no real borrower details.
+- Map the collections process and the compliance rules with the "client".
+- Build the synthetic portfolio and the mock loan API.
+- Build prioritisation from due dates, amounts and history.
+- Build drafting with compliance checks and the approval screen.
+- Log approved actions back to the loan system.
+- Simulate a month and measure against the manual process.
+- Present to the "client" with the audit trail and business case.
+d: Repository, compliance test suite, simulation results, audit report and presentation.
+x: Add a dashboard for the compliance officer with sampled conversations.
+
+@ Supplier onboarding automation for a manufacturer
+m: Capstone · Forward Deployed Engineering | Capstone | 60–80 h | Team of 3–4
+i: Manufacturing · procurement and vendor management
+p: A manufacturer takes three weeks to onboard a new supplier: forms by email, GST and PAN checks, bank details, quality certificates and approvals across four teams. Build an onboarding portal with an AI assistant that guides the supplier, reads uploaded documents, checks them against the form and the rules, tracks approvals and creates the supplier in the ERP once everyone has signed off.
+v: Suppliers onboarded in days, with fewer errors in master data. Measure on 60 simulated suppliers: onboarding time, documents rejected for the right reasons, data errors reaching the ERP and approvals completed on time.
+s: Python, an LLM API with vision, FastAPI, PostgreSQL, React, a workflow engine or state machine, a mock ERP and mock verification APIs, S3, Docker, AWS
+g: Validate identifiers with checksums and mock verification APIs, not with the LLM.
+g: Show each approver only what they need to approve.
+g: Keep supplier documents encrypted and access-logged.
+g: Measure end to end, from invitation to ERP record.
+- Map the current process and time each step with the "procurement team".
+- Build the supplier portal and document upload.
+- Build document reading and cross-checks.
+- Build the approval workflow and notifications.
+- Create the supplier in the mock ERP after approval.
+- Simulate 60 suppliers and measure.
+- Hand over with a runbook and present the results.
+d: Repository, simulation results, runbook and presentation.
+x: Add periodic re-verification when certificates expire.
+
+@ Citizen service assistant for a municipal office
+m: Capstone · Forward Deployed Engineering | Capstone | 60–80 h | Team of 3–4
+i: Public sector · municipal services
+p: Citizens visit a municipal office several times for one certificate or permit because they bring the wrong documents. Build an assistant in English, Hindi and one regional language that explains each service's documents, fees and steps from the office's official circulars, checks a citizen's uploaded documents for completeness, books a counter slot and gives staff a summary when the citizen arrives.
+v: Fewer repeat visits and shorter queues. Measure on 150 scripted citizen cases: correct document lists, incomplete applications caught before the visit, language quality rated by native speakers, and estimated repeat visits avoided.
+s: Python, an LLM API, RAG over synthetic municipal circulars, speech-to-text for voice questions, FastAPI, React (mobile-first), PostgreSQL, a mock booking API, AWS
+g: Answer only from official circulars, with the circular named.
+g: Design for low-bandwidth phones and first-time users.
+g: Test every language with native speakers, not only with metrics.
+g: Do not store citizens' documents after the check.
+- Write synthetic circulars for 10 common services.
+- Build retrieval and grounded answers in three languages.
+- Build the document completeness check.
+- Build slot booking and the staff summary.
+- Test 150 scripted cases with native speakers.
+- Measure accuracy, completeness checks and language quality.
+- Present to a panel acting as the municipal office.
+d: Repository, evaluation results, language review notes and presentation.
+x: Add status updates by SMS when an application moves to the next stage.

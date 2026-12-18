@@ -34,7 +34,8 @@
     {"track": "T8", "lead": "To be assigned", "support": ""},
     {"track": "T9", "lead": "To be assigned", "support": ""},
     {"track": "T10", "lead": "To be assigned", "support": ""},
-    {"track": "T11", "lead": "To be assigned", "support": ""}
+    {"track": "T11", "lead": "To be assigned", "support": ""},
+    {"track": "T12", "lead": "To be assigned", "support": ""}
   ],
   "escalation": [
     {"level": "Level 1", "who": "Trainer and LPU track coordinator", "when": "Anything that can be solved on the day: room, attendance, a missed topic.", "respond": "Same day"},

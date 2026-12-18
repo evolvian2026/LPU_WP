@@ -2,13 +2,13 @@
 
 **Prepared by:** Hitbullseye, for Lovely Professional University (LPU)  
 **Date:** December 2026  
-**Scope:** Module-by-module plans for the 11 finalised tracks, each 340 hours (Phase 1: 200 h, Phase 2: 140 h).
+**Scope:** Module-by-module plans for the 12 finalised tracks, each 340 hours (Phase 1: 200 h, Phase 2: 140 h).
 
 ---
 
 ## How to read this document
 
-This document turns the agreed track structure into course plans. Each of the 11 tracks runs for 340 instructional hours: 200 in Phase 1 and 140 in Phase 2. Every module is broken into topics with hours, and every total has been checked: modules add up to their topics, phases to 200 and 140, and each track (and each Phase 2 lane) to 340.
+This document turns the agreed track structure into course plans. Each of the 12 tracks runs for 340 instructional hours: 200 in Phase 1 and 140 in Phase 2. Every module is broken into topics with hours, and every total has been checked: modules add up to their topics, phases to 200 and 140, and each track (and each Phase 2 lane) to 340.
 
 - **Part A** sets out what all tracks share: the delivery model, the assessment framework and the shared modules (Placement Core, AI module, Cloud Deployment Essentials, capstone, interview readiness). They are defined once and referenced in each plan.
 - **Part B** has one plan per track: profile, hours by block, Phase 1 and Phase 2 module tables with topic hours and labs, assessments, capstone options and outcomes.
@@ -676,18 +676,20 @@ Final 2–3 weeks of Phase 2, ending just before the drive season. Aptitude and 
 
 ---
 
-### T11 Applied GenAI & Agentic AI (+ Forward Deployed specialisation)
+### T11 Applied GenAI & Agentic AI Engineering
 
-*Tier 3 · Premium · 6% of the cohort*
+*Tier 3 · Premium · 3% of the cohort*
 
 | | |
 |---|---|
-| **Target roles** | AI application engineer trainee (RAG, agents, evaluation); forward-deployed / AI solutions engineer |
+| **Target roles** | AI application engineer trainee: RAG, agents, evaluation, fine-tuning and LLMOps |
 | **Recruiters** | GCCs and product firms with AI teams; services firms' AI practices |
 | **Entry** | By assessment, with Python fluency required. |
 | **Cloud** | AWS (default) · 10 h |
 | **Certification** | None required: a deployed, evaluated AI application is the proof |
 | **Tools** | Python, NumPy, pandas, scikit-learn, PyTorch, Hugging Face, LLM APIs (Claude, OpenAI, Gemini), LangChain / LlamaIndex, LangGraph, MCP, pgvector / Chroma, FastAPI, Docker |
+
+*Shares about three-quarters of its content with T12 Forward Deployed Engineering: the Placement Core, the AI module, Python, ML, LLM APIs, RAG, agents and evaluation. T11 goes deeper into the models (Math for ML, deep learning, fine-tuning and LLMOps); T12 goes into customer delivery.*
 
 **Phase 1 (200 h)**
 
@@ -708,7 +710,7 @@ Final 2–3 weeks of Phase 2, ending just before the drive season. Aptitude and 
 | RAG and vector databases | 20 | Embeddings and similarity (3) · Vector databases: pgvector, Chroma, Pinecone (3) · Chunking and document parsing (3) · Hybrid search and reranking (4) · RAG pipelines with LangChain / LlamaIndex (4) · RAG failure modes and fixes (3) | RAG over a real document set, measured against an evaluation set. |
 | Agents and tool use | 20 | Agent patterns: ReAct, planner-executor (4) · Tool use and function calling (4) · MCP: servers, clients, tool connections (4) · Multi-step workflows and state with LangGraph (4) · Memory and multi-agent basics (2) · Human-in-the-loop and guardrails (2) | Agent that completes a multi-step task through MCP tools. |
 | Evaluation and guardrails | 10 | Evaluation sets and metrics (3) · LLM-as-judge and regression testing (3) · Guardrails, prompt injection, safety (2) · Observability and tracing (2) | Evaluation harness run in CI. |
-| Forward-deployed / AI solutioning | 10 | Customer discovery and scoping AI use cases (3) · Prototyping with the customer's data (3) · ROI, cost and latency trade-offs (2) · Demos and stakeholder communication (2) | Client-style proposal and live demo. |
+| Fine-tuning, open-weight models and LLMOps | 10 | When to prompt, retrieve or fine-tune (2) · Dataset preparation and LoRA / QLoRA fine-tuning (3) · Serving open-weight models (vLLM, Ollama) (2) · Prompt and model versioning, LLMOps and monitoring (3) | A LoRA-tuned small model compared with prompting and RAG on the same task. |
 | Deploying AI applications | 10 | Packaging as a container or serverless function (4) · Documents in object storage (2) · Scoped identity (2) · Monitoring latency, errors and usage (2) | RAG or agent app deployed on AWS or Azure. |
 | AI-Assisted Engineering (AI module, part 2) | 15 | Shared module: see Part A, A3. | See Part A, A3. |
 | Capstone | 30 | Shared module: see Part A, A5. | See Part A, A5. |
@@ -722,7 +724,7 @@ Final 2–3 weeks of Phase 2, ending just before the drive season. Aptitude and 
 
 - Domain RAG assistant (for example, policy or product documents) with evaluation and guardrails
 - Agentic workflow that completes a business task through MCP tools with human approval
-- Forward-deployed prototype built with a partner organisation's data
+- Fine-tuned open-weight model for a domain task, served and compared with an API model on quality, cost and latency
 
 **By the end of the track, students can:**
 
@@ -730,7 +732,68 @@ Final 2–3 weeks of Phase 2, ending just before the drive season. Aptitude and 
 - Build RAG systems and measure their quality
 - Build agents with tool use and MCP, with guardrails
 - Deploy and monitor AI applications on AWS or Azure
-- Scope an AI use case with a customer and demo a working prototype
+- Fine-tune and serve open-weight models, and run LLM applications with versioning and monitoring
+
+---
+
+### T12 Forward Deployed Engineering (FDE)
+
+*Tier 3 · Premium · 3% of the cohort*
+
+| | |
+|---|---|
+| **Target roles** | Forward-deployed engineer, AI deployment / solutions engineer, customer engineer trainee |
+| **Recruiters** | AI product companies and start-ups with forward-deployed or solutions roles; GCC AI-enablement teams; services firms' AI and consulting practices |
+| **Entry** | By assessment: Python fluency plus a short problem-solving and communication interview. Shares its selection test with T11. |
+| **Cloud** | AWS (default) · 10 h |
+| **Certification** | None required: a customer-style engagement with a deployed, measured prototype is the proof |
+| **Tools** | Python, pandas, scikit-learn, Hugging Face, FastAPI, React + TypeScript, PostgreSQL, LLM APIs (Claude, OpenAI, Gemini), LangChain / LlamaIndex, LangGraph, MCP, pgvector, Docker, Terraform (basics), GitHub Actions |
+
+*Kept as a separate track at LPU's request. It shares about three-quarters of its content with T11 (Placement Core, AI module, Python, ML, LLM APIs, RAG, agents, evaluation, capstone format). In place of Math for ML, deep-learning depth and fine-tuning, T12 adds web front ends, data integration, forward-deployed practice and deployment into the customer's environment.*
+
+**Phase 1 (200 h)**
+
+| Module | Hours | Topics (hours) | Labs / output |
+|---|---|---|---|
+| Placement Core (DSA in Python) | 70 | Shared module: see Part A, A2. | See Part A, A2. |
+| AI Literacy (AI module, part 1) | 15 | Shared module: see Part A, A3. | See Part A, A3. |
+| Advanced Python and data libraries | 25 | Python idioms, type hints, OOP review (4) · NumPy (4) · pandas (6) · Visualisation (2) · APIs, async and HTTP clients (4) · Packaging, testing, Git hygiene (3) · FastAPI for model serving (2) | Data-processing package with tests. |
+| Machine learning fundamentals (applied) | 35 | ML workflow and problem framing (3) · Preprocessing and feature engineering (5) · Linear and logistic regression (4) · Decision trees and ensembles: random forest, XGBoost (5) · Clustering and dimensionality reduction (3) · Evaluation, cross-validation, metrics (5) · Bias, overfitting, regularisation (2) · scikit-learn pipelines (4) · End-to-end ML project (4) | End-to-end model on a business dataset, explained to a non-technical reader. |
+| Deep learning and transformers (applied) | 20 | Neural networks and backpropagation (3) · PyTorch basics (3) · Attention and the transformer architecture (5) · Tokenisation and embeddings (3) · Pretrained models with Hugging Face (4) · Fine-tuning overview (LoRA) (2) | Text classifier with a pretrained transformer. |
+| Web front ends for AI applications | 20 | HTML, CSS and responsive layout essentials (3) · JavaScript and TypeScript essentials (5) · React components, state and hooks (5) · Forms, tables and charts for business users (3) · Calling APIs and streaming responses into the UI (3) · Accessibility and usability basics (1) | A React front end for a model API, used by a non-technical tester. |
+| Data integration: SQL, APIs and files | 15 | Working with a customer's database: SQL in practice (3) · REST and GraphQL APIs, webhooks, OAuth clients (4) · Spreadsheets, PDFs and messy files (3) · Small ETL pipelines and scheduling (3) · Data privacy: masking, minimisation and access (2) | Pipeline that pulls from an API and a spreadsheet into PostgreSQL. |
+
+**Phase 2 (140 h)**
+
+| Module | Hours | Topics (hours) | Labs / output |
+|---|---|---|---|
+| LLM APIs and prompting | 10 | Messages API, parameters, streaming (3) · Structured outputs and tool calling (3) · Prompt engineering and context management (2) · Open-weight models and local inference (2) | Structured-extraction service. |
+| RAG and vector databases | 15 | Embeddings and similarity (2) · Vector databases: pgvector, Chroma, Pinecone (2) · Chunking and document parsing (3) · Hybrid search and reranking (3) · RAG pipelines with LangChain / LlamaIndex (3) · RAG failure modes and fixes (2) | RAG over a customer's documents, measured against an evaluation set. |
+| Agents, tool use and integrations | 15 | Agent patterns: ReAct, planner-executor (3) · Tool use and function calling (3) · MCP: servers, clients, tool connections (4) · Multi-step workflows and state with LangGraph (3) · Human-in-the-loop and guardrails (2) | Agent that updates a CRM or ticketing sandbox through MCP tools, with approval. |
+| Evaluation and guardrails | 10 | Evaluation sets and metrics (3) · LLM-as-judge and regression testing (3) · Guardrails, prompt injection, safety (2) · Observability and tracing (2) | Evaluation harness run in CI. |
+| Forward-deployed engineering practice | 20 | Customer discovery, problem framing and success measures (4) · Working inside the customer's systems: access, data and security reviews (4) · Rapid prototyping and iteration with the customer's data (4) · Hardening a prototype: logging, error handling, cost and latency (3) · Solution design documents, ROI and trade-offs (2) · Demos, stakeholder updates, handover and training (3) | A two-week simulated customer engagement, from discovery call to handover. |
+| Deploying into the customer's environment | 10 | Containers and serverless deployment (3) · Private networking, secrets and scoped identity (3) · Infrastructure as code basics (Terraform) (2) · Monitoring, alerts and usage reporting (2) | Prototype deployed into a separate 'customer' account on AWS or Azure. |
+| AI-Assisted Engineering (AI module, part 2) | 15 | Shared module: see Part A, A3. | See Part A, A3. |
+| Capstone | 30 | Shared module: see Part A, A5. | See Part A, A5. |
+| Interview & certification readiness | 15 | Shared module: see Part A, A6. | FDE rounds: Python and SQL, a live build against an API, a customer case interview, and a take-home prototype. |
+
+**Agent work for this track (AI module, part 2, 3 h):** Use an agent on an unfamiliar customer codebase: read it, plan an integration, make a reviewed change and connect it to an MCP tool.
+
+**Assessments:** Python and ML test · Front-end and data-integration practical · RAG and agent build practical · Simulated customer engagement review: discovery, demo, handover · AI module practical · Capstone review and demo with the partner · Mock interviews: live build and customer case
+
+**Capstone options:**
+
+- Forward-deployed engagement with a partner organisation: discovery, prototype on their data, deployment and handover
+- AI integration into an existing business system (CRM, ticketing or ERP sandbox) through APIs and MCP, with human approval
+- Document-processing pipeline for a back office, with a business-user front end, measured against the manual process
+
+**By the end of the track, students can:**
+
+- Turn a vague customer problem into a scoped AI use case with success measures
+- Build full-stack AI prototypes (React, FastAPI, LLM APIs, RAG, agents) on a customer's data
+- Integrate securely with existing systems through APIs, webhooks and MCP
+- Deploy, monitor and hand over the solution in the customer's cloud (AWS or Azure)
+- Explain trade-offs, cost and results to technical and business stakeholders
 
 ---
 
@@ -751,5 +814,6 @@ Final 2–3 weeks of Phase 2, ending just before the drive season. Aptitude and 
 | T9 | 70 | 30 | 115 | 50 | 30 | 30 | 15 | **340** |
 | T10 | 185 | 30 | 0 | 90 | 0 | 20 | 15 | **340** |
 | T11 | 70 | 30 | 115 | 70 | 10 | 30 | 15 | **340** |
+| T12 | 70 | 30 | 115 | 70 | 10 | 30 | 15 | **340** |
 
 Cloud hours are counted separately from specialisation here. In T7 the Core column is the language refresher, DSA and SQL / CS fundamentals block; in T10 it is the deeper Phase 1 block that replaces the Core.

@@ -1,4 +1,4 @@
-# T11 Applied GenAI & Agentic AI (+ Forward Deployed specialisation): 20 projects
+# T11 Applied GenAI & Agentic AI Engineering: 20 projects
 n: Phase 2 projects need an LLM API key with a spending limit (Claude, OpenAI or Gemini) set by the trainer, and cloud deployment uses AWS by default. Use public or synthetic data only; never send personal data to an external model.
 @ Linear and logistic regression from scratch in NumPy
 m: Phase 1 · Math for ML | Foundation | 8–10 h | Solo
@@ -238,22 +238,22 @@ g: Record every decision and the evidence for it.
 d: Repository, workflow diagram, test results and a demo.
 x: Add an audit report generator for finance.
 
-@ Forward-deployed engagement: discovery to prototype
-m: Phase 2 · Forward-deployed / AI solutioning | Intermediate | 12–15 h | Pair
-p: Forward-deployed engineers sit with a client, find a problem worth solving with AI and build a prototype fast. With the trainer (or a real campus office) as the client, run discovery, scope an AI use case, build a prototype in a week and present the business case.
-s: Interview notes, a process map, an LLM API, Streamlit or a simple web front end, slides
-g: Start from the client's process and pain, not from the technology.
-g: Define success metrics and a baseline before building.
-g: Be honest about limits, risks and costs.
-- Interview the client and map the process.
-- List 3 candidate AI use cases and score them by value, feasibility and risk.
-- Agree one use case, its success metric and the data available.
-- Build the prototype in short iterations with client feedback.
-- Measure it against the baseline.
-- Estimate running costs and the work needed for production.
-- Present the demo and business case.
-d: Discovery notes, the use-case scoring, the prototype, measurements and the presentation.
-x: Write the production rollout plan, including monitoring and support.
+@ LoRA fine-tuning compared with prompting and RAG
+m: Phase 2 · Fine-tuning, open-weight models and LLMOps | Advanced | 12–15 h | Solo
+p: Teams often fine-tune a model when better prompts or retrieval would have done the job, or the reverse. Take one task (for example, classifying support tickets or extracting fields from invoices), solve it three ways (prompting an API model, RAG with examples, and a LoRA-tuned small open-weight model) and compare quality, cost and latency on the same test set.
+s: Python, Hugging Face Transformers, PEFT (LoRA / QLoRA), a small open-weight model, an LLM API, a vector store, a free GPU notebook (Colab or Kaggle), a public labelled dataset
+g: Fix the test set before building anything, and never train on it.
+g: Keep the comparison fair: same inputs, same metric, same output format.
+g: Record training cost, inference cost per 1,000 items and latency for each approach.
+- Choose the task, split the data into train, validation and test, and pick the metric.
+- Build the prompting baseline and measure it.
+- Build the RAG version with retrieved examples and measure it.
+- Prepare the training data and fine-tune a small model with LoRA.
+- Evaluate all three on the test set, with error analysis.
+- Serve the tuned model locally (vLLM or Ollama) and measure latency.
+- Write a recommendation: which approach, when and why.
+d: Repository, training notebook, comparison table and a one-page recommendation.
+x: Try QLoRA on a larger model and see whether the extra quality is worth the cost.
 
 @ Deploy an AI application on AWS with cost controls
 m: Phase 2 · Deploying AI applications | Advanced | 12–15 h | Solo
@@ -306,22 +306,23 @@ g: Make every run traceable from request to outcome.
 d: Live demo, repository, test results, traces and presentation.
 x: Add an escalation path when the agent's confidence is low.
 
-@ Forward-deployed prototype with a partner organisation's data
+@ Domain model: fine-tune, serve and compare an open-weight LLM
 m: Capstone · Applied GenAI | Capstone | 50–60 h | Team of 3–4
-p: Work with a partner organisation (a campus department, an NGO or a local business arranged by LPU) on a problem it actually has, using data it can share safely. Deliver a working AI prototype, an evaluation with the partner's own examples and a handover package.
-s: Chosen by the use case: an LLM API, RAG or agents, Python, a simple front end, AWS
-g: Sign a data-use agreement and anonymise data before it leaves the partner.
-g: Meet the partner weekly and record decisions.
-g: Measure success in the partner's terms.
-- Hold discovery sessions and write the problem statement and success metrics.
-- Agree data access and anonymisation.
-- Build a first prototype within two weeks and show it.
-- Iterate on feedback and build the evaluation with the partner's examples.
-- Estimate costs and the operating model.
-- Prepare the handover: documentation, a runbook and known limits.
-- Present to the partner and the panel.
-d: Prototype, evaluation report, handover package, partner feedback and presentation.
-x: Run a two-week pilot with real users and report usage.
+p: An organisation wants an AI assistant for a narrow domain (for example, legal clause review or agricultural advisory) but cannot send its documents to an external API. Fine-tune and serve an open-weight model for the domain task, add retrieval, and show with evidence whether it matches an API model on quality, cost and latency.
+s: Python, Hugging Face, PEFT (LoRA / QLoRA), vLLM or Ollama, a vector store, FastAPI, an evaluation harness, Docker, AWS (GPU or CPU instance within budget)
+g: Write the evaluation set with domain examples first and agree it with the trainer.
+g: Version datasets, prompts, adapters and results so every number can be reproduced.
+g: Compare against an API model on the same evaluation set, not on hand-picked examples.
+g: Plan GPU time within the budget; stop instances after each session.
+- Define the task, the users and the evaluation set.
+- Build the dataset and fine-tune adapters, tracking each run.
+- Add retrieval over the domain documents.
+- Serve the model behind an API with streaming responses.
+- Evaluate quality, cost and latency against an API model.
+- Add guardrails, monitoring and a simple front end.
+- Present the results and a recommendation for production.
+d: Repository, model card, evaluation report, deployed demo and presentation.
+x: Distil the tuned model into a smaller one and measure what is lost.
 
 @ Multimodal document assistant
 m: Capstone · Applied GenAI | Capstone | 40–50 h | Team of 3–4

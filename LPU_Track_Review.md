@@ -3,6 +3,7 @@
 **Prepared by:** Hitbullseye, for Lovely Professional University (LPU)
 **Date:** December 2026
 **Scope:** How well the 10 proposed tracks fit LPU's placement ecosystem and what recruiters are hiring for. Covers changes to the structure and any missing tracks. No syllabi yet.
+**Revision (December 2026):** at LPU's request, Forward Deployed Engineering is kept as a separate track (**T12**) beside **T11 Applied GenAI & Agentic AI Engineering**. The two tracks share about three-quarters of their content.
 
 ---
 
@@ -12,11 +13,11 @@
 
 1. **Cloud Computing + API Lifecycle is added to five tracks** (as an option in #1 and #2, and as a fixed part of #3, #4 and #6). That spreads hours thin, repeats the same teaching, and screens for a term ("API Lifecycle") recruiters don't use for freshers.
 2. **DSA is treated as optional** (the "DSA / Cloud" choice in #1 and #2). DSA, aptitude and SQL are the first filter in almost every LPU campus drive. Every student needs them; they can't be an elective.
-3. **Two tracks are mis-scoped for freshers:** #3 (DSA + DevOps + Cloud + API) packs four subjects into one track and needs rescoping to fit, and #8 (Forward Deployed & Solutions Engineering) names a role with few campus seats.
+3. **Two tracks are mis-scoped for freshers:** #3 (DSA + DevOps + Cloud + API) packs four subjects into one track and needs rescoping to fit, and #8 (Forward Deployed & Solutions Engineering) asks for full stack, GenAI and solutioning in one track (~400 h) for a role with few campus seats.
 4. **There's no shared Placement Core.** Aptitude, coding tests, CS fundamentals and communication decide most offers, and no track owns them.
 5. **Major hiring lanes are missing:** Enterprise Platforms (Salesforce / ServiceNow / SAP), a large fresher intake through the consulting firms' platform practices, and a dedicated .NET full stack track for the services firms' Microsoft practices.
 
-**Recommendation:** **1 mandatory Placement Core + 11 tracks in 3 tiers**: Volume, Specialist and Premium (entry by assessment). #3 is kept as **DSA, DevOps & Cloud**, rescoped to fit 340 hours; #8 is repositioned; and two high-impact tracks are added: **Enterprise Platforms** and a standalone **.NET Full Stack** track.
+**Recommendation:** **1 mandatory Placement Core + 12 tracks in 3 tiers**: Volume, Specialist and Premium (entry by assessment). #3 is kept as **DSA, DevOps & Cloud**, rescoped to fit 340 hours; #8 is kept, at LPU's request, as a separate **Forward Deployed Engineering (FDE)** track, rescoped to share about three-quarters of its content with the GenAI track; and two high-impact tracks are added: **Enterprise Platforms** and a standalone **.NET Full Stack** track.
 
 ---
 
@@ -49,7 +50,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 1. DSA, aptitude and SQL are still the gate, so every track needs them.
 2. Azure and AWS demand is close, so either cloud works. Choose one per batch to match its target recruiters, and keep the content to deployment and hosting (see the cloud scope addendum).
 3. Data and AI demand is real, but fresher seats sit mostly in analytics and data engineering, not in "AI engineer" roles.
-4. AI fluency is now a baseline skill, so every track carries a mandatory 30 h AI Literacy & AI-Assisted Engineering module, not only the GenAI track.
+4. AI fluency is now a baseline skill, so every track carries a mandatory 30 h AI Literacy & AI-Assisted Engineering module, not only the GenAI and FDE tracks.
 
 ---
 
@@ -63,8 +64,8 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 | 4 | MERN Stack + DevOps + Cloud + API Lifecycle | Medium–high | Medium | **Keep and refocus** | Reframe as **JavaScript Full Stack (MERN + TypeScript/Next.js)**. Drop the Cloud/API add-on; add TypeScript, testing, containerised deployment, basic CI. React is also the front end used in Track 1. |
 | 5 | Software Testing: QA Automation & SDET Using AI | **High** | High, steady | **Keep** | Position as **SDET**, not manual QA: Java/Python + Selenium/Playwright + API testing (RestAssured/Postman) + CI. AI-assisted test generation sets it apart. Align to ISTQB Foundation. |
 | 6 | Advanced DSA + System Design + Cloud + API Lifecycle | High (product/GCC) | Low | **Keep: entry by assessment, sharpen** | Rename **Product Engineering (Advanced DSA + System Design)**. Remove Cloud/API. Add CS fundamentals (OS, DBMS, CN), LLD/OOD, competitive programming, mock interviews. Entry by assessment (top ~5–8%). |
-| 7 | Applied Generative AI & Agentic AI Engineering | High signal | Low (fresher) | **Keep: entry by assessment** | Require Python + ML basics. Outcome: AI application engineer (RAG, agents, evals, LLMOps). **Absorb Forward Deployed Engineering as a specialisation.** Every other track also takes the 30 h AI module (R8). |
-| 8 | Forward Deployed & Solutions Engineering | **Low as titled** | Very low | **Reposition (split)** | "FDE" is a niche title with few campus seats in India. Similar roles that hire in volume are solutions, implementation, pre-sales and technical consultant roles on enterprise platforms. **FDE → specialisation of #7; Solutions engineering → new Enterprise Platforms track.** |
+| 7 | Applied Generative AI & Agentic AI Engineering | High signal | Low (fresher) | **Keep: entry by assessment** | Require Python + ML basics. Outcome: AI application engineer (RAG, agents, evals, LLMOps). Shares about three-quarters of its content with the separate **T12 Forward Deployed Engineering** track. Every other track also takes the 30 h AI module (R8). |
+| 8 | Forward Deployed & Solutions Engineering | **Low as titled** | Very low | **Keep as a separate track, rescoped** (at LPU's request) | "FDE" is a niche title with few campus seats in India, and as proposed the track needs ~400 h. It stays a separate track, **T12 Forward Deployed Engineering (FDE)**, entry by assessment and in small batches. It fits 340 h by sharing about three-quarters of its content with #7 (Python, ML, LLM apps, RAG, agents, evaluation) and adds web front ends, data integration, customer discovery and deployment into a customer's cloud. Solutions, implementation and pre-sales roles that hire in volume go to the new **Enterprise Platforms** track. |
 | 9 | Cybersecurity & Secure Cloud | Medium–high | Medium | **Keep** | Build it around **SOC analyst, VAPT, GRC and cloud security** roles (Big 4, MSSPs, security product firms). Make it lab-heavy and align to Security+/CEH/cloud-security certifications. Networking + Linux are prerequisites. |
 | 10 | Data Engineering & Analytics | **High, rising** | High | **Keep: split into two lanes** | **Analyst/BI lane:** SQL, Excel, Power BI, Python, statistics. High volume and open to non-CSE students. **Engineer lane:** Spark, Databricks, Snowflake, Airflow, dbt, on Azure or AWS. |
 
@@ -101,7 +102,7 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 
 | New track | Why it matters for LPU | Typical roles & recruiters | Anchor certifications | Impact |
 |---|---|---|---|---|
-| **Enterprise Platforms & Solutions Consulting** (Salesforce, ServiceNow, SAP, Microsoft Power Platform/Dynamics) | Large fresher intake in the platform practices of Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4; lower coding barrier opens it to BCA/B.Sc students; takes over the solutions-engineering aim of #8 | Salesforce/ServiceNow developer or admin, SAP associate consultant, functional/technical consultant, implementation engineer | Salesforce Admin/PD1, ServiceNow CSA, SAP associate, PL-200 | **High** |
+| **Enterprise Platforms & Solutions Consulting** (Salesforce, ServiceNow, SAP, Microsoft Power Platform/Dynamics) | Large fresher intake in the platform practices of Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4; lower coding barrier opens it to BCA/B.Sc students; serves the volume solutions-engineering roles that #8 aimed at | Salesforce/ServiceNow developer or admin, SAP associate consultant, functional/technical consultant, implementation engineer | Salesforce Admin/PD1, ServiceNow CSA, SAP associate, PL-200 | **High** |
 | **.NET Full Stack** (C#, ASP.NET Core, Angular; deployed on AWS) | Large fresher intake into the Microsoft/.NET practices of Capgemini, Accenture, Cognizant, Infosys, TCS, Wipro, HCLTech and LTIMindtree, and into enterprise GCCs (banking, insurance) built on .NET. Java training only partly fits these roles | .NET developer trainee, associate software engineer (.NET), full stack developer (.NET + Angular) | AWS Cloud Practitioner (optional); the deployed capstone and deployment practical are the main proof | **Medium–high** (size with DCS data) |
 
 **Considered and set aside:**
@@ -124,8 +125,9 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
  T1 Java Full Stack               T7 DSA, DevOps & Cloud             T10 Product Engineering
  T2 .NET Full Stack       [new]       [rescoped #3]                      (Adv. DSA + System Design)
  T3 JavaScript Full Stack         T8 Cybersecurity & Secure Cloud    T11 Applied GenAI & Agentic AI
- T4 Software Testing & SDET + AI  T9 Python Backend & AI Apps            (+ Forward Deployed / AI
- T5 Data Analytics & Engineering                                          Solutions specialisation)
+ T4 Software Testing & SDET + AI  T9 Python Backend & AI Apps            Engineering
+ T5 Data Analytics & Engineering                                     T12 Forward Deployed Engineering
+                                                                         (~75% shared with T11)
  T6 Enterprise Platforms  [new]
 ```
 
@@ -139,8 +141,8 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 | 4 MERN + DevOps + Cloud + API | **T3 JavaScript Full Stack (MERN + TypeScript)** |
 | 5 QA Automation & SDET using AI | **T4 Software Testing & SDET with AI** |
 | 6 Adv. DSA + System Design + Cloud + API | **T10 Product Engineering** (entry by assessment) |
-| 7 Applied GenAI & Agentic AI | **T11 Applied GenAI & Agentic AI** (entry by assessment) |
-| 8 Forward Deployed & Solutions Eng. | **Split:** FDE → specialisation in T11; Solutions → **T6** |
+| 7 Applied GenAI & Agentic AI | **T11 Applied GenAI & Agentic AI Engineering** (entry by assessment) |
+| 8 Forward Deployed & Solutions Eng. | **T12 Forward Deployed Engineering** (entry by assessment; ~75% shared with T11); volume solutions roles → **T6** |
 | 9 Cybersecurity & Secure Cloud | **T8 Cybersecurity & Secure Cloud** |
 | 10 Data Engineering & Analytics | **T5 Data Analytics & Engineering** (analyst + engineer lanes) |
 | (none) | **New: T2 .NET Full Stack, T6 Enterprise Platforms** |
@@ -159,7 +161,8 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 | T8 Cybersecurity | 7% |
 | T9 Python Backend & AI Apps | 7% |
 | T10 Product Engineering (by assessment) | 6% |
-| T11 GenAI & Agentic AI (by assessment) | 6% |
+| T11 GenAI & Agentic AI (by assessment) | 3% |
+| T12 Forward Deployed Engineering (by assessment) | 3% |
 
 ---
 

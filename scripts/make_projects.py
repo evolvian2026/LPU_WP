@@ -6,7 +6,7 @@ Set 1 (scripts/projects/): foundation to capstone, numbered 01-20, grouped by ph
 Set 2 (scripts/projects2/): intermediate to advanced industry projects, numbered 21-40,
 grouped by level, each with an industry and a business-value statement.
 
-Each track file (T1.txt ... T11.txt) has one block per project:
+Each track file (T1.txt ... T12.txt) has one block per project:
 
     @ Title
     m: <where in the course> | <level> | <effort> | <team>
@@ -95,8 +95,8 @@ SETS = {
     "1": dict(
         data="projects", first=1, md="LPU_Track_Project_Recommendations.md", html="site-projects/index.html",
         title="Technical training tracks: project recommendations",
-        lede="20 projects per track, 220 in all, with problem statements, implementation guidelines and step-by-step instructions · December 2026",
-        intro=("This catalogue gives Hitbullseye trainers and LPU faculty 20 ready-to-run projects for each of the 11 finalised tracks: 220 in all. "
+        lede="20 projects per track, 240 in all, with problem statements, implementation guidelines and step-by-step instructions · December 2026",
+        intro=("This catalogue gives Hitbullseye trainers and LPU faculty 20 ready-to-run projects for each of the 12 finalised tracks: 240 in all. "
                "Each project has a problem statement, implementation guidelines, the tech stack, step-by-step instructions, deliverables and stretch goals. "
                "The projects follow the course plans: Phase 1 projects use the Phase 1 modules, Phase 2 projects add the specialisation, the track's default cloud "
                "and AI-assisted engineering, and the capstone-grade projects are the capstone options from the course plans with one addition per track."),
@@ -122,8 +122,8 @@ SETS = {
     "2": dict(
         data="projects2", first=21, md="LPU_Track_Project_Recommendations_Set2.md", html="site-projects2/index.html",
         title="Technical training tracks: industry projects (set 2)",
-        lede="20 more projects per track, 220 in all · intermediate to advanced · real-world use cases with business value · December 2026",
-        intro=("Set 1 gave every track 20 projects that build skills step by step. This second set adds 20 more per track, 220 in all, at intermediate "
+        lede="20 more projects per track, 240 in all · intermediate to advanced · real-world use cases with business value · December 2026",
+        intro=("Set 1 gave every track 20 projects that build skills step by step. This second set adds 20 more per track, 240 in all, at intermediate "
                "to advanced level. Each one starts from a real business problem in a named industry, states the business value and the KPI that shows it, "
                "and asks students to work the way industry teams do: realistic data volumes, failure handling, security, monitoring, cost and a business case. "
                "The format matches set 1: problem statement, implementation guidelines, tech stack, step-by-step instructions, deliverables and stretch goals. "

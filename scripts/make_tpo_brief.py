@@ -133,7 +133,7 @@ def page(body): pages.append(body)
 # ---------- P1 cover & glance
 TR={'T1':('Java Full Stack',16,1,''),'T2':('.NET Full Stack',6,1,'new'),'T3':('JavaScript Full Stack',8,1,''),'T4':('Software Testing & SDET with AI',10,1,''),
 'T5':('Data Analytics & Engineering',14,1,''),'T6':('Enterprise Platforms',10,1,'new'),'T7':('DSA, DevOps & Cloud',10,2,'res'),'T8':('Cybersecurity & Secure Cloud',7,2,''),
-'T9':('Python Backend & AI Apps',7,2,''),'T10':('Product Engineering',6,3,''),'T11':('Applied GenAI & Agentic AI',6,3,'')}
+'T9':('Python Backend & AI Apps',7,2,''),'T10':('Product Engineering',6,3,''),'T11':('Applied GenAI & Agentic AI Eng.',3,3,''),'T12':('Forward Deployed Engineering',3,3,'')}
 def tli(c):
     n,s,t,g=TR[c]; tag={'new':'<span class="tag tg-new">NEW</span>','res':'<span class="tag tg-res">RESCOPED</span>'}.get(g,'')
     return f'<li><span><b>{c}</b> {E(n)}{tag}</span><em>{s}%</em></li>'
@@ -142,18 +142,18 @@ tiers=f'''<div class="band core"><b>Placement Core · every student</b><span>Apt
 <div class="tiers">
 <div class="tier t1"><h3>Tier 1 · Volume · 64%</h3><p class="ts">Lanes where mass recruiters hire in volume</p><ul>{''.join(tli(c) for c in ['T1','T2','T3','T4','T5','T6'])}</ul></div>
 <div class="tier t2"><h3>Tier 2 · Specialist · 24%</h3><p class="ts">Smaller, well-defined demand</p><ul>{''.join(tli(c) for c in ['T7','T8','T9'])}</ul></div>
-<div class="tier t3"><h3>Tier 3 · Premium · 12%</h3><p class="ts">Entry by assessment; product firms, GCCs, AI</p><ul>{''.join(tli(c) for c in ['T10','T11'])}</ul></div>
+<div class="tier t3"><h3>Tier 3 · Premium · 12%</h3><p class="ts">Entry by assessment; product firms, GCCs, AI</p><ul>{''.join(tli(c) for c in ['T10','T11','T12'])}</ul></div>
 </div><p class="small" style="margin-top:6px">Percentages are the suggested share of the trained cohort, to be adjusted with DCS offer data.</p>'''
 page(f'''<div class="stripe"><i style="background:#D42A1E"></i><i style="background:#0A5CFF"></i><i style="background:#B87D00"></i><i style="background:#6A35E8"></i></div>
 <p class="eb">For the Training &amp; Placement Office · Lovely Professional University</p>
 <h1>Technical training tracks: what was proposed, what we have finalised, and why it matters</h1>
-<p class="lede">Prepared by Hitbullseye · December 2026. A comparison of LPU's 10 proposed tracks with the 11 finalised tracks, with the evidence behind each change and the difference we expect it to make to placements.</p>
+<p class="lede">Prepared by Hitbullseye · December 2026. A comparison of LPU's 10 proposed tracks with the 12 finalised tracks, with the evidence behind each change and the difference we expect it to make to placements.</p>
 <h2 style="font-size:16px">At a glance</h2>
 <div class="glance">
-<div class="gl"><p class="k">Tracks</p><p class="b">10, by technology stack</p><p class="a">1 Core + 11, by job lane</p></div>
-<div class="gl"><p class="k">Fit in 340 hours</p><p class="b">2 of 10 tracks</p><p class="a">11 of 11 tracks</p></div>
+<div class="gl"><p class="k">Tracks</p><p class="b">10, by technology stack</p><p class="a">1 Core + 12, by job lane</p></div>
+<div class="gl"><p class="k">Fit in 340 hours</p><p class="b">2 of 10 tracks</p><p class="a">12 of 12 tracks</p></div>
 <div class="gl"><p class="k">DSA, aptitude, SQL</p><p class="b">Optional or missing</p><p class="a">Mandatory for every student</p></div>
-<div class="gl"><p class="k">AI skills</p><p class="b">One specialist track</p><p class="a">30 h in all 11 tracks</p></div>
+<div class="gl"><p class="k">AI skills</p><p class="b">One specialist track</p><p class="a">30 h in all 12 tracks</p></div>
 </div>
 <div class="sec"><h2 style="font-size:16px">The finalised structure</h2>
 <p class="mute" style="font-size:11px;margin-bottom:8px">Every student takes the Placement Core, then one track. Each track is 340 hours: 200 in Phase 1 and 140 in Phase 2.</p>
@@ -172,8 +172,8 @@ M=[('1','Core Java + Java Full Stack (Spring Boot) + (DSA / Cloud)','keep','Kept
 ('4','MERN Stack + DevOps + Cloud + API Lifecycle','res','Refocused','T3','JavaScript Full Stack',1,'MERN + TypeScript/Next.js; add-ons removed'),
 ('5','Software Testing: QA Automation & SDET using AI','keep','Kept','T4','Software Testing & SDET with AI',1,'Positioned as SDET, not manual QA'),
 ('6','Advanced DSA + System Design + Cloud + API Lifecycle','keep','Kept','T10','Product Engineering',3,'Cloud/API removed; entry by assessment'),
-('7','Applied Generative AI & Agentic AI Engineering','keep','Kept','T11','Applied GenAI & Agentic AI',3,'Python entry gate; entry by assessment'),
-('8','Forward Deployed & Solutions Engineering','split','Split','T11 + T6','FDE → specialisation in T11 · Solutions → T6 Enterprise Platforms',3,'Few campus seats under this title'),
+('7','Applied Generative AI & Agentic AI Engineering','keep','Kept','T11','Applied GenAI & Agentic AI Engineering',3,'Python entry gate; entry by assessment'),
+('8','Forward Deployed & Solutions Engineering','res','Rescoped','T12','Forward Deployed Engineering (FDE)',3,'Kept separate at LPU\'s request; ~75% shared with T11'),
 ('9','Cybersecurity & Secure Cloud','keep','Kept','T8','Cybersecurity & Secure Cloud',2,'Built around SOC, VAPT, GRC roles'),
 ('10','Data Engineering & Analytics','keep','Kept','T5','Data Analytics & Engineering',1,'Two lanes: analyst and engineer'),
 (None,'','new','New','T2','.NET Full Stack',1,'C#, ASP.NET Core, Angular; deployed on AWS'),
@@ -183,9 +183,9 @@ for n,pn,cc,cl,code,fn,t,note in M:
     left=f'<div class="bx"><span><b>#{n}</b> {E(pn)}</span></div>' if n else '<div class="bx none">Not in the proposal</div>'
     rows+=left+f'<div class="ar"><span class="chip c-{cc}">{cl}</span><div class="ln"></div></div><div class="bx fin t{t}"><span><b>{code}</b> {E(fn)}</span><span class="s">{E(note)}</span></div>'
 page(f'''<p class="eb">Proposed vs finalised</p><h2>Where each proposed track goes</h2>
-<p class="lede" style="margin-bottom:4px">Nothing LPU proposed is discarded. Six tracks are kept with a sharper scope, three are reshaped, one is split, and two are added. The finalised boxes are coloured by tier.</p>
+<p class="lede" style="margin-bottom:4px">Nothing LPU proposed is discarded. Six tracks are kept with a sharper scope, four are reshaped, and two are added. The finalised boxes are coloured by tier.</p>
 <div class="mp">{rows}</div>
-<div class="legend"><span><i class="sw" style="background:#00804A"></i>Kept · 6</span><span><i class="sw" style="background:#0A5CFF"></i>Reshaped · 3</span><span><i class="sw" style="background:#B87D00"></i>Split · 1</span><span><i class="sw" style="background:#6A35E8"></i>New · 2</span>
+<div class="legend"><span><i class="sw" style="background:#00804A"></i>Kept · 6</span><span><i class="sw" style="background:#0A5CFF"></i>Reshaped · 4</span><span><i class="sw" style="background:#6A35E8"></i>New · 2</span>
 <span style="margin-left:auto">Tier:</span><span><i class="sw" style="background:#D42A1E"></i>1 Volume</span><span><i class="sw" style="background:#0A5CFF"></i>2 Specialist</span><span><i class="sw" style="background:#B87D00"></i>3 Premium</span></div>''')
 
 # ---------- P3 design comparison
@@ -193,9 +193,9 @@ C=[('How tracks are organised','By technology stack','By job lane, in three tier
 ('DSA, aptitude and SQL','An option in #1 and #2 ("DSA / Cloud"); missing elsewhere','70 h Placement Core for every student','They are the first filter in almost every campus drive. No student should reach a drive without them.'),
 ('Cloud computing','Added to five tracks, with no limit on scope','One 30 h deployment module on Azure or AWS, only where the job needs it','Frees hours for core skills, and every capstone is deployed live as proof of work.'),
 ('"API Lifecycle"','A separate subject in three tracks','API design, testing and integration inside each development track','Freshers are screened on building and testing REST APIs, not on lifecycle governance.'),
-('AI skills','One specialist track','30 h module in all 11 tracks, plus the GenAI track','Employers now rank AI fluency among the top skills for freshers.<sup>7</sup> Coding tests stay AI-off, as campus tests are.'),
-('Fit in 340 hours','2 of 10 tracks fit','11 of 11, on one 200 + 140 h template','No track runs out of time before DSA, the capstone or interview preparation.'),
-('Entry','Open to all','Premium tracks (T10, T11) by assessment, about 5–8% each','Advanced tracks keep the pace that product companies and GCCs test at.'),
+('AI skills','One specialist track','30 h module in all 12 tracks, plus the GenAI and FDE tracks','Employers now rank AI fluency among the top skills for freshers.<sup>7</sup> Coding tests stay AI-off, as campus tests are.'),
+('Fit in 340 hours','2 of 10 tracks fit','12 of 12, on one 200 + 140 h template','No track runs out of time before DSA, the capstone or interview preparation.'),
+('Entry','Open to all','Premium tracks (T10, T11, T12) by assessment: T10 about 6%, T11 and T12 about 3% each','Advanced tracks keep the pace that product companies and GCCs test at.'),
 ('Proof of work','Not specified','A deployed capstone on GitHub and one industry certification per track','Only 4.3% of tech postings are tagged entry-level;<sup>4</sup> visible work sets candidates apart.'),
 ('Hiring lanes covered','No .NET or enterprise-platform lane','.NET Full Stack and Enterprise Platforms added','Both are large fresher intakes at LPU\'s mass recruiters.'),
 ('How success is measured','Placement %','Offers by band, premium-band clear rate, CTC uplift','A band move roughly doubles a fresher offer, so it is the biggest lever on average CTC.<sup>9,10</sup>')]
@@ -216,7 +216,7 @@ IMP=[('DSA, aptitude and SQL are still the gate; SQL is the second most requeste
 ('Hiring is shifting towards GCCs, which test DSA and CS fundamentals harder','T10 Product Engineering and T7, with DSA at depth'),
 ('Data engineering\'s share of postings nearly doubled; Python leads all skills','T5 with an engineer lane; T9 refocused on Python backend and AI'),
 ('Azure and AWS demand is close (19.2% vs 17.1%)','Either cloud, chosen per batch; deployment skills only'),
-('AI fluency is now a baseline skill, but fresher "AI engineer" seats are few','30 h AI module in every track; T11 by assessment'),
+('AI fluency is now a baseline skill, but fresher "AI engineer" seats are few','30 h AI module in every track; T11 and T12 by assessment'),
 ('Entry-level postings are scarce, so proof of work counts','Deployed capstone and a certification in every track')]
 imp=''.join(f'<div class="r"><p>{E(a)}</p><span class="x">→</span><p><b>{E(b)}</b></p></div>' for a,b in IMP)
 page(f'''<p class="eb">The evidence · 1 of 2</p><h2>What the 2026 hiring market is asking for</h2>
@@ -237,7 +237,7 @@ page(f'''<p class="eb">The evidence · 1 of 2</p><h2>What the 2026 hiring market
 
 # ---------- P5 evidence: LPU segments + band
 S=[('A. IT services &amp; consulting','Cognizant, Capgemini, Accenture, Infosys, TCS, Wipro, HCLTech, Tech Mahindra, LTIMindtree','Aptitude, communication, easy–medium coding, SQL, OOP; premium bands add full stack and medium DSA','Largest by offer volume','T1–T6, T7 + Placement Core'),
-('B. GCCs &amp; product companies','Amazon, Microsoft, Google, Bosch, Zscaler and other GCCs','Medium–hard DSA, CS fundamentals, low-level design, projects','Small volume, highest CTCs','T10, T7, T11'),
+('B. GCCs &amp; product companies','Amazon, Microsoft, Google, Bosch, Zscaler and other GCCs','Medium–hard DSA, CS fundamentals, low-level design, projects','Small volume, highest CTCs','T10, T7, T11, T12'),
 ('C. Big 4 &amp; tech consulting','Deloitte, PwC, EY, KPMG','Aptitude, group discussion or case, domain basics, communication','Medium','T6, T8, T5'),
 ('D. Analytics &amp; data firms','Mu Sigma, Fractal, Tiger Analytics, LatentView, ZS','SQL, Python, statistics, Excel/BI, case','Medium, growing','T5, T9'),
 ('E. Core / electronics','Bosch, automotive and semiconductor firms','Embedded C, electronics, microcontroller projects','Small to medium','No dedicated track; ECE/EEE students go to T1, T4, T5, T7')]
@@ -257,15 +257,15 @@ COL={'over':'#D42A1E','tight':'#B87D00','no':'#8E1B12','fit':'#00804A'}
 W={'over':'over','tight':'tight','no':'not viable','fit':'fits'}
 hb=''.join(f'<div class="br" style="--lw:210px;--vw:150px"><span class="l">{E(n)}</span><div class="tk"><div class="fl" style="width:{h/460*100:.1f}%;background:{COL[s]}"></div><div class="mk" style="left:{340/460*100:.1f}%"></div></div><span class="v">~{h} h · {round(h/340*100)}% · {W[s]}</span></div>' for n,h,s in HR)
 def sg(x,c): return f'<div class="sg {c}" style="flex:{x}">{x}</div>'
-page(f'''<p class="eb">Feasibility</p><h2>Only 2 of the 10 proposed tracks fit 340 hours; all 11 finalised tracks do</h2>
+page(f'''<p class="eb">Feasibility</p><h2>Only 2 of the 10 proposed tracks fit 340 hours; all 12 finalised tracks do</h2>
 <p class="lede">Hours each proposed track needs to make a typical pre-final-year student job-ready, including DSA and about 45 hours of capstone and interview preparation. Hitbullseye planning estimates.</p>
 <div class="ch"><div class="lgd"><span><i class="sw" style="background:#00804A"></i>Fits</span><span><i class="sw" style="background:#B87D00"></i>Tight</span><span><i class="sw" style="background:#D42A1E"></i>Over</span><span><i class="sw" style="background:#8E1B12"></i>Not viable as written</span><span><i class="sw" style="background:#14161B;width:3px"></i>340-hour budget</span></div>{hb}</div>
 <div class="sec"><h3 style="font-size:14px">Why most proposed tracks run over</h3>
 <table><colgroup><col style="width:34%"><col style="width:66%"></colgroup>
 <tr><td class="d">Add-ons on top of a full stack</td><td>Cloud, DevOps and API Lifecycle sit on top of a complete stack in #1, #3, #4 and #6, so DSA or the capstone gets squeezed.</td></tr>
 <tr><td class="d">DSA dropped to make room</td><td>Where DSA is an option, students who skip it fail the coding screen that opens most drives.</td></tr>
-<tr><td class="d">#3 and #8 not viable as written</td><td>#3 packs four subjects into one track. #8 names a role with very few campus seats in India.</td></tr></table></div>
-<div class="sec"><h3 style="font-size:14px">The finalised tracks: one 340-hour template for all 11</h3>
+<tr><td class="d">#3 and #8 not viable as written</td><td>#3 packs four subjects into one track. #8 asks for full stack, GenAI and solutioning in one track; as T12 it fits by sharing its AI content with T11.</td></tr></table></div>
+<div class="sec"><h3 style="font-size:14px">The finalised tracks: one 340-hour template for all 12</h3>
 <div class="tpl"><div class="phl"><p style="flex:200">Phase 1 · 200 h</p><p style="flex:140">Phase 2 · 140 h</p></div>
 <div class="tb"><div class="tph" style="flex:200">{sg(70,'s-core')}{sg(15,'s-ai')}{sg(115,'s-fnd')}</div><div class="tph" style="flex:140">{sg(80,'s-spc')}{sg(15,'s-ai')}{sg(30,'s-cap')}{sg(15,'s-int')}</div></div>
 <div class="tlg"><p><i class="sw s-core"></i>Placement Core 70: DSA 45, SQL 15, CS/Git/Linux 10</p><p><i class="sw s-ai"></i>AI module 15 + 15</p><p><i class="sw s-fnd"></i>Track foundation 115</p>
@@ -316,27 +316,32 @@ K=[('T1','Java Full Stack',1,'From #1 · kept',16,'Azure · 30 h',
 ('T9','Python Backend &amp; AI Apps',2,'From #2 · restructured',7,'AWS · 30 h',
 'Python backend developer, AI application developer trainee','GCCs, product firms and analytics firms building data and AI features',
 'Python is the most requested skill (28.2%),<sup>4</sup> but that demand comes from data and AI work, not Django full stack, which has thin campus demand.',
-'Python full stack (Django) replaced by backend APIs (FastAPI/Django), SQL and LLM API integration. Feeds T5 and T11.',
+'Python full stack (Django) replaced by backend APIs (FastAPI/Django), SQL and LLM API integration. Feeds T5, T11 and T12.',
 'Deployed API and LLM-app capstone · AWS Cloud Practitioner'),
 ('T10','Product Engineering',3,'From #6 · by assessment',6,'No cloud module',
 'SDE / SDE intern / engineer trainee','Amazon, Microsoft, Google, Bosch, Zscaler, other GCCs and product firms',
 'Few offers but the highest CTCs, and they shape LPU\'s brand. GCCs\' share of fresher hiring rose from 8% to 11%;<sup>3</sup> their rounds test medium–hard DSA and CS fundamentals.',
 'Cloud and API add-ons removed (~410 h to 340). Adds OS, DBMS, networks, low-level design and mock interviews. Entry by assessment, top ~5–8%.',
 'Competitive programming record · system-design project'),
-('T11','Applied GenAI &amp; Agentic AI',3,'From #7 + FDE from #8 · by assessment',6,'AWS · 10 h',
-'AI application engineer trainee (RAG, agents, evaluation)','GCCs and product firms with AI teams; services firms\' AI practices',
+('T11','Applied GenAI &amp; Agentic AI Engineering',3,'From #7 · kept · by assessment',3,'AWS · 10 h',
+'AI application engineer trainee (RAG, agents, evaluation, LLMOps)','GCCs and product firms with AI teams; services firms\' AI practices',
 'Agentic AI is the fastest-rising demand,<sup>6</sup> and about two-thirds of GCC hiring asks for AI, data or automation skills.<sup>3</sup> Fresher seats are few, so entry is by assessment.',
-'Python and ML basics required at entry. Forward Deployed Engineering from #8 becomes a 10 h specialisation.',
-'Deployed RAG or agent capstone with evaluations')]
+'Python and ML basics required at entry. Adds fine-tuning, open-weight models and LLMOps. Shares about three-quarters of its content with T12.',
+'Deployed RAG or agent capstone with evaluations'),
+('T12','Forward Deployed Engineering (FDE)',3,'From #8 · kept separate · by assessment',3,'AWS · 10 h',
+'Forward-deployed engineer, AI deployment / solutions engineer, customer engineer trainee','AI product companies and start-ups with forward-deployed roles; GCC AI-enablement teams; services firms\' AI and consulting practices',
+'Kept as its own track at LPU\'s request. Firms rolling out AI need engineers who can build on a customer\'s data and systems and explain the result. The title is still rare in campus hiring, so batches stay small and entry is by assessment.',
+'Rescoped from ~400 h to 340 by sharing about three-quarters of its content with T11. Adds web front ends, data integration, customer discovery and deployment into a customer\'s cloud. Volume solutions roles stay with T6.',
+'Partner-organisation capstone, deployed and measured · customer-case interview')]
 def card(k):
     c,n,t,o,s,cl,ro,re_,why,ch,pf=k
     return f'''<div class="card"><div class="hd"><span class="code k{t}">{c}</span><span class="nm">{n}</span><div class="meta"><span class="pill">{o}</span><span class="pill">{s}% of cohort</span><span class="pill">Cloud: {cl}</span></div></div>
 <div class="bd"><div class="fld"><p class="fk">Target roles</p><p>{ro}</p></div><div class="fld"><p class="fk">Recruiters it prepares for</p><p>{re_}</p></div>
 <div class="fld why"><p class="fk">Why it matters</p><p>{why}</p></div><div class="fld"><p class="fk">What changed from the proposal</p><p>{ch}</p></div>
 <div class="fld" style="grid-column:1/3"><p class="fk">Proof students leave with</p><p>{pf}</p></div></div></div>'''
-grp=[(K[0:4],'Tier 1 · Volume (1 of 2)'),(K[4:7],'Tier 1 · Volume (2 of 2) and Tier 2 · Specialist'),(K[7:11],'Tier 2 · Specialist and Tier 3 · Premium')]
+grp=[(K[0:4],'Tier 1 · Volume (1 of 2)'),(K[4:8],'Tier 1 · Volume (2 of 2) and Tier 2 · Specialist'),(K[8:12],'Tier 2 · Specialist and Tier 3 · Premium')]
 for i,(ks,lab) in enumerate(grp):
-    head='<h2>The 11 finalised tracks: why each one matters</h2><p class="lede" style="margin-bottom:0">Each card shows the jobs and recruiters the track aims at, the evidence for it, how it differs from what was proposed, and what students leave with.</p>' if i==0 else f'<h2>The 11 finalised tracks, continued</h2>'
+    head='<h2>The 12 finalised tracks: why each one matters</h2><p class="lede" style="margin-bottom:0">Each card shows the jobs and recruiters the track aims at, the evidence for it, how it differs from what was proposed, and what students leave with.</p>' if i==0 else f'<h2>The 12 finalised tracks, continued</h2>'
     page(f'<p class="eb">Track by track · {lab}</p>{head}<div class="cards">{"".join(card(k) for k in ks)}</div>')
 
 # ---------- P10 difference & asks
@@ -345,7 +350,7 @@ D=[('Placement Core for every student','More students clear the first filter: ap
 ('T6 Enterprise Platforms (new)','New offers from platform practices, including for BCA and B.Sc students','Offers from platform practices · certification pass rate · non-CSE placement rate'),
 ('T2 .NET Full Stack (new)','Offers in .NET roles that Java training only partly fitted','Offers into .NET roles · .NET rounds cleared'),
 ('T7 DSA, DevOps &amp; Cloud (rescoped)','DevOps and cloud roles filled by students who also clear DSA rounds','Coding-round clear rate · offers into DevOps and cloud roles'),
-('T10 and T11 by assessment','Focused preparation for high-CTC product, GCC and AI offers','Offers from product firms and GCCs · CTC of the top decile'),
+('T10, T11 and T12 by assessment','Focused preparation for high-CTC product, GCC, AI and forward-deployed offers','Offers from product firms and GCCs · CTC of the top decile'),
 ('AI module in every track','Students who use AI coding tools well and can still code without them','AI module practical · AI-off coding test scores'),
 ('Deployed capstone and a certification per track','Visible proof of work in a market with few entry-level postings','Capstones deployed · certification pass rate')]
 rows=''.join(f'<tr><td class="d">{a}</td><td>{b}</td><td class="mute">{c}</td></tr>' for a,b,c in D)

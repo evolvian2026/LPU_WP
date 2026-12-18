@@ -1,4 +1,4 @@
-"""Build LPU_Daily_Lecture_Plans.xlsx: an hour-by-hour lecture plan for each of the 11 tracks.
+"""Build LPU_Daily_Lecture_Plans.xlsx: an hour-by-hour lecture plan for each of the 12 tracks.
 
 Calendar (as specified by Hitbullseye for this delivery):
   Phase 1: 5 hours a day, 6 days a week (Mon-Sat), 40 teaching days = 200 h, from 6 Jan 2026.
@@ -33,7 +33,7 @@ P2_SLOTS = ["15:30–16:30", "16:30–17:30"]
 HOLIDAY_ROWS = 20
 
 SHEET = {"T1": "T1 Java", "T2": "T2 .NET", "T3": "T3 JavaScript", "T4": "T4 SDET", "T5": "T5 Data", "T6": "T6 Enterprise Platforms",
-         "T7": "T7 DSA DevOps Cloud", "T8": "T8 Cybersecurity", "T9": "T9 Python & AI", "T10": "T10 Product Eng", "T11": "T11 GenAI"}
+         "T7": "T7 DSA DevOps Cloud", "T8": "T8 Cybersecurity", "T9": "T9 Python & AI", "T10": "T10 Product Eng", "T11": "T11 GenAI", "T12": "T12 FDE"}
 BLOCK = {"core": "Placement Core", "ai": "AI module", "fnd": "Track foundation", "spc": "Specialisation", "cld": "Cloud",
          "cap": "Capstone", "int": "Interview & certification"}
 TINT = {"core": "D9DADC", "ai": "E4DAFB", "fnd": "D6E4FF", "spc": "EAF0FF", "cld": "D3EEEE", "cap": "D3EDE0", "int": "ECEDEF"}
@@ -374,12 +374,12 @@ def readme_sheet(wb):
     ws = wb["Read me"]
     title(ws, "LPU technical training tracks: daily lecture plans", "Hitbullseye for Lovely Professional University · December 2026")
     lines = [
-        ("What this is", "An hour-by-hour lecture plan for each of the 11 finalised tracks: every lecture has a date, time, module, topic, activity "
+        ("What this is", "An hour-by-hour lecture plan for each of the 12 finalised tracks: every lecture has a date, time, module, topic, activity "
                          "and any test that falls due. The topics and hours are those of the Detailed Course Plans."),
         ("Calendar", "Phase 1: 5 lectures a day, Monday to Saturday, 40 teaching days (200 h), 6 Jan to 20 Feb 2026. Phase 2: 10 h a week for 14 weeks "
                      "(140 h) from 22 Jan 2026, run as 2 lectures a day, Monday to Friday. All dates, as specified."),
         ("Sheets", "Overview: hours check per track. Settings: start dates, working days, lecture times, holidays (inputs). Calendar: the teaching days. "
-                   "T1 to T11: one plan per track. T5 and T6 have two Phase 2 lanes, listed one after the other (filter the Lane column)."),
+                   "T1 to T12: one plan per track. T5 and T6 have two Phase 2 lanes, listed one after the other (filter the Lane column)."),
         ("Each row", "One 1-hour lecture. 'Lecture' shows its place in the topic (for example 3 of 8). Grey-bordered groups are one day (Phase 1) or one "
                      "session (Phase 2). Milestones (shaded) are placed on the lecture where a module or test falls due."),
         ("Changing dates", "Edit the yellow cells in Settings. A different start date, a different working week (for example Monday to Friday), "

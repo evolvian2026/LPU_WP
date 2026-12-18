@@ -1,0 +1,303 @@
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap"><style>*{box-sizing:border-box}body{margin:0;counter-reset:page}section{width:1920px;height:1080px;position:relative;overflow:hidden}aside{display:none}section{padding:128px 128px 160px;background:#FBFBF8;color:#14161B;font-family:'Figtree',Arial,sans-serif;counter-increment:page;display:flex;flex-direction:column}
+section.dark{background:#14161B;color:#F3F1EA}
+section.cover{padding:128px;justify-content:flex-end}
+h1{font-size:96px;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:64px;font-weight:800;line-height:1.1;margin:0 0 40px}
+h3{font-size:36px;font-weight:700;line-height:1.2;margin:0}
+p{font-size:28px;line-height:1.35;margin:0}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0A5CFF;margin:0 0 16px}
+.dark .eyebrow{color:#8FB0FF}
+.lede{font-size:32px;color:#4A5160}
+.dark .lede{color:#C9CCD3}
+.cover h1{max-width:1500px;margin:0 0 32px}
+.stripe{position:absolute;left:128px;top:128px;width:480px;height:16px;display:flex}
+.stripe div{flex:1;height:16px}
+.foot{position:absolute;left:128px;top:968px;width:1664px;height:40px;display:flex;justify-content:space-between;align-items:center}
+.foot .ft{font-size:24px;color:#6B7280}
+.dark .foot .ft{color:#9AA0AA}
+.pn::after{content:counter(page)}
+.note{font-size:24px;color:#4A5160;margin-top:20px}
+.stats{display:grid;grid-template-columns:1fr 1.1fr 0.8fr 1.3fr;gap:32px;margin:8px 0 48px}
+.stat{border-top:6px solid #14161B;padding-top:16px}
+.stat .big{font-size:64px;font-weight:800;line-height:1.1}
+.stat .cap{font-size:24px;color:#4A5160;margin-top:8px}
+.changes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.chg{background:#F1F0EA;border-radius:16px;padding:28px 32px}
+.chg .cbody{color:#4A5160;margin-top:8px}
+.rows{display:flex;flex-direction:column;gap:6px}
+.lr{display:grid;grid-template-columns:580px 1fr 340px;gap:24px;align-items:center}
+.lr .nm{font-size:24px}
+.lr .val{font-size:24px;font-weight:700}
+.trk{position:relative;height:30px;background:#ECEAE3;border-radius:4px}
+.fill{position:absolute;left:0;top:0;height:30px;border-radius:4px}
+.mk{position:absolute;left:73.9%;top:-6px;width:4px;height:42px;background:#14161B}
+.f-fit{background:#00804A}.f-tight{background:#F2A900}.f-over{background:#D42A1E}.f-no{background:#8E1B13}
+.band{border-radius:14px;padding:20px 28px;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
+.band-core{background:#14161B;color:#F3F1EA}
+.band-ai{background:#6A35E8;color:#FFFDF7;margin-top:12px}
+.band .bt{font-size:28px;font-weight:800}
+.band .bd{font-size:24px}
+.tiers{display:grid;grid-template-columns:1.3fr 1fr 0.9fr;gap:40px;margin-top:36px}
+.tier{border-left:10px solid #14161B;padding-left:24px}
+.t1{border-left-color:#D42A1E}.t2{border-left-color:#0A5CFF}.t3{border-left-color:#F2A900}
+.t1 h3{color:#B3241A}.t2 h3{color:#0A5CFF}.t3 h3{color:#8A5A00}
+.tier .ts{font-size:24px;color:#4A5160;margin:4px 0 12px}
+.tl{margin:0;padding:0;list-style:none}
+.tl li{font-size:28px;line-height:1.35;margin:0 0 8px}
+.tag{color:#00804A;font-weight:700}
+.map{width:100%;font-size:24px;color:#14161B}
+.map th{text-align:left;font-weight:700;color:#4A5160}
+.map .nw{background:#EAF5EE}
+.phl{display:flex;gap:12px}
+.phl p{font-size:24px;font-weight:700;border-top:4px solid #14161B;padding-top:6px}
+.tbar{display:flex;gap:12px;height:110px;margin-top:12px}
+.tph{display:flex;gap:4px}
+.sg{display:flex;align-items:center;justify-content:center;border-radius:6px}
+.sg .sh{font-size:36px;font-weight:800}
+.s-core{background:#14161B;color:#F3F1EA}.s-ai{background:#6A35E8;color:#FFFDF7}.s-fnd{background:#0A5CFF;color:#FFFDF7}.s-spc{background:#9DBBFF;color:#14161B}.s-cap{background:#00804A;color:#FFFDF7}.s-int{background:#B9BDC4;color:#14161B}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
+.lg{display:flex;flex-direction:column;gap:14px}
+.lrow{display:grid;grid-template-columns:28px 1fr;gap:16px;align-items:start}
+.sw{width:28px;height:28px;border-radius:6px;margin-top:6px}
+.lrow .ln{font-size:28px;font-weight:700}
+.lrow .ld{font-size:24px;color:#4A5160}
+.parts{display:grid;grid-template-columns:1fr 1.15fr;gap:32px}
+.part{background:#F1F0EA;border-radius:16px;padding:28px 32px;border-top:8px solid #6A35E8}
+.part .pt{font-size:24px;color:#4A5160;margin:4px 0 14px}
+.blk{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:5px 0}
+.blk .bh{font-weight:800;color:#6A35E8}
+.rule{margin-top:28px;background:#14161B;color:#F3F1EA;border-radius:14px;padding:22px 32px}
+.two{display:grid;grid-template-columns:620px 1fr;gap:56px}
+.cl .cp{margin-bottom:22px;color:#4A5160}
+.cl .cp b{color:#14161B}
+.ctab{width:100%;font-size:24px;color:#14161B}
+.ctab th{text-align:left;font-weight:700;color:#4A5160}
+.ctab .nc{background:#F1F0EA}
+.hero{font-size:200px;font-weight:800;line-height:1;color:#F2A900;margin:8px 0 24px}
+.stmt h2{max-width:1500px;margin-bottom:32px}
+.stmt .lede{max-width:1500px;margin-bottom:20px}
+.src{font-size:24px;color:#9AA0AA;margin-top:16px}
+.mrows{display:flex;flex-direction:column;gap:6px}
+.mg{font-size:24px;font-weight:800;margin-top:6px}
+.mr{display:grid;grid-template-columns:480px 1fr 100px;gap:24px;align-items:center}
+.mr .ml{font-size:24px;line-height:1.2}
+.mr .mv{font-size:24px;line-height:1.2;font-weight:700}
+.mtrk{position:relative;height:24px}
+.mfill{position:absolute;left:0;top:0;height:24px;border-radius:4px}
+.c1{background:#D42A1E}.c2{background:#0A5CFF}.c3{background:#F2A900}
+.g1{color:#B3241A}.g2{color:#0A5CFF}.g3{color:#8A5A00}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cond{background:#F1F0EA;border-radius:16px;padding:28px 32px}
+.cond .cn{font-size:24px;font-weight:800;color:#0A5CFF;margin-bottom:6px}
+.cond .cb{color:#4A5160;margin-top:8px}
+.decs{display:flex;flex-direction:column;gap:22px}
+.dec{display:grid;grid-template-columns:64px 1fr;gap:28px;align-items:start}
+.num{width:64px;height:64px;border-radius:32px;background:#0A5CFF;display:flex;align-items:center;justify-content:center}
+.num .nn{font-size:28px;font-weight:800;color:#FFFDF7}
+.close{margin-top:36px;color:#4A5160}
+.map,.ctab{border-collapse:collapse}
+.map th,.map td,.ctab th,.ctab td{padding:8px 14px;border-bottom:1px solid #E2E0D8;vertical-align:top;line-height:1.25}
+.map td b,.ctab td b{font-weight:700}
+@page{size:1920px 1080px;margin:0}section{break-after:page}</style></head><body><section id="cover" class="cover dark">
+<div class="stripe"><div style="background:#D42A1E"></div><div style="background:#0A5CFF"></div><div style="background:#F2A900"></div><div style="background:#6A35E8"></div></div>
+<p class="eyebrow">Hitbullseye × Lovely Professional University</p>
+<h1>Technical training tracks: the recommended structure</h1>
+<p class="lede">Leadership summary of the track review, the 340-hour feasibility review and the cloud scope addendum<br>December 2026</p>
+<aside>This deck summarises three documents Hitbullseye has prepared for LPU: the review of the 10 proposed technical training tracks, the feasibility review against the 340-hour delivery model, and the addendum that scopes cloud to application deployment on Azure or AWS. The full documents, with sources and hour-by-hour plans, are in the combined PDF.</aside>
+</section>
+<section id="summary">
+<p class="eyebrow">The recommendation</p>
+<h2>One core, 12 tracks, 340 hours each</h2>
+<div class="stats">
+<div class="stat"><p class="big">1 + 12</p><p class="cap">Mandatory Placement Core plus 12 tracks in three tiers</p></div>
+<div class="stat"><p class="big">200 + 140</p><p class="cap">Hours in Phase 1 and Phase 2. All 12 tracks fit, against 2 of the 10 proposed</p></div>
+<div class="stat"><p class="big">30 h</p><p class="cap">AI literacy and agentic coding inside every track</p></div>
+<div class="stat"><p class="big">Azure or AWS</p><p class="cap">Cloud for deploying apps only, chosen for each batch</p></div>
+</div>
+<div class="changes">
+<div class="chg"><h3>DSA for everyone</h3><p class="cbody">DSA, SQL and CS fundamentals move into a mandatory Placement Core instead of an elective.</p></div>
+<div class="chg"><h3>Cloud and API taught once</h3><p class="cbody">A shared 30-hour deployment module replaces the cloud add-ons in five tracks.</p></div>
+<div class="chg"><h3>Two tracks added</h3><p class="cbody">.NET Full Stack and Enterprise Platforms. #3 is rescoped; #8 is kept as its own FDE track at LPU's request.</p></div>
+</div>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>The recommendation in one slide. LPU proposed 10 tracks; we recommend a mandatory Placement Core plus 12 tracks, organised by the job a fresher is hired into rather than by technology stack. Every track is built to exactly 340 hours, 200 in Phase 1 and 140 in Phase 2, and includes a 30-hour AI module and, where the job needs it, deployment-focused cloud on Azure or AWS. The three changes at the bottom are the ones that matter most for placement results.</aside>
+</section>
+<section id="load">
+<p class="eyebrow">Why the list has to change</p>
+<h2>Only 2 of 10 proposed tracks fit 340 hours</h2>
+<div class="rows">
+<div class="lr"><p class="nm">1 · Java Full Stack + (DSA / Cloud)</p><div class="trk"><div class="fill f-over" style="width:88.0%"></div><div class="mk"></div></div><p class="val">~405 h · 119% · over budget</p></div>
+<div class="lr"><p class="nm">2 · Python Full Stack + (DSA / Cloud)</p><div class="trk"><div class="fill f-tight" style="width:79.3%"></div><div class="mk"></div></div><p class="val">~365 h · 107% · tight</p></div>
+<div class="lr"><p class="nm">3 · DSA + DevOps + Cloud + API</p><div class="trk"><div class="fill f-no" style="width:84.8%"></div><div class="mk"></div></div><p class="val">~390 h · 115% · not viable</p></div>
+<div class="lr"><p class="nm">4 · MERN + DevOps + Cloud + API</p><div class="trk"><div class="fill f-over" style="width:95.7%"></div><div class="mk"></div></div><p class="val">~440 h · 129% · over budget</p></div>
+<div class="lr"><p class="nm">5 · QA Automation &amp; SDET using AI</p><div class="trk"><div class="fill f-fit" style="width:71.7%"></div><div class="mk"></div></div><p class="val">~330 h · 97% · fits</p></div>
+<div class="lr"><p class="nm">6 · Adv. DSA + Sys. Design + Cloud/API</p><div class="trk"><div class="fill f-over" style="width:89.1%"></div><div class="mk"></div></div><p class="val">~410 h · 121% · over budget</p></div>
+<div class="lr"><p class="nm">7 · Applied GenAI &amp; Agentic AI</p><div class="trk"><div class="fill f-tight" style="width:76.1%"></div><div class="mk"></div></div><p class="val">~350 h · 103% · tight</p></div>
+<div class="lr"><p class="nm">8 · Forward Deployed &amp; Solutions Eng.</p><div class="trk"><div class="fill f-no" style="width:87.0%"></div><div class="mk"></div></div><p class="val">~400 h · 118% · not viable</p></div>
+<div class="lr"><p class="nm">9 · Cybersecurity &amp; Secure Cloud</p><div class="trk"><div class="fill f-fit" style="width:71.7%"></div><div class="mk"></div></div><p class="val">~330 h · 97% · fits</p></div>
+<div class="lr"><p class="nm">10 · Data Engineering &amp; Analytics</p><div class="trk"><div class="fill f-over" style="width:84.8%"></div><div class="mk"></div></div><p class="val">~390 h · 115% · over budget</p></div>
+</div>
+<p class="note">Hours each track needs to make a fresher job-ready, including DSA and about 45 hours of capstone and interview prep. The black line is the 340-hour budget. Hitbullseye planning estimates.</p>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>Each bar is the hours a proposed track needs to take a typical pre-final-year student to job-ready, measured against the 340-hour budget, the black line. Only QA/SDET and Cybersecurity fit as written. The pattern is the same every time: Cloud, DevOps and API Lifecycle are added on top of a complete stack, and tracks that drop DSA to make room fail the coding screen. Tracks 3 and 8 are not viable as written: 3 packs four subjects into one track, and 8 bundles a full stack, GenAI and solutioning for a role with very few campus seats in India. Rescoped, it stays as its own Forward Deployed Engineering track at LPU's request.</aside>
+</section>
+<section id="portfolio">
+<p class="eyebrow">The revised portfolio</p>
+<h2>Tracks organised by job lane, in three tiers</h2>
+<div class="band band-core"><p class="bt">Placement Core · mandatory for all</p><p class="bd">Aptitude · DSA fundamentals · SQL · CS fundamentals · Git &amp; Linux · communication</p></div>
+<div class="band band-ai"><p class="bt">+ AI Literacy &amp; AI-Assisted Engineering</p><p class="bd">30 hours inside every track: Claude Code, Codex, Google Antigravity</p></div>
+<div class="tiers">
+<div class="tier t1"><h3>Tier 1 · Volume</h3><p class="ts">Mass-recruiter lanes, sized for most students</p><ul class="tl"><li>T1 Java Full Stack</li><li>T2 .NET Full Stack <span class="tag">· new</span></li><li>T3 JavaScript Full Stack</li><li>T4 Software Testing &amp; SDET with AI</li><li>T5 Data Analytics &amp; Engineering</li><li>T6 Enterprise Platforms <span class="tag">· new</span></li></ul></div>
+<div class="tier t2"><h3>Tier 2 · Specialist</h3><p class="ts">Smaller, well-defined demand</p><ul class="tl"><li>T7 DSA, DevOps &amp; Cloud<br><span class="tag">rescoped from #3</span></li><li>T8 Cybersecurity &amp; Secure Cloud</li><li>T9 Python Backend &amp; AI Apps</li></ul></div>
+<div class="tier t3"><h3>Tier 3 · Premium</h3><p class="ts">Entry by assessment, for product companies, GCCs and AI roles</p><ul class="tl"><li>T10 Product Engineering</li><li>T11 Applied GenAI &amp; Agentic AI</li><li>T12 Forward Deployed Engineering</li></ul></div>
+</div>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>Every student starts on the Placement Core, then joins one track. Tier 1 covers the lanes where mass recruiters such as Cognizant, Capgemini, Accenture, Infosys, TCS and Wipro hire in volume. Tier 2 covers specialist lanes with smaller but clear demand. Tier 3 is entered by assessment, about 6 percent of the cohort for Product Engineering and about 3 percent each for GenAI and Forward Deployed Engineering, which share most of their content, and aims at product companies, global capability centres and AI roles. Two tracks are new: .NET Full Stack for the services firms' Microsoft practices, and Enterprise Platforms for Salesforce and ServiceNow practices. Embedded, IoT and Semiconductor was considered and dropped; ECE and EEE students go to software lanes.</aside>
+</section>
+<section id="mapping">
+<p class="eyebrow">From 10 proposed to 12 recommended</p>
+<h2>Where each proposed track goes</h2>
+<table class="map">
+<colgroup><col style="width:36%"><col style="width:30%"><col style="width:34%"></colgroup>
+<tr><th>Proposed</th><th>Becomes</th><th>Main change</th></tr>
+<tr><td>1 · Java Full Stack + (DSA / Cloud)</td><td><b>T1 Java Full Stack</b></td><td>DSA moves to the Core</td></tr>
+<tr><td>2 · Python Full Stack + (DSA / Cloud)</td><td><b>T9 Python Backend &amp; AI Apps</b></td><td>Backend and LLM apps, not Django full stack</td></tr>
+<tr><td>3 · DSA + DevOps + Cloud + API</td><td><b>T7 DSA, DevOps &amp; Cloud</b></td><td>Rescoped: API Lifecycle out</td></tr>
+<tr><td>4 · MERN + DevOps + Cloud + API</td><td><b>T3 JavaScript Full Stack</b></td><td>DevOps and API moved out; adds TypeScript</td></tr>
+<tr><td>5 · QA Automation &amp; SDET using AI</td><td><b>T4 Software Testing &amp; SDET</b></td><td>Kept as proposed</td></tr>
+<tr><td>6 · Adv. DSA + System Design + Cloud/API</td><td><b>T10 Product Engineering</b></td><td>Entry by assessment</td></tr>
+<tr><td>7 · Applied GenAI &amp; Agentic AI</td><td><b>T11 Applied GenAI &amp; Agentic AI</b></td><td>Entry by assessment; adds fine-tuning and LLMOps</td></tr>
+<tr><td>8 · Forward Deployed &amp; Solutions Eng.</td><td><b>T12 Forward Deployed Engineering</b></td><td>Kept separate at LPU's request; ~75% shared with T11</td></tr>
+<tr><td>9 · Cybersecurity &amp; Secure Cloud</td><td><b>T8 Cybersecurity &amp; Secure Cloud</b></td><td>Kept; cloud cut to 25 h</td></tr>
+<tr><td>10 · Data Engineering &amp; Analytics</td><td><b>T5 Data Analytics &amp; Engineering</b></td><td>Two lanes: analyst and engineer</td></tr>
+<tr class="nw"><td>New</td><td><b>T2 .NET · T6 Enterprise Platforms</b></td><td>Large fresher intake at services firms</td></tr>
+</table>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>Nothing LPU proposed is thrown away. Eight tracks carry over with a tighter scope and track 3 is rescoped to DSA, DevOps and Cloud. At LPU's request, track 8 stays a separate track, Forward Deployed Engineering, rescoped to fit 340 hours by sharing about three-quarters of its content with the GenAI track; volume solutions-engineering roles are served by the new Enterprise Platforms track. Two tracks are new: .NET Full Stack, deployed on AWS, for the Microsoft practices at services firms, and Enterprise Platforms for Salesforce, ServiceNow, SAP and Power Platform practices, which also opens a lane to BCA and B.Sc students.</aside>
+</section>
+<section id="template">
+<p class="eyebrow">Same shape for all 12 tracks</p>
+<h2>Every track follows one 340-hour template</h2>
+<div class="phl"><p style="flex:200">Phase 1 · 200 h</p><p style="flex:140">Phase 2 · 140 h</p></div>
+<div class="tbar">
+<div class="tph" style="flex:200"><div class="sg s-core" style="flex:70"><p class="sh">70</p></div><div class="sg s-ai" style="flex:15"><p class="sh">15</p></div><div class="sg s-fnd" style="flex:115"><p class="sh">115</p></div></div>
+<div class="tph" style="flex:140"><div class="sg s-spc" style="flex:80"><p class="sh">80</p></div><div class="sg s-ai" style="flex:15"><p class="sh">15</p></div><div class="sg s-cap" style="flex:30"><p class="sh">30</p></div><div class="sg s-int" style="flex:15"><p class="sh">15</p></div></div>
+</div>
+<div class="leg">
+<div class="lg">
+<div class="lrow"><div class="sw s-core"></div><div><p class="ln">Placement Core · 70 h</p><p class="ld">DSA 45, SQL &amp; DBMS 15, CS fundamentals, Git &amp; Linux 10</p></div></div>
+<div class="lrow"><div class="sw s-ai"></div><div><p class="ln">AI module · 15 + 15 h</p><p class="ld">AI literacy in Phase 1, AI-assisted engineering in Phase 2</p></div></div>
+<div class="lrow"><div class="sw s-fnd"></div><div><p class="ln">Track foundation · 115 h</p><p class="ld">Language and core stack of the track</p></div></div>
+</div>
+<div class="lg">
+<div class="lrow"><div class="sw s-spc"></div><div><p class="ln">Specialisation · 80 h</p><p class="ld">Includes the 30 h cloud deployment module where the track has one</p></div></div>
+<div class="lrow"><div class="sw s-cap"></div><div><p class="ln">Capstone · 30 h</p><p class="ld">Team project, deployed and reviewed</p></div></div>
+<div class="lrow"><div class="sw s-int"></div><div><p class="ln">Interview prep · 15 h</p><p class="ld">Mock interviews and company-pattern tests</p></div></div>
+</div>
+</div>
+<p class="note">A gate test at the end of Phase 1 confirms each student's track before Phase 2.</p>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>All 12 tracks share one template, which makes scheduling, trainer allocation and reporting simple. Phase 1 is 200 hours: 70 on the Placement Core that every student takes, 15 on AI literacy and 115 on the track's own foundation. Phase 2 is 140 hours: 80 on specialisation, which is where the 30-hour cloud deployment module sits for the tracks that need it, 15 on AI-assisted engineering, a 30-hour capstone and 15 hours of interview preparation. Aptitude and soft skills are not in these 340 hours; they run alongside. Every track plan has been checked to add up to exactly 200 and 140.</aside>
+</section>
+<section id="ai">
+<p class="eyebrow">Mandatory in every track · inside the 340 hours</p>
+<h2>A 30-hour AI module inside every track</h2>
+<div class="parts">
+<div class="part"><h3>Part 1 · AI Literacy</h3><p class="pt">Phase 1 · 15 h</p>
+<div class="blk"><p class="bh">3 h</p><p>How LLMs work, and where they fail</p></div><div class="blk"><p class="bh">3 h</p><p>Prompting for code and explanations</p></div><div class="blk"><p class="bh">2 h</p><p>AI as tutor, not shortcut</p></div><div class="blk"><p class="bh">4 h</p><p>IDE coding assistants</p></div><div class="blk"><p class="bh">3 h</p><p>Responsible use: IP, privacy, bias</p></div></div>
+<div class="part"><h3>Part 2 · AI-Assisted Engineering</h3><p class="pt">Phase 2 · 15 h</p>
+<div class="blk"><p class="bh">3 h</p><p>Agentic tools: Claude Code, Codex, Google Antigravity</p></div><div class="blk"><p class="bh">4 h</p><p>Plan → build → verify workflow</p></div><div class="blk"><p class="bh">2 h</p><p>Git workflow and code review with agents</p></div><div class="blk"><p class="bh">3 h</p><p>Agent work in the track’s own stack</p></div><div class="blk"><p class="bh">2 h</p><p>Risks: security, hallucinated code</p></div><div class="blk"><p class="bh">1 h</p><p>Practical assessment</p></div></div>
+</div>
+<div class="rule"><p>DSA practice and coding assessments stay AI-off. The capstone uses agents openly, with review notes. We teach the workflow, not one tool.</p></div>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>Every track now includes 30 hours of AI, inside the 340 rather than added on top. Part 1, in Phase 1, builds literacy: how models work, prompting, using AI to learn rather than to skip learning, IDE assistants and responsible use. Part 2, in Phase 2, teaches agentic engineering with tools such as Claude Code, Codex and Google Antigravity, using a plan, build and verify workflow applied to the track's own stack. Two rules protect placement outcomes: DSA practice and coding tests stay AI-off, because recruiters' screens are AI-off, and the capstone uses agents openly so students learn to review AI-written code. The 30 hours came from trimming foundations and specialisations in each track; the feasibility review lists the trims.</aside>
+</section>
+<section id="cloud">
+<p class="eyebrow">Cloud scope · Azure or AWS, chosen per batch</p>
+<h2>Cloud covers app deployment only</h2>
+<div class="two">
+<div class="cl">
+<p class="cp"><b>In scope:</b> the same eight capabilities on either cloud. Identity, virtual machines, object storage, managed database, containers, app platform, serverless functions and monitoring.</p>
+<p class="cp"><b>Out of scope:</b> cloud architecture, network engineering, infrastructure administration, Kubernetes and Terraform in depth.</p>
+<p class="cp"><b>Proof:</b> every capstone runs live on the cloud, and a 90-minute practical has students deploy, find a planted fault in the logs and roll back.</p>
+</div>
+<table class="ctab">
+<colgroup><col style="width:52%"><col style="width:18%"><col style="width:30%"></colgroup>
+<tr><th>Track</th><th>Cloud h</th><th>Default cloud</th></tr>
+<tr><td>T1 Java Full Stack</td><td><b>30</b></td><td>Azure</td></tr>
+<tr><td>T2 .NET Full Stack</td><td><b>30</b></td><td>AWS (fixed)</td></tr>
+<tr><td>T3 JavaScript Full Stack</td><td><b>30</b></td><td>Azure</td></tr>
+<tr><td>T4 Testing &amp; SDET</td><td><b>15</b></td><td>Azure</td></tr>
+<tr><td>T5 Data, engineer lane</td><td><b>10</b></td><td>Azure</td></tr>
+<tr><td>T7 DSA, DevOps &amp; Cloud</td><td><b>~65</b></td><td>AWS</td></tr>
+<tr><td>T8 Cybersecurity</td><td><b>25</b></td><td>Either</td></tr>
+<tr><td>T9 Python Backend &amp; AI</td><td><b>30</b></td><td>AWS</td></tr>
+<tr><td>T11 GenAI · T12 FDE</td><td><b>10</b></td><td>AWS</td></tr>
+<tr class="nc"><td>T5 analyst lane, T6, T10</td><td><b>0</b></td><td>No cloud module</td></tr>
+</table>
+</div>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>Cloud is taught as application deployment and hosting, not cloud architecture or administration. The same eight capabilities are taught on either cloud, so LPU can pick Azure or AWS for each batch; the table shows our default for each track, chosen to match the recruiters each lane feeds. .NET stays on AWS as agreed. Tracks where the job does not need cloud, the analyst lane, Enterprise Platforms and Product Engineering, have no cloud module and spend those hours on their core skills. Every capstone is deployed live, and a 90-minute practical checks that students can deploy, debug from logs and roll back.</aside>
+</section>
+<section id="band" class="dark stmt">
+<p class="eyebrow">The biggest lever on average CTC</p>
+<p class="hero">≈ 2×</p>
+<h2>Moving a student up one band roughly doubles the offer</h2>
+<p class="lede">Mass recruiters hire on band ladders. Moving from GenC to GenC Next, reported at about ₹6.5–7.5 LPA, about doubles a fresher's offer. So each Tier 1 track aims at the premium band, and a ~40-hour Tier-Upgrade Sprint runs just before the drives.</p>
+<p class="src">Premium bands: GenC Next/Pro · Capgemini Senior Analyst · Accenture AASE · Infosys DSE/SP · TCS Digital/Prime · Wipro Turbo. Pay figures are as publicly reported.</p>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>This is the single most important point for average CTC. Most LPU offers come from mass recruiters, and each of them hires on a ladder of bands that test the same skills: strong full stack plus medium-level DSA. A student who clears the premium band instead of the base band roughly doubles the offer. So we measure Tier 1 tracks by how many students clear premium-band rounds, not just by how many get placed, and we add a short Tier-Upgrade Sprint of about 40 hours just before the drive season, aimed at those tests. Most of the CTC gain will come from band moves, not from rare top-end offers.</aside>
+</section>
+<section id="mix">
+<p class="eyebrow">Suggested share of the trained cohort</p>
+<h2>Tier 1 takes 64% of the cohort</h2>
+<div class="mrows">
+<p class="mg g1">Tier 1 · Volume · 64%</p>
+<div class="mr"><p class="ml">T1 Java Full Stack</p><div class="mtrk"><div class="mfill c1" style="width:80%"></div></div><p class="mv">16%</p></div>
+<div class="mr"><p class="ml">T2 .NET Full Stack</p><div class="mtrk"><div class="mfill c1" style="width:30%"></div></div><p class="mv">6%</p></div>
+<div class="mr"><p class="ml">T3 JavaScript Full Stack</p><div class="mtrk"><div class="mfill c1" style="width:40%"></div></div><p class="mv">8%</p></div>
+<div class="mr"><p class="ml">T4 Testing &amp; SDET</p><div class="mtrk"><div class="mfill c1" style="width:50%"></div></div><p class="mv">10%</p></div>
+<div class="mr"><p class="ml">T5 Data Analytics &amp; Engineering</p><div class="mtrk"><div class="mfill c1" style="width:70%"></div></div><p class="mv">14%</p></div>
+<div class="mr"><p class="ml">T6 Enterprise Platforms</p><div class="mtrk"><div class="mfill c1" style="width:50%"></div></div><p class="mv">10%</p></div>
+<p class="mg g2">Tier 2 · Specialist · 24%</p>
+<div class="mr"><p class="ml">T7 DSA, DevOps &amp; Cloud</p><div class="mtrk"><div class="mfill c2" style="width:50%"></div></div><p class="mv">10%</p></div>
+<div class="mr"><p class="ml">T8 Cybersecurity</p><div class="mtrk"><div class="mfill c2" style="width:35%"></div></div><p class="mv">7%</p></div>
+<div class="mr"><p class="ml">T9 Python Backend &amp; AI</p><div class="mtrk"><div class="mfill c2" style="width:35%"></div></div><p class="mv">7%</p></div>
+<p class="mg g3">Tier 3 · Premium · 12%</p>
+<div class="mr"><p class="ml">T10 Product Engineering</p><div class="mtrk"><div class="mfill c3" style="width:30%"></div></div><p class="mv">6%</p></div>
+<div class="mr"><p class="ml">T11 Applied GenAI</p><div class="mtrk"><div class="mfill c3" style="width:15%"></div></div><p class="mv">3%</p></div>
+<div class="mr"><p class="ml">T12 Forward Deployed Eng.</p><div class="mtrk"><div class="mfill c3" style="width:15%"></div></div><p class="mv">3%</p></div>
+</div>
+<p class="note">A starting proposal, to be adjusted with LPU's DCS offer data.</p>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>This is how we would size the cohort across tracks to start with. About two-thirds go to Tier 1, because that is where the mass recruiters hire in volume, with Java and Data as the two largest tracks. Tier 2 takes about a quarter, and the premium tier takes about 12 percent, limited by the entry assessment: about 6 percent for Product Engineering and about 3 percent each for GenAI and Forward Deployed Engineering. These shares are a starting point: with two or three seasons of LPU's DCS offer data we would adjust them to match what recruiters actually hire.</aside>
+</section>
+<section id="conditions">
+<p class="eyebrow">What has to be true</p>
+<h2>Six conditions for 340 hours to work</h2>
+<div class="grid3">
+<div class="cond"><p class="cn">01</p><h3>Skills run outside the 340 h</h3><p class="cb">Aptitude, communication and soft skills are scheduled separately.</p></div>
+<div class="cond"><p class="cn">02</p><h3>Phase 2 ends before the drives</h3><p class="cb">Time Phase 2 so the capstone and interview prep finish as drive season opens.</p></div>
+<div class="cond"><p class="cn">03</p><h3>Premium tracks are gated</h3><p class="cb">T10 takes about 6% of the cohort; T11 and T12 about 3% each, by one shared assessment.</p></div>
+<div class="cond"><p class="cn">04</p><h3>Labs and batch size</h3><p class="cb">Batches of 60 or fewer, with lab time and cloud accounts in place.</p></div>
+<div class="cond"><p class="cn">05</p><h3>AI tools, AI-off tests</h3><p class="cb">Licensed access to agentic tools; DSA practice and coding tests stay AI-off.</p></div>
+<div class="cond"><p class="cn">06</p><h3>Pilot first</h3><p class="cb">Pilot T2, T6 and T7. Secure scarce trainers for T6, T11 and T12 early.</p></div>
+</div>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>The plans fit 340 hours only if these six things hold. Aptitude and soft skills run outside the technical hours. Phase 2 must finish as the drive season opens, so skills are fresh. The premium tracks need an entry assessment, otherwise they slow down to the pace of the batch. Batches of 60 or fewer with working labs and cloud accounts. Students need licensed access to the AI tools, while DSA practice and coding assessments stay AI-off because recruiters' tests are. Finally, the new and rescoped tracks, .NET, Enterprise Platforms and DSA DevOps and Cloud, should be piloted first, and trainers for Enterprise Platforms, GenAI and Forward Deployed Engineering, who are hard to find, should be secured early.</aside>
+</section>
+<section id="decisions">
+<p class="eyebrow">Next steps</p>
+<h2>Five decisions we need from LPU</h2>
+<div class="decs">
+<div class="dec"><div class="num"><p class="nn">1</p></div><div><h3>Approve the structure</h3><p class="ld" style="color:#4A5160;margin-top:4px">Placement Core plus 12 tracks in three tiers, on the 200 + 140 hour template.</p></div></div>
+<div class="dec"><div class="num"><p class="nn">2</p></div><div><h3>Share 2–3 seasons of DCS placement data</h3><p class="ld" style="color:#4A5160;margin-top:4px">Offers by recruiter, band and branch, to finalise the cohort mix.</p></div></div>
+<div class="dec"><div class="num"><p class="nn">3</p></div><div><h3>Confirm each batch’s cloud and lab accounts</h3><p class="ld" style="color:#4A5160;margin-top:4px">Azure or AWS per batch; our defaults are on the cloud slide.</p></div></div>
+<div class="dec"><div class="num"><p class="nn">4</p></div><div><h3>Agree AI tool access and the AI-off policy</h3><p class="ld" style="color:#4A5160;margin-top:4px">Licences for agentic tools, and AI-off coding assessments.</p></div></div>
+<div class="dec"><div class="num"><p class="nn">5</p></div><div><h3>Approve the pilots</h3><p class="ld" style="color:#4A5160;margin-top:4px">T2 .NET Full Stack, T6 Enterprise Platforms and T7 DSA, DevOps &amp; Cloud.</p></div></div>
+</div>
+<p class="close">Once these are agreed, Hitbullseye drafts detailed syllabi for all 12 tracks.</p>
+<div class="foot"><p class="ft">Hitbullseye × LPU · Technical training tracks · December 2026</p><p class="ft pn"></p></div>
+<aside>To move from structure to syllabi we need five decisions. First, approval of the overall structure. Second, two to three seasons of DCS placement data, so we can set the cohort mix from real offers. Third, which cloud each batch uses and the lab accounts to go with it. Fourth, access to the AI tools and agreement that coding assessments stay AI-off. Fifth, approval to pilot the three new or rescoped tracks. With these in hand, Hitbullseye will draft the detailed syllabi for all 12 tracks.</aside>
+</section>
+</body></html>

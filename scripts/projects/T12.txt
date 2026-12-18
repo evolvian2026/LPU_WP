@@ -1,0 +1,344 @@
+# T12 Forward Deployed Engineering (FDE): 20 projects
+n: Forward-deployed engineers build with a customer's systems and data, so these projects practise discovery, integration, deployment and handover as well as code. Phase 2 projects need an LLM API key with a spending limit (Claude, OpenAI or Gemini) set by the trainer, and cloud deployment uses AWS by default. Use public or synthetic data only; never send personal data to an external model.
+@ Customer data clean-up toolkit in pandas
+m: Phase 1 · Advanced Python and data libraries | Foundation | 8–10 h | Solo
+p: Customer data rarely arrives clean: duplicate customers, dates in four formats, phone numbers with and without country codes, and free-text city names. Build a reusable Python package that profiles a messy customer export, cleans it with documented rules and reports what changed, so the same clean-up can be rerun on next month's file.
+s: Python, pandas, pytest, a synthetic messy customer CSV (generated with Faker)
+g: Profile the data before changing anything and save the profile.
+g: Make every cleaning rule a small, tested function.
+g: Never drop a row silently: log what was removed and why.
+- Generate a messy synthetic customer file with known problems.
+- Write a profiling function: nulls, duplicates, formats and outliers per column.
+- Write cleaning rules for names, dates, phone numbers and cities.
+- Add de-duplication with a clear matching rule.
+- Write a change report: rows changed, removed and flagged.
+- Add pytest tests for every rule.
+- Package it so it runs with one command on a new file.
+d: Repository, tests, sample before-and-after files and the change report.
+x: Add fuzzy matching for near-duplicate customer names and measure false matches.
+
+@ API connector library with retries and pagination
+m: Phase 1 · Data integration: SQL, APIs and files | Foundation | 8–10 h | Solo
+p: Every customer integration starts by pulling data from someone else's API, and most first attempts break on pagination, rate limits or expired tokens. Build a small connector library for a public REST API that handles authentication, pagination, retries with back-off and rate limits, and saves the results to PostgreSQL.
+s: Python, httpx or requests, tenacity, PostgreSQL, pytest with recorded responses, a public REST API (for example GitHub or a public open-data API)
+g: Read the API's documentation for limits before writing code.
+g: Make the connector safe to rerun: no duplicate rows.
+g: Test against recorded responses, not the live API.
+- Choose the API and note its authentication, pagination and rate limits.
+- Write a client with authentication and a configurable base URL.
+- Add pagination and incremental fetching from the last run.
+- Add retries with exponential back-off and rate-limit handling.
+- Save results to PostgreSQL with upserts.
+- Record test responses and write tests, including failures.
+- Write a README for the next engineer.
+d: Repository, tests and a README with usage examples.
+x: Add a webhook receiver so new records arrive without polling.
+
+@ Spreadsheet-to-database migration for a small office
+m: Phase 1 · Data integration: SQL, APIs and files | Intermediate | 8–10 h | Solo
+p: A small office runs on a dozen Excel sheets that disagree with each other: stock in one, orders in another, customers in a third. Design a database for the office, migrate the sheets into it with validation, and give the staff the same reports they had, now from one source of truth.
+s: Python, pandas, openpyxl, PostgreSQL, SQL, synthetic office spreadsheets
+g: Design the schema from how the office works, not from the sheet layout.
+g: Validate every row and keep a rejected-rows file for the office to fix.
+g: Reproduce the office's existing reports exactly before improving them.
+- Collect the sample sheets and list the entities and relationships.
+- Design and create the schema with keys and constraints.
+- Write the migration with validation and a rejected-rows report.
+- Reconcile totals between the sheets and the database.
+- Rebuild the office's three main reports in SQL.
+- Write instructions for the monthly import.
+- Present the migration and the reconciliation to the "office".
+d: Repository, schema diagram, migration script, reconciliation report and SQL reports.
+x: Add a simple web form so staff enter new orders directly.
+
+@ Churn prediction explained to a business owner
+m: Phase 1 · Machine learning fundamentals (applied) | Intermediate | 10–12 h | Solo
+p: A subscription business wants to know which customers are about to leave and why. Build a churn model on a public telecom dataset, but judge it the way the owner will: which customers to call this week, how many of them would really have left, and what each call is worth.
+s: Python, pandas, scikit-learn, XGBoost, SHAP, a public telecom churn dataset
+g: Agree the business question and the cost of a missed churner before modelling.
+g: Compare against a simple baseline, such as "customers on monthly contracts".
+g: Explain the result in plain language with no jargon.
+- Explore the data and define churn and the prediction window.
+- Build a baseline rule and measure it.
+- Train logistic regression and gradient-boosted models with cross-validation.
+- Choose a threshold from the cost of calls and missed churners.
+- Explain the main drivers with SHAP.
+- Produce the weekly call list.
+- Write a one-page note for the business owner.
+d: Notebook, model, call list and the one-page business note.
+x: Estimate how much revenue the call list protects under stated assumptions.
+
+@ Demand forecast baseline for a retail store
+m: Phase 1 · Machine learning fundamentals (applied) | Intermediate | 10–12 h | Solo
+p: A store manager orders stock by feel and either runs out or throws food away. Build a weekly demand forecast for 20 products from public retail sales data, compare it with the manager's simple rule (last week's sales) and show where the forecast would have saved money.
+s: Python, pandas, scikit-learn, LightGBM, matplotlib, a public retail sales dataset
+g: Split by time: train on the past, test on the future.
+g: Measure error in units and in money, not only in a statistical score.
+g: Keep the manager's rule as the baseline to beat.
+- Prepare weekly sales per product with calendar and price features.
+- Measure the baseline rule.
+- Train a gradient-boosted model with time-based validation.
+- Compare errors by product and find where the model loses.
+- Turn errors into stock-out and waste estimates.
+- Build a simple chart per product.
+- Write a recommendation for the manager.
+d: Notebook, forecast file, comparison charts and the recommendation.
+x: Add a holiday and festival calendar and measure the improvement.
+
+@ React dashboard for a model API
+m: Phase 1 · Web front ends for AI applications | Intermediate | 10–12 h | Solo
+p: Customers judge an AI solution by the screen they use, not by the model. Put the churn or demand model behind a FastAPI endpoint and build a React dashboard that business users can use without training: filters, a sortable table, a chart, and a clear explanation of each prediction.
+s: React, TypeScript, Vite, a charting library, FastAPI, the model from an earlier project
+g: Design for a non-technical user: plain labels and no raw model scores.
+g: Show loading, empty and error states.
+g: Test with one person who has not seen the project.
+- Wrap the model in a FastAPI endpoint with input validation.
+- Sketch the screens and agree them with the trainer.
+- Build the table with filters and sorting.
+- Add a chart and a detail view with the explanation.
+- Handle loading, empty and error states.
+- Run a usability test with one non-technical user and fix the top issues.
+- Write a short user guide.
+d: Repository, screenshots, usability notes and the user guide.
+x: Add export to Excel and a shareable link for a filtered view.
+
+@ Support ticket classifier with a pretrained transformer
+m: Phase 1 · Deep learning and transformers (applied) | Intermediate | 10–12 h | Solo
+p: A support team spends the first hour of every day sorting tickets into queues. Use a pretrained transformer to classify tickets into categories and urgency, measure it on held-out tickets, and decide which tickets are safe to route automatically and which a person should check.
+s: Python, Hugging Face Transformers, PyTorch, scikit-learn metrics, a public support-ticket dataset
+g: Start with a simple keyword or TF-IDF baseline.
+g: Use the model's confidence to decide when to ask a person.
+g: Report errors per category, not only overall accuracy.
+- Prepare and split the ticket data.
+- Build and measure the baseline.
+- Fine-tune a small pretrained model for category and urgency.
+- Compare per-category results with the baseline.
+- Choose a confidence threshold for automatic routing.
+- Estimate how many tickets would be routed automatically.
+- Write a short note for the support manager.
+d: Notebook, model, evaluation report and the note.
+x: Serve the model behind an API and call it from the React dashboard.
+
+@ Semantic search over a product catalogue
+m: Phase 1 · Deep learning and transformers (applied) | Advanced | 10–12 h | Solo
+p: Customers search an online catalogue with words the catalogue does not use ("shoes for a wedding" instead of "formal footwear"). Build semantic search over a public product catalogue with embeddings, compare it with keyword search on real-looking queries, and put it behind a simple search page.
+s: Python, sentence-transformers, FAISS or pgvector, FastAPI, React, a public product dataset
+g: Write 30 test queries with the expected products before building.
+g: Combine keyword and semantic scores and measure both alone and together.
+g: Keep search under 300 ms.
+- Prepare product text from titles, descriptions and attributes.
+- Build keyword search and measure it on the test queries.
+- Build embedding search and measure it.
+- Combine the two and tune the weights.
+- Serve it from FastAPI and build the search page.
+- Measure latency under light load.
+- Write up where semantic search helps and where it does not.
+d: Repository, test queries, comparison table and a demo.
+x: Add filters (price, size, brand) that work together with semantic search.
+
+@ Invoice field extraction service for a finance team
+m: Phase 2 · LLM APIs and prompting | Intermediate | 12–15 h | Solo
+p: A finance team types fields from supplier invoices into the accounting system by hand. Build a service that takes an invoice PDF or image and returns the supplier, invoice number, dates, line items, tax and total as validated JSON, with a confidence flag for anything a person should check.
+s: Python, an LLM API with vision and structured output, Pydantic, FastAPI, pdfplumber, synthetic invoices in several layouts
+g: Define the output schema first and validate every response against it.
+g: Check the arithmetic: line items and tax must add up to the total.
+g: Send uncertain fields to a person instead of guessing.
+- Create 40 synthetic invoices in at least five layouts, with the correct values.
+- Define the schema and validation rules.
+- Build extraction with structured output.
+- Add arithmetic and format checks with flags.
+- Measure field accuracy, flags and cost per invoice.
+- Improve the prompt from the errors.
+- Build a simple review screen for flagged invoices.
+d: Repository, test invoices, accuracy report and cost per invoice.
+x: Export approved invoices to an accounting system's import format.
+
+@ Customer knowledge-base assistant with citations
+m: Phase 2 · RAG and vector databases | Intermediate | 12–15 h | Solo
+p: A software customer's support team answers questions from a help centre of 300 articles. Build an assistant that answers from those articles only, cites the article for every claim, says when it does not know, and can be updated when articles change.
+s: Python, an LLM API, pgvector or Chroma, LangChain or LlamaIndex, FastAPI, React, a public help-centre or documentation site
+g: Build the evaluation set of questions and expected sources first.
+g: Refuse to answer when retrieval finds nothing relevant.
+g: Re-index changed articles without rebuilding everything.
+- Collect the articles and write 50 test questions with expected sources.
+- Parse and chunk the articles and build the index.
+- Build retrieval and grounded answers with citations.
+- Measure retrieval hit rate and answer correctness.
+- Add refusal for out-of-scope questions.
+- Add incremental re-indexing.
+- Build the chat screen with source links.
+d: Repository, evaluation set and results, and a demo.
+x: Add a feedback button and a weekly report of unanswered questions.
+
+@ Forward-deployed engagement: discovery to prototype
+m: Phase 2 · Forward-deployed engineering practice | Intermediate | 12–15 h | Pair
+p: Forward-deployed engineers sit with a client, find a problem worth solving with AI and build a prototype fast. With the trainer (or a real campus office) as the client, run discovery, scope an AI use case, build a prototype in a week and present the business case.
+s: Interview notes, a process map, an LLM API, Streamlit or a simple web front end, slides
+g: Start from the client's process and pain, not from the technology.
+g: Define success metrics and a baseline before building.
+g: Be honest about limits, risks and costs.
+- Interview the client and map the process.
+- List 3 candidate AI use cases and score them by value, feasibility and risk.
+- Agree one use case, its success metric and the data available.
+- Build the prototype in short iterations with client feedback.
+- Measure it against the baseline.
+- Estimate running costs and the work needed for production.
+- Present the demo and business case.
+d: Discovery notes, the use-case scoring, the prototype, measurements and the presentation.
+x: Write the production rollout plan, including monitoring and support.
+
+@ CRM sandbox agent through MCP with approval
+m: Phase 2 · Agents, tool use and integrations | Advanced | 15–18 h | Solo
+p: Sales staff spend hours updating the CRM after calls. Build an agent that reads call notes, finds the right account and contact in a CRM sandbox, proposes updates (next steps, stage, follow-up tasks) through an MCP server, and applies them only after the salesperson approves.
+s: Python, an LLM API with tool calling, the MCP Python SDK, LangGraph, a free CRM developer sandbox or a mock CRM API, FastAPI
+g: Give the agent only the tools it needs, with read and write tools separated.
+g: Show every proposed change as a diff for approval.
+g: Log every tool call with its inputs and results.
+- Set up the CRM sandbox and list the objects and fields involved.
+- Build an MCP server with search, read and update tools.
+- Build the agent that turns call notes into proposed updates.
+- Add the approval step showing each change.
+- Test on 20 synthetic call notes, including ambiguous ones.
+- Measure correct updates, wrong matches and approval rate.
+- Write the security notes: permissions, logging and failure handling.
+d: Repository, MCP server, test results and security notes.
+x: Add a daily summary of pipeline changes for the sales manager.
+
+@ Webhook-driven ticket triage integration
+m: Phase 2 · Agents, tool use and integrations | Advanced | 12–15 h | Solo
+p: A customer wants AI triage inside the helpdesk they already use, not in a new tool. Build an integration that receives new tickets by webhook, classifies them, drafts a first reply from the knowledge base, and writes the category, priority and draft back to the helpdesk through its API.
+s: Python, FastAPI, an LLM API, a helpdesk with a free developer plan or a mock helpdesk API, a queue (Redis), PostgreSQL
+g: Verify webhook signatures and ignore duplicate deliveries.
+g: Never block the helpdesk: queue the work and respond to the webhook quickly.
+g: Write drafts as internal notes, never as public replies.
+- Set up the helpdesk sandbox and register the webhook.
+- Build the receiver with signature checks and de-duplication.
+- Queue tickets and process them with a worker.
+- Classify, prioritise and draft replies.
+- Write results back through the API with retries.
+- Test failures: API down, bad payloads, duplicate events.
+- Measure processing time and triage accuracy on 50 tickets.
+d: Repository, integration diagram, failure-test results and accuracy report.
+x: Add a dashboard of triage accuracy using agents' corrections.
+
+@ Evaluation suite from a customer's own examples
+m: Phase 2 · Evaluation and guardrails | Intermediate | 12–15 h | Solo
+p: Customers trust an AI solution only when it is tested on their cases, not on a benchmark. Take an existing assistant (from an earlier project), collect 60 examples in the "customer's" words with expected outcomes, and build an evaluation suite that runs on every change and produces a report the customer can read.
+s: Python, pytest, an LLM API, an LLM-as-judge rubric, GitHub Actions, a simple HTML report
+g: Write examples with the customer, including the awkward and the out-of-scope ones.
+g: Check the judge against human labels before trusting it.
+g: Make the report readable by a non-engineer.
+- Collect and label 60 examples with the "customer" (trainer or peer).
+- Write deterministic checks where possible (format, citations, refusals).
+- Write a judge rubric and calibrate it on 20 labelled answers.
+- Run the suite in CI on every pull request.
+- Produce a plain-language report with pass rates and failing examples.
+- Make one change to the assistant and show the before-and-after report.
+- Write the acceptance criteria the customer would sign.
+d: Repository, evaluation set, CI run history and the customer report.
+x: Add cost and latency budgets that fail the build when exceeded.
+
+@ Hardening a prototype for production
+m: Phase 2 · Forward-deployed engineering practice | Advanced | 12–15 h | Solo
+p: Prototypes impress in demos and then fail on the first busy day. Take a prototype from an earlier project and harden it: structured logging, error handling and retries, timeouts, rate limits, caching, cost limits and a runbook, then prove it with a failure and load test.
+s: Python, FastAPI, Redis, structured logging, OpenTelemetry, Locust or k6, Docker
+g: List the ways it can fail before fixing anything.
+g: Give every external call a timeout, a retry policy and a fallback.
+g: Write the runbook for the person on call, not for yourself.
+- Review the prototype and list failure modes and risks.
+- Add structured logs, request IDs and traces.
+- Add timeouts, retries and graceful fallbacks for the LLM and other services.
+- Add caching and a per-user rate limit and daily cost cap.
+- Run a load test and a test with the LLM API switched off.
+- Fix what broke and run the tests again.
+- Write the runbook.
+d: Repository, failure-mode list, test results before and after, and the runbook.
+x: Add an alert that fires when error rate or cost per hour crosses a limit.
+
+@ Deploy into a separate customer account with Terraform
+m: Phase 2 · Deploying into the customer's environment | Advanced | 12–15 h | Solo
+p: Forward-deployed engineers ship into the customer's cloud account, not their own. Using two AWS accounts (or two Azure subscriptions), treat one as the customer's: deploy an AI application into it with Terraform, using only the access the customer grants, private networking, secrets in the customer's vault and monitoring the customer can see.
+s: Terraform, AWS (ECS Fargate or Lambda, S3, Secrets Manager, CloudWatch, IAM roles across accounts) or the Azure equivalents, Docker, GitHub Actions with OpenID Connect
+g: Ask for the least access needed and write down why each permission is required.
+g: Keep everything in code, so the customer can rebuild it.
+g: Set a budget alert in both accounts before starting and destroy resources after the review.
+- Write the access request the "customer" would approve.
+- Set up cross-account access with a role, not long-lived keys.
+- Write Terraform for the network, compute, storage and secrets.
+- Deploy from GitHub Actions with OpenID Connect.
+- Add logs, metrics and an alert the customer can see.
+- Destroy and rebuild from scratch to prove it works.
+- Write the handover note for the customer's IT team.
+d: Repository, Terraform code, access request, screenshots of the deployment and the handover note.
+x: Add a second environment (staging) with the same code and different settings.
+
+@ Forward-deployed prototype with a partner organisation's data
+m: Capstone · Forward Deployed Engineering | Capstone | 50–60 h | Team of 3–4
+p: Work with a partner organisation (a campus department, an NGO or a local business arranged by LPU) on a problem it actually has, using data it can share safely. Deliver a working AI prototype, an evaluation with the partner's own examples and a handover package.
+s: Chosen by the use case: an LLM API, RAG or agents, Python, a simple front end, AWS
+g: Sign a data-use agreement and anonymise data before it leaves the partner.
+g: Meet the partner weekly and record decisions.
+g: Measure success in the partner's terms.
+- Hold discovery sessions and write the problem statement and success metrics.
+- Agree data access and anonymisation.
+- Build a first prototype within two weeks and show it.
+- Iterate on feedback and build the evaluation with the partner's examples.
+- Estimate costs and the operating model.
+- Prepare the handover: documentation, a runbook and known limits.
+- Present to the partner and the panel.
+d: Prototype, evaluation report, handover package, partner feedback and presentation.
+x: Run a two-week pilot with real users and report usage.
+
+@ AI integration into a helpdesk with human approval
+m: Capstone · Forward Deployed Engineering | Capstone | 50–60 h | Team of 3–4
+p: A customer's IT helpdesk handles 400 tickets a day in an existing ticketing system. Integrate AI into that system rather than replacing it: triage, suggested replies from the knowledge base, an agent that can run safe actions (password-reset link, access request, status check) through MCP tools after an agent approves, and a weekly report for the helpdesk manager.
+s: Python, FastAPI, an LLM API, MCP servers, LangGraph, a ticketing sandbox or mock API, PostgreSQL with pgvector, React, Docker, AWS
+g: Work inside the customer's tool and workflow; do not ask staff to change screens.
+g: Separate suggest-only features from actions, and require approval for every action.
+g: Measure against the helpdesk's current handling time and first-response time.
+g: Write the security and data-handling notes the customer's IT team would ask for.
+- Map the helpdesk's current process and baseline measures.
+- Build ticket ingestion and triage.
+- Build suggested replies with retrieval over the knowledge base.
+- Build MCP tools for three safe actions with approval.
+- Run a simulated week of 1,000 synthetic tickets.
+- Measure handling time, accuracy and approval rates against the baseline.
+- Hand over with a runbook and present to the "customer".
+d: Repository, architecture and security notes, simulation results, runbook and presentation.
+x: Add a self-service portal for employees that uses the same tools.
+
+@ Back-office document processing with a business-user front end
+m: Capstone · Forward Deployed Engineering | Capstone | 50–60 h | Team of 3–4
+p: A logistics company's back office keys in data from bills of lading, delivery notes and invoices, about 2,000 documents a week. Build an end-to-end pipeline: upload or email intake, classification, field extraction, validation against the company's records, an exception queue for staff, and export to their system, with a front end the staff can use on day one.
+s: Python, an LLM API with vision, FastAPI, PostgreSQL, a queue, React, S3, Docker, AWS, synthetic logistics documents
+g: Time the manual process first so the improvement can be measured.
+g: Validate extracted fields against reference data (customers, routes, rates).
+g: Design the exception screen with the staff who will use it.
+g: Keep an audit trail of every change a person makes.
+- Collect synthetic samples of each document type and time the manual process.
+- Build intake and classification.
+- Build extraction and validation per document type.
+- Build the exception queue and review screen.
+- Build the export in the company's import format.
+- Run 500 documents end to end and measure accuracy, time and cost.
+- Train "staff" (another team) and present the results.
+d: Repository, measurements against the manual process, user guide and presentation.
+x: Add email intake that reads attachments from a shared mailbox.
+
+@ Field service copilot for maintenance technicians
+m: Capstone · Forward Deployed Engineering | Capstone | 50–60 h | Team of 3–4
+p: Technicians who repair equipment at customer sites lose time searching manuals and past job notes on a phone. Build a mobile-friendly copilot that answers from equipment manuals and past jobs, lets the technician describe a fault by voice or photo, suggests checks in order, and writes the job report at the end.
+s: Python, an LLM API with vision and speech-to-text, RAG over public equipment manuals, FastAPI, React (mobile-first), PostgreSQL, AWS
+g: Ride along (or interview) to understand the technician's day before designing.
+g: Cite the manual page for every suggested check.
+g: Make it usable with one hand and a poor connection.
+g: Never suggest an unsafe step; flag safety warnings from the manual first.
+- Interview a technician or a lab assistant and map a typical job.
+- Index public manuals and synthetic past job notes.
+- Build fault diagnosis with cited, ordered checks.
+- Add voice and photo input.
+- Build the job-report writer and review screen.
+- Test on 30 synthetic fault scenarios with the expected fix.
+- Present the copilot, its accuracy and a rollout plan.
+d: Repository, evaluation results, field-test notes and presentation.
+x: Add offline mode with the most-used manuals cached on the device.

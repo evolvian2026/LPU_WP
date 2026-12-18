@@ -3,7 +3,7 @@
 
   hub/data/catalog.json        tracks, shared modules, delivery and assessment rules, documents
   hub/data/tracks/T1.json ...  course plan, week-by-week pacing and the hour-by-hour daily plan
-  hub/data/projects.json       both project sets (220 + 220)
+  hub/data/projects.json       both project sets (240 + 240)
   .github/ISSUE_TEMPLATE/*.yml the coordination desk's request forms (GitHub issue forms)
 
 Dates are not stored: the app computes them from hub/config.json (start dates, working days,
@@ -27,7 +27,7 @@ DOCS = [
     ("LPU_Tracks_Proposed_vs_Finalised_TPO.pdf", "Proposed vs finalised tracks (TPO brief)", "tpo",
      "What LPU proposed, what was finalised and why, with recruiter evidence. Start here if you are new to the programme."),
     ("LPU_Leadership_Summary_Deck.pdf", "Leadership summary deck", "tpo", "The programme on a few slides for LPU leadership."),
-    ("LPU_Track_Course_Plans.pdf", "Course plans, all 11 tracks", "content",
+    ("LPU_Track_Course_Plans.pdf", "Course plans, all 12 tracks", "content",
      "Every module broken into topics with hours, labs, assessments, outcomes and capstone options."),
     ("LPU_Track_Weekly_Schedules.pdf", "Week-by-week schedules", "content", "Pacing at about 10 hours a week, with milestones."),
     ("LPU_Daily_Lecture_Plans.xlsx", "Daily lecture plans (Excel)", "content",

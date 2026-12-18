@@ -171,7 +171,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 
 <section id="standard"><div class="w">
   <h2>A capstone counts only when it is live on the batch's cloud</h2>
-  <p>Applies to T1, T2, T3, T7, T9 and T11. Assessed by a 90-minute practical: deploy a provided app version, diagnose one planted fault from the logs, and roll back.</p>
+  <p>Applies to T1, T2, T3, T7, T9, T11 and T12. Assessed by a 90-minute practical: deploy a provided app version, diagnose one planted fault from the logs, and roll back.</p>
   <ol class="steps" id="st"></ol>
 </div></section>
 
@@ -179,7 +179,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
   <h2>Labs need student accounts and spending guardrails on either cloud</h2>
   <table class="stack"><thead><tr><th>Need</th><th class="aw">AWS batches</th><th class="az">Azure batches</th></tr></thead><tbody id="lb"></tbody></table>
   <p class="aside">Students must never need a personal payment card. One set of lab guides with AWS and Azure versions keeps T1, T2, T3 and T9 consistent: about 37% of the suggested cohort mix.</p>
-  <p class="aside"><b>Effect on earlier recommendations.</b> All 11 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T3, other Phase 2 blocks shrink to make room for the 30-hour AI module (listed in the 340-hour review), T7's cloud content goes from about 75 to 65 hours, and T7 (the rescoped #3) does not prepare students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
+  <p class="aside"><b>Effect on earlier recommendations.</b> All 12 tracks still fit 340 hours on either cloud. Trade-offs: Next.js becomes an elective in T3, other Phase 2 blocks shrink to make room for the 30-hour AI module (listed in the 340-hour review), T7's cloud content goes from about 75 to 65 hours, and T7 (the rescoped #3) does not prepare students for infrastructure-administration roles. The track review and the 340-hour feasibility review have been updated to the same Azure-or-AWS choice.</p>
 </div></section>
 <footer class="w">Prepared by Hitbullseye for LPU. Amends the 340-hour feasibility review and the track review.</footer>
 
@@ -200,7 +200,7 @@ $('eqb').innerHTML=[
 ].map(r=>`<div class="eqr"><div class="l"><b>${r[1]}</b><small>${r[2]}</small></div><div class="m">${r[0]}</div><div class="r"><b>${r[3]}</b><small>${r[4]}</small></div></div>`).join('');
 $('sp').innerHTML=[['Networking basics','Default VPC, security groups','Default virtual network, network security groups'],['Load balancing','Application Load Balancer basics','Container Apps / App Service built-in ingress'],['Cost guardrails','AWS Budgets, billing alarms','Cost Management budgets and alerts'],['CI/CD sign-in','GitHub Actions with OIDC to an IAM role','GitHub Actions with workload identity federation to Entra ID']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
-$('dc').innerHTML=[['T1 Java Full Stack','Azure','Most batches aim at the mass recruiters, whose Microsoft practices are large. Use AWS for a batch aimed at product companies or GCCs.'],['T2 .NET Full Stack','AWS (fixed)','Specified for the track.'],['T3 JavaScript Full Stack','Azure','Same reasoning as T1: mostly mass-recruiter batches.'],['T4 Software Testing & SDET','Azure','Aimed at the mass recruiters\' testing practices.'],['T5 Data, engineer lane','Azure','Pairs with Power BI and Azure Databricks, the stack used by the services firms\' data practices and the Big 4.'],['T7 DSA, DevOps & Cloud','AWS','Aimed at product companies, startups and GCCs, many of which run on AWS.'],['T8 Cybersecurity','Either','Match the batch\'s target employers: Big 4 and Microsoft-heavy clients point to Azure; product firms and GCCs point to AWS.'],['T9 Python Backend & AI','AWS','Aimed at product companies, startups and GCCs.'],['T11 Applied GenAI & Agentic AI','AWS','Same target employers as T9.']].map(r=>`<tr><td>${r[0]}</td><td><b style="color:${r[1].startsWith('AWS')?'var(--aws)':r[1]=='Azure'?'var(--az)':'inherit'}">${r[1]}</b></td><td>${r[2]}</td></tr>`).join('');
+$('dc').innerHTML=[['T1 Java Full Stack','Azure','Most batches aim at the mass recruiters, whose Microsoft practices are large. Use AWS for a batch aimed at product companies or GCCs.'],['T2 .NET Full Stack','AWS (fixed)','Specified for the track.'],['T3 JavaScript Full Stack','Azure','Same reasoning as T1: mostly mass-recruiter batches.'],['T4 Software Testing & SDET','Azure','Aimed at the mass recruiters\' testing practices.'],['T5 Data, engineer lane','Azure','Pairs with Power BI and Azure Databricks, the stack used by the services firms\' data practices and the Big 4.'],['T7 DSA, DevOps & Cloud','AWS','Aimed at product companies, startups and GCCs, many of which run on AWS.'],['T8 Cybersecurity','Either','Match the batch\'s target employers: Big 4 and Microsoft-heavy clients point to Azure; product firms and GCCs point to AWS.'],['T9 Python Backend & AI','AWS','Aimed at product companies, startups and GCCs.'],['T11 Applied GenAI & Agentic AI Engineering','AWS','Same target employers as T9.'],['T12 Forward Deployed Engineering','AWS','Same as T11, which it shares most labs with. Switch to Azure when the capstone partner organisation runs on Microsoft.']].map(r=>`<tr><td>${r[0]}</td><td><b style="color:${r[1].startsWith('AWS')?'var(--aws)':r[1]=='Azure'?'var(--az)':'inherit'}">${r[1]}</b></td><td>${r[2]}</td></tr>`).join('');
 
 $('ru').innerHTML=[
  ['One cloud per batch','Each batch learns one cloud in depth; 340 hours has no room for both. Different batches and tracks may use different clouds.'],
@@ -219,7 +219,8 @@ const R=[
  ['T8 Cybersecurity & Secure Cloud','25','fafaa-af'],
  ['T4 Software Testing & SDET','15','aaa--a-a'],
  ['T5 Data, engineer lane','10','a-fa--aa'],
- ['T11 Applied GenAI & Agentic AI','10','a-a-a-fa'],
+ ['T11 Applied GenAI & Agentic AI Eng.','10','a-a-a-fa'],
+ ['T12 Forward Deployed Engineering','10','f-a-a-aa'],
  ['T6 Enterprise Platforms','0','--------'],['T5 Data, analyst lane','0','--------'],['T10 Product Engineering','0','--------']];
 const M={f:'f',a:'a','-':'n'},L={f:'in depth',a:'applied','-':'not covered'};
 $('cb').innerHTML=R.map(r=>`<tr class="${r[1]=='0'?'dim':''}"><td>${r[0]}</td><td class="h">${r[1]} h</td>${[...r[2]].map((c,i)=>`<td class="c"><i class="${M[c]}" title="${S[i]}: ${L[c]}" aria-label="${S[i]}: ${L[c]}"></i></td>`).join('')}</tr>`).join('');
@@ -255,14 +256,16 @@ $('hr').innerHTML=[
  ['T5 Data, engineer lane','modelling 15 · Spark 30 · <b>Databricks with cloud data lake 20</b> · <b>cloud for data pipelines 10</b> · Airflow/dbt 5 · AI-Assisted Engineering 15 · capstone 30 · cert 15','<b>10</b> + storage inside Databricks; Data Factory removed'],
  ['T5 Data, analyst lane','Power BI/DAX 30 · cases 15 · Python analytics 20 · ML 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15','<b>0</b>: no cloud block'],
  ['T8 Cybersecurity','VAPT 40 · <b>Securing cloud deployments 25</b> · GRC & IR 15 · AI-Assisted Engineering 15 · capstone 30 · cert 15','<b>25</b>, unchanged, scoped to deployments'],
- ['T11 GenAI & Agentic AI','LLM APIs 10 · RAG 20 · agents 20 · evals 10 · FDE 10 · <b>cloud deployment 10</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','0 → <b>10</b>']
+ ['T11 GenAI & Agentic AI','LLM APIs 10 · RAG 20 · agents 20 · evals 10 · fine-tuning & LLMOps 10 · <b>cloud deployment 10</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','0 → <b>10</b>'],
+ ['T12 Forward Deployed Eng.','LLM APIs 10 · RAG 15 · agents & integrations 15 · evals 10 · forward-deployed practice 20 · <b>deploying into the customer\'s environment 10</b> · AI-Assisted Engineering 15 · capstone 30 · interview 15','<b>10</b> from the start']
 ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 $('lt').innerHTML=[
  ['T4 SDET (15 h)','Docker 3 · GitHub Actions test pipelines 4 · app under test on a VM or app platform 3 · reports to object storage 1 · log triage 2 · identity for CI 2'],
  ['T8 Cybersecurity (25 h)','Identity & least privilege 6 · network security groups 4 · storage security & encryption 4 · database access & encryption 3 · securing containers and functions (secrets, registry scanning) 4 · logging, audit and alerts 4'],
  ['T5 engineer lane (10 h)','Object storage as data lake, managed database as source, functions for event ingestion, pipeline identities and alerts. Warehouse and ETL services stay out.'],
- ['T11 GenAI (10 h)','RAG or agent app as a container or function, documents in object storage, scoped identity, monitoring for latency, errors and usage']
+ ['T11 GenAI (10 h)','RAG or agent app as a container or function, documents in object storage, scoped identity, monitoring for latency, errors and usage'],
+ ['T12 FDE (10 h)','Containers and serverless 3 · private networking, secrets and cross-account identity into a separate "customer" account 3 · Terraform basics 2 · monitoring, alerts and usage reporting 2']
 ].map(l=>`<li><b>${l[0]}:</b> ${l[1]}</li>`).join('');
 
 $('st').innerHTML=[

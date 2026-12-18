@@ -1,4 +1,4 @@
-"""Generate week-by-week schedules for the 11 tracks from the course-plan data.
+"""Generate week-by-week schedules for the 12 tracks from the course-plan data.
 
 Reads the tracks and shared modules from scripts/make_course_plans.py, lays every
 topic hour into weeks at 10 class hours a week (Phase 1: 20 weeks, Phase 2: 14),
@@ -328,7 +328,7 @@ def page(data):
     h = ["<header><div class='w'><div class='stripe'><i style='background:#D42A1E'></i><i style='background:#0A5CFF'></i>"
          "<i style='background:#B87D00'></i><i style='background:#6A35E8'></i></div>"
          "<p class='eb'>Hitbullseye × Lovely Professional University</p><h1>Technical training tracks: week-by-week schedules</h1>"
-         "<p class='lede'>All 11 tracks laid out week by week: 34 weeks at 10 class hours a week (Phase 1: weeks 1–20, Phase 2: weeks 21–34) · December 2026. "
+         "<p class='lede'>All 12 tracks laid out week by week: 34 weeks at 10 class hours a week (Phase 1: weeks 1–20, Phase 2: weeks 21–34) · December 2026. "
          "Companion to the Detailed Course Plans.</p></div></header>",
          f"<section id='rules'><div class='w'><h2>How the schedules are built</h2><ul class='rules'>{''.join(f'<li>{x}</li>'.replace('**', '').replace('*', '') for x in RULES)}</ul>"
          f"<p class='small'>Block colours used in the week strips and tables:</p><div class='legend'>{legend}</div>"
