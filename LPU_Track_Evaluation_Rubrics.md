@@ -56,7 +56,7 @@ The same weights as the assessment framework in the course plans. Each track's r
 
 Everyone else is in the Lower bucket.
 
-**Review band.** A student with a composite from 65 to just below 70 who meets the other conditions, or a student at 70 or more who misses exactly one other condition by one level, is in the review band. The track lead looks at the student's last four weeks of work and holds a 20-minute viva, then records the decision and the reason. Without that review the student stays in the Lower bucket.
+**Review band.** A student with a composite from 65 to just below 70 who meets the other conditions, or a student at 70 or more who misses exactly one other condition by one level (for the capstone bar, within 2 points of it), is in the review band. The track lead looks at the student's last four weeks of work and holds a 20-minute viva, then records the decision and the reason. Without that review the student stays in the Lower bucket.
 
 ### A5. Worked example (T1, Phase 1)
 

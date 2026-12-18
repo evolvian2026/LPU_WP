@@ -155,7 +155,7 @@ RULES2 = [f"Composite score of {CUT} or more out of 100.",
           "Company-pattern online test at level 3 or above.",
           "No criterion at level 0, and attendance of 75% or more in Phase 2."]
 REVIEW_TXT = (f"A student with a composite from {REVIEW} to just below {CUT} who meets the other conditions, or a student at {CUT} or more who misses "
-              "exactly one other condition by one level, is in the review band. The track lead looks at the student's last four weeks of work and "
+              "exactly one other condition by one level (for the capstone bar, within 2 points of it), is in the review band. The track lead looks at the student's last four weeks of work and "
               "holds a 20-minute viva, then records the decision and the reason. Without that review the student stays in the Lower bucket.")
 AFTER = [
     ("After Phase 1 · Higher bucket", [
