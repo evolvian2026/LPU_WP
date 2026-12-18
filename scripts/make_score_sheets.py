@@ -36,10 +36,10 @@ CENTER = Alignment(horizontal="center", vertical="center", wrap_text=True)
 # Settings cells (sheet "Settings", column C)
 SET = dict(cut=("C5", rb.CUT, "Composite score for the Higher bucket", "0"),
            review=("C6", rb.REVIEW, "Bottom of the review band (composite)", "0"),
-           keymin=("C7", 3, "Level needed on the key AI-off test: the phase-gate coding test (Phase 1) or the company-pattern test (Phase 2)", "0"),
-           att=("C8", 0.75, "Attendance needed", "0%"),
+           keymin=("C7", rb.KEY_MIN, "Level needed on the key AI-off test: the phase-gate coding test (Phase 1) or the company-pattern test (Phase 2)", "0"),
+           att=("C8", rb.ATT_MIN, "Attendance needed", "0%"),
            cap=("C9", rb.CAP_MIN, "Capstone points needed, of 40 (Phase 2)", "0"),
-           margin=("C10", 2, "Capstone review margin: a student this many points or fewer below the capstone bar counts as 'one level short' (Phase 2)", "0"),
+           margin=("C10", rb.CAP_MARGIN, "Capstone review margin: a student this many points or fewer below the capstone bar counts as 'one level short' (Phase 2)", "0"),
            low=("C11", 0.2, "Spread check: flag a sheet if fewer than this share of students are in the Higher bucket", "0%"),
            high=("C12", 0.8, "Spread check: flag a sheet if more than this share are in the Higher bucket", "0%"))
 S = {k: f"Settings!$C${v[0][1:]}" for k, v in SET.items()}

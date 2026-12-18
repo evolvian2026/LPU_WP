@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_course_plans as cp  # noqa: E402
 import make_lecture_plan_xlsx as lx  # noqa: E402
 import make_projects as mp  # noqa: E402
+import make_rubrics as rb  # noqa: E402
 import make_schedules as ms  # noqa: E402
 
 OUT = os.path.join(cp.ROOT, "hub", "data")
@@ -173,6 +174,25 @@ def main():
         tracks=[track_summary(t) for t in cp.T],
         docs=[dict(file=f, title=ti, group=g, about=a) for f, ti, g, a in DOCS],
     )
+    catalog["evaluation"] = dict(
+        intro=rb.INTRO, buckets=[[n, c, a] for n, c, a in rb.BUCKETS], scale=[list(x) for x in rb.SCALE],
+        levels=[[k, n] for k, n in rb.LEVELS],
+        groups=dict(p1=[[lb, w] for _, lb, w in rb.P1_GROUPS], p2=[[lb, w] for _, lb, w in rb.P2_GROUPS]),
+        rules=dict(p1=rb.RULES1, p2=rb.RULES2), review=rb.REVIEW_TXT, after=[[h, items] for h, items in rb.AFTER],
+        fair=[list(x) for x in rb.FAIR],
+        settings=dict(cut=rb.CUT, review=rb.REVIEW, keymin=rb.KEY_MIN, att=rb.ATT_MIN, cap=rb.CAP_MIN, margin=rb.CAP_MARGIN))
+    rubrics = {tr["t"]["code"]: tr for tr in rb.load()}
+    KEYS = {"Phase-gate coding test (AI-off)", "Company-pattern online test (AI-off)"}
+
+    def rubric_json(tr):
+        ls = rb.lanes(tr)
+        ph = {}
+        for phase in ("p1", "p2"):
+            ph[phase] = [dict(label=lb, w=w, rows=[dict(n=r["name"], w=r["w"], ev=r["ev"], lv=[r["lv"][k] for k, _ in rb.LEVELS],
+                                                     lane=r["lane"] or "", shared=r.get("shared", False), key=r["name"] in KEYS)
+                                                for r in rows]) for lb, w, rows in rb.rubric(tr, phase)]
+        return dict(lanes=ls if len(ls) > 1 else [], capstone=tr["info"]["c"],
+                    next=dict(p1=[tr["info"]["a1"], tr["info"]["b1"]], p2=[tr["info"]["a2"], tr["info"]["b2"]]), **ph)
 
     for t in cp.T:
         p1w, p2w = sched[t["code"]]
@@ -185,6 +205,7 @@ def main():
             weekly=dict(p1=[[compact_item(x) for x in wk] for wk in p1w],
                         p2={ln: [[compact_item(x) for x in wk] for wk in w] for ln, w in p2w.items()}),
             daily=daily,
+            rubric=rubric_json(rubrics[t["code"]]),
         )
         with open(os.path.join(OUT, "tracks", f"{t['code']}.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))

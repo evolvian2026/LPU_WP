@@ -31,6 +31,9 @@ LEVELS = [(4, "Strong"), (3, "Competent"), (2, "Developing"), (1, "Not yet")]
 CUT = 70          # composite score for the Higher bucket
 REVIEW = 65       # bottom of the review band
 CAP_MIN = 28      # capstone points (of 40) for the Higher bucket in Phase 2
+KEY_MIN = 3       # level needed on the key AI-off test (gate coding test in Phase 1, company-pattern test in Phase 2)
+ATT_MIN = 0.75    # attendance needed
+CAP_MARGIN = 2    # capstone points below the bar that still count as "one level short" (review band)
 
 # ---------------------------------------------------------------- shared criteria
 # (component, weight, name, evidence, {level: descriptor}); {lang} {gate} {ai3} {dep} {iv} come from the track file.

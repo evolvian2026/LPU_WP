@@ -306,11 +306,11 @@ function stackBar(mods) {
 /* ------------------------------------------------------------------ navigation */
 const NAV = [
   ['Overview', [['', 'home', 'Home'], ['today', 'clock', 'Today'], ['calendar', 'calendar', 'Calendar'], ['milestones', 'flag', 'Milestones']]],
-  ['Content', [['tracks', 'layers', 'Tracks & course plans'], ['projects', 'kanban', 'Projects'], ['docs', 'file', 'Documents']]],
+  ['Content', [['tracks', 'layers', 'Tracks & course plans'], ['projects', 'kanban', 'Projects'], ['evaluation', 'target', 'Evaluation & buckets'], ['docs', 'file', 'Documents']]],
   ['Coordinate', [['desk', 'inbox', 'Coordination desk'], ['notices', 'megaphone', 'Notice board'], ['delivery', 'check', 'Delivery tracker'], ['people', 'users', 'People & escalation']]],
   ['Help', [['help', 'help', 'How to use the hub']]],
 ];
-const ROLE_REL = { trainer: ['today', 'tracks', 'projects', 'desk'], ops: ['desk', 'delivery', 'calendar', 'people'], tpo: ['milestones', 'notices', 'desk', 'tracks'], all: [] };
+const ROLE_REL = { trainer: ['today', 'tracks', 'evaluation', 'desk'], ops: ['desk', 'delivery', 'calendar', 'people'], tpo: ['milestones', 'evaluation', 'desk', 'tracks'], all: [] };
 function drawNav() {
   const rel = ROLE_REL[store.get('role', 'all')] || [];
   $('#nav').innerHTML = NAV.map(([g, items]) => `<div class="grp">${g}</div>` + items.map(([r, icon, l]) =>
@@ -531,7 +531,7 @@ function tracks() {
   </div>
   <div class="grid g2 sec">
     <div class="card"><h3>Delivery model</h3><dl class="kv">${c.delivery.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
-    <div class="card"><h3>Assessment</h3><dl class="kv">${c.assess.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+    <div class="card"><h3>Assessment</h3><dl class="kv">${c.assess.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><a class="btn sm" style="margin-top:12px" href="#/evaluation">${ic('target', 15)}Evaluation rubrics and performance buckets</a></div>
   </div>`;
 }
 
@@ -540,7 +540,7 @@ async function track(parts, q) {
   if (!t) return notFound();
   const tab = parts[1] || 'overview';
   const data = await trackData(t.code);
-  const tabs = [['overview', 'Overview'], ['plan', 'Course plan'], ['daily', 'Daily plan'], ['weekly', 'Week by week'], ['projects', 'Projects'], ['requests', 'Requests']];
+  const tabs = [['overview', 'Overview'], ['plan', 'Course plan'], ['daily', 'Daily plan'], ['weekly', 'Week by week'], ['projects', 'Projects'], ['evaluation', 'Evaluation'], ['requests', 'Requests']];
   const head = `<p class="eb"><a href="#/tracks">${ic('layers', 14)}Tracks</a>${ic('right', 13, 'mute')}<span class="mute">${esc(S.cat.tiers[t.tier].label)}</span></p>
     <div class="thead">${tcode(t)}<div style="flex:1;min-width:260px"><h1 style="margin-bottom:6px">${esc(t.name)}</h1>
     <div class="row"><span class="chip">${ic('cloud', 13)}${esc(t.cloud)}</span><span class="chip">${ic('clock', 13)}340 h · 200 + 140</span><span class="chip">${ic('users', 13)}about ${t.share}% of students</span>${t.lanes.map(l => `<span class="chip out">${esc(l)}</span>`).join('')}</div></div>
@@ -553,7 +553,7 @@ async function track(parts, q) {
     el.innerHTML = `<div class="grid g2">
       <div class="card"><h3>Who it is for</h3><dl class="kv"><dt>Target roles</dt><dd>${esc(t.roles)}</dd><dt>Recruiters</dt><dd>${esc(t.recruiters)}</dd><dt>Entry</dt><dd>${esc(t.entry)}</dd><dt>Certification</dt><dd>${esc(t.cert)}</dd><dt>Cloud</dt><dd>${esc(t.cloud)}</dd>${tr ? `<dt>Lead trainer</dt><dd>${esc(tr.lead)}${tr.support ? ' · ' + esc(tr.support) : ''}</dd>` : ''}</dl>${t.note ? `<div class="lab">${esc(t.note)}</div>` : ''}</div>
       <div class="card"><h3>Outcomes</h3><ul class="tick">${t.outcomes.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
-      <div class="card"><h3>Assessments</h3><ul class="tick">${t.assess.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
+      <div class="card"><h3>Assessments</h3><ul class="tick">${t.assess.map(o => `<li>${esc(o)}</li>`).join('')}</ul><a class="btn sm" style="margin-top:10px" href="#/track/${t.code}/evaluation">${ic('target', 15)}Rubric and performance buckets</a></div>
       <div class="card"><h3>Capstone options</h3><ul class="tick">${t.capstones.map(o => `<li>${esc(o)}</li>`).join('')}</ul><h3 style="margin-top:12px">Agent work in the AI module</h3><p class="small">${esc(t.ai3)}</p></div>
     </div>
     <div class="card sec"><h3>Tools</h3><div class="row">${t.tools.split(', ').map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
@@ -573,6 +573,8 @@ async function track(parts, q) {
     await dailyTab(t, el, q);
   } else if (tab === 'projects') {
     await projectsView(el, { track: t.code, fixedTrack: true, q });
+  } else if (tab === 'evaluation') {
+    evalTab(t, el, q, data.rubric);
   } else if (tab === 'requests') {
     await loadReqs();
     el.innerHTML = '<div id="deskList"></div>';
@@ -833,6 +835,90 @@ function people() {
     <div class="tbl-scroll"><table class="raci"><thead><tr><th>Activity</th>${c.raci.roles.map(r => `<th style="text-align:center">${esc(r)}</th>`).join('')}</tr></thead><tbody>${c.raci.rows.map(([a, ...v]) => `<tr><td>${esc(a)}</td>${v.map(x => `<td class="r-${x[0]}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 }
 
+/* ------------------------------------------------------------------ evaluation */
+const LVC = { 4: 'var(--green)', 3: 'var(--blue)', 2: 'var(--amber)', 1: 'var(--red)', 0: 'var(--red)' };
+const bucketColor = b => /^Higher/.test(b) ? 'var(--green)' : /^Lower/.test(b) ? 'var(--amber)' : b === 'Review' ? 'var(--blue)' : 'var(--mute)';
+const evalDocs = () => `<a class="btn sm" href="files/LPU_Track_Evaluation_Rubrics.pdf" target="_blank">${ic('file', 14)}Rubrics PDF</a><a class="btn sm" href="files/LPU_Evaluation_Score_Sheets.xlsx">${ic('download', 14)}Excel score sheets</a>`;
+
+function evaluation() {
+  const e = S.cat.evaluation, st = e.settings;
+  const wt = (list) => `<table class="units">${list.map(([l, w]) => `<tr><td>${esc(l)}</td><td class="num">${w}%</td></tr>`).join('')}</table>`;
+  main().innerHTML = `${pageHead(`${ic('target', 14)}Content`, 'Evaluation and performance buckets', esc(e.intro), evalDocs())}
+  <div class="grid g2">${e.buckets.map(([n, c, a]) => `<div class="card bucket" style="--c:${c}"><h3>${esc(n)}</h3><p class="small ink2" style="margin:0">${esc(a)}</p></div>`).join('')}</div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>Scoring scale</h3><table class="units">${e.scale.map(([l, n, d]) => `<tr><td style="width:34px"><span class="lvb" style="--c:${LVC[l]}">${l}</span></td><td><b>${esc(n)}</b><div class="small mute">${esc(d)}</div></td></tr>`).join('')}</table>
+      <p class="small mute" style="margin-top:10px">A criterion's points are its weight × level ÷ 4; the composite is the sum, out of 100. For timed tests the level comes from the mark.</p></div>
+    <div class="card"><h3>What is assessed</h3><div class="grid g2" style="gap:18px"><div><h4>Phase 1</h4>${wt(e.groups.p1)}</div><div><h4>Phase 2</h4>${wt(e.groups.p2)}</div></div>
+      <p class="small mute" style="margin-top:10px">The weights of the assessment framework in the course plans. Each track's rubric splits them into criteria.</p></div>
+  </div>
+  <div class="grid g2 sec">${['p1', 'p2'].map(p => `<div class="card"><h3>Higher bucket after Phase ${p[1]}: all four</h3><ol class="small" style="margin:0;padding-left:20px">${e.rules[p].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="small mute" style="margin:8px 0 0">Everyone else is in the Lower bucket.</p></div>`).join('')}</div>
+  <p class="note sec">${ic('info', 16)}<span><b>Review band.</b> ${esc(e.review)}</span></p>
+  <div class="sec"><div class="sec-h"><h2>After the evaluation</h2></div><div class="grid g2">${e.after.map(([h, items]) => `<div class="card bucket" style="--c:${/Higher/.test(h) ? 'var(--green)' : 'var(--amber)'}"><h3>${esc(h)}</h3><ul class="tick">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>
+  <div class="card sec"><h3>Running it fairly</h3><dl class="kv">${e.fair.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+  <div class="sec"><div class="sec-h"><h2>Rubrics by track</h2><span class="small mute">Each track's Evaluation tab has its Phase 1 and Phase 2 rubric and a bucket check.</span></div>
+    <div class="grid g3">${S.cat.tracks.map(t => `<a class="card linkcard" href="#/track/${t.code}/evaluation">${tcode(t)}<span><b>${esc(t.name)}</b><small class="mute">${t.lanes.length ? esc(t.lanes.join(' · ')) : 'Phase 1 · Phase 2'}</small></span>${ic('right', 16, 'mute')}</a>`).join('')}</div></div>
+  <p class="small mute sec">Cut-off ${st.cut}, review band from ${st.review}, key AI-off test level ${st.keymin}, attendance ${Math.round(st.att * 100)}%, capstone bar ${st.cap} of 40 (review within ${st.margin} points). Scores and buckets are kept in LPU's own systems; the hub is public and shows none.</p>`;
+}
+
+function evalTab(t, el, q, rb) {
+  const e = S.cat.evaluation, st = e.settings;
+  const cur = { ph: q.get('ph') === '2' ? '2' : '1', lane: rb.lanes.includes(q.get('lane')) ? q.get('lane') : (rb.lanes[0] || '') };
+  const lv = {}; let att = '';
+  const draw = () => {
+    setQuery({ ph: cur.ph, lane: rb.lanes.length ? cur.lane : '' });
+    const p = 'p' + cur.ph;
+    const groups = rb[p].map(g => ({ ...g, rows: g.rows.filter(r => !r.lane || r.lane === cur.lane) }));
+    const rows = groups.flatMap(g => g.rows.map(r => ({ ...r, g: g.label })));
+    const head = `<tr><th style="width:23%">Criterion and evidence</th><th class="num" style="width:5%">Weight</th>${e.levels.map(([k, n]) => `<th style="color:${LVC[k]}">${k} · ${esc(n)}</th>`).join('')}<th class="num no-print" style="width:8%">Level</th></tr>`;
+    let i = 0;
+    const body = groups.map(g => `<tr class="rg"><td colspan="7">${esc(g.label)} · ${g.w}%</td></tr>` + g.rows.map(r => { const id = i++; return `<tr class="${r.shared ? 'shr' : ''}"><td><b>${esc(r.n)}</b>${r.lane ? ` <span class="chip out">${esc(r.lane)}</span>` : ''}${r.key ? ` <span class="chip tint" style="--c:var(--accent)">key test</span>` : ''}<div class="small mute">${esc(r.ev)}</div></td><td class="num"><b>${r.w}</b></td>${r.lv.map(x => `<td class="small">${esc(x)}</td>`).join('')}
+      <td class="num no-print"><select class="lvsel" data-i="${id}" aria-label="Level for ${esc(r.n)}"><option value="">–</option>${[4, 3, 2, 1, 0].map(v => `<option${lv[p + id] === v ? ' selected' : ''}>${v}</option>`).join('')}</select></td></tr>`; }).join('')).join('');
+    const [stretch, focus] = rb.next[p];
+    el.innerHTML = `<div class="filters no-print">
+      <div class="seg" id="evPh">${[['1', 'Phase 1 · 200 h'], ['2', 'Phase 2 · 140 h']].map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cur.ph}">${l}</button>`).join('')}</div>
+      ${rb.lanes.length && cur.ph === '2' ? `<select id="evLane">${rb.lanes.map(l => `<option${l === cur.lane ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>` : ''}
+      <span class="spacer"></span><a class="btn sm" href="#/evaluation">${ic('info', 14)}How buckets work</a>${evalDocs()}<button class="btn sm" onclick="print()">Print</button></div>
+      <p class="note">${ic('info', 16)}<span>Use the <b>Level</b> column to check one student's bucket. Nothing you enter here is saved or sent: record real scores in the Excel score sheet, in LPU's own systems. The rules are on <a href="#/evaluation">Evaluation &amp; buckets</a>.</span></p>
+      <div class="tbl tbl-scroll"><table class="rbt"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+      ${cur.ph === '2' ? `<div class="lab"><b>What a level-4 capstone looks like in ${t.code}.</b> ${esc(rb.capstone)}</div>` : ''}
+      <div class="grid g2 sec"><div class="card bucket" style="--c:var(--green)"><h3>Higher bucket · track stretch</h3><p class="small ink2" style="margin:0">${esc(stretch)}</p></div>
+        <div class="card bucket" style="--c:var(--amber)"><h3>Lower bucket · improvement focus</h3><p class="small ink2" style="margin:0">${esc(focus)}</p></div></div>
+      <div class="calcbar no-print" id="calc"></div>`;
+    const calc = () => {
+      const L = rows.map((_, k) => lv[p + k]);
+      const n = L.filter(x => x !== undefined).length, pts = rows.reduce((a, r, k) => a + (L[k] !== undefined ? r.w * L[k] / 4 : 0), 0);
+      const keyL = L[rows.findIndex(r => r.key)];
+      const cap = rows.reduce((a, r, k) => a + (r.g === 'Capstone' && L[k] !== undefined ? r.w * L[k] / 4 : 0), 0);
+      const zeros = L.filter(x => x === 0).length, a = att === '' ? null : Number(att) / 100;
+      const done = n === rows.length && a !== null;
+      const c = [[`Composite ${st.cut}+`, pts >= st.cut], [`Key AI-off test at ${st.keymin}+`, keyL !== undefined && keyL >= st.keymin]];
+      if (p === 'p2') c.push([`Capstone ${st.cap}+ of 40`, cap >= st.cap]);
+      c.push(['No criterion at 0', n > 0 && zeros === 0], [`Attendance ${Math.round(st.att * 100)}%+`, a !== null && a >= st.att]);
+      let status = 'Incomplete';
+      if (done) {
+        const okBase = zeros === 0 && a >= st.att, capOk = p === 'p1' || cap >= st.cap, keyOk = keyL >= st.keymin;
+        if (pts >= st.cut && keyOk && capOk && okBase) status = 'Higher (A)';
+        else if (okBase && ((pts >= st.review && pts < st.cut && keyOk && capOk) || (pts >= st.cut && keyL === st.keymin - 1 && capOk)
+          || (p === 'p2' && pts >= st.cut && keyOk && cap >= st.cap - st.margin))) status = 'Review';
+        else status = 'Lower (B)';
+      }
+      const weak = rows.filter((r, k) => L[k] !== undefined && L[k] <= 2).map(r => r.n);
+      $('#calc').innerHTML = `<div class="cb-score"><small>Composite</small><b>${Number(pts.toFixed(2))}</b><small>${n} of ${rows.length} levels${p === 'p2' ? ` · capstone ${Number(cap.toFixed(2))}` : ''}</small></div>
+        <label class="cb-att"><small>Attendance %</small><input type="number" id="evAtt" min="0" max="100" step="1" value="${esc(att)}" placeholder="e.g. 86"></label>
+        <div class="cb-conds">${c.map(([l, ok]) => `<span class="${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x', 13)}${esc(l)}</span>`).join('')}${weak.length ? `<span class="small mute cb-weak">Plan covers: ${esc(weak.join('; '))}</span>` : ''}</div>
+        <div class="cb-status" style="--c:${bucketColor(status)}"><small>${status === 'Review' ? 'Track lead reviews' : 'Bucket'}</small><b>${esc(status)}</b></div>
+        <button class="btn sm ghost" id="evClear">Clear</button>`;
+      $('#evAtt').oninput = ev => { att = ev.target.value; const pos = ev.target.selectionStart; calc(); const x = $('#evAtt'); x.focus(); try { x.setSelectionRange(pos, pos); } catch (_) { /* number inputs */ } };
+      $('#evClear').onclick = () => { for (const k of Object.keys(lv)) if (k.startsWith(p)) delete lv[k]; att = ''; draw(); };
+    };
+    $$('.lvsel', el).forEach(sel => { sel.onchange = () => { const v = sel.value; if (v === '') delete lv[p + sel.dataset.i]; else lv[p + sel.dataset.i] = Number(v); sel.closest('tr').dataset.lv = v; calc(); }; if (lv[p + sel.dataset.i] !== undefined) sel.closest('tr').dataset.lv = lv[p + sel.dataset.i]; });
+    $$('#evPh button', el).forEach(b => { b.onclick = () => { cur.ph = b.dataset.v; draw(); }; });
+    if ($('#evLane')) $('#evLane').onchange = ev => { cur.lane = ev.target.value; for (const k of Object.keys(lv)) if (k.startsWith('p2')) delete lv[k]; draw(); };
+    calc();
+  };
+  draw();
+}
+
 function docs() {
   const G = { tpo: 'For the TPO office and leadership', content: 'Course content and schedules', projects: 'Projects', review: 'Background and analysis' };
   main().innerHTML = `${pageHead('Content', 'Documents', "Every document of the programme in one place, always the latest version. The hub's pages are built from the same sources, so they match.")}
@@ -845,9 +931,9 @@ function help() {
   main().innerHTML = `${pageHead('Help', 'How to use the hub', '')}
   <p class="lede" style="margin-top:-8px">The hub has two halves: <b>content</b> (tracks, plans, schedules, projects, documents), which is read-only and always matches the PDFs, and <b>coordination</b> (desk, notice board, delivery tracker), which runs on GitHub issues so every request has an owner, a status and a history.</p>
   <div class="grid g3 sec">
-    <div class="card"><h3 class="ich" style="--c:#3355FF"><span class="ic">${ic('user', 16)}</span>Trainers</h3><ul class="tick"><li>Set <b>My track</b> on the Today page.</li><li>Teach from the <b>Daily plan</b>; export it to your calendar (.ics).</li><li>After the last session, submit a <b>session report</b> from the Today page (one per batch per day).</li><li>Request schedule changes and leave on the desk, at least 2 working days ahead when planned.</li></ul></div>
+    <div class="card"><h3 class="ich" style="--c:#3355FF"><span class="ic">${ic('user', 16)}</span>Trainers</h3><ul class="tick"><li>Set <b>My track</b> on the Today page.</li><li>Teach from the <b>Daily plan</b>; export it to your calendar (.ics).</li><li>After the last session, submit a <b>session report</b> from the Today page (one per batch per day).</li><li>Request schedule changes and leave on the desk, at least 2 working days ahead when planned.</li><li>At each phase-end, score students on the track's <b>Evaluation</b> tab rubric and record the levels in the Excel score sheet, kept in LPU's systems, never on the hub.</li></ul></div>
     <div class="card"><h3 class="ich" style="--c:#0E9F9A"><span class="ic">${ic('wrench', 16)}</span>Operations</h3><ul class="tick"><li>Start the day on the <b>desk</b>, overdue first; label items <code>status: in progress</code>, <code>status: blocked</code> or <code>status: awaiting info</code> and close them when done.</li><li>Check the <b>delivery tracker</b> before the Monday review.</li><li>Keep <b>holidays, start dates and contacts</b> current in config.json.</li><li>Post changes on the <b>notice board</b>.</li></ul></div>
-    <div class="card"><h3 class="ich" style="--c:#D42A1E"><span class="ic">${ic('target', 16)}</span>TPO and LPU coordinators</h3><ul class="tick"><li>Use <b>Milestones</b> to plan drives around practicals, the phase gate and demos.</li><li>Log each drive or company test as a <b>placement</b> request, with the support you need.</li><li>Raise <b>escalations</b> for attendance, conduct or facilities, with batch and counts only.</li><li>Share the <b>Proposed vs finalised</b> brief from Documents.</li></ul></div>
+    <div class="card"><h3 class="ich" style="--c:#D42A1E"><span class="ic">${ic('target', 16)}</span>TPO and LPU coordinators</h3><ul class="tick"><li>Use <b>Milestones</b> to plan drives around practicals, the phase gate and demos.</li><li>Log each drive or company test as a <b>placement</b> request, with the support you need.</li><li>Raise <b>escalations</b> for attendance, conduct or facilities, with batch and counts only.</li><li>Share the <b>Proposed vs finalised</b> brief from Documents.</li><li>Use <b>Evaluation &amp; buckets</b> for the rules behind the Higher and Lower buckets after each phase.</li></ul></div>
   </div>
   <div class="card sec" id="dates"><h3>Changing dates and adding holidays</h3>
     <p>Open <a href="${esc(editUrl)}" target="_blank" rel="noopener">hub/config.json on GitHub</a>, edit and commit. The site redeploys in about a minute and every date in every track moves, by the same rule as the Excel plan.</p>
@@ -865,7 +951,7 @@ function help() {
 function notFound() {
   main().innerHTML = `<div class="empty">${ic('search', 28)}<br><b>Page not found.</b><br><br><a class="btn pri" href="#/">${ic('home', 16)}Back to home</a></div>`;
 }
-const ROUTES = { '': home, today, calendar, milestones, tracks, track, projects, docs, desk, notices, delivery, people, help };
+const ROUTES = { '': home, today, calendar, milestones, tracks, track, projects, evaluation, docs, desk, notices, delivery, people, help };
 
 /* ------------------------------------------------------------------ modal and search */
 function openModal(html) {
@@ -894,8 +980,14 @@ async function buildIndex() {
   for (const s of P.sets) for (const [code, tr] of Object.entries(s.tracks)) for (const p of tr.projects) {
     idx.push({ g: 'Projects', t: `${p.id} ${p.title}`, s: `${p.level}${p.i ? ' · ' + p.i : ''}`, k: `${p.s} ${p.where}`, h: `#/projects?p=${p.id}` });
   }
+  for (const t of S.cat.tracks) {
+    const rb = (await trackData(t.code)).rubric;
+    for (const ph of ['p1', 'p2']) for (const g of rb[ph]) for (const r of g.rows) if (!r.shared) {
+      idx.push({ g: 'Evaluation', t: r.n, s: `${t.code} · Phase ${ph[1]} rubric · weight ${r.w}${r.lane ? ' · ' + r.lane : ''}`, k: `${r.ev} rubric evaluation`, h: `#/track/${t.code}/evaluation?ph=${ph[1]}${r.lane ? '&lane=' + encodeURIComponent(r.lane) : ''}` });
+    }
+  }
   for (const x of S.cat.docs) idx.push({ g: 'Documents', t: x.title, s: x.file, k: x.about, h: '#/docs' });
-  for (const [r, l] of [['today', 'Today'], ['calendar', 'Calendar'], ['milestones', 'Milestones'], ['desk', 'Coordination desk'], ['notices', 'Notice board'], ['delivery', 'Delivery tracker'], ['people', 'People and escalation'], ['help', 'How to use the hub']]) idx.push({ g: 'Pages', t: l, s: '', k: '', h: `#/${r}` });
+  for (const [r, l] of [['today', 'Today'], ['calendar', 'Calendar'], ['milestones', 'Milestones'], ['desk', 'Coordination desk'], ['notices', 'Notice board'], ['delivery', 'Delivery tracker'], ['people', 'People and escalation'], ['evaluation', 'Evaluation rubrics and performance buckets'], ['help', 'How to use the hub']]) idx.push({ g: 'Pages', t: l, s: '', k: r === 'evaluation' ? 'rubric bucket higher lower assessment score' : '', h: `#/${r}` });
   for (const x of idx) x.lc = `${x.t} ${x.s} ${x.k}`.toLowerCase();
   return (INDEX = idx);
 }
@@ -904,7 +996,7 @@ async function openSearch() {
   const inp = $('#searchIn');
   inp.value = '';
   inp.focus();
-  $('#searchRes').innerHTML = '<p class="small mute" style="padding:10px">Type to search 12 tracks, every module and topic, 480 projects and all documents.</p>';
+  $('#searchRes').innerHTML = '<p class="small mute" style="padding:10px">Type to search 12 tracks, every module and topic, 480 projects, the evaluation rubrics and all documents.</p>';
   await buildIndex();
 }
 function runSearch() {
@@ -914,8 +1006,8 @@ function runSearch() {
   const hits = INDEX.filter(x => words.every(w => x.lc.includes(w))).map(x => ({ x, sc: (x.t.toLowerCase().includes(q) ? 0 : 1) + (x.t.toLowerCase().startsWith(q) ? -1 : 0) })).sort((a, b) => a.sc - b.sc);
   const groups = {};
   for (const { x } of hits) if ((groups[x.g] ??= []).length < 8) groups[x.g].push(x);
-  const order = ['Pages', 'Tracks', 'Modules', 'Topics', 'Projects', 'Documents'];
-  const GI = { Pages: 'arrow', Tracks: 'layers', Modules: 'book', Topics: 'list', Projects: 'kanban', Documents: 'file' };
+  const order = ['Pages', 'Tracks', 'Modules', 'Topics', 'Projects', 'Evaluation', 'Documents'];
+  const GI = { Pages: 'arrow', Tracks: 'layers', Modules: 'book', Topics: 'list', Projects: 'kanban', Evaluation: 'target', Documents: 'file' };
   $('#searchRes').innerHTML = order.filter(g => groups[g]).map(g => `<div class="g">${g}</div>${groups[g].map(x => `<a href="${esc(x.h)}">${ic(GI[g], 16)}<span>${esc(x.t)}<small>${esc(x.s)}</small></span></a>`).join('')}`).join('') || '<p class="small mute" style="padding:10px">No matches.</p>';
   const first = $('#searchRes a');
   if (first) first.classList.add('sel');
