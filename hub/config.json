@@ -50,7 +50,7 @@
     {"what": "Session report", "who": "Each trainer", "when": "Same day, after the last session", "how": "Coordination desk → Session report"},
     {"what": "Weekly delivery review", "who": "Operations manager, academic lead, TPO", "when": "Every Monday, 30 minutes", "how": "Delivery tracker and the open requests on the desk"},
     {"what": "Drive and calendar sync", "who": "TPO and operations manager", "when": "Every Thursday, 15 minutes", "how": "Milestones page and placement requests"},
-    {"what": "Phase review", "who": "Programme lead and LPU placement head", "when": "After the phase gate and at the end of Phase 2", "how": "Delivery tracker, assessment results, notice board"}
+    {"what": "Phase review", "who": "Programme lead and LPU placement head", "when": "After the phase gate and at the end of Phase 2", "how": "Delivery tracker, bucket counts from the score sheets, notice board"}
   ],
   "raci": {
     "roles": ["Trainer", "Operations", "Academic lead", "TPO"],
@@ -61,7 +61,7 @@
       ["Trainer leave and substitution", "R", "A", "C", "I"],
       ["Rooms, labs and timetable slots", "I", "C", "I", "A/R"],
       ["Cloud, Salesforce/ServiceNow, cyber range and AI tool accounts", "C", "A/R", "C", "I"],
-      ["Assessments and phase gate", "R", "C", "A", "I"],
+      ["Assessments, phase gate and performance buckets", "R", "C", "A", "I"],
       ["Student attendance and conduct follow-up", "C", "C", "I", "A/R"],
       ["Placement drive calendar and alignment", "I", "C", "C", "A/R"],
       ["Notices to all stakeholders", "I", "A/R", "C", "R"]

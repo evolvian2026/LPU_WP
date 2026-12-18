@@ -7,7 +7,7 @@ This catalogue gives Hitbullseye trainers and LPU faculty 20 ready-to-run projec
 ## How to use this catalogue
 
 - **Order.** Projects are numbered in teaching order. Phase 1 projects come first (individual work), then Phase 2, then capstone-grade projects for teams of 3 to 4. In T5 and T6 the Phase 2 and capstone projects are split by lane.
-- **Minimum load.** Each student completes at least 4 Phase 1 projects, 3 Phase 2 projects and 1 capstone-grade project. The rest are for faster learners, extra lab days, hackathons and portfolio building. Trainers choose; the catalogue is not a fixed sequence.
+- **Minimum load.** Each student completes at least 4 Phase 1 projects, 3 Phase 2 projects and 1 capstone-grade project. The rest are for faster learners, extra lab days, hackathons and portfolio building. Trainers choose; the catalogue is not a fixed sequence. Students in the Lower bucket after Phase 1 rebuild foundations with set 1 projects named in their improvement plan.
 - **Effort.** The effort shown is the total for one student (or one team for capstones): lab hours in class plus self-practice. Phase 1 projects take 6 to 12 h, Phase 2 projects 12 to 20 h, capstone-grade projects 40 to 60 h per team.
 - **Data.** Use public or synthetic data only. No real student, patient, customer or financial records. Where a project names a public dataset or API, any equivalent will do.
 - **Cloud.** Phase 2 projects use the track's default cloud from the course plans. The table below gives the equivalent service on the other cloud for batches that chose it. Use free-tier or credit-backed student accounts, set a budget alert first, and delete resources after the review.

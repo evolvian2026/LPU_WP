@@ -152,8 +152,9 @@ def p2_strands(t, mods):
             "int": mod_items(next(m for m in mods if m["kind"] == "int"), t)}
 
 
-GATE = "Phase-gate assessment: AI-off coding test, SQL test, track test"
-P2_END = "Phase 2 ends: the final-year drive season starts"
+GATE = "Phase-gate assessment: AI-off coding test, SQL test, track test; Phase 1 performance buckets set"
+RECHECK = "Lower-bucket re-check: criteria scored 1 or 2 re-assessed"
+P2_END = "Phase 2 ends: Phase 2 performance buckets set; the final-year drive season starts"
 
 
 def phase1(t):
@@ -166,6 +167,7 @@ def phase1(t):
 def phase2(t, mods):
     quotas = P2_T10 if t["code"] == "T10" else P2_STD
     weeks = fill(p2_strands(t, mods), quotas, ["spc", "ai", "cap", "int"])
+    weeks[5].append(dict(topic="", h=0, kind="", module="", ms=RECHECK))
     weeks[-1].append(dict(topic="", h=0, kind="", module="", ms=P2_END))
     return weeks
 
@@ -243,14 +245,16 @@ RULES = [
     "and the week numbers stretch or compress.",
     "**Phase 1:** two strands run side by side every week: the Placement Core (about 3–4 h; the deeper DSA block in T7 and T10) and the track "
     "foundation (about 5–7 h). AI Literacy takes 2–3 h a week in weeks 3–8. Git and Linux come first, so every assignment can go through GitHub.",
-    "**Phase gate:** end of week 20: AI-off coding test, SQL test and track test.",
+    "**Phase gate:** end of week 20: AI-off coding test, SQL test and track test. With the rest of Phase 1's assessments they place each student "
+    "in a Higher or Lower performance bucket (see the evaluation rubrics). Lower-bucket students are re-checked in week 26, the sixth week of Phase 2; "
+    "Phase 2 buckets are set in week 34.",
     "**Phase 2:** specialisation and cloud in weeks 21–29, AI-Assisted Engineering in weeks 27–31 (just before and into the capstone), the capstone "
     "in weeks 30–34 and interview readiness in weeks 32–34, ending as the drive season starts. T10 runs a longer specialisation and a 20 h capstone.",
     "**Topics** that do not fit in one week continue into the next, marked *(cont.)*. The number after each topic is its class hours that week.",
     "**Every week:** an AI-off DSA contest while DSA is being taught, and about one hour of self-practice per class hour for coding-heavy blocks. "
     "Aptitude and soft skills run outside these hours.",
     "**Milestones** are placed in the week a module ends: module tests, the cloud deployment practical, the AI module practical, capstone reviews, "
-    "mock interviews and the phase gate.",
+    "mock interviews, the phase gate and the bucket re-check.",
 ]
 
 # ---------------------------------------------------------------- HTML

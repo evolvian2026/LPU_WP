@@ -104,7 +104,8 @@ SETS = {
             ("Order", "Projects are numbered in teaching order. Phase 1 projects come first (individual work), then Phase 2, then capstone-grade "
                       "projects for teams of 3 to 4. In T5 and T6 the Phase 2 and capstone projects are split by lane."),
             ("Minimum load", "Each student completes at least 4 Phase 1 projects, 3 Phase 2 projects and 1 capstone-grade project. The rest are "
-                             "for faster learners, extra lab days, hackathons and portfolio building. Trainers choose; the catalogue is not a fixed sequence."),
+                             "for faster learners, extra lab days, hackathons and portfolio building. Trainers choose; the catalogue is not a fixed sequence. "
+                             "Students in the Lower bucket after Phase 1 rebuild foundations with set 1 projects named in their improvement plan."),
             ("Effort", "The effort shown is the total for one student (or one team for capstones): lab hours in class plus self-practice. "
                        "Phase 1 projects take 6 to 12 h, Phase 2 projects 12 to 20 h, capstone-grade projects 40 to 60 h per team."),
             ("Data", "Use public or synthetic data only. No real student, patient, customer or financial records. Where a project names "
@@ -132,7 +133,8 @@ SETS = {
             ("Order", "Projects 21–27 are intermediate, 28–36 advanced and 37–40 industry capstones for teams of 3 to 4. Each project names the "
                       "module it builds on; most need Phase 2 skills. In T5 and T6 the projects are split by lane."),
             ("Who takes them", "Students who have completed the set 1 minimum take at least 2 set 2 projects. Strong students and teams may take a set 2 "
-                               "industry capstone in place of a set 1 capstone. Trainers can also use them for hackathons, internships and placement portfolios."),
+                               "industry capstone in place of a set 1 capstone. Students in the Higher bucket after Phase 1 start set 2 from the first week of Phase 2. "
+                               "Trainers can also use them for hackathons, internships and placement portfolios."),
             ("Effort", "Intermediate projects take 15 to 25 h, advanced projects 25 to 40 h and industry capstones 60 to 80 h per team, "
                        "including class lab time and self-practice."),
             ("Business value", "Each project states the value to the business and the KPI to measure. Students measure it on their own system "

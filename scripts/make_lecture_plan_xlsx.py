@@ -124,6 +124,8 @@ def build_rows(t):
                 hour += 1
                 rows.append(dict(x, phase="Phase 2", lane=ln if "lanes" in t else "—", seq=s, slot=slot, hour=hour))
         assert all(not v for v in q.values()) and hour == 140, (t["code"], ln)
+        r60 = next(r for r in rows if r["phase"] == "Phase 2" and r["lane"] == (ln if "lanes" in t else "—") and r["hour"] == 60)
+        r60["ms"] = "; ".join(filter(None, [r60["ms"], ms.RECHECK]))
         rows[-1]["ms"] = "; ".join(filter(None, [rows[-1]["ms"], ms.P2_END]))
     return rows
 
@@ -389,7 +391,7 @@ def readme_sheet(wb):
         ("Colours", "Blue text = an input you can change. Green text = a value calculated from another sheet. Block column tints match the course-plan colours."),
         ("Check before use: overlap", "Phase 2 (from 22 Jan) starts while Phase 1 runs (to 20 Feb). That works if the phases are for different cohorts. "
                                       "For the same students it means about 40 h a week for five weeks, and Phase 2 topics would start before their "
-                                      "Phase 1 prerequisites and the phase gate."),
+                                      "Phase 1 prerequisites, the phase gate and the Phase 1 performance buckets."),
         ("Check before use: year", "The dates are in 2026 as given. If the plan is for January 2027, change the two start dates in Settings: "
                                    "the 40 days still end on 20 Feb (a Saturday in 2027)."),
         ("Check before use: holidays", "No holidays are applied, so Phase 1 ends on 20 Feb as specified. Republic Day (26 Jan) falls on a teaching day: "

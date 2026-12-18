@@ -7,7 +7,7 @@ Set 1 gave every track 20 projects that build skills step by step. This second s
 ## How to use this catalogue
 
 - **Order.** Projects 21–27 are intermediate, 28–36 advanced and 37–40 industry capstones for teams of 3 to 4. Each project names the module it builds on; most need Phase 2 skills. In T5 and T6 the projects are split by lane.
-- **Who takes them.** Students who have completed the set 1 minimum take at least 2 set 2 projects. Strong students and teams may take a set 2 industry capstone in place of a set 1 capstone. Trainers can also use them for hackathons, internships and placement portfolios.
+- **Who takes them.** Students who have completed the set 1 minimum take at least 2 set 2 projects. Strong students and teams may take a set 2 industry capstone in place of a set 1 capstone. Students in the Higher bucket after Phase 1 start set 2 from the first week of Phase 2. Trainers can also use them for hackathons, internships and placement portfolios.
 - **Effort.** Intermediate projects take 15 to 25 h, advanced projects 25 to 40 h and industry capstones 60 to 80 h per team, including class lab time and self-practice.
 - **Business value.** Each project states the value to the business and the KPI to measure. Students measure it on their own system (before and after, or against a baseline) or estimate it with stated assumptions. They do not claim results they did not measure.
 - **Data.** Use public or synthetic data at realistic volumes. No real customer, patient, student or financial records. Where a project names a public dataset or API, any equivalent will do.

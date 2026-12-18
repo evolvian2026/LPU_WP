@@ -25,7 +25,7 @@ Hours in brackets are class hours. Self-practice is extra.
 | Item | Plan |
 |---|---|
 | **Phase 1 (200 h)** | Run in the pre-final year. At about 10 hours a week this is ~20 weeks. Two strands run side by side: the Placement Core (about 4 h a week) and the track foundation (about 6 h a week). AI Literacy runs from about week 3. |
-| **Phase gate** | Between the phases: an AI-off coding test, an SQL test and a track-foundation test. Each student continues, moves up to a premium track, moves across to a better-fit lane, or joins remediation. |
+| **Phase gate** | Between the phases: an AI-off coding test, an SQL test and a track-foundation test. With the rest of Phase 1's assessments they place each student in a Higher or Lower performance bucket. Every student continues to Phase 2: a Higher-bucket student may sit the Tier 3 entry assessment, a student may move to a better-fit lane, and a Lower-bucket student gets an improvement plan and a re-check in week 6 of Phase 2. |
 | **Phase 2 (140 h)** | Run so it ends just before the final-year drive season. At about 10 hours a week this is ~14 weeks: specialisation first, the AI-Assisted Engineering part just before and into the capstone, the capstone in the last 4–5 weeks and interview readiness in the final 2–3. |
 | **Outside the 340 h** | Aptitude, verbal and soft skills; about one hour of self-practice per class hour for coding-heavy blocks; electives (Next.js, Kubernetes, Terraform); the ~40 h Tier-Upgrade Sprint before the drives. |
 | **Batch and labs** | 60 students or fewer per batch. Labs: student cloud accounts with spending limits (Azure or AWS, per the track's default), Salesforce / ServiceNow developer instances (T6), a cyber range (T8), and accounts on the AI module's tools. |
@@ -36,6 +36,7 @@ Hours in brackets are class hours. Self-practice is extra.
 |---|---|
 | **Phase 1** | Weekly AI-off DSA contests 20% · module tests 30% · mini-projects 20% · phase-gate assessment 30% |
 | **Phase 2** | Module practicals, including the cloud deployment practical where the track has cloud, 25% · AI module practical 10% · capstone 40% · mock interviews and company-pattern tests 25% |
+| **Performance buckets** | After each phase, a composite of 70 or more out of 100 plus the phase's conditions puts a student in the Higher bucket; everyone else is in the Lower bucket, with an improvement plan. The rubric for each track and phase is in the evaluation rubrics document, and the Excel score sheets work out each student's bucket. |
 | **AI rules** | DSA practice, Core assessments and mock coding rounds are AI-off, as campus tests are. The capstone uses agents openly, with review notes on AI-written changes. Agent use is assessed separately in the AI module practical. |
 | **Certification** | Each track names one industry certification. Attempts are scheduled in the interview-readiness block; the exam fee sits outside the training budget unless LPU decides otherwise. |
 

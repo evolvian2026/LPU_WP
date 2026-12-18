@@ -508,7 +508,7 @@ async function milestones(_, q) {
     S.msList = list;
   };
   main().innerHTML = `
-  ${pageHead(`${ic('flag', 14)}Milestones`, 'Milestones and assessments', 'Practicals, phase gate, capstone reviews and interview rounds for every track, with dates. The TPO office can plan drives around them; export to a calendar to share.', `<button class="btn" id="mIcs">${ic('calendar', 15)}Add to calendar</button><button class="btn" id="mCsv">${ic('download', 15)}CSV</button>`)}
+  ${pageHead(`${ic('flag', 14)}Milestones`, 'Milestones and assessments', 'Practicals, phase gate, bucket re-checks, capstone reviews and interview rounds for every track, with dates. The TPO office can plan drives around them; export to a calendar to share.', `<button class="btn" id="mIcs">${ic('calendar', 15)}Add to calendar</button><button class="btn" id="mCsv">${ic('download', 15)}CSV</button>`)}
   <div class="filters">${trackSelect('mT', tf)}<select id="mScope"><option value="upcoming">From the as-of date</option><option value="all"${scope === 'all' ? ' selected' : ''}>Whole programme</option></select>
     <input type="search" id="mQ" placeholder="Filter, e.g. practical, capstone, gate" value="${esc(text)}"><span class="small mute" id="mCount"></span></div>
   <div id="mList"></div>`;

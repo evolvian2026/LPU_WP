@@ -76,7 +76,7 @@ For each track, the hours were estimated for a student starting at the typical L
 | **Interview & certification readiness** | 2 | **15** | Mock technical interviews, company-pattern tests, certification prep |
 | **Total** | | **340** | Phase 1 = 200, Phase 2 = 140 |
 
-**Phase gate:** an assessment at the end of Phase 1 re-sorts students before Phase 2: up into a premium track, across to a better-fit lane, or into remediation.
+**Phase gate:** an assessment at the end of Phase 1 re-sorts students before Phase 2: up into a premium track, across to a better-fit lane, or into the Lower performance bucket with an improvement plan and a re-check in week 6 of Phase 2. The rubrics for each track and phase are in a separate document, *Evaluation rubrics and performance buckets*, with Excel score sheets.
 
 ### 4.2 The AI Literacy & AI-Assisted Engineering module (30 h, every track)
 

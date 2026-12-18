@@ -270,7 +270,7 @@ page(f'''<p class="eb">Feasibility</p><h2>Only 2 of the 10 proposed tracks fit 3
 <div class="tb"><div class="tph" style="flex:200">{sg(70,'s-core')}{sg(15,'s-ai')}{sg(115,'s-fnd')}</div><div class="tph" style="flex:140">{sg(80,'s-spc')}{sg(15,'s-ai')}{sg(30,'s-cap')}{sg(15,'s-int')}</div></div>
 <div class="tlg"><p><i class="sw s-core"></i>Placement Core 70: DSA 45, SQL 15, CS/Git/Linux 10</p><p><i class="sw s-ai"></i>AI module 15 + 15</p><p><i class="sw s-fnd"></i>Track foundation 115</p>
 <p><i class="sw s-spc"></i>Specialisation 80 (includes cloud where used)</p><p><i class="sw s-cap"></i>Deployed capstone 30</p><p><i class="sw s-int"></i>Interview preparation 15</p></div></div>
-<p class="small" style="margin-top:8px">Aptitude and soft skills run alongside, outside the 340 hours. A gate test between the phases confirms each student's track.</p></div>''')
+<p class="small" style="margin-top:8px">Aptitude and soft skills run alongside, outside the 340 hours. A gate test between the phases confirms each student's track and places them in a Higher or Lower performance bucket; the Lower bucket gets an improvement plan and a re-check.</p></div>''')
 
 # ---------- P7-9 cards
 K=[('T1','Java Full Stack',1,'From #1 · kept',16,'Azure · 30 h',
