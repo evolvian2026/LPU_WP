@@ -104,6 +104,17 @@ REQ = [
       ("textarea", "message", "Message", "Markdown is supported.", True)]),
     ("query", "Question", "Anything else: content, process, tools.",
      "[Question] ", ["track", ("textarea", "details", "Question", "", True)]),
+    ("evaluation", "Phase evaluation summary", "Bucket counts for one batch after the phase gate, the week-6 re-check or Phase 2. Counts only.",
+     "[Evaluation] ", ["track", "lane", "batch",
+      ("dropdown", "round", "Evaluation round", ["Phase 1 (phase gate)", "Week-6 re-check (Phase 2)", "Phase 2 (before the drives)"], True),
+      ("input", "date", "Date", "YYYY-MM-DD: the day the results were final", True),
+      ("input", "evaluated", "Students evaluated", "number only", True),
+      ("input", "higher", "Higher bucket (A)", "number only", True),
+      ("input", "lower", "Lower bucket (B)", "number only, including any review pending", True),
+      ("input", "pending", "Review pending", "number only", False),
+      ("input", "incomplete", "Incomplete", "number only: students missing a level or attendance", False),
+      ("textarea", "weak", "Criteria most often at 1 or 2", "For example: Phase-gate coding test; Spring Boot API practical. Criteria only, never student names.", False),
+      ("textarea", "support", "Support needed", "Clinics, extra labs, trainer time, re-test dates.", False)]),
 ]
 
 

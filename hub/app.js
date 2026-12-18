@@ -101,8 +101,8 @@ async function allMilestones() {
 }
 
 /* ------------------------------------------------------------------ coordination desk */
-const REQ_COLOR = { 'session-report': '#0A5CFF', 'schedule-change': '#B87D00', trainer: '#6A35E8', 'lab-infra': '#0E8C8C', escalation: '#D42A1E', placement: '#00804A', announcement: '#E8590C', query: '#80858F', other: '#B9BDC4' };
-const REQ_ICON = { 'session-report': 'check', 'schedule-change': 'swap', trainer: 'user', 'lab-infra': 'wrench', escalation: 'alert', placement: 'target', announcement: 'megaphone', query: 'help', other: 'tag' };
+const REQ_COLOR = { 'session-report': '#0A5CFF', 'schedule-change': '#B87D00', trainer: '#6A35E8', 'lab-infra': '#0E8C8C', escalation: '#D42A1E', placement: '#00804A', announcement: '#E8590C', query: '#80858F', evaluation: '#5B5BD6', other: '#B9BDC4' };
+const REQ_ICON = { 'session-report': 'check', 'schedule-change': 'swap', trainer: 'user', 'lab-infra': 'wrench', escalation: 'alert', placement: 'target', announcement: 'megaphone', query: 'help', evaluation: 'target', other: 'tag' };
 const STATUS = ['open', 'in progress', 'awaiting info', 'blocked', 'resolved'];
 const reqName = k => (S.cat.requests.find(r => r.key === k) || { name: 'Other' }).name;
 
@@ -348,7 +348,7 @@ const ROLE_TASKS = {
     [() => newReqUrl('session-report', { title: `${store.get('myTrack', '')} · ${S.asOf}`, date: S.asOf, batch: '' }), 'check', 'Submit a session report', 'Same day, after the last session. Numbers only, no student names.', true],
     [() => newReqUrl('schedule-change', { title: store.get('myTrack', '') + ' · ' }), 'swap', 'Request a schedule change', 'Reschedule, extra session, holiday or slot change.', true],
     [() => newReqUrl('trainer', { title: store.get('myTrack', '') + ' · ' }), 'user', 'Leave or substitution', 'Planned leave, unplanned absence or a substitute.', true],
-    [() => `#/projects?t=${store.get('myTrack', '')}`, 'kanban', 'Projects for your track', '40 projects with steps, guidelines and rubric.'],
+    [() => `#/track/${store.get('myTrack', 'T1')}/evaluation`, 'target', 'Evaluate your students', 'Rubric and bucket check; report the batch’s counts after each phase.'],
   ]],
   ops: ['Operations', '#0E9F9A', [
     ['#/delivery', 'check', 'Delivery tracker', 'Sessions reported against the plan, attendance and gaps by track.'],
@@ -363,7 +363,7 @@ const ROLE_TASKS = {
     [() => newReqUrl('placement', {}), 'target', 'Log a drive or company test', 'Ask for mock tests or schedule alignment before a drive.', true],
     ['#/tracks', 'layers', 'Tracks, roles and recruiters', 'What each track prepares students for.'],
     ['#/docs', 'file', 'Proposed vs finalised brief', 'The case for each track, ready to share.'],
-    ['#/notices', 'megaphone', 'Notice board', 'Announcements from the training team.'],
+    ['#/evaluation', 'target', 'Performance buckets', 'Higher and Lower bucket rules, and the counts reported by batch.'],
     [() => newReqUrl('escalation', {}), 'alert', 'Raise an escalation', 'Attendance, conduct, quality or facilities.', true],
   ]],
 };
@@ -574,6 +574,7 @@ async function track(parts, q) {
   } else if (tab === 'projects') {
     await projectsView(el, { track: t.code, fixedTrack: true, q });
   } else if (tab === 'evaluation') {
+    await loadReqs();
     evalTab(t, el, q, data.rubric);
   } else if (tab === 'requests') {
     await loadReqs();
@@ -840,7 +841,30 @@ const LVC = { 4: 'var(--green)', 3: 'var(--blue)', 2: 'var(--amber)', 1: 'var(--
 const bucketColor = b => /^Higher/.test(b) ? 'var(--green)' : /^Lower/.test(b) ? 'var(--amber)' : b === 'Review' ? 'var(--blue)' : 'var(--mute)';
 const evalDocs = () => `<a class="btn sm" href="files/LPU_Track_Evaluation_Rubrics.pdf" target="_blank">${ic('file', 14)}Rubrics PDF</a><a class="btn sm" href="files/LPU_Evaluation_Score_Sheets.xlsx">${ic('download', 14)}Excel score sheets</a>`;
 
-function evaluation() {
+const evalReports = (code = '') => (S.reqs || []).filter(r => r.type === 'evaluation' && (!code || r.track === code));
+const num = v => { const n = parseInt(String(v || '').replace(/[^0-9]/g, ''), 10); return Number.isFinite(n) ? n : null; };
+function evalTable(list, showTrack = true) {
+  if (!list.length) return `<div class="empty" style="padding:22px">${ic('target', 22)}<p class="small" style="margin:6px 0 0">No bucket counts reported yet. After each phase, trainers post one <b>Phase evaluation summary</b> per batch: counts only.</p></div>`;
+  const rows = [...list].sort((a, b) => (a.track || '').localeCompare(b.track || '', 'en', { numeric: true }) || (b.date || '').localeCompare(a.date || ''));
+  const tot = { e: 0, h: 0, l: 0, p: 0 };
+  const body = rows.map(r => {
+    const e = num(r.f['Students evaluated']), h = num(r.f['Higher bucket (A)']), l = num(r.f['Lower bucket (B)']), p = num(r.f['Review pending']);
+    tot.e += e || 0; tot.h += h || 0; tot.l += l || 0; tot.p += p || 0;
+    const share = h != null && l != null && h + l > 0 ? Math.round(h / (h + l) * 100) : null;
+    const t = T(r.track);
+    return `<tr>${showTrack ? `<td>${t ? tcode(t, ' data-sm') : '–'}</td>` : ''}<td>${esc(r.f.Batch || '–')}${r.f.Lane && r.f.Lane !== 'Not applicable' ? `<div class="small mute">${esc(r.f.Lane)}</div>` : ''}</td>
+      <td>${esc(r.f['Evaluation round'] || '–')}</td><td class="num">${e ?? '–'}</td><td class="num">${h ?? '–'}</td><td class="num">${l ?? '–'}</td><td class="num">${p ?? '–'}</td>
+      <td class="num">${share == null ? '–' : `<span class="chip tint" style="--c:${share < 20 || share > 80 ? 'var(--red)' : 'var(--green)'}">${share}%</span>`}</td><td class="small mute">${esc(r.date || '')}</td>
+      <td><a href="${esc(r.html_url)}" target="_blank" rel="noopener">#${r.number}${EXT}</a></td></tr>`;
+  }).join('');
+  const share = tot.h + tot.l ? Math.round(tot.h / (tot.h + tot.l) * 100) + '%' : '–';
+  return `<div class="tbl tbl-scroll"><table><thead><tr>${showTrack ? '<th>Track</th>' : ''}<th>Batch</th><th>Round</th><th class="num">Evaluated</th><th class="num">Higher</th><th class="num">Lower</th><th class="num">Review pending</th><th class="num">Share in Higher</th><th>Date</th><th>Report</th></tr></thead>
+    <tbody>${body}<tr class="tot"><td colspan="${showTrack ? 3 : 2}"><b>All reports</b></td><td class="num"><b>${tot.e}</b></td><td class="num"><b>${tot.h}</b></td><td class="num"><b>${tot.l}</b></td><td class="num"><b>${tot.p}</b></td><td class="num"><b>${share}</b></td><td colspan="2"></td></tr></tbody></table></div>
+    <p class="small mute" style="margin-top:8px">A share in Higher below 20% or above 80% is shown in red: the track lead checks the papers and the marking before results are final.</p>`;
+}
+
+async function evaluation() {
+  await loadReqs();
   const e = S.cat.evaluation, st = e.settings;
   const wt = (list) => `<table class="units">${list.map(([l, w]) => `<tr><td>${esc(l)}</td><td class="num">${w}%</td></tr>`).join('')}</table>`;
   main().innerHTML = `${pageHead(`${ic('target', 14)}Content`, 'Evaluation and performance buckets', esc(e.intro), evalDocs())}
@@ -854,6 +878,8 @@ function evaluation() {
   <div class="grid g2 sec">${['p1', 'p2'].map(p => `<div class="card"><h3>Higher bucket after Phase ${p[1]}: all four</h3><ol class="small" style="margin:0;padding-left:20px">${e.rules[p].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="small mute" style="margin:8px 0 0">Everyone else is in the Lower bucket.</p></div>`).join('')}</div>
   <p class="note sec">${ic('info', 16)}<span><b>Review band.</b> ${esc(e.review)}</span></p>
   <div class="sec"><div class="sec-h"><h2>After the evaluation</h2></div><div class="grid g2">${e.after.map(([h, items]) => `<div class="card bucket" style="--c:${/Higher/.test(h) ? 'var(--green)' : 'var(--amber)'}"><h3>${esc(h)}</h3><ul class="tick">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>
+  <div class="sec" id="reported"><div class="sec-h"><h2>Reported bucket counts</h2><span class="spacer"></span><a class="btn sm pri" target="_blank" rel="noopener" href="${esc(newReqUrl('evaluation', { title: '' }))}">${ic('target', 15)}Report a batch's counts${EXT}</a></div>
+    ${evalTable(evalReports())}</div>
   <div class="card sec"><h3>Running it fairly</h3><dl class="kv">${e.fair.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
   <div class="sec"><div class="sec-h"><h2>Rubrics by track</h2><span class="small mute">Each track's Evaluation tab has its Phase 1 and Phase 2 rubric and a bucket check.</span></div>
     <div class="grid g3">${S.cat.tracks.map(t => `<a class="card linkcard" href="#/track/${t.code}/evaluation">${tcode(t)}<span><b>${esc(t.name)}</b><small class="mute">${t.lanes.length ? esc(t.lanes.join(' · ')) : 'Phase 1 · Phase 2'}</small></span>${ic('right', 16, 'mute')}</a>`).join('')}</div></div>
@@ -883,6 +909,7 @@ function evalTab(t, el, q, rb) {
       ${cur.ph === '2' ? `<div class="lab"><b>What a level-4 capstone looks like in ${t.code}.</b> ${esc(rb.capstone)}</div>` : ''}
       <div class="grid g2 sec"><div class="card bucket" style="--c:var(--green)"><h3>Higher bucket · track stretch</h3><p class="small ink2" style="margin:0">${esc(stretch)}</p></div>
         <div class="card bucket" style="--c:var(--amber)"><h3>Lower bucket · improvement focus</h3><p class="small ink2" style="margin:0">${esc(focus)}</p></div></div>
+      <div class="sec no-print"><div class="sec-h"><h2>Reported bucket counts for ${t.code}</h2><span class="spacer"></span><a class="btn sm pri" target="_blank" rel="noopener" href="${esc(newReqUrl('evaluation', { title: `${t.code} · `, track: trackOpt(t.code) }))}">${ic('target', 15)}Report a batch's counts${EXT}</a></div>${evalTable(evalReports(t.code), false)}</div>
       <div class="calcbar no-print" id="calc"></div>`;
     const calc = () => {
       const L = rows.map((_, k) => lv[p + k]);
@@ -931,7 +958,7 @@ function help() {
   main().innerHTML = `${pageHead('Help', 'How to use the hub', '')}
   <p class="lede" style="margin-top:-8px">The hub has two halves: <b>content</b> (tracks, plans, schedules, projects, documents), which is read-only and always matches the PDFs, and <b>coordination</b> (desk, notice board, delivery tracker), which runs on GitHub issues so every request has an owner, a status and a history.</p>
   <div class="grid g3 sec">
-    <div class="card"><h3 class="ich" style="--c:#3355FF"><span class="ic">${ic('user', 16)}</span>Trainers</h3><ul class="tick"><li>Set <b>My track</b> on the Today page.</li><li>Teach from the <b>Daily plan</b>; export it to your calendar (.ics).</li><li>After the last session, submit a <b>session report</b> from the Today page (one per batch per day).</li><li>Request schedule changes and leave on the desk, at least 2 working days ahead when planned.</li><li>At each phase-end, score students on the track's <b>Evaluation</b> tab rubric and record the levels in the Excel score sheet, kept in LPU's systems, never on the hub.</li></ul></div>
+    <div class="card"><h3 class="ich" style="--c:#3355FF"><span class="ic">${ic('user', 16)}</span>Trainers</h3><ul class="tick"><li>Set <b>My track</b> on the Today page.</li><li>Teach from the <b>Daily plan</b>; export it to your calendar (.ics).</li><li>After the last session, submit a <b>session report</b> from the Today page (one per batch per day).</li><li>Request schedule changes and leave on the desk, at least 2 working days ahead when planned.</li><li>At each phase-end, score students on the track's <b>Evaluation</b> tab rubric and record the levels in the Excel score sheet, kept in LPU's systems, never on the hub. Then post the batch's bucket counts as a <b>Phase evaluation summary</b>.</li></ul></div>
     <div class="card"><h3 class="ich" style="--c:#0E9F9A"><span class="ic">${ic('wrench', 16)}</span>Operations</h3><ul class="tick"><li>Start the day on the <b>desk</b>, overdue first; label items <code>status: in progress</code>, <code>status: blocked</code> or <code>status: awaiting info</code> and close them when done.</li><li>Check the <b>delivery tracker</b> before the Monday review.</li><li>Keep <b>holidays, start dates and contacts</b> current in config.json.</li><li>Post changes on the <b>notice board</b>.</li></ul></div>
     <div class="card"><h3 class="ich" style="--c:#D42A1E"><span class="ic">${ic('target', 16)}</span>TPO and LPU coordinators</h3><ul class="tick"><li>Use <b>Milestones</b> to plan drives around practicals, the phase gate and demos.</li><li>Log each drive or company test as a <b>placement</b> request, with the support you need.</li><li>Raise <b>escalations</b> for attendance, conduct or facilities, with batch and counts only.</li><li>Share the <b>Proposed vs finalised</b> brief from Documents.</li><li>Use <b>Evaluation &amp; buckets</b> for the rules behind the Higher and Lower buckets after each phase.</li></ul></div>
   </div>

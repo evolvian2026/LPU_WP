@@ -23,6 +23,7 @@ LABELS = {
     "type: placement": ("00804A", "Coordination desk: placement and drives"),
     "type: announcement": ("14161B", "Notice board"),
     "type: query": ("80858F", "Coordination desk: question"),
+    "type: evaluation": ("5B5BD6", "Phase evaluation summary: bucket counts per batch"),
     "status: in progress": ("FBCA04", "Being worked on"),
     "status: blocked": ("B60205", "Waiting on a decision or another team"),
     "status: awaiting info": ("C5DEF5", "Waiting for the requester"),

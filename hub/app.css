@@ -404,3 +404,5 @@ td.nw{white-space:nowrap}
 .cb-status{border-left:4px solid var(--c);padding-left:12px}.cb-status b{font-size:18px;color:color-mix(in srgb,var(--c) 85%,var(--ink))}
 @media (max-width:760px){.calcbar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px}.cb-conds{grid-column:1/-1;min-width:0;order:3}.cb-status{order:2}#evClear{order:4;justify-self:start}}
 @media print{.rbt{min-width:0}.rbt td,.rbt th{font-size:10px}}
+.tcode[data-sm]{width:32px;height:32px;font-size:11px;border-radius:9px}
+.tbl tr.tot td{background:var(--soft);border-top:1px solid var(--line)}
