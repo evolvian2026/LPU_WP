@@ -50,7 +50,7 @@ function series(start, pattern, n, hol) {
 }
 function buildCal() {
   const p = S.cfg.programme, hol = new Set(p.holidays || []);
-  const p1 = series(p.p1Start, p.p1Pattern, p.p1Days, hol), p2 = series(p.p2Start, p.p2Pattern, p.p2Sessions, hol);
+  const p1 = series(p.p1Start, p.p1Pattern, p.p1Days, hol), p2 = series(p.p2Start, p.p2Pattern, p.p2Days ?? p.p2Sessions, hol);
   S.cal = {
     p1, p2, hol, i1: new Map(p1.map((d, i) => [d, i + 1])), i2: new Map(p2.map((d, i) => [d, i + 1])),
     start: [p1[0], p2[0]].sort()[0], end: [p1.at(-1), p2.at(-1)].sort()[1],
@@ -64,7 +64,7 @@ function nextTeaching(d, dir = 1) {
 function dayStatus(d) {
   const a = S.cal.i1.get(d), b = S.cal.i2.get(d), c = S.cal;
   if (a || b) {
-    return [a && `Phase 1 · Day ${a} of ${c.p1.length}`, b && `Phase 2 · Session ${b} of ${c.p2.length}`].filter(Boolean).join(' and ');
+    return [a && `Phase 1 · Day ${a} of ${c.p1.length}`, b && `Phase 2 · Day ${b} of ${c.p2.length}`].filter(Boolean).join(' and ');
   }
   if (d < c.start) return `Before the programme: starts in ${D.diff(d, c.start)} days`;
   if (d > c.end) return `Programme complete: ended ${D.fmt(c.end)}`;
@@ -401,7 +401,7 @@ async function home() {
       <p>Every track, plan, schedule and project in one place, plus the desk where trainers, operations and the TPO office raise and track what needs action.</p>
       <div class="hprog">
         <div><div class="l"><span>Phase 1 · ${esc(D.short(c.p1[0]))} to ${esc(D.short(c.p1.at(-1)))}</span><b>${p1done}/${c.p1.length} days</b></div><div class="t"><i style="width:${p1done / c.p1.length * 100}%"></i></div></div>
-        <div><div class="l"><span>Phase 2 · ${esc(D.short(c.p2[0]))} to ${esc(D.short(c.p2.at(-1)))}</span><b>${p2done}/${c.p2.length} sessions</b></div><div class="t p2"><i style="width:${p2done / c.p2.length * 100}%"></i></div></div>
+        <div><div class="l"><span>Phase 2 · ${esc(D.short(c.p2[0]))} to ${esc(D.short(c.p2.at(-1)))}</span><b>${p2done}/${c.p2.length} days</b></div><div class="t p2"><i style="width:${p2done / c.p2.length * 100}%"></i></div></div>
       </div>
       <div class="row"><a class="btn light" href="#/today">${ic('clock', 16)}Today’s sessions</a><a class="btn glass" href="#/calendar">${ic('calendar', 16)}Calendar</a><a class="btn glass" href="#/desk">${ic('inbox', 16)}Coordination desk</a></div>
     </section>
@@ -447,13 +447,13 @@ async function today(_, q) {
     const rows = (await rowsOf(t.code)).filter(r => r.date === d);
     if (!rows.length) continue;
     const groups = {};
-    for (const r of rows) (groups[r.ph === '1' ? 'Phase 1 · Day ' + r.seq : `Phase 2 · Session ${r.seq}${r.lane !== '—' ? ' · ' + r.lane : ''}`] ??= []).push(r);
+    for (const r of rows) (groups[r.ph === '1' ? 'Phase 1 · Day ' + r.seq : `Phase 2 · Day ${r.seq}${r.lane !== '—' ? ' · ' + r.lane : ''}`] ??= []).push(r);
     cards += `<div class="card today-card"><div class="hd">${tcode(t)}<h3><a href="#/track/${t.code}/daily?d=${d}">${esc(t.name)}</a></h3><span class="spacer"></span>
       <a class="btn sm no-print" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${d}`, date: d, track: trackOpt(t.code) }))}">${ic('check', 14)}Report</a></div>
       ${Object.entries(groups).map(([g, rs]) => `<div class="ph">${ic(g.startsWith('Phase 1') ? 'clock' : 'layers', 13)}${esc(g)}</div><table>${rs.map(r => `<tr><td class="time">${esc(r.time)}</td><td>${kindDot(r.kind)} ${esc(r.topic)} <span class="small mute">(${esc(r.part)})</span><div class="small mute">${esc(r.module)} · ${esc(r.act)}</div>${r.ms ? `<div class="ms">${ic('flag', 13)}${esc(r.ms)}</div>` : ''}</td></tr>`).join('')}</table>`).join('')}</div>`;
   }
   main().innerHTML = `
-  ${pageHead(`${ic('clock', 14)}Today`, esc(D.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), `${esc(dayStatus(d))}. Times are IST; Phase 2 runs in the late afternoon so it can overlap Phase 1.`, '<button class="btn" onclick="print()">' + ic('printer', 15) + 'Print</button>')}
+  ${pageHead(`${ic('clock', 14)}Today`, esc(D.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), `${esc(dayStatus(d))}. Times are IST. Both phases run 5 lectures a day; where their dates overlap, they are different cohorts.`, '<button class="btn" onclick="print()">' + ic('printer', 15) + 'Print</button>')}
   <div class="filters no-print">
     ${prev ? `<a class="btn sm" href="#/today?d=${prev}${tf ? '&t=' + tf : ''}">${ic('left', 15)}${esc(D.short(prev))}</a>` : ''}
     <input type="date" id="dPick" value="${d}">
@@ -487,9 +487,9 @@ async function calendar(_, q) {
   }
   const monthMs = ms.filter(e => e.date.startsWith(m));
   main().innerHTML = `
-  ${pageHead(`${ic('calendar', 14)}Calendar`, new Date(D.p(first)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }), `Teaching days for all tracks: Phase 1 runs Monday to Saturday, Phase 2 Monday to Friday. Click a day for its sessions. Holidays and start dates are set in <a href="#/help#dates">config.json</a>.`,
+  ${pageHead(`${ic('calendar', 14)}Calendar`, new Date(D.p(first)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }), `Teaching days for all tracks: both phases run 5 hours a day, Monday to Saturday. Click a day for its sessions. Holidays and start dates are set in <a href="#/help#dates">config.json</a>.`,
     `<div class="seg"><button onclick="location.hash='#/calendar?m=${prevM}'" aria-label="Previous month">${ic('left', 16)}</button><button onclick="location.hash='#/calendar?m=${S.asOf.slice(0, 7)}'">As-of month</button><button onclick="location.hash='#/calendar?m=${nextM}'" aria-label="Next month">${ic('right', 16)}</button></div>`)}
-  <div class="filters"><span class="legend" style="margin:0"><span><span class="tag p1">P1</span> Phase 1 day</span><span><span class="tag p2">P2</span> Phase 2 session</span><span style="color:var(--red)">${ic('flag', 13)} milestone</span><span><span class="dot" style="background:var(--accent)"></span> as-of date</span></span></div>
+  <div class="filters"><span class="legend" style="margin:0"><span><span class="tag p1">P1</span> Phase 1 day</span><span><span class="tag p2">P2</span> Phase 2 day</span><span style="color:var(--red)">${ic('flag', 13)} milestone</span><span><span class="dot" style="background:var(--accent)"></span> as-of date</span></span></div>
   <div class="cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div class="dh">${x}</div>`).join('')}${cells}</div>
   <div class="sec"><div class="sec-h"><h2>Milestones this month</h2><a class="more" href="#/milestones">All milestones ${ic('arrow', 14)}</a></div><div class="card">${timeline(monthMs)}</div></div>`;
 }
@@ -543,7 +543,7 @@ async function track(parts, q) {
   const tabs = [['overview', 'Overview'], ['plan', 'Course plan'], ['daily', 'Daily plan'], ['weekly', 'Week by week'], ['projects', 'Projects'], ['evaluation', 'Evaluation'], ['requests', 'Requests']];
   const head = `<p class="eb"><a href="#/tracks">${ic('layers', 14)}Tracks</a>${ic('right', 13, 'mute')}<span class="mute">${esc(S.cat.tiers[t.tier].label)}</span></p>
     <div class="thead">${tcode(t)}<div style="flex:1;min-width:260px"><h1 style="margin-bottom:6px">${esc(t.name)}</h1>
-    <div class="row"><span class="chip">${ic('cloud', 13)}${esc(t.cloud)}</span><span class="chip">${ic('clock', 13)}340 h · 200 + 140</span><span class="chip">${ic('users', 13)}about ${t.share}% of students</span>${t.lanes.map(l => `<span class="chip out">${esc(l)}</span>`).join('')}</div></div>
+    <div class="row"><span class="chip">${ic('cloud', 13)}${esc(t.cloud)}</span><span class="chip">${ic('clock', 13)}290 h · 170 + 120</span><span class="chip">${ic('users', 13)}about ${t.share}% of students</span>${t.lanes.map(l => `<span class="chip out">${esc(l)}</span>`).join('')}</div></div>
     <div class="row no-print"><a class="btn" href="#/today?t=${t.code}">${ic('clock', 15)}Today</a><a class="btn pri" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${S.asOf}`, date: S.asOf, track: trackOpt(t.code) }))}">${ic('check', 15)}Session report</a></div></div>
     <nav class="tabs">${tabs.map(([k, l]) => `<a href="#/track/${t.code}/${k}"${k === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="tab"></div>`;
   main().innerHTML = head;
@@ -557,18 +557,18 @@ async function track(parts, q) {
       <div class="card"><h3>Capstone options</h3><ul class="tick">${t.capstones.map(o => `<li>${esc(o)}</li>`).join('')}</ul><h3 style="margin-top:12px">Agent work in the AI module</h3><p class="small">${esc(t.ai3)}</p></div>
     </div>
     <div class="card sec"><h3>Tools</h3><div class="row">${t.tools.split(', ').map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
-    <div class="grid g2 sec"><div class="card"><h3>Phase 1 · 200 h</h3>${stackBar(data.plan.p1)}</div>${Object.entries(data.plan.p2).map(([ln, mods]) => `<div class="card"><h3>${esc(ln === 'Phase 2' ? 'Phase 2' : 'Phase 2 · ' + ln)} · 140 h</h3>${stackBar(mods)}</div>`).join('')}</div>`;
+    <div class="grid g2 sec"><div class="card"><h3>Phase 1 · 170 h</h3>${stackBar(data.plan.p1)}</div>${Object.entries(data.plan.p2).map(([ln, mods]) => `<div class="card"><h3>${esc(ln === 'Phase 2' ? 'Phase 2' : 'Phase 2 · ' + ln)} · 120 h</h3>${stackBar(mods)}</div>`).join('')}</div>`;
   } else if (tab === 'plan') {
     const block = (title, mods) => `<div class="sec"><div class="sec-h"><h2>${esc(title)}</h2></div>${stackBar(mods)}<div style="margin-top:12px">${mods.map(m => `<details class="mod"><summary>${kindDot(m.kind)}${esc(m.name)}<span class="h">${m.hours} h</span></summary><div class="body">
       <table class="units">${m.units.map(([u, h]) => `<tr><td>${esc(u)}</td><td class="num">${h} h</td></tr>`).join('')}</table><div class="lab"><b>Labs and practice.</b> ${esc(m.lab)}</div></div></details>`).join('')}</div></div>`;
     el.innerHTML = `<div class="row no-print"><button class="btn sm" id="expAll">Expand all</button><a class="btn sm" href="files/LPU_Track_Course_Plans.pdf" target="_blank">${ic('file', 14)}Course plans PDF</a></div>` +
-      block('Phase 1 · 200 hours', data.plan.p1) + Object.entries(data.plan.p2).map(([ln, mods]) => block(ln === 'Phase 2' ? 'Phase 2 · 140 hours' : `Phase 2 · ${ln} · 140 hours`, mods)).join('');
+      block('Phase 1 · 170 hours', data.plan.p1) + Object.entries(data.plan.p2).map(([ln, mods]) => block(ln === 'Phase 2' ? 'Phase 2 · 120 hours' : `Phase 2 · ${ln} · 120 hours`, mods)).join('');
     $('#expAll').onclick = () => $$('details.mod', el).forEach(d => { d.open = true; });
   } else if (tab === 'weekly') {
     const lanes = Object.keys(data.weekly.p2);
-    const wk = (weeks, title) => `<div class="sec"><h2>${esc(title)}</h2><div class="tbl tbl-scroll"><table class="weeks"><thead><tr><th>Week</th><th>Topics (hours)</th><th>Milestones</th></tr></thead><tbody>${weeks.map((w, i) => `<tr><td class="w">W${i + 1}</td><td>${w.filter(x => x[1]).map(x => `<span class="it">${kindDot(x[2])}${esc(x[0])}${x[4] ? ' (cont.)' : ''} <b>${x[1]}</b></span>`).join('')}</td><td>${w.filter(x => x[5]).map(x => `<div class="ms">${ic('flag', 13)}${esc(x[5])}</div>`).join('')}</td></tr>`).join('')}</tbody></table></div></div>`;
-    el.innerHTML = `<p class="note">${ic('info', 16)}<span>Pacing at about 10 class hours a week, as in the week-by-week schedule document. The dated, hour-by-hour calendar for this delivery is the <a href="#/track/${t.code}/daily">Daily plan</a>.</span></p>` +
-      wk(data.weekly.p1, 'Phase 1 · 20 weeks') + lanes.map(ln => wk(data.weekly.p2[ln], ln === 'Phase 2' ? 'Phase 2 · 14 weeks' : `Phase 2 · ${ln} · 14 weeks`)).join('');
+    const wk = (weeks, title, off = 0) => `<div class="sec"><h2>${esc(title)}</h2><div class="tbl tbl-scroll"><table class="weeks"><thead><tr><th>Week</th><th>Topics (hours)</th><th>Milestones</th></tr></thead><tbody>${weeks.map((wd, i) => { const w = wd.x; return `<tr><td class="w">W${off + i + 1}<div class="small mute" style="font-weight:500;white-space:nowrap">Days ${wd.d[0]}–${wd.d[1]}</div></td><td>${w.filter(x => x[1]).map(x => `<span class="it">${kindDot(x[2])}${esc(x[0])}${x[4] ? ' (cont.)' : ''} <b>${x[1]}</b></span>`).join('')}</td><td>${w.filter(x => x[5]).map(x => `<div class="ms">${ic('flag', 13)}${esc(x[5])}</div>`).join('')}</td></tr>`; }).join('')}</tbody></table></div></div>`;
+    el.innerHTML = `<p class="note">${ic('info', 16)}<span>Teaching weeks of six 5-hour days (30 h), as in the week-by-week schedule document; days are counted within each phase. The dated, hour-by-hour calendar for this delivery is the <a href="#/track/${t.code}/daily">Daily plan</a>.</span></p>` +
+      wk(data.weekly.p1, `Phase 1 · ${data.weekly.p1.length} weeks · 170 h`) + lanes.map(ln => wk(data.weekly.p2[ln], ln === 'Phase 2' ? `Phase 2 · ${data.weekly.p2[ln].length} weeks · 120 h` : `Phase 2 · ${ln} · ${data.weekly.p2[ln].length} weeks · 120 h`, data.weekly.p1.length)).join('');
   } else if (tab === 'daily') {
     await dailyTab(t, el, q);
   } else if (tab === 'projects') {
@@ -607,8 +607,8 @@ async function dailyTab(t, el, q) {
       const k = `${r.date}|${r.ph}|${r.lane}`;
       if (k !== key) {
         key = k;
-        html += `<tr class="daygrp ${r.date === focus ? 'ref' : ''}" data-date="${r.date}"><td colspan="4">${esc(D.fmt(r.date))}<span class="sub">${r.ph === '1' ? `Phase 1 · Day ${r.seq}` : `Phase 2 · Session ${r.seq}${r.lane !== '—' ? ' · ' + esc(r.lane) : ''}`}</span>
-          <a class="small no-print" style="float:right" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${r.date} · ${r.ph === '1' ? 'Day' : 'Session'} ${r.seq}`, date: r.date, seq: String(r.seq), track: trackOpt(t.code) }))}">Report${EXT}</a></td></tr>`;
+        html += `<tr class="daygrp ${r.date === focus ? 'ref' : ''}" data-date="${r.date}"><td colspan="4">${esc(D.fmt(r.date))}<span class="sub">${r.ph === '1' ? `Phase 1 · Day ${r.seq}` : `Phase 2 · Day ${r.seq}${r.lane !== '—' ? ' · ' + esc(r.lane) : ''}`}</span>
+          <a class="small no-print" style="float:right" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${t.code} · ${r.date} · P${r.ph} Day ${r.seq}`, date: r.date, seq: String(r.seq), track: trackOpt(t.code) }))}">Report${EXT}</a></td></tr>`;
       }
       html += `<tr><td class="time">${esc(r.time)}</td><td>${kindDot(r.kind)} ${esc(r.topic)}<div class="small mute">${esc(r.module)}</div>${r.ms ? `<div class="ms">${ic('flag', 13)} ${esc(r.ms)}</div>` : ''}</td><td class="small nw">${esc(r.part)}</td><td class="small">${esc(r.act)}</td></tr>`;
     }
@@ -625,7 +625,7 @@ async function dailyTab(t, el, q) {
   if ($('#laneSel')) $('#laneSel').onchange = e => { cur.lane = e.target.value; draw(); };
   $('#dQ').oninput = e => { cur.text = e.target.value; draw(); };
   $('#jump').onclick = jump;
-  $('#dCsv').onclick = () => download(`${t.code}-daily-plan.csv`, toCSV([['Date', 'Phase', 'Lane', 'Day/Session', 'Slot', 'Time (IST)', 'Block', 'Module', 'Topic', 'Part', 'Activity', 'Milestone'],
+  $('#dCsv').onclick = () => download(`${t.code}-daily-plan.csv`, toCSV([['Date', 'Phase', 'Lane', 'Day', 'Slot', 'Time (IST)', 'Block', 'Module', 'Topic', 'Part', 'Activity', 'Milestone'],
     ...filtered().map(r => [r.date, 'Phase ' + r.ph, r.lane, r.seq, r.slot, r.time, KL(r.kind), r.module, r.topic, r.part, r.act, r.ms])]), 'text/csv');
   $('#dIcs').onclick = () => download(`${t.code}-sessions.ics`, ics(filtered().map(r => {
     const [s, e] = r.time.split(/[–-]/);
@@ -792,7 +792,7 @@ async function delivery(_, q) {
     `<a class="btn pri" target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { date: d }))}">${ic('check', 16)}Session report</a>`)}
   <div class="filters"><label class="small">Up to <input type="date" id="dlD" value="${d}"></label><span class="small mute">${esc(dayStatus(d))}</span><span class="spacer"></span><span class="small mute">${esc(reqInfoLine())}</span></div>
   ${reps.length ? '' : `<div class="lab" style="margin-bottom:14px">${ic('info', 16)}<span>No session reports yet. Once trainers submit them (one per batch per teaching day), this page fills in. Until then every scheduled day shows as missing.</span></div>`}
-  <div class="tbl tbl-scroll"><table><thead><tr><th>Track</th><th>Phase 1 days reported</th><th>Phase 2 sessions reported</th><th class="num">Hours reported / planned</th><th class="num">Attendance</th><th class="num">Not fully delivered</th><th>Last report</th></tr></thead><tbody>
+  <div class="tbl tbl-scroll"><table><thead><tr><th>Track</th><th>Phase 1 days reported</th><th>Phase 2 days reported</th><th class="num">Hours reported / planned</th><th class="num">Attendance</th><th class="num">Not fully delivered</th><th>Last report</th></tr></thead><tbody>
   ${rowsOut.map(o => `<tr class="click" data-c="${o.t.code}"><td class="trk"><div class="row" style="gap:10px;flex-wrap:nowrap">${tcode(o.t, ' style="--c:' + tierColor(o.t) + ';width:34px;height:34px;font-size:12px;border-radius:9px"')}<div><b>${esc(o.t.name)}</b>${o.batches ? `<div class="small mute">${o.batches} batch${o.batches > 1 ? 'es' : ''} reporting</div>` : ''}</div></div></td>
     <td style="min-width:150px">${o.p1Sched.length ? bar(o.p1Rep.size, o.p1Sched.length) : '<span class="small mute">not started</span>'}</td>
     <td style="min-width:170px">${o.p2Sched.length ? o.p2.map(x => `${x.ln ? `<div class="small mute">${esc(x.ln)}</div>` : ''}${bar(x.rep, o.p2Sched.length)}`).join('') : '<span class="small mute">not started</span>'}</td>
@@ -804,7 +804,7 @@ async function delivery(_, q) {
       const nx = tr.nextElementSibling;
       if (nx && nx.classList.contains('detail')) { nx.remove(); return; }
       const o = rowsOut.find(x => x.t.code === tr.dataset.c);
-      const link = (date, ph, seq, ln) => `<a target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${o.t.code} · ${date} · ${ph === 1 ? 'Day' : 'Session'} ${seq}${ln ? ' · ' + ln : ''}`, date, seq: String(seq), track: trackOpt(o.t.code) }))}">${esc(D.short(date))}</a>`;
+      const link = (date, ph, seq, ln) => `<a target="_blank" rel="noopener" href="${esc(newReqUrl('session-report', { title: `${o.t.code} · ${date} · P${ph} Day ${seq}${ln ? ' · ' + ln : ''}`, date, seq: String(seq), track: trackOpt(o.t.code) }))}">${esc(D.short(date))}</a>`;
       const p1 = o.p1Missing.map(x => link(x, 1, S.cal.i1.get(x))).join(', ');
       const p2 = o.p2.map(x => x.missing.length ? `<div><b>Phase 2${x.ln ? ' · ' + esc(x.ln) : ''}:</b> ${x.missing.map(m => link(m, 2, S.cal.i2.get(m), x.ln)).join(', ')}</div>` : '').join('');
       tr.insertAdjacentHTML('afterend', `<tr class="detail"><td colspan="7"><div class="small">${p1 ? `<div><b>Phase 1:</b> ${p1}</div>` : ''}${p2}${!p1 && !p2 ? 'Every scheduled day up to this date has a report.' : ''}</div></td></tr>`);
@@ -901,7 +901,7 @@ function evalTab(t, el, q, rb) {
       <td class="num no-print"><select class="lvsel" data-i="${id}" aria-label="Level for ${esc(r.n)}"><option value="">–</option>${[4, 3, 2, 1, 0].map(v => `<option${lv[p + id] === v ? ' selected' : ''}>${v}</option>`).join('')}</select></td></tr>`; }).join('')).join('');
     const [stretch, focus] = rb.next[p];
     el.innerHTML = `<div class="filters no-print">
-      <div class="seg" id="evPh">${[['1', 'Phase 1 · 200 h'], ['2', 'Phase 2 · 140 h']].map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cur.ph}">${l}</button>`).join('')}</div>
+      <div class="seg" id="evPh">${[['1', 'Phase 1 · 170 h'], ['2', 'Phase 2 · 120 h']].map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cur.ph}">${l}</button>`).join('')}</div>
       ${rb.lanes.length && cur.ph === '2' ? `<select id="evLane">${rb.lanes.map(l => `<option${l === cur.lane ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>` : ''}
       <span class="spacer"></span><a class="btn sm" href="#/evaluation">${ic('info', 14)}How buckets work</a>${evalDocs()}<button class="btn sm" onclick="print()">Print</button></div>
       <p class="note">${ic('info', 16)}<span>Use the <b>Level</b> column to check one student's bucket. Nothing you enter here is saved or sent: record real scores in the Excel score sheet, in LPU's own systems. The rules are on <a href="#/evaluation">Evaluation &amp; buckets</a>.</span></p>
@@ -966,7 +966,7 @@ function help() {
     <p>Open <a href="${esc(editUrl)}" target="_blank" rel="noopener">hub/config.json on GitHub</a>, edit and commit. The site redeploys in about a minute and every date in every track moves, by the same rule as the Excel plan.</p>
     <ul class="tick"><li><code>p1Start</code> / <code>p2Start</code>: first teaching day of each phase (YYYY-MM-DD). Current: ${esc(c.programme.p1Start)} and ${esc(c.programme.p2Start)}.</li>
     <li><code>p1Pattern</code> / <code>p2Pattern</code>: seven digits Monday to Sunday, 1 = no class.</li>
-    <li><code>holidays</code>: for example <code>["2026-01-26", "2026-03-04"]</code>. Each later session moves to the next working day.</li></ul>
+    <li><code>holidays</code>: for example <code>["2026-01-26", "2026-03-04"]</code>. Each later teaching day moves to the next working day. Both phases run 34 + 24 days of 5 hours (<code>p1Days</code> / <code>p2Days</code>); if Phase 2 is for the same students as Phase 1, set <code>p2Start</code> after Phase 1 ends.</li></ul>
     <p class="small mute">The <b>As of</b> date at the top lets anyone look at the programme as on another day, for example to plan next week. It does not change anything for others.</p></div>
   <div class="grid g2 sec">
     <div class="card"><h3>Raising and handling requests</h3><ul class="tick"><li>Anyone with a free GitHub account can raise a request; give the operations team "triage" or "write" access to label and close.</li><li>Watch the repository on GitHub (Watch → Custom → Issues) to get email for every new request.</li><li>The desk and notice board refresh automatically about a minute after any change on GitHub. "Refresh from GitHub" reads live, limited to 60 times an hour per network.</li></ul></div>

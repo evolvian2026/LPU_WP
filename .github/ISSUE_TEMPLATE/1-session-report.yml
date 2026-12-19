@@ -68,8 +68,8 @@ body:
 - type: input
   id: seq
   attributes:
-    label: Day or session number
-    placeholder: Phase 1 day 1–40, or Phase 2 session 1–70 (shown on the hub's daily plan)
+    label: Day number
+    placeholder: Phase 1 day 1–34, or Phase 2 day 1–24 (shown on the hub's daily plan)
   validations:
     required: false
 - type: dropdown

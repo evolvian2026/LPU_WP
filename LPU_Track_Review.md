@@ -3,7 +3,8 @@
 **Prepared by:** Hitbullseye, for Lovely Professional University (LPU)
 **Date:** December 2026
 **Scope:** How well the 10 proposed tracks fit LPU's placement ecosystem and what recruiters are hiring for. Covers changes to the structure and any missing tracks. No syllabi yet.
-**Revision (December 2026):** at LPU's request, Forward Deployed Engineering is kept as a separate track (**T12**) beside **T11 Applied GenAI & Agentic AI Engineering**. The two tracks share about three-quarters of their content.
+**Revision (December 2026):** at LPU's request, Forward Deployed Engineering is kept as a separate track (**T12**) beside **T11 Applied GenAI & Agentic AI Engineering**. The two tracks share about three-quarters of their content.  
+**Revision (December 2026):** LPU has revised the delivery hours to **290 per track: Phase 1 170 h and Phase 2 120 h, at 5 hours a day**. The track structure below is unchanged; hour references are updated, and the 290-hour review sets out each track's plan.
 
 ---
 
@@ -17,7 +18,7 @@
 4. **There's no shared Placement Core.** Aptitude, coding tests, CS fundamentals and communication decide most offers, and no track owns them.
 5. **Major hiring lanes are missing:** Enterprise Platforms (Salesforce / ServiceNow / SAP), a large fresher intake through the consulting firms' platform practices, and a dedicated .NET full stack track for the services firms' Microsoft practices.
 
-**Recommendation:** **1 mandatory Placement Core + 12 tracks in 3 tiers**: Volume, Specialist and Premium (entry by assessment). #3 is kept as **DSA, DevOps & Cloud**, rescoped to fit 340 hours; #8 is kept, at LPU's request, as a separate **Forward Deployed Engineering (FDE)** track, rescoped to share about three-quarters of its content with the GenAI track; and two high-impact tracks are added: **Enterprise Platforms** and a standalone **.NET Full Stack** track.
+**Recommendation:** **1 mandatory Placement Core + 12 tracks in 3 tiers**: Volume, Specialist and Premium (entry by assessment). #3 is kept as **DSA, DevOps & Cloud**, rescoped to fit 290 hours; #8 is kept, at LPU's request, as a separate **Forward Deployed Engineering (FDE)** track, rescoped to share about three-quarters of its content with the GenAI track; and two high-impact tracks are added: **Enterprise Platforms** and a standalone **.NET Full Stack** track.
 
 ---
 
@@ -60,7 +61,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 |---|---|---|---|---|---|
 | 1 | Core Java + Java Full Stack (Spring Boot) + (DSA / Cloud) | **High** | Very high | **Keep: flagship** | Make DSA mandatory (remove the DSA/Cloud choice). Add a React or Angular front end, SQL/JPA, REST, microservices basics, JUnit, Git, Docker. C#/.NET demand is served by the separate **T2 .NET Full Stack** track. Cloud only as deployment exposure. |
 | 2 | Python + Python Full Stack + (DSA / Cloud) | Medium | Medium–low | **Restructure** | Python full stack (Django) has thin campus demand next to Java full stack. Python demand comes from data and AI. Reposition as **Python Backend & AI Applications** (FastAPI/Django, SQL, REST, LLM API integration), feeding the GenAI and Data tracks. |
-| 3 | DSA + DevOps + Cloud Computing + API Lifecycle | Medium–high, once rescoped | Medium | **Keep, rescoped** | As proposed it packs four subjects into one track and runs over 340 h. Keep it as **T7 DSA, DevOps & Cloud**, aimed at DevOps / cloud engineer trainee and build & release roles at product companies, GCCs and services cloud practices, where the coding rounds are DSA-heavy. Drop API Lifecycle (API work goes inside each development track) and limit cloud to deployment and hosting on Azure or AWS. Entry: comfortable in one programming language. |
+| 3 | DSA + DevOps + Cloud Computing + API Lifecycle | Medium–high, once rescoped | Medium | **Keep, rescoped** | As proposed it packs four subjects into one track and runs over 290 h. Keep it as **T7 DSA, DevOps & Cloud**, aimed at DevOps / cloud engineer trainee and build & release roles at product companies, GCCs and services cloud practices, where the coding rounds are DSA-heavy. Drop API Lifecycle (API work goes inside each development track) and limit cloud to deployment and hosting on Azure or AWS. Entry: comfortable in one programming language. |
 | 4 | MERN Stack + DevOps + Cloud + API Lifecycle | Medium–high | Medium | **Keep and refocus** | Reframe as **JavaScript Full Stack (MERN + TypeScript/Next.js)**. Drop the Cloud/API add-on; add TypeScript, testing, containerised deployment, basic CI. React is also the front end used in Track 1. |
 | 5 | Software Testing: QA Automation & SDET Using AI | **High** | High, steady | **Keep** | Position as **SDET**, not manual QA: Java/Python + Selenium/Playwright + API testing (RestAssured/Postman) + CI. AI-assisted test generation sets it apart. Align to ISTQB Foundation. |
 | 6 | Advanced DSA + System Design + Cloud + API Lifecycle | High (product/GCC) | Low | **Keep: entry by assessment, sharpen** | Rename **Product Engineering (Advanced DSA + System Design)**. Remove Cloud/API. Add CS fundamentals (OS, DBMS, CN), LLD/OOD, competitive programming, mock interviews. Entry by assessment (top ~5–8%). |
@@ -79,7 +80,7 @@ Built from LPU's published recruiter lists and public placement coverage. Check 
 aptitude & reasoning · DSA fundamentals (arrays → graphs, easy–medium) · solid skill in one language · SQL · CS fundamentals (OOP, DBMS, OS, CN basics) · Git & Linux · communication & interview readiness. (AI-assisted development moves to the dedicated AI module, R8.)
 Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, Accenture, Infosys, TCS, Wipro).
 
-**R2. Turn Cloud + DevOps + API into one shared "Cloud Deployment Essentials" module** taught once, not added to every track. Every development track gets the same 30 h block on **Azure or AWS, chosen per batch**: identity, virtual machines, object storage, managed database, containers, managed app platform, serverless, monitoring and push-to-deploy CI/CD. The scope is deployment and hosting only, not architecture or infrastructure administration. API design and testing is taught inside each track (R5). Deployment pipelines in depth are taught in **T7 DSA, DevOps & Cloud**. The cloud scope addendum maps each capability to its Azure and AWS service.
+**R2. Turn Cloud + DevOps + API into one shared "Cloud Deployment Essentials" module** taught once, not added to every track. Every development track gets the same 25 h block on **Azure or AWS, chosen per batch**: identity, virtual machines, object storage, managed database, containers, managed app platform, serverless, monitoring and push-to-deploy CI/CD. The scope is deployment and hosting only, not architecture or infrastructure administration. API design and testing is taught inside each track (R5). Deployment pipelines in depth are taught in **T7 DSA, DevOps & Cloud**. The cloud scope addendum maps each capability to its Azure and AWS service.
 
 **R3. Organise tracks by job lane and tier, not by technology stack:**
 - **Tier 1 (Volume):** mass-recruiter lanes, sized for most students.
@@ -94,7 +95,7 @@ Map it to the test patterns of LPU's top mass recruiters (Cognizant, Capgemini, 
 
 **R7. Measure success by band moves.** Set each Tier 1 track's goal as the premium band of the mass recruiters: GenC Next/Pro, Capgemini Senior Analyst, Accenture AASE, Infosys DSE/SP, TCS Digital/Prime, Wipro Turbo. Most of the CTC gain sits there.
 
-**R8. Make AI literacy and AI-assisted engineering a mandatory 30 h module in every track**, inside the 340 h: 15 h of AI literacy in Phase 1 and 15 h of agentic coding with Claude Code, Codex and Google Antigravity in Phase 2, applied to the capstone. Keep DSA practice and coding assessments AI-off, as campus tests are. The 340-hour review sets out the module and where its hours come from.
+**R8. Make AI literacy and AI-assisted engineering a mandatory 30 h module in every track**, inside the 290 h: 15 h of AI literacy in Phase 1 and 15 h of agentic coding with Claude Code, Codex and Google Antigravity in Phase 2, applied to the capstone. Keep DSA practice and coding assessments AI-off, as campus tests are. The 290-hour review sets out the module and how the revised hours are planned.
 
 ---
 

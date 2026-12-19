@@ -1,12 +1,12 @@
 name: Phase evaluation summary
-description: Bucket counts for one batch after the phase gate, the week-6 re-check or Phase 2. Counts only.
+description: Bucket counts for one batch after the phase gate, the day-12 re-check in Phase 2 or the end of Phase 2. Counts only.
 title: '[Evaluation] '
 labels:
 - 'type: evaluation'
 body:
 - type: markdown
   attributes:
-    value: '**Bucket counts for one batch after the phase gate, the week-6 re-check or Phase 2. Counts only.**
+    value: '**Bucket counts for one batch after the phase gate, the day-12 re-check in Phase 2 or the end of Phase 2. Counts only.**
 
 
       > This repository and its issues are public. Do not write student names, roll numbers, phone numbers, email addresses, passwords or access keys. Give batch names and counts only.'
@@ -55,7 +55,7 @@ body:
     label: Evaluation round
     options:
     - Phase 1 (phase gate)
-    - Week-6 re-check (Phase 2)
+    - Day-12 re-check (Phase 2)
     - Phase 2 (before the drives)
   validations:
     required: true

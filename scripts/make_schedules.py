@@ -1,9 +1,10 @@
 """Generate week-by-week schedules for the 12 tracks from the course-plan data.
 
 Reads the tracks and shared modules from scripts/make_course_plans.py, lays every
-topic hour into weeks at 10 class hours a week (Phase 1: 20 weeks, Phase 2: 14),
-and writes LPU_Track_Weekly_Schedules.md and site-schedules/index.html.
-Stops if any week is not exactly 10 hours or any topic hour is left unscheduled.
+topic hour into teaching days of 5 class hours, six days a week (Phase 1: 34 days, about
+6 weeks; Phase 2: 24 days, 4 weeks), groups the days into weeks, and writes
+LPU_Track_Weekly_Schedules.md and site-schedules/index.html. The Excel lecture plan and the hub
+use the same days. Stops if any day is not exactly 5 hours or any topic hour is left unscheduled.
 
 Usage: python3 scripts/make_schedules.py   (then python3 scripts/build_pdfs.py)
 """
@@ -15,26 +16,40 @@ import make_course_plans as cp  # noqa: E402
 ROOT = cp.ROOT
 MD_OUT = os.path.join(ROOT, "LPU_Track_Weekly_Schedules.md")
 HTML_OUT = os.path.join(ROOT, "site-schedules", "index.html")
-HPW = 10  # class hours per week
 KC = {k: v[1] for k, v in cp.KIND.items()}
 E = html.escape
 
-# ---------------------------------------------------------------- weekly quotas per strand
-# Phase 1, standard tracks: Placement Core 70 · AI Literacy 15 (weeks 3-8) · track foundation 115
-P1_STD = ([{"core": 4, "ai": 0, "track": 6}] * 2 + [{"core": 3, "ai": 3, "track": 4}] * 3 + [{"core": 3, "ai": 2, "track": 5}] * 3
-          + [{"core": 4, "ai": 0, "track": 6}, {"core": 3, "ai": 0, "track": 7}] * 4 + [{"core": 4, "ai": 0, "track": 6}] * 4)
-# T7: coding strand (language, DSA, SQL/CS) 120 · AI 15 · Linux / Git / Docker 65
-P1_T7 = ([{"core": 6, "ai": 0, "track": 4}] * 2 + [{"core": 5, "ai": 3, "track": 2}] * 3 + [{"core": 5, "ai": 2, "track": 3}] * 3
-         + [{"core": 7, "ai": 0, "track": 3}, {"core": 6, "ai": 0, "track": 4}] * 6)
-# T10: language + DSA 140 · AI 15 · CS fundamentals + SQL 45
-P1_T10 = ([{"core": 8, "ai": 0, "track": 2}] * 2 + [{"core": 6, "ai": 3, "track": 1}] * 3 + [{"core": 6, "ai": 2, "track": 2}] * 3
-          + [{"core": 8, "ai": 0, "track": 2}, {"core": 7, "ai": 0, "track": 3}, {"core": 7, "ai": 0, "track": 3}] * 4)
-# Phase 2, standard: specialisation (incl. cloud) 80 · AI 15 · capstone 30 · interview 15
-P2_STD = ([{"spc": 10}] * 6 + [{"spc": 7, "ai": 3}] * 2 + [{"spc": 6, "ai": 4}, {"ai": 3, "cap": 7}, {"ai": 2, "cap": 8},
-          {"cap": 8, "int": 2}, {"cap": 4, "int": 6}, {"cap": 3, "int": 7}])
-# T10: specialisation 90 · AI 15 · capstone 20 · mocks 15
-P2_T10 = ([{"spc": 10}] * 8 + [{"spc": 7, "ai": 3}, {"spc": 3, "ai": 4, "cap": 3}, {"ai": 4, "cap": 6}, {"ai": 4, "cap": 6},
-          {"cap": 5, "int": 5}, {"int": 10}])
+# ---------------------------------------------------------------- daily quotas per strand
+HPD, DPW = 5, 6            # class hours per day, teaching days per week (Monday to Saturday)
+P1_DAYS, P2_DAYS = 34, 24  # 34 x 5 = 170 h, 24 x 5 = 120 h
+P1_WEEKS = -(-P1_DAYS // DPW)  # 6 (the last week has 4 days)
+P2_WEEKS = -(-P2_DAYS // DPW)  # 4
+RECHECK_DAY = 12           # Phase 2 day of the Lower-bucket re-check (end of Phase 2 week 2)
+
+
+def p1_quotas(code):
+    """Hours per strand for each Phase 1 day, in teaching order (core, track, ai). AI Literacy: 1 h a day on days 5-19."""
+    days = []
+    for d in range(1, P1_DAYS + 1):
+        ai = 1 if 5 <= d <= 19 else 0
+        if code == "T7":     # coding strand 105 · AI 15 · Linux / Git / Docker 50
+            core = 4 if d in (20, 25, 30) else 3
+        elif code == "T10":  # language + DSA 120 · AI 15 · CS fundamentals + SQL 35
+            core = 3 if ai or d == 34 else 4
+        else:                # Placement Core 60 · AI 15 · track foundation 95
+            core = 1 if d >= 20 and d % 2 == 0 else 2
+        days.append({"core": core, "track": HPD - core - ai, "ai": ai})
+    return days
+
+
+def p2_quotas(code):
+    """Hours per strand for each Phase 2 day, in teaching order (spc, ai, cap, int)."""
+    if code == "T10":  # specialisation 75 · AI 15 · capstone 15 · mocks 15
+        return ([{"spc": 5}] * 13 + [{"spc": 4, "ai": 1}] + [{"spc": 3, "ai": 2}] * 2 + [{"ai": 2, "cap": 3}] * 5 + [{"int": 5}] * 3)
+    # standard: specialisation (incl. cloud) 65 · AI 15 · capstone 25 · interview 15
+    return ([{"spc": 5}] * 10 + [{"spc": 4, "ai": 1}] * 3 + [{"spc": 3, "ai": 2}] + [{"ai": 2, "cap": 3}] * 5 + [{"cap": 3, "int": 2}] * 2
+            + [{"cap": 2, "int": 3}] * 2 + [{"int": 5}])
+
 
 MILESTONE = {"cloud": "90-minute cloud deployment practical", "ai1": "AI Literacy lab check", "ai2": "AI module practical"}
 CAP_MS = {"Problem, scope and design review": "Capstone design review", "Design review": "Capstone design review",
@@ -60,13 +75,13 @@ def core_items(track):
     g = {x[0]: x[2] for x in cp.SHARED["core"]["groups"]}
     dsa, sql, cs = g["DSA in the track's language"], g["SQL and DBMS"], g["CS fundamentals, Git and Linux"]
     cs = dict(cs)
-    order = ([("Git and GitHub: branches, pull requests", 2), ("Linux command line", 2), ("OOP concepts recap", 2)] + dsa[:4] + sql + dsa[4:]
-             + [("OS essentials: processes, threads, memory, scheduling", 2), ("Networks: TCP/IP, DNS, HTTP", 2)])
-    assert sum(h for _, h in order) == 70 and all(cs[u] == h for u, h in order if u in cs)
+    first = ["Git and GitHub: branches, pull requests", "Linux command line", "OOP concepts recap"]
+    last = ["OS essentials: processes, threads, memory, scheduling", "Networks: TCP/IP, DNS, HTTP"]
+    order = [(u, cs[u]) for u in first] + dsa[:4] + sql + dsa[4:] + [(u, cs[u]) for u in last]
+    assert sum(h for _, h in order) == cp.SHARED["core"]["hours"] and len(order) == len(dsa) + len(sql) + len(cs)
     name = track["p1"][0]["name"]  # e.g. "Placement Core (DSA in Java)"
     ms = {dsa[3][0]: "Proctored DSA test 1 (AI-off)", sql[-1][0]: "SQL test", order[-1][0]: "Placement Core complete: DSA test 2 (AI-off)"}
     return [dict(topic=u, h=h, kind="core", module=name, ms=ms.get(u)) for u, h in order]
-    return out
 
 
 def mod_items(m, track):
@@ -97,30 +112,50 @@ def last_cloud(track, m):
 
 
 def fill(queues, quotas, strand_kinds):
-    """Pour each strand's items into weeks by its quota, splitting topics across weeks where needed."""
+    """Pour each strand's items into days by its quota, splitting topics across days where needed."""
     q = {k: [dict(x, left=x["h"], done=0) for x in v] for k, v in queues.items()}
-    weeks = []
-    for wq in quotas:
-        assert sum(wq.values()) == HPW, wq
-        wk = []
+    days = []
+    for dq in quotas:
+        assert sum(dq.values()) == HPD, dq
+        day = []
         for strand in strand_kinds:
-            need = wq.get(strand, 0)
+            need = dq.get(strand, 0)
             while need:
                 assert q[strand], f"strand {strand} ran out"
                 it = q[strand][0]
                 take = min(need, it["left"])
                 part = dict(topic=it["topic"], h=take, kind=it["kind"], module=it["module"], cont=it["done"] > 0,
-                            more=it["left"] - take > 0, ms=None)
+                            more=it["left"] - take > 0, ms=None, strand=strand)
                 it["left"] -= take
                 it["done"] += take
                 need -= take
                 if it["left"] == 0:
                     part["ms"] = it["ms"]
                     q[strand].pop(0)
-                wk.append(part)
-        weeks.append(wk)
+                day.append(part)
+        days.append(day)
     for k, v in q.items():
         assert not v, f"strand {k} has {sum(x['left'] for x in v)} h unscheduled"
+    return days
+
+
+def weeks_of(days, strand_kinds):
+    """Group days into teaching weeks of DPW days; a topic taught on several days of one week becomes one entry."""
+    weeks = []
+    for i in range(0, len(days), DPW):
+        merged = {}
+        for day in days[i:i + DPW]:
+            for x in day:
+                key = (x["strand"], x["module"], x["topic"])
+                if key in merged and x["h"]:
+                    m = merged[key]
+                    m["h"] += x["h"]
+                    m["more"], m["ms"] = x["more"], x["ms"] or m["ms"]
+                else:
+                    merged[key if x["h"] else (id(x),)] = dict(x)
+        order = {k: n for n, k in enumerate(strand_kinds)}
+        wk = sorted(merged.values(), key=lambda x: (0, order[x["strand"]]) if x["h"] else (1, 0))
+        weeks.append(dict(days=(i + 1, min(i + DPW, len(days))), items=wk))
     return weeks
 
 
@@ -153,23 +188,33 @@ def p2_strands(t, mods):
 
 
 GATE = "Phase-gate assessment: AI-off coding test, SQL test, track test; Phase 1 performance buckets set"
-RECHECK = "Lower-bucket re-check: criteria scored 1 or 2 re-assessed"
+RECHECK = "Lower-bucket re-check (Phase 2 day 12): criteria scored 1 or 2 re-assessed"
 P2_END = "Phase 2 ends: Phase 2 performance buckets set; the final-year drive season starts"
 
 
+def phase1_days(t):
+    quotas = p1_quotas(t["code"])
+    assert len(quotas) == P1_DAYS
+    days = fill(p1_strands(t), quotas, ["core", "track", "ai"])
+    days[-1].append(dict(topic="", h=0, kind="", module="", ms=GATE, strand=""))
+    return days
+
+
+def phase2_days(t, mods):
+    quotas = p2_quotas(t["code"])
+    assert len(quotas) == P2_DAYS
+    days = fill(p2_strands(t, mods), quotas, ["spc", "ai", "cap", "int"])
+    days[RECHECK_DAY - 1].append(dict(topic="", h=0, kind="", module="", ms=RECHECK, strand=""))
+    days[-1].append(dict(topic="", h=0, kind="", module="", ms=P2_END, strand=""))
+    return days
+
+
 def phase1(t):
-    quotas = {"T7": P1_T7, "T10": P1_T10}.get(t["code"], P1_STD)
-    weeks = fill(p1_strands(t), quotas, ["core", "ai", "track"])
-    weeks[-1].append(dict(topic="", h=0, kind="", module="", ms=GATE))
-    return weeks
+    return weeks_of(phase1_days(t), ["core", "track", "ai"])
 
 
 def phase2(t, mods):
-    quotas = P2_T10 if t["code"] == "T10" else P2_STD
-    weeks = fill(p2_strands(t, mods), quotas, ["spc", "ai", "cap", "int"])
-    weeks[5].append(dict(topic="", h=0, kind="", module="", ms=RECHECK))
-    weeks[-1].append(dict(topic="", h=0, kind="", module="", ms=P2_END))
-    return weeks
+    return weeks_of(phase2_days(t, mods), ["spc", "ai", "cap", "int"])
 
 
 def schedules():
@@ -179,9 +224,9 @@ def schedules():
         p2 = {ln: phase2(t, mods) for ln, mods in cp.lanes_of(t).items()}
         # every topic hour of the plan is in the schedule
         planned = sum(m["hours"] for m in t["p1"])
-        assert sum(x["h"] for w in p1 for x in w) == planned == 200
+        assert sum(x["h"] for w in p1 for x in w["items"]) == planned == HPD * P1_DAYS
         for ln, w2 in p2.items():
-            assert sum(x["h"] for w in w2 for x in w) == 140, (t["code"], ln)
+            assert sum(x["h"] for w in w2 for x in w["items"]) == HPD * P2_DAYS, (t["code"], ln)
         out.append((t, p1, p2))
     return out
 
@@ -192,7 +237,7 @@ def T_ORDER():
 # ---------------------------------------------------------------- rendering helpers
 def wk_kinds(wk):
     k = {}
-    for x in wk:
+    for x in wk["items"]:
         if x["h"]:
             k[x["kind"]] = k.get(x["kind"], 0) + x["h"]
     return k
@@ -205,7 +250,7 @@ def label(x):
 def module_heads(wk):
     """Group a week's items by module, keeping order."""
     groups = []
-    for x in wk:
+    for x in wk["items"]:
         if not x["h"]:
             continue
         if groups and groups[-1][0] == x["module"]:
@@ -216,7 +261,12 @@ def module_heads(wk):
 
 
 def ms_of(wk):
-    return [x["ms"] for x in wk if x.get("ms")]
+    return [x["ms"] for x in wk["items"] if x.get("ms")]
+
+
+def days_label(wk):
+    a, b = wk["days"]
+    return f"Days {a}–{b}" if b > a else f"Day {a}"
 
 # ---------------------------------------------------------------- Markdown
 def md(data):
@@ -227,31 +277,34 @@ def md(data):
     o += [f"- {x}" for x in RULES] + ["", "---"]
     for t, p1, p2 in data:
         o += ["", f"## {t['code']} {t['name']}", "", f"*{cp.TIER[t['tier']][0]} · Cloud: {t['cloud']}*", ""]
-        for title, weeks, start in [("Phase 1 (weeks 1–20, 200 h)", p1, 1)] + [
-                (f"Phase 2{'' if ln == 'Phase 2' else ' · ' + ln} (weeks 21–34, 140 h)", w, 21) for ln, w in p2.items()]:
-            o += [f"### {title}", "", "| Week | Topics (hours) | Milestones |", "|---|---|---|"]
+        for title, weeks, start in [(f"Phase 1 (weeks 1–{P1_WEEKS}, {P1_DAYS} days, {HPD * P1_DAYS} h)", p1, 1)] + [
+                (f"Phase 2{'' if ln == 'Phase 2' else ' · ' + ln} (weeks {P1_WEEKS + 1}–{P1_WEEKS + P2_WEEKS}, {P2_DAYS} days, {HPD * P2_DAYS} h)",
+                 w, P1_WEEKS + 1) for ln, w in p2.items()]:
+            o += [f"### {title}", "", "| Week | Days (phase) | Topics (hours) | Milestones |", "|---|---|---|---|"]
             for i, wk in enumerate(weeks):
                 parts = []
                 for mod, xs in module_heads(wk):
                     parts.append(f"**{mod}:** " + "; ".join(f"{label(x)} ({x['h']})" for x in xs))
-                o.append(f"| {start + i} | {'<br>'.join(parts)} | {'; '.join(ms_of(wk)) or ''} |")
+                o.append(f"| {start + i} | {days_label(wk)} | {'<br>'.join(parts)} | {'; '.join(ms_of(wk)) or ''} |")
             o.append("")
         o.append("---")
     return "\n".join(o) + "\n"
 
 
 RULES = [
-    "**Pace:** 10 class hours a week. Phase 1 runs 20 weeks (200 h) and Phase 2 runs 14 weeks (140 h). At a different weekly pace the order stays the same "
-    "and the week numbers stretch or compress.",
-    "**Phase 1:** two strands run side by side every week: the Placement Core (about 3–4 h; the deeper DSA block in T7 and T10) and the track "
-    "foundation (about 5–7 h). AI Literacy takes 2–3 h a week in weeks 3–8. Git and Linux come first, so every assignment can go through GitHub.",
-    "**Phase gate:** end of week 20: AI-off coding test, SQL test and track test. With the rest of Phase 1's assessments they place each student "
-    "in a Higher or Lower performance bucket (see the evaluation rubrics). Lower-bucket students are re-checked in week 26, the sixth week of Phase 2; "
-    "Phase 2 buckets are set in week 34.",
-    "**Phase 2:** specialisation and cloud in weeks 21–29, AI-Assisted Engineering in weeks 27–31 (just before and into the capstone), the capstone "
-    "in weeks 30–34 and interview readiness in weeks 32–34, ending as the drive season starts. T10 runs a longer specialisation and a 20 h capstone.",
-    "**Topics** that do not fit in one week continue into the next, marked *(cont.)*. The number after each topic is its class hours that week.",
-    "**Every week:** an AI-off DSA contest while DSA is being taught, and about one hour of self-practice per class hour for coding-heavy blocks. "
+    "**Pace:** LPU's revised hours: 5 class hours a day, six days a week (Monday to Saturday), so 30 h a week. Phase 1 is 34 teaching days "
+    "(170 h, weeks 1–6; week 6 has four days) and Phase 2 is 24 teaching days (120 h, weeks 7–10). Week numbers count teaching weeks; holidays "
+    "push the dates back, not the order. The Excel lecture plan gives the same days hour by hour, with dates.",
+    "**Phase 1:** two strands run side by side every day: the Placement Core (1–2 h a day; 3–4 h of the deeper DSA block in T7 and T10) and the "
+    "track foundation (2–4 h). AI Literacy takes one hour a day on days 5–19. Git and Linux come first, so every assignment can go through GitHub.",
+    "**Phase gate:** end of week 6 (day 34): AI-off coding test, SQL test and track test. With the rest of Phase 1's assessments they place each "
+    "student in a Higher or Lower performance bucket (see the evaluation rubrics). Lower-bucket students are re-checked on day 12 of Phase 2 "
+    "(end of week 8); Phase 2 buckets are set at the end of week 10.",
+    "**Phase 2:** specialisation and cloud on days 1–14 (weeks 7–9), AI-Assisted Engineering on days 11–19 (just before and into the capstone), "
+    "the capstone on days 15–23 and interview readiness on days 20–24, ending as the drive season starts. T10 runs a longer specialisation "
+    "(days 1–16), a 15 h capstone and three days of mock interviews.",
+    "**Topics** that run on from the week before are marked *(cont.)*. The number after each topic is its class hours that week.",
+    "**Every week:** an AI-off DSA contest while DSA is being taught, and about 1–2 hours of self-practice a day for coding-heavy blocks. "
     "Aptitude and soft skills run outside these hours.",
     "**Milestones** are placed in the week a module ends: module tests, the cloud deployment practical, the AI module practical, capstone reviews, "
     "mock interviews, the phase gate and the bucket re-check.",
@@ -283,7 +336,8 @@ ul.rules{margin:6px 0;padding-left:18px}ul.rules li{margin:4px 0;font-size:13.5p
 table{width:100%;border-collapse:collapse;margin:4px 0 8px}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#6B7280;text-align:left;padding:5px 8px;border-bottom:2px solid #14161B}
 td{padding:6px 8px;border-bottom:1px solid #E6E4DC;vertical-align:top;font-size:12.5px}
-td.wk{font-weight:800;font-size:15px;width:52px;text-align:center}
+td.wk{font-weight:800;font-size:15px;width:64px;text-align:center}
+td.wk .dl{font-size:10px;font-weight:600;color:#6B7280;margin-top:2px;white-space:nowrap}
 td.mb{width:62px}
 .mini{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:1px;margin-top:4px}
 td.ms{width:25%;color:#14161B;font-size:12px}
@@ -297,22 +351,25 @@ tr{break-inside:avoid}
 def strip(p1, p2):
     lane = list(p2.values())[0]
     cols = ""
+    full = HPD * DPW
     for i, wk in enumerate(p1 + lane):
-        if i == 20:
+        if i == P1_WEEKS:
             cols += "<div class='gap'></div>"
         k = wk_kinds(wk)
-        order = list(dict.fromkeys(x["kind"] for x in wk if x["h"]))
-        cols += "<div class='c'>" + "".join(f"<div style='height:{k[x] * 10}%;background:{KC[x]}'></div>" for x in order) + "</div>"
-    nums = "".join(("<span class='gap'></span>" if i == 20 else "") + f"<span>{i + 1}</span>" for i in range(34))
+        order = list(dict.fromkeys(x["kind"] for x in wk["items"] if x["h"]))
+        cols += "<div class='c'>" + "".join(f"<div style='height:{k[x] * 100 / full:.1f}%;background:{KC[x]}'></div>" for x in order) + "</div>"
+    n = P1_WEEKS + P2_WEEKS
+    nums = "".join(("<span class='gap'></span>" if i == P1_WEEKS else "") + f"<span>{i + 1}</span>" for i in range(n))
     return (f"<div class='strip'>{cols}</div><div class='wkn'>{nums}</div>"
-            "<div class='phs'><span style='flex:20'>Phase 1 · weeks 1–20</span><span style='flex:.6;border:0'></span><span style='flex:14'>Phase 2 · weeks 21–34</span></div>")
+            f"<div class='phs'><span style='flex:{P1_WEEKS}'>Phase 1 · weeks 1–{P1_WEEKS} · 170 h</span><span style='flex:.6;border:0'></span>"
+            f"<span style='flex:{P2_WEEKS}'>Phase 2 · weeks {P1_WEEKS + 1}–{n} · 120 h</span></div>")
 
 
 def week_table(weeks, start, title):
     rows = ""
     for i, wk in enumerate(weeks):
         k = wk_kinds(wk)
-        order = list(dict.fromkeys(x["kind"] for x in wk if x["h"]))
+        order = list(dict.fromkeys(x["kind"] for x in wk["items"] if x["h"]))
         mini = "".join(f"<div style='flex:{k[x]};background:{KC[x]}'></div>" for x in order)
         body = ""
         for mod, xs in module_heads(wk):
@@ -320,8 +377,8 @@ def week_table(weeks, start, title):
             tps = "; ".join(f"{E(label(x))} <b>{x['h']}</b>" for x in xs)
             body += f"<div class='mg'>{dot}<span class='mn'>{E(mod)}:</span> <span class='tp'>{tps}</span></div>"
         ms = "".join(f"<div>{E(m)}</div>" for m in ms_of(wk))
-        rows += (f"<tr><td class='wk'>{start + i}</td><td class='mb'><div class='small'>{sum(k.values())} h</div><div class='mini'>{mini}</div></td>"
-                 f"<td>{body}</td><td class='ms'>{ms}</td></tr>")
+        rows += (f"<tr><td class='wk'>{start + i}<div class='dl'>{E(days_label(wk))}</div></td><td class='mb'><div class='small'>{sum(k.values())} h</div>"
+                 f"<div class='mini'>{mini}</div></td><td>{body}</td><td class='ms'>{ms}</td></tr>")
     return (f"<h3>{E(title)}</h3><table><thead><tr><th>Week</th><th>Hours</th><th>Topics (hours this week)</th><th>Milestones</th></tr></thead>"
             f"<tbody>{rows}</tbody></table>")
 
@@ -332,16 +389,17 @@ def page(data):
     h = ["<header><div class='w'><div class='stripe'><i style='background:#D42A1E'></i><i style='background:#0A5CFF'></i>"
          "<i style='background:#B87D00'></i><i style='background:#6A35E8'></i></div>"
          "<p class='eb'>Hitbullseye × Lovely Professional University</p><h1>Technical training tracks: week-by-week schedules</h1>"
-         "<p class='lede'>All 12 tracks laid out week by week: 34 weeks at 10 class hours a week (Phase 1: weeks 1–20, Phase 2: weeks 21–34) · December 2026. "
+         "<p class='lede'>All 12 tracks laid out week by week at LPU's revised hours: 5 hours a day, six days a week. Phase 1: 170 h in weeks 1–6 "
+         "(34 days); Phase 2: 120 h in weeks 7–10 (24 days) · December 2026. "
          "Companion to the Detailed Course Plans.</p></div></header>",
          f"<section id='rules'><div class='w'><h2>How the schedules are built</h2><ul class='rules'>{''.join(f'<li>{x}</li>'.replace('**', '').replace('*', '') for x in RULES)}</ul>"
          f"<p class='small'>Block colours used in the week strips and tables:</p><div class='legend'>{legend}</div>"
          f"<h3>Tracks</h3><ul class='rules' style='columns:2'>{toc}</ul></div></section>"]
     for t, p1, p2 in data:
         tl, tc = cp.TIER[t["tier"]]
-        tables = week_table(p1, 1, "Phase 1 · weeks 1–20 · 200 hours")
+        tables = week_table(p1, 1, f"Phase 1 · weeks 1–{P1_WEEKS} · {P1_DAYS} days · 170 hours")
         for ln, w in p2.items():
-            tables += week_table(w, 21, f"Phase 2{'' if ln == 'Phase 2' else ' · ' + ln} · weeks 21–34 · 140 hours")
+            tables += week_table(w, P1_WEEKS + 1, f"Phase 2{'' if ln == 'Phase 2' else ' · ' + ln} · weeks {P1_WEEKS + 1}–{P1_WEEKS + P2_WEEKS} · {P2_DAYS} days · 120 hours")
         lanes = "" if len(p2) == 1 else f"<p class='small'>The strip shows the {E(list(p2)[0])}. Each Phase 2 lane has its own table below.</p>"
         h.append(f"<section id='{t['code'].lower()}'><div class='w'><div class='thead' style='border-color:{tc}'><p class='eb' style='color:{tc}'>{E(tl)}</p>"
                  f"<h2>{t['code']} {E(t['name'])}</h2><p class='small'>Cloud: {E(t['cloud'])} · Certification: {E(t['cert'])}</p></div>"

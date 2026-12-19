@@ -115,7 +115,7 @@ P2_SHARED = {
               2: "Demo uneven; struggles with questions about their own part.",
               1: "Cannot explain their own part."}),
     "cpt": ("int", 10, "Company-pattern online test (AI-off)",
-            "Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). " + TEST_BANDS,
+            "Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). " + TEST_BANDS,
             {4: "Would clear the higher-band cut-off, with time to spare on the coding section.",
              3: "Would clear the standard cut-off.",
              2: "Near the cut-off; loses marks on medium coding problems or accuracy.",
@@ -158,7 +158,7 @@ RULES2 = [f"Composite score of {CUT} or more out of 100.",
           "Company-pattern online test at level 3 or above.",
           "No criterion at level 0, and attendance of 75% or more in Phase 2."]
 REVIEW_TXT = (f"A student with a composite from {REVIEW} to just below {CUT} who meets the other conditions, or a student at {CUT} or more who misses "
-              "exactly one other condition by one level (for the capstone bar, within 2 points of it), is in the review band. The track lead looks at the student's last four weeks of work and "
+              "exactly one other condition by one level (for the capstone bar, within 2 points of it), is in the review band. The track lead looks at the student's last two weeks of work and "
               "holds a 20-minute viva, then records the decision and the reason. Without that review the student stays in the Lower bucket.")
 AFTER = [
     ("After Phase 1 · Higher bucket", [
@@ -168,8 +168,8 @@ AFTER = [
     ("After Phase 1 · Lower bucket", [
         "Phase 2 on the same plan, the same hours and the same final standard: the bucket changes support, not the syllabus.",
         "A written improvement plan within 5 working days: each criterion scored 1 or 2, the target level, and the practice to get there (the track's focus is below).",
-        "A two-hour weekly clinic for the first six weeks of Phase 2, outside the 340 hours (LPU schedules the slot), plus set 1 projects to rebuild foundations.",
-        "A re-check in week 6 of Phase 2: the criteria scored 1 or 2 are re-assessed, the composite is recalculated with the new levels, and a student who now meets every rule moves to the Higher bucket.",
+        "A one-hour clinic three times a week in the first two weeks of Phase 2 (days 1–12), outside the 290 hours (LPU schedules the slot), plus set 1 projects to rebuild foundations.",
+        "A re-check on day 12 of Phase 2 (the end of its second week): the criteria scored 1 or 2 are re-assessed, the composite is recalculated with the new levels, and a student who now meets every rule moves to the Higher bucket.",
         "In T5 and T6, the trainer may advise a move to the better-fit lane; in Tier 3, a move to a Tier 1 or 2 track if the gap is large and the student agrees."]),
     ("After Phase 2 · Higher bucket", [
         "Placement-ready: the list goes to the TPO for the higher-band and product-company drives first (for example GenC Next / Pro, Digital, Prime, DSE / SP, and product companies).",
@@ -326,7 +326,7 @@ def md(tracks):
     for tr in tracks:
         t, info = tr["t"], tr["info"]
         o += ["", f"### {t['code']} {t['name']}", "", f"*{cp.TIER[t['tier']][0]} · {t['share']}% of the cohort*", ""]
-        for phase, title in [("p1", "Phase 1 rubric (200 h)"), ("p2", "Phase 2 rubric (140 h)")]:
+        for phase, title in [("p1", "Phase 1 rubric (170 h)"), ("p2", "Phase 2 rubric (120 h)")]:
             g = rubric(tr, phase)
             o += [f"#### {title}", "", "| Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |", "|---|---|---|---|---|---|"]
             for label, w, rows in g:
@@ -434,8 +434,8 @@ def page(tracks):
         h.append(f"<section id='{t['code'].lower()}'><div class='w'><div class='thead' style='border-color:{tc}'><p class='eb' style='color:{tc}'>Part B · {E(tl)}</p>"
                  f"<h2>{t['code']} {E(t['name'])}</h2><div class='chips'><span class='chip'>{t['share']}% of the cohort</span>"
                  f"<span class='chip'>Higher bucket: composite {CUT}+ and the phase conditions</span></div></div>"
-                 f"<h3>Phase 1 rubric · 200 hours</h3>{p1}{nxt('a1', 'b1')}"
-                 f"<h3 class='p2h'>Phase 2 rubric · 140 hours</h3>{lane_note}{p2}"
+                 f"<h3>Phase 1 rubric · 170 hours</h3>{p1}{nxt('a1', 'b1')}"
+                 f"<h3 class='p2h'>Phase 2 rubric · 120 hours</h3>{lane_note}{p2}"
                  f"<p class='capx'><b>What a level-4 capstone looks like in {t['code']}:</b> {E(info['c'])}</p>{nxt('a2', 'b2')}</div></section>")
     return ("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
             "<title>LPU technical training tracks: evaluation rubrics and performance buckets</title>"

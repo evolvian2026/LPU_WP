@@ -56,7 +56,7 @@ The same weights as the assessment framework in the course plans. Each track's r
 
 Everyone else is in the Lower bucket.
 
-**Review band.** A student with a composite from 65 to just below 70 who meets the other conditions, or a student at 70 or more who misses exactly one other condition by one level (for the capstone bar, within 2 points of it), is in the review band. The track lead looks at the student's last four weeks of work and holds a 20-minute viva, then records the decision and the reason. Without that review the student stays in the Lower bucket.
+**Review band.** A student with a composite from 65 to just below 70 who meets the other conditions, or a student at 70 or more who misses exactly one other condition by one level (for the capstone bar, within 2 points of it), is in the review band. The track lead looks at the student's last two weeks of work and holds a 20-minute viva, then records the decision and the reason. Without that review the student stays in the Lower bucket.
 
 ### A5. Worked example (T1, Phase 1)
 
@@ -87,8 +87,8 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 
 - Phase 2 on the same plan, the same hours and the same final standard: the bucket changes support, not the syllabus.
 - A written improvement plan within 5 working days: each criterion scored 1 or 2, the target level, and the practice to get there (the track's focus is below).
-- A two-hour weekly clinic for the first six weeks of Phase 2, outside the 340 hours (LPU schedules the slot), plus set 1 projects to rebuild foundations.
-- A re-check in week 6 of Phase 2: the criteria scored 1 or 2 are re-assessed, the composite is recalculated with the new levels, and a student who now meets every rule moves to the Higher bucket.
+- A one-hour clinic three times a week in the first two weeks of Phase 2 (days 1–12), outside the 290 hours (LPU schedules the slot), plus set 1 projects to rebuild foundations.
+- A re-check on day 12 of Phase 2 (the end of its second week): the criteria scored 1 or 2 are re-assessed, the composite is recalculated with the new levels, and a student who now meets every rule moves to the Higher bucket.
 - In T5 and T6, the trainer may advise a move to the better-fit lane; in Tier 3, a move to a Tier 1 or 2 track if the gap is large and the student agrees.
 
 **After Phase 2 · Higher bucket**
@@ -122,7 +122,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 
 *Tier 1 · Volume · 16% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -143,7 +143,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; a microservice split of their Phase 1 app; cloud practice exam early.  
 **Lower bucket, improvement focus:** OOP and collections drills, two re-built mini-projects (JDBC CRUD app with tests and the React task manager) and a weekly AI-off DSA set at easy-to-medium level.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -160,7 +160,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: Core Java, OOP, collections, Spring Boot, REST, JPA and SQL questions, with one live coding problem in Java. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Cloud certification practice exam**: AZ-900 (Azure batches) or AWS Cloud Practitioner (AWS batches) full practice exam | 5 | 85% or more: ready to sit the exam. | 75–84%: ready after a short review. | 60–74%: needs a focused revision plan. | Below 60%. |
 
@@ -175,7 +175,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 
 *Tier 1 · Volume · 6% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -196,7 +196,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; a second bounded context in their API; AWS practice exam early.  
 **Lower bucket, improvement focus:** C# and LINQ drills, the ADO.NET CRUD app rebuilt with xUnit tests, the Angular catalogue rebuilt with services and routing, and a weekly AI-off DSA set.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: C#, OOP, LINQ, ASP.NET Core, Entity Framework Core and SQL questions, with one live coding problem in C#. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **AWS Cloud Practitioner practice exam**: Full practice exam (the certification itself is optional) | 5 | 85% or more. | 75–84%. | 60–74%. | Below 60%. |
 
@@ -228,7 +228,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 
 *Tier 1 · Volume · 8% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -249,7 +249,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; Next.js elective; cloud practice exam early.  
 **Lower bucket, improvement focus:** JavaScript fundamentals drills (scope, closures, async), the React app rebuilt with typed props and tests, and a weekly AI-off DSA set in JavaScript.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -266,7 +266,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: JavaScript (closures, the event loop, promises), TypeScript, React, Node.js, Express and database questions, with one live coding problem in JavaScript. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Cloud certification practice exam**: AZ-900 or AWS Cloud Practitioner full practice exam | 5 | 85% or more. | 75–84%. | 60–74%. | Below 60%. |
 
@@ -281,7 +281,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 
 *Tier 1 · Volume · 10% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -302,7 +302,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; contract testing and a performance test early; ISTQB mock exam early.  
 **Lower bucket, improvement focus:** Test-design drills (boundary values, equivalence classes, decision tables), the regression suite rebuilt with stable locators, Java collections practice and a weekly AI-off DSA set.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -320,7 +320,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: Test design, the testing life cycle, Selenium and Playwright, API testing, framework design and Java questions, with one live automation or coding task. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **ISTQB CTFL mock exam**: Full ISTQB Certified Tester Foundation Level practice exam | 5 | 85% or more. | 70–84% (above the pass mark). | 55–69%. | Below 55%. |
 
@@ -335,7 +335,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 
 *Tier 1 · Volume · 14% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -357,7 +357,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; the engineer lane is open to strong analysts who want it; certification practice early.  
 **Lower bucket, improvement focus:** Daily SQL practice (joins, window functions, CTEs), the sales analysis rebuilt in pandas, statistics refresher, and lane advice: students weak in programming but strong in business cases are guided to the analyst lane.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -378,7 +378,7 @@ Student 1 scores 77.25, has a level 3 on the gate coding test and meets the othe
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: SQL (joins, windows, CTEs), statistics, Python and pandas, and either Power BI and business cases (analyst) or Spark, data modelling and pipelines (engineer). The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **PL-300 practice exam** *(Analyst lane)*: Microsoft Power BI Data Analyst full practice exam | 5 | 85% or more. | 70–84% (above the pass mark). | 55–69%. | Below 55%. |
 | **Databricks Data Engineer Associate practice exam** *(Engineer lane)*: Full practice exam | 5 | 85% or more. | 70–84% (above the pass mark). | 55–69%. | Below 55%. |
@@ -396,7 +396,7 @@ Each student is scored on the shared rows and on the rows for their own lane (An
 
 *Tier 1 · Volume · 10% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -418,7 +418,7 @@ Each student is scored on the shared rows and on the rows for their own lane (An
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; superbadges beyond the minimum; the Administrator exam scheduled early.  
 **Lower bucket, improvement focus:** Admin practice in a developer org (data model, security, flows), Trailhead modules on weak areas, Java OOP drills and a weekly AI-off DSA set.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -437,7 +437,7 @@ Each student is scored on the shared rows and on the rows for their own lane (An
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: Platform questions (data model, security, automation, Apex or ServiceNow scripting), a short design scenario and Java or JavaScript basics. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Platform Developer I mock exam** *(Salesforce developer lane)*: Full Salesforce Platform Developer I practice exam | 5 | 85% or more. | 70–84%. | 55–69%. | Below 55%. |
 | **CSA mock exam** *(ServiceNow lane)*: Full ServiceNow Certified System Administrator practice exam | 5 | 85% or more. | 70–84%. | 55–69%. | Below 55%. |
@@ -455,7 +455,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 
 *Tier 2 · Specialist · 10% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -477,7 +477,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; Kubernetes or Terraform elective; stretch certification (AZ-204 or AWS Developer – Associate).  
 **Lower bucket, improvement focus:** A weekly graded DSA set at easy-to-medium level, Linux and scripting drills, the Compose app rebuilt from scratch, and CI practice on a sample repository.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -495,7 +495,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: DSA (a medium problem live), Linux, networking, Docker, CI/CD and cloud questions, and a short troubleshooting scenario. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Cloud certification practice exam**: AZ-900 or AWS Cloud Practitioner full practice exam | 5 | 85% or more. | 75–84%. | 60–74%. | Below 60%. |
 
@@ -510,7 +510,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 
 *Tier 2 · Specialist · 7% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -532,7 +532,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; CTF participation; Security+ practice exam early.  
 **Lower bucket, improvement focus:** Subnetting and packet-capture drills, Linux and scripting practice, ten more alert triages with written findings, and a weekly AI-off DSA set in Python.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -550,7 +550,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: Networking, the OWASP Top 10, SOC triage, SIEM queries, cloud security and incident-response questions, with a short live investigation. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Security+ mock exam**: Full CompTIA Security+ practice exam | 5 | 85% or more. | 75–84%. | 60–74%. | Below 60%. |
 
@@ -565,7 +565,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 
 *Tier 2 · Specialist · 7% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -587,7 +587,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; an agent or MCP feature in the capstone; cloud practice exam early.  
 **Lower bucket, improvement focus:** Python fundamentals and OOP drills, the expense tracker rebuilt with types and tests, the FastAPI CRUD API rebuilt from a spec, and a weekly AI-off DSA set in Python.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -605,7 +605,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: Python (data model, generators, typing), OOP, FastAPI or Django, REST, SQL and LLM-integration questions, with one live coding problem in Python. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Cloud certification practice exam**: AWS Cloud Practitioner (or AZ-900 on Azure batches) full practice exam | 5 | 85% or more. | 75–84%. | 60–74%. | Below 60%. |
 
@@ -620,7 +620,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 
 *Tier 3 · Premium · 6% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -641,7 +641,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 **Higher bucket, track stretch:** Rated-contest targets raised; HLD reading list; mentoring a Lower-bucket peer for one hour a week.  
 **Lower bucket, improvement focus:** A personal problem list by weak topic (graphs, DP, trees), upsolving every contest, a CS fundamentals revision plan with weekly viva, and a move back to a Tier 1 or 2 track if the gap is large and the student agrees.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -659,7 +659,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: Product-company loop: two DSA rounds at medium-to-hard level, a CS fundamentals round and a low-level design round. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Product-company mock loop**: An extra full loop: one DSA round and one design round with an industry interviewer | 5 | Would be a hire at a product company: optimal code, clear reasoning, good design. | Lean hire: correct with hints. | Lean no-hire: partial. | No-hire. |
 
@@ -674,7 +674,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 
 *Tier 3 · Premium · 3% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -696,7 +696,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; an MCP server or a fine-tuning comparison in the capstone; open-source contribution.  
 **Lower bucket, improvement focus:** ML fundamentals revision with two worked models (one tabular, one text), pandas and NumPy drills, the transformer classifier rebuilt with an evaluation, and a weekly AI-off DSA set in Python.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -714,7 +714,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: ML fundamentals, transformers, RAG, agents, evaluation and LLMOps questions, a live Python problem, and a walkthrough of the take-home build. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Take-home build**: A take-home AI build reviewed in the mock interview | 5 | Working, evaluated and well explained; handles follow-up changes live. | Working; some follow-ups need hints. | Partly working. | Not working. |
 
@@ -729,7 +729,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 
 *Tier 3 · Premium · 3% of the cohort*
 
-#### Phase 1 rubric (200 h)
+#### Phase 1 rubric (170 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
@@ -750,13 +750,13 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 **Higher bucket, track stretch:** Set 2 projects from week 1 of Phase 2; lead role in the simulated engagement; a real partner organisation for the capstone where available.  
 **Lower bucket, improvement focus:** Python and pandas drills, the data-integration pipeline rebuilt with tests, the React front end rebuilt for a non-technical user, a communication clinic (writing a one-page brief, running a demo), and a weekly AI-off DSA set in Python.
 
-#### Phase 2 rubric (140 h)
+#### Phase 2 rubric (120 h)
 
 | Criterion and evidence | Weight | 4 Strong | 3 Competent | 2 Developing | 1 Not yet |
 |---|---|---|---|---|---|
 | **Module practicals · 25%** | | | | | |
 | **RAG and agent build practical**: RAG over a customer's documents plus an agent that updates a CRM or ticketing sandbox through MCP tools, with approval (timed) | 10 | Measured retrieval quality, cited answers, reliable tool calls with approval on writes, error handling and an evaluation run. | Working RAG and agent; evaluation or guardrails partial. | One part works; fragile. | Not working. |
-| **Simulated customer engagement**: Two-week simulated engagement reviewed: discovery, demo, handover | 10 | Discovery notes turn a vague ask into a scoped problem with success measures; regular updates; a demo the 'customer' accepts; a clean handover with a runbook. | Sound engagement; communication or scoping uneven. | Builds without real discovery; demo unclear. | Engagement not completed. |
+| **Simulated customer engagement**: Three-day simulated engagement reviewed: discovery, demo, handover | 10 | Discovery notes turn a vague ask into a scoped problem with success measures; regular updates; a demo the 'customer' accepts; a clean handover with a runbook. | Sound engagement; communication or scoping uneven. | Builds without real discovery; demo unclear. | Engagement not completed. |
 | **Deploying into the customer's environment**: Prototype deployed into a separate 'customer' cloud account | 5 | Least-privilege access agreed with the 'customer', secrets managed, monitoring and cost limits, documented and reproducible. | Deployed with minor gaps. | Deployed with broad access or by hand. | Not deployed. |
 | **AI module practical · 10%** | | | | | |
 | **AI module practical**: Timed task on an unfamiliar repository (AI module, part 2), including the track's agent work: Use an agent on an unfamiliar customer codebase: read it, plan an integration, make a reviewed change and connect it to an MCP tool. | 10 | Writes a clear spec, reviews the agent's plan and every diff, uses tests as the guardrail, keeps commits small, exposes no secrets and finishes in time. | Completes the task with an agent and tests; review catches most issues; small lapses in scope or commit hygiene. | Partly completes; accepts diffs with little review; tests weak or missing. | Cannot steer the agent to a working change, or ships unreviewed changes that break the tests. |
@@ -768,7 +768,7 @@ Each student is scored on the shared rows and on the rows for their own lane (Sa
 | **Capstone: documentation and AI review notes**: README, architecture note, run instructions and review notes on AI-written changes. | 4 | Someone new could run, understand and extend the project; AI review notes are specific and honest. | Clear documentation with small gaps; AI notes present. | Documentation thin; AI notes generic. | Little or no documentation. |
 | **Capstone: demo, questions and teamwork**: Final demo to a trainer and a guest from industry, with questions to each student. | 4 | Clear demo; answers 'why' questions about their own part with confidence; credits the team; handled conflicts well. | Good demo; most questions answered. | Demo uneven; struggles with questions about their own part. | Cannot explain their own part. |
 | **Interview readiness · 25%** | | | | | |
-| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 340 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
+| **Company-pattern online test (AI-off)**: Proctored test in the anchor recruiters' pattern for the track (aptitude is outside the 290 hours). Level from the mark: 80% or more is 4, 65–79% is 3, 50–64% is 2, below 50% is 1. | 10 | Would clear the higher-band cut-off, with time to spare on the coding section. | Would clear the standard cut-off. | Near the cut-off; loses marks on medium coding problems or accuracy. | Well below the cut-off. |
 | **Technical mock interviews**: Two mock interviews of at least 30 minutes, by a trainer and an industry panellist: FDE loop: a live build on an unfamiliar codebase, a customer case (discovery and scoping with a panellist as the client), and RAG, agents and integration questions. The two scores are averaged. | 10 | Precise on fundamentals; codes live while explaining; discusses their own project's design and trade-offs; communicates clearly. | Sound on most questions; needs hints on depth; explains their project adequately. | Patchy fundamentals; struggles to explain their own project. | Cannot answer core questions or code live. |
 | **Customer case round**: Live discovery and scoping with a panellist playing the client | 5 | Asks the right questions, finds the real problem, proposes a scoped first step with a measure, and explains trade-offs in plain language. | Sound questions and proposal; some jargon or gaps. | Jumps to a solution; misses the real need. | Cannot run the conversation. |
 

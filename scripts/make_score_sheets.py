@@ -89,7 +89,7 @@ def score_sheet(wb, name, tr, phase, lane, groups):
     cc = {k: L(cl + 1 + i) for i, k in enumerate(cols)}
     last = cl + len(cols)
 
-    phase_txt = "Phase 1 (200 h)" if phase == "p1" else "Phase 2 (140 h)"
+    phase_txt = "Phase 1 (170 h)" if phase == "p1" else "Phase 2 (120 h)"
     ws["A1"] = f"{t['code']} {t['name']} · {phase_txt}" + (f" · {lane}" if lane else "") + " · score sheet"
     ws["A1"].font = font(bold=True, size=14)
     rule = ("Higher bucket: composite ≥ cut-off, phase-gate coding test ≥ key level, no criterion at 0, attendance ≥ the minimum."
@@ -333,7 +333,7 @@ def build():
         ("3. Enter a level for each criterion. Hover over a criterion's heading to read its evidence and the four level descriptors. For timed "
          "tests the level comes from the mark, as the comment says.", "p"),
         ("4. Read the Status. 'Incomplete' means a level or the attendance is missing. 'Review' means the student is in the review band: the track lead "
-         "reviews the last four weeks of work and holds a 20-minute viva, then picks Move to Higher (A) or Keep in Lower (B) and writes the reason.", "p"),
+         "reviews the last two weeks of work and holds a 20-minute viva, then picks Move to Higher (A) or Keep in Lower (B) and writes the reason.", "p"),
         ("5. The Final bucket is the one to use. A Review student without a decision shows 'Lower (B), review pending', as the rubrics require.", "p"),
         ("6. The Summary sheet counts each sheet's buckets and flags a batch where the share in the Higher bucket is unusually low or high.", "p"),
         ("Colours", "h"),

@@ -1,11 +1,11 @@
 """Build LPU_Daily_Lecture_Plans.xlsx: an hour-by-hour lecture plan for each of the 12 tracks.
 
-Calendar (as specified by Hitbullseye for this delivery):
-  Phase 1: 5 hours a day, 6 days a week (Mon-Sat), 40 teaching days = 200 h, from 6 Jan 2026.
-  Phase 2: 10 hours a week for 14 weeks = 140 h, from 22 Jan 2026, run as 2 hours a day, Mon-Fri.
+Calendar (LPU's revised hours):
+  Phase 1: 170 h at 5 hours a day, 6 days a week (Mon-Sat): 34 teaching days, from 6 Jan 2026.
+  Phase 2: 120 h at 5 hours a day, 6 days a week (Mon-Sat): 24 teaching days, from 22 Jan 2026.
 
-Topic order and hours come from the course plans (scripts/make_course_plans.py) through the same
-strands as the weekly schedules (scripts/make_schedules.py). Dates are Excel formulas driven by the
+Topic order and hours come from the course plans (scripts/make_course_plans.py), laid into the same
+5-hour days as the weekly schedules (scripts/make_schedules.py). Dates are Excel formulas driven by the
 Settings sheet, so changing a start date or adding a holiday reflows every track.
 
 Usage: python3 scripts/make_lecture_plan_xlsx.py   (then recalculate with LibreOffice before sharing)
@@ -26,10 +26,11 @@ import make_schedules as ms  # noqa: E402
 
 OUT = os.path.join(cp.ROOT, "LPU_Daily_Lecture_Plans.xlsx")
 
-P1_START, P1_DAYS, P1_HPD = dt.date(2026, 1, 6), 40, 5
-P2_START, P2_SESSIONS, P2_HPS = dt.date(2026, 1, 22), 70, 2
+P1_START, P1_DAYS, P1_HPD = dt.date(2026, 1, 6), ms.P1_DAYS, ms.HPD
+P2_START, P2_DAYS, P2_HPD = dt.date(2026, 1, 22), ms.P2_DAYS, ms.HPD
+P1_H, P2_H = P1_DAYS * P1_HPD, P2_DAYS * P2_HPD  # 170, 120
 P1_SLOTS = ["09:00–10:00", "10:00–11:00", "11:15–12:15", "12:15–13:15", "14:00–15:00"]
-P2_SLOTS = ["15:30–16:30", "16:30–17:30"]
+P2_SLOTS = list(P1_SLOTS)
 HOLIDAY_ROWS = 20
 
 SHEET = {"T1": "T1 Java", "T2": "T2 .NET", "T3": "T3 JavaScript", "T4": "T4 SDET", "T5": "T5 Data", "T6": "T6 Enterprise Platforms",
@@ -38,45 +39,7 @@ BLOCK = {"core": "Placement Core", "ai": "AI module", "fnd": "Track foundation",
          "cap": "Capstone", "int": "Interview & certification"}
 TINT = {"core": "D9DADC", "ai": "E4DAFB", "fnd": "D6E4FF", "spc": "EAF0FF", "cld": "D3EEEE", "cap": "D3EDE0", "int": "ECEDEF"}
 
-# ---------------------------------------------------------------- daily quotas
-def p1_days(code):
-    """Hours per strand for each of the 40 Phase 1 days, in slot order (core, track, ai). Sums: see checks."""
-    days = []
-    for d in range(1, P1_DAYS + 1):
-        ai = 1 if 5 <= d <= 19 else 0  # AI Literacy: one hour a day on days 5-19
-        if code == "T7":    # coding strand 120 · Linux/Git/Docker 65 · AI 15
-            q = {"core": 3, "track": 2 - ai, "ai": ai}
-        elif code == "T10":  # language + DSA 140 · CS fundamentals + SQL 45 · AI 15
-            dsa = 3 if ai or d >= 36 else 4
-            q = {"core": dsa, "track": 5 - dsa - ai, "ai": ai}
-        else:                # Placement Core 70 · track foundation 115 · AI 15
-            core = 1 if 5 <= d <= 14 else 2
-            q = {"core": core, "track": 5 - core - ai, "ai": ai}
-        days.append(q)
-    return days
-
-
-def p2_sessions(code):
-    """Split the weekly Phase 2 quotas (10 h a week) into five 2-hour sessions, strands in teaching order."""
-    weeks = ms.P2_T10 if code == "T10" else ms.P2_STD
-    out = []
-    for wq in weeks:
-        hours = [k for k in ["spc", "ai", "cap", "int"] for _ in range(wq.get(k, 0))]
-        assert len(hours) == 10
-        out += [hours[i:i + 2] for i in range(0, 10, 2)]
-    return out
-
 # ---------------------------------------------------------------- hour expansion
-def hours_of(items):
-    """One entry per class hour: topic, part 'i of n', milestone on the topic's last hour."""
-    out = []
-    for it in items:
-        for i in range(1, it["h"] + 1):
-            out.append(dict(topic=it["topic"], kind=it["kind"], module=it["module"], part=f"{i} of {it['h']}",
-                            i=i, n=it["h"], ms=it["ms"] if i == it["h"] else None))
-    return out
-
-
 def activity(x):
     k, i, n, t = x["kind"], x["i"], x["n"], x["topic"]
     if k == "core":
@@ -98,36 +61,49 @@ def activity(x):
     return "Lecture + demo" if i == 1 else ("Lab / exercise" if i == n else "Lecture + guided lab")
 
 
-def build_rows(t):
-    """All rows of a track: Phase 1 (40 days x 5 h), then Phase 2 per lane (70 sessions x 2 h)."""
-    rows = []
-    st = ms.p1_strands(t)
-    q = {k: hours_of(v) for k, v in st.items()}
-    hour = 0
-    for d, dq in enumerate(p1_days(t["code"]), 1):
+def day_rows(days, phase, lane):
+    """One row per class hour of each day, in the day's teaching order."""
+    rows, hour = [], 0
+    for d, day in enumerate(days, 1):
         slot = 0
-        for strand in ["core", "track", "ai"]:
-            for _ in range(dq[strand]):
-                x = q[strand].pop(0)
+        extra = [x["ms"] for x in day if not x["h"] and x.get("ms")]
+        for it in day:
+            if not it["h"]:
+                continue
+            for _ in range(it["h"]):
                 slot += 1
                 hour += 1
-                rows.append(dict(x, phase="Phase 1", lane="All" if "lanes" in t else "—", seq=d, slot=slot, hour=hour))
-        assert slot == P1_HPD, (t["code"], d, slot)
-    assert all(not v for v in q.values()) and hour == 200, (t["code"], {k: len(v) for k, v in q.items()})
-    rows[-1]["ms"] = "; ".join(filter(None, [rows[-1]["ms"], ms.GATE]))
-    for ln, mods in cp.lanes_of(t).items():
-        q = {k: hours_of(v) for k, v in ms.p2_strands(t, mods).items()}
-        hour = 0
-        for s, kinds in enumerate(p2_sessions(t["code"]), 1):
-            for slot, k in enumerate(kinds, 1):
-                x = q[k].pop(0)
-                hour += 1
-                rows.append(dict(x, phase="Phase 2", lane=ln if "lanes" in t else "—", seq=s, slot=slot, hour=hour))
-        assert all(not v for v in q.values()) and hour == 140, (t["code"], ln)
-        r60 = next(r for r in rows if r["phase"] == "Phase 2" and r["lane"] == (ln if "lanes" in t else "—") and r["hour"] == 60)
-        r60["ms"] = "; ".join(filter(None, [r60["ms"], ms.RECHECK]))
-        rows[-1]["ms"] = "; ".join(filter(None, [rows[-1]["ms"], ms.P2_END]))
+                rows.append(dict(topic=it["topic"], kind=it["kind"], module=it["module"], phase=phase, lane=lane, seq=d, slot=slot, hour=hour,
+                                 ms=None, _it=it))
+        assert slot == ms.HPD, (phase, d, slot)
+        if extra:  # gate, re-check and phase-end milestones sit on the day's last lecture
+            rows[-1]["_extra"] = extra
+    # lecture 'i of n' across the whole topic, and its milestone on the topic's last hour
+    seen = {}
+    for r in rows:
+        key = (r["module"], r["topic"])
+        seen.setdefault(key, []).append(r)
+    for rs in seen.values():
+        n = len(rs)
+        for i, r in enumerate(rs, 1):
+            r.update(part=f"{i} of {n}", i=i, n=n)
+        rs[-1]["ms"] = next((r["_it"]["ms"] for r in reversed(rs) if r["_it"]["ms"]), None)
+    for r in rows:
+        r["ms"] = "; ".join(filter(None, [r["ms"], *r.pop("_extra", [])])) or None
+        r.pop("_it")
     return rows
+
+
+def build_rows(t):
+    """All rows of a track: Phase 1 (34 days x 5 h), then Phase 2 per lane (24 days x 5 h)."""
+    rows = day_rows(ms.phase1_days(t), "Phase 1", "All" if "lanes" in t else "—")
+    assert len(rows) == P1_H, (t["code"], len(rows))
+    for ln, mods in cp.lanes_of(t).items():
+        r2 = day_rows(ms.phase2_days(t, mods), "Phase 2", ln if "lanes" in t else "—")
+        assert len(r2) == P2_H, (t["code"], ln)
+        rows += r2
+    return rows
+
 
 # ---------------------------------------------------------------- styles
 ARIAL = "Arial"
@@ -167,12 +143,12 @@ def settings_sheet(wb):
     rows = [
         (4, "Phase 1 start date", P1_START, "dd-mmm-yyyy", "As specified: 6 Jan 2026. Change the year here if the plan is for 2027."),
         (5, "Phase 1 working-day pattern", "0000001", "@", "Seven digits, Monday to Sunday; 1 = no class. 0000001 = Monday to Saturday."),
-        (6, "Phase 1 hours per day", P1_HPD, "0", "Fixed by the plan (5 one-hour lectures). Changing it does not re-slot the topics."),
-        (7, "Phase 1 teaching days", P1_DAYS, "0", "Fixed by the plan: 40 days x 5 h = 200 h."),
-        (9, "Phase 2 start date", P2_START, "dd-mmm-yyyy", "As specified: 22 Jan 2026."),
-        (10, "Phase 2 working-day pattern", "0000011", "@", "0000011 = Monday to Friday."),
-        (11, "Phase 2 hours per session", P2_HPS, "0", "Fixed by the plan: 2 h a day, 5 days a week = 10 h a week."),
-        (12, "Phase 2 sessions", P2_SESSIONS, "0", "Fixed by the plan: 70 sessions x 2 h = 140 h over 14 weeks."),
+        (6, "Phase 1 hours per day", P1_HPD, "0", "Fixed by LPU's revised plan (5 one-hour lectures). Changing it does not re-slot the topics."),
+        (7, "Phase 1 teaching days", P1_DAYS, "0", f"Fixed by the plan: {P1_DAYS} days x {P1_HPD} h = {P1_H} h."),
+        (9, "Phase 2 start date", P2_START, "dd-mmm-yyyy", "22 Jan 2026, as in the earlier plan. Change it if Phase 2 follows Phase 1 for the same students."),
+        (10, "Phase 2 working-day pattern", "0000001", "@", "0000001 = Monday to Saturday, as Phase 1. 0000011 = Monday to Friday."),
+        (11, "Phase 2 hours per day", P2_HPD, "0", "Fixed by LPU's revised plan (5 one-hour lectures)."),
+        (12, "Phase 2 teaching days", P2_DAYS, "0", f"Fixed by the plan: {P2_DAYS} days x {P2_HPD} h = {P2_H} h."),
     ]
     for r, lab, val, fmt, note in rows:
         ws.cell(row=r, column=1, value=lab).font = F(bold=True)
@@ -183,8 +159,8 @@ def settings_sheet(wb):
         if editable:
             c.fill = INPUT_FILL
         ws.cell(row=r, column=3, value=note).font = F(color="4A5160")
-    ws["A14"], ws["B14"], ws["C14"] = "Phase 1 ends", "=Calendar!B44", "Calculated: day 40 of Phase 1."
-    ws["A15"], ws["B15"], ws["C15"] = "Phase 2 ends", "=Calendar!G74", "Calculated: session 70 of Phase 2."
+    ws["A14"], ws["B14"], ws["C14"] = "Phase 1 ends", f"=Calendar!B{4 + P1_DAYS}", f"Calculated: day {P1_DAYS} of Phase 1."
+    ws["A15"], ws["B15"], ws["C15"] = "Phase 2 ends", f"=Calendar!G{4 + P2_DAYS}", f"Calculated: day {P2_DAYS} of Phase 2."
     for r in (14, 15):
         ws.cell(row=r, column=1).font = F(bold=True)
         ws.cell(row=r, column=2).number_format = "ddd dd-mmm-yyyy"
@@ -204,8 +180,8 @@ def settings_sheet(wb):
             c = ws.cell(row=r, column=7, value=tm)
             c.font, c.fill = F(color=BLUE), INPUT_FILL
             r += 1
-    ws["E13"] = "Times are suggestions (Phase 2 in the late afternoon so it can run alongside Phase 1). Edit freely."
-    ws["E13"].font = F(color="4A5160", italic=True)
+    ws["E16"] = "Times are suggestions. Both phases run 5 lectures a day; if they overlap, they are for different cohorts. Edit freely."
+    ws["E16"].font = F(color="4A5160", italic=True)
 
     ws["A18"] = "Holidays (no class on these dates)"
     ws["A18"].font = F(bold=True, size=11)
@@ -216,7 +192,7 @@ def settings_sheet(wb):
         ws.cell(row=20 + i, column=1, value=i + 1).font = F(color="4A5160")
         c = ws.cell(row=20 + i, column=2)
         c.fill, c.font, c.number_format = INPUT_FILL, F(color=BLUE), "dd-mmm-yyyy"
-    ws["C20"] = ("Empty by default, so Phase 1 ends on 20 Feb as specified. Add Republic Day (26 Jan) and any LPU holidays or exam days here: "
+    ws["C20"] = ("Empty by default, so Phase 1 ends on Fri 13 Feb 2026. Add Republic Day (26 Jan) and any LPU holidays or exam days here: "
                  "each later class moves to the next working day and the end dates above update.")
     ws["C20"].font = F(color="B87D00")
     ws["C20"].alignment = WRAP
@@ -240,9 +216,9 @@ def next_day(prev, pattern):
 def calendar_sheet(wb):
     ws = wb.create_sheet("Calendar")
     title(ws, "Calendar: teaching days", "Calculated from Settings. Track sheets look their dates up here.")
-    ws["A3"], ws["F3"] = "Phase 1 · 40 days · 5 h a day", "Phase 2 · 70 sessions · 2 h a day"
+    ws["A3"], ws["F3"] = f"Phase 1 · {P1_DAYS} days · {P1_HPD} h a day", f"Phase 2 · {P2_DAYS} days · {P2_HPD} h a day"
     ws["A3"].font = ws["F3"].font = F(bold=True, size=11)
-    head(ws, 4, ["Day", "Date", "Week", "Hours", None, "Session", "Date", "Week", "Hours"], [8, 18, 8, 8, 3, 9, 18, 8, 8])
+    head(ws, 4, ["Day", "Date", "Week", "Hours", None, "Day", "Date", "Week", "Hours"], [8, 18, 8, 8, 3, 9, 18, 8, 8])
     ws.cell(row=4, column=5).fill = PatternFill(fill_type=None)
     for d in range(1, P1_DAYS + 1):
         r = 4 + d
@@ -253,18 +229,19 @@ def calendar_sheet(wb):
         ws.cell(row=r, column=4, value="=Settings!$B$6")
         for c in range(1, 5):
             ws.cell(row=r, column=c).font = F()
-    for s in range(1, P2_SESSIONS + 1):
+    for s in range(1, P2_DAYS + 1):
         r = 4 + s
         ws.cell(row=r, column=6, value=s)
         prev = "(Settings!$B$9-1)" if s == 1 else f"G{r - 1}"
         ws.cell(row=r, column=7, value=next_day(prev, "Settings!$B$10")).number_format = "ddd dd-mmm-yyyy"
-        ws.cell(row=r, column=8, value=f"=INT((G{r}-Settings!$B$9)/7)+1")
+        ws.cell(row=r, column=8, value=f"=INT((G{r}-(Settings!$B$9-WEEKDAY(Settings!$B$9,2)+1))/7)+1")
         ws.cell(row=r, column=9, value="=Settings!$B$11")
         for c in range(6, 10):
             ws.cell(row=r, column=c).font = F()
-    ws["A46"], ws["D46"] = "Total", "=SUM(D5:D44)"
-    ws["F76"], ws["I76"] = "Total", "=SUM(I5:I74)"
-    for c in ("A46", "D46", "F76", "I76"):
+    t1, t2 = 6 + P1_DAYS, 6 + P2_DAYS
+    ws[f"A{t1}"], ws[f"D{t1}"] = "Total", f"=SUM(D5:D{4 + P1_DAYS})"
+    ws[f"F{t2}"], ws[f"I{t2}"] = "Total", f"=SUM(I5:I{4 + P2_DAYS})"
+    for c in (f"A{t1}", f"D{t1}", f"F{t2}", f"I{t2}"):
         ws[c].font = F(bold=True)
     ws.freeze_panes = "A5"
     return ws
@@ -278,7 +255,7 @@ def row_height(texts, widths=None):
     return 13.5 * lines + 3
 
 
-COLS = ["Phase", "Lane", "Week", "Day / session", "Date", "Slot", "Time", "Hour #", "Hours", "Block", "Module", "Topic", "Lecture",
+COLS = ["Phase", "Lane", "Week", "Day", "Date", "Slot", "Time", "Hour #", "Hours", "Block", "Module", "Topic", "Lecture",
         "Activity", "Milestone / assessment", "Trainer", "Status", "Remarks"]
 WIDTHS = [9, 16, 7, 9, 17, 6, 13, 7, 6, 17, 30, 52, 8, 26, 34, 14, 11, 24]
 FIRST = 6  # first data row
@@ -289,7 +266,7 @@ def track_sheet(wb, t):
     tl = cp.TIER[t["tier"]][0]
     title(ws, f"{t['code']} {t['name']}: daily lecture plan",
           f"{tl} · Cloud: {t['cloud']} · Certification: {t['cert']}")
-    ws["A3"] = ("Phase 1: 40 days x 5 lectures (Mon–Sat). Phase 2: 70 sessions x 2 lectures (Mon–Fri)."
+    ws["A3"] = (f"Phase 1: {P1_DAYS} days x 5 lectures = {P1_H} h. Phase 2: {P2_DAYS} days x 5 lectures = {P2_H} h. Monday to Saturday."
                 + (" Phase 2 has one block per lane; filter the Lane column." if "lanes" in t else "")
                 + " Dates come from the Calendar sheet. Trainer, Status and Remarks (yellow) are for the delivery team to fill in.")
     ws["A3"].font = F(color="4A5160", italic=True)
@@ -302,10 +279,11 @@ def track_sheet(wb, t):
     prev_key = None
     for x in rows:
         p1 = x["phase"] == "Phase 1"
-        cal_date = f"INDEX(Calendar!$B$5:$B$44,D{r})" if p1 else f"INDEX(Calendar!$G$5:$G$74,D{r})"
-        cal_week = f"INDEX(Calendar!$C$5:$C$44,D{r})" if p1 else f"INDEX(Calendar!$H$5:$H$74,D{r})"
+        e1, e2 = 4 + P1_DAYS, 4 + P2_DAYS
+        cal_date = f"INDEX(Calendar!$B$5:$B${e1},D{r})" if p1 else f"INDEX(Calendar!$G$5:$G${e2},D{r})"
+        cal_week = f"INDEX(Calendar!$C$5:$C${e1},D{r})" if p1 else f"INDEX(Calendar!$H$5:$H${e2},D{r})"
         slot_off = 0 if p1 else len(P1_SLOTS)
-        vals = [x["phase"], x["lane"], f"={cal_week}", x["seq"], f"={cal_date}", x["slot"], f"=INDEX(Settings!$G$5:$G$11,{slot_off}+F{r})",
+        vals = [x["phase"], x["lane"], f"={cal_week}", x["seq"], f"={cal_date}", x["slot"], f"=INDEX(Settings!$G$5:$G${4 + len(P1_SLOTS) + len(P2_SLOTS)},{slot_off}+F{r})",
                 x["hour"], 1, BLOCK[x["kind"]], x["module"], x["topic"], x["part"], activity(x), x["ms"] or None, None, None, None]
         key = (x["phase"], x["lane"], x["seq"])
         newday = key != prev_key
@@ -335,7 +313,7 @@ def track_sheet(wb, t):
 
 def overview_sheet(wb, tracks):
     ws = wb["Overview"]
-    title(ws, "Overview: hours check by track", "Every figure is a formula over the track sheets. Each track must show 200 + 140 = 340 and 30 h of AI.")
+    title(ws, "Overview: hours check by track", f"Every figure is a formula over the track sheets. Each track must show {P1_H} + {P2_H} = {P1_H + P2_H} and 30 h of AI.")
     ws["A4"], ws["B4"], ws["C4"] = "Phase 1", "=Settings!B4", "=Settings!B14"
     ws["A5"], ws["B5"], ws["C5"] = "Phase 2", "=Settings!B9", "=Settings!B15"
     for c in ("B4", "C4", "B5", "C5"):
@@ -363,7 +341,7 @@ def overview_sheet(wb, tracks):
                 ws.cell(row=r, column=6 + i, value=(f'=SUMIFS({rng("I")},{rng("J")},"{BLOCK[b]}",{rng("B")},"{p1lane}")'
                                                     + (f'+SUMIFS({rng("I")},{rng("J")},"{BLOCK[b]}",{rng("B")},"{lane}")' if "lanes" in t else "")))
             ws.cell(row=r, column=13, value=f"=SUM(F{r}:L{r})")
-            ws.cell(row=r, column=14, value=f'=IF(AND(D{r}=200,E{r}=140,M{r}=340,G{r}=30),"OK","Check")')
+            ws.cell(row=r, column=14, value=f'=IF(AND(D{r}={P1_H},E{r}={P2_H},M{r}={P1_H + P2_H},G{r}=30),"OK","Check")')
             for c in range(1, 15):
                 ws.cell(row=r, column=c).font = F(bold=(c in (13, 14)))
                 ws.cell(row=r, column=c).border = Border(bottom=THIN)
@@ -378,29 +356,28 @@ def readme_sheet(wb):
     lines = [
         ("What this is", "An hour-by-hour lecture plan for each of the 12 finalised tracks: every lecture has a date, time, module, topic, activity "
                          "and any test that falls due. The topics and hours are those of the Detailed Course Plans."),
-        ("Calendar", "Phase 1: 5 lectures a day, Monday to Saturday, 40 teaching days (200 h), 6 Jan to 20 Feb 2026. Phase 2: 10 h a week for 14 weeks "
-                     "(140 h) from 22 Jan 2026, run as 2 lectures a day, Monday to Friday. All dates, as specified."),
+        ("Calendar", "LPU's revised hours. Phase 1: 170 h as 34 teaching days of 5 lectures, Monday to Saturday, from Tue 6 Jan 2026 (ends Fri 13 Feb "
+                     "with no holidays). Phase 2: 120 h as 24 teaching days of 5 lectures, Monday to Saturday, from Thu 22 Jan 2026 (ends Wed 18 Feb)."),
         ("Sheets", "Overview: hours check per track. Settings: start dates, working days, lecture times, holidays (inputs). Calendar: the teaching days. "
                    "T1 to T12: one plan per track. T5 and T6 have two Phase 2 lanes, listed one after the other (filter the Lane column)."),
-        ("Each row", "One 1-hour lecture. 'Lecture' shows its place in the topic (for example 3 of 8). Grey-bordered groups are one day (Phase 1) or one "
-                     "session (Phase 2). Milestones (shaded) are placed on the lecture where a module or test falls due."),
+        ("Each row", "One 1-hour lecture. 'Lecture' shows its place in the topic (for example 3 of 8). Grey-bordered groups are one teaching day. "
+                     "Milestones (shaded) are placed on the lecture where a module or test falls due."),
         ("Changing dates", "Edit the yellow cells in Settings. A different start date, a different working week (for example Monday to Friday), "
                            "or holidays added to the list move every date in every track. The order of topics does not change."),
         ("Inputs to fill", "Yellow columns in the track sheets: Trainer (name), Status (Planned, Delivered, Rescheduled, Cancelled) and Remarks. "
                            "Example: Trainer 'A. Sharma' · Status 'Delivered' · Remarks 'Covered with an extra practice set'."),
         ("Colours", "Blue text = an input you can change. Green text = a value calculated from another sheet. Block column tints match the course-plan colours."),
-        ("Check before use: overlap", "Phase 2 (from 22 Jan) starts while Phase 1 runs (to 20 Feb). That works if the phases are for different cohorts. "
-                                      "For the same students it means about 40 h a week for five weeks, and Phase 2 topics would start before their "
-                                      "Phase 1 prerequisites, the phase gate and the Phase 1 performance buckets."),
-        ("Check before use: year", "The dates are in 2026 as given. If the plan is for January 2027, change the two start dates in Settings: "
-                                   "the 40 days still end on 20 Feb (a Saturday in 2027)."),
-        ("Check before use: holidays", "No holidays are applied, so Phase 1 ends on 20 Feb as specified. Republic Day (26 Jan) falls on a teaching day: "
-                                       "add it and any LPU holidays in Settings and the end dates move."),
-        ("Rhythm", "Phase 1, each day: Placement Core / DSA first (1–4 h), then the track foundation, then AI Literacy (1 h on days 5–19). "
-                   "Phase 2 follows the weekly order of the schedules: specialisation and cloud, then the AI module into the capstone, then interview readiness. "
-                   "DSA practice and coding tests stay AI-off."),
-        ("Note on the weekly schedules", "The Week-by-Week Schedules PDF assumed 10 h a week for both phases. This workbook uses the compressed Phase 1 "
-                                         "calendar above; topic order is the same."),
+        ("Check before use: overlap", "Phase 2 keeps the earlier start date (22 Jan), so it runs while Phase 1 does (to 13 Feb). At 5 hours a day each, "
+                                      "that only works if the phases are for different cohorts (pre-final and final year). For the same students, set the "
+                                      "Phase 2 start date after the Phase 1 gate and buckets: for example Mon 16 Feb 2026 gives an end date of Sat 14 Mar."),
+        ("Check before use: year", "The dates are in 2026 as given. If the plan is for January 2027, change the two start dates in Settings."),
+        ("Check before use: holidays", "No holidays are applied. Republic Day (26 Jan) falls on a teaching day in both phases: add it and any LPU "
+                                       "holidays in Settings and the end dates move."),
+        ("Rhythm", "Phase 1, each day: Placement Core / DSA first (1–2 h; 3–4 h in T7 and T10), then the track foundation, then AI Literacy "
+                   "(1 h on days 5–19). Phase 2: specialisation and cloud on days 1–14, the AI module on days 11–19, the capstone on days 15–23 and "
+                   "interview readiness on days 20–24; the Lower-bucket re-check is on day 12. DSA practice and coding tests stay AI-off."),
+        ("Same days as the schedules", "The Week-by-Week Schedules group these same days into teaching weeks of six days (Phase 1: weeks 1–6, "
+                                       "Phase 2: weeks 7–10)."),
     ]
     r = 4
     for k, v in lines:

@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 RENDER = "scripts/render-pdf.js"
 COMBINED = "LPU_Training_Review_Combined.pdf"
-COMBINED_TITLE = "LPU Technical Training Tracks: Review, 340-Hour Feasibility and Cloud Scope"
+COMBINED_TITLE = "LPU Technical Training Tracks: Review, 290-Hour Feasibility and Cloud Scope"
 
 DOCS = [
     dict(src="site/index.html", out="LPU_Track_Review.pdf",
@@ -38,10 +38,10 @@ DOCS = [
          css="#map .st{margin-bottom:9px} #map .map{padding-top:4px;margin-top:12px} #map .ln{padding-top:26px} "
              "#mix{padding-top:14px} #mix .w{break-inside:avoid} #cm{gap:5px;margin-top:10px!important} "
              "#cm .bar .t{height:15px} #cm .bar{font-size:14px;line-height:1.25}"),
-    dict(src="site-340/index.html", out="LPU_340h_Feasibility_Review.pdf",
-         title="LPU Training Delivery Scope & Track Feasibility Review (340 Hours)",
-         bookmark="2. 340-hour delivery scope & track feasibility",
-         footer="LPU 340-hour delivery scope & track feasibility · Hitbullseye · December 2026",
+    dict(src="site-290/index.html", out="LPU_290h_Feasibility_Review.pdf",
+         title="LPU Training Delivery Scope & Track Feasibility Review (290 Hours)",
+         bookmark="2. 290-hour delivery scope & track feasibility",
+         footer="LPU 290-hour delivery scope & track feasibility · Hitbullseye · December 2026",
          breaks="#ai,#plans,#compare,#add", css=".aim article{break-inside:avoid}"),
     dict(src="site-cloud/index.html", out="LPU_Cloud_Deployment_Addendum.pdf",
          title="Addendum: Cloud Scope (Deployment-Focused): Azure or AWS",
@@ -61,7 +61,7 @@ TPO = dict(src="site-tpo/index.html", out="LPU_Tracks_Proposed_vs_Finalised_TPO.
            title="Technical training tracks: proposed vs finalised (for the LPU Training & Placement Office)",
            bookmarks=[(1, "At a glance"), (2, "Where each proposed track goes"), (3, "What changes in the design"),
                       (4, "Evidence: the 2026 hiring market"), (5, "Evidence: where LPU's offers come from"),
-                      (6, "Feasibility: 340 hours"), (7, "The 12 finalised tracks"),
+                      (6, "Feasibility: 290 hours"), (7, "The 12 finalised tracks"),
                       (10, "The difference it makes"), (11, "Sources and caveats")])
 
 PLANS = dict(src="site-plans/index.html", out="LPU_Track_Course_Plans.pdf",

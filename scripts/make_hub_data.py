@@ -30,7 +30,7 @@ DOCS = [
     ("LPU_Leadership_Summary_Deck.pdf", "Leadership summary deck", "tpo", "The programme on a few slides for LPU leadership."),
     ("LPU_Track_Course_Plans.pdf", "Course plans, all 12 tracks", "content",
      "Every module broken into topics with hours, labs, assessments, outcomes and capstone options."),
-    ("LPU_Track_Weekly_Schedules.pdf", "Week-by-week schedules", "content", "Pacing at about 10 hours a week, with milestones."),
+    ("LPU_Track_Weekly_Schedules.pdf", "Week-by-week schedules", "content", "Teaching weeks of six 5-hour days (Phase 1: weeks 1–6, Phase 2: weeks 7–10), with milestones."),
     ("LPU_Daily_Lecture_Plans.xlsx", "Daily lecture plans (Excel)", "content",
      "Hour-by-hour plan per track with dates; change a start date or add a holiday in the Settings sheet and every date moves."),
     ("LPU_Track_Evaluation_Rubrics.pdf", "Evaluation rubrics and performance buckets", "content",
@@ -42,9 +42,9 @@ DOCS = [
     ("LPU_Track_Project_Recommendations_Set2.pdf", "Projects, set 2 (industry, intermediate to advanced)", "projects",
      "20 more projects per track, each with an industry and a measurable business value."),
     ("LPU_Training_Review_Combined.pdf", "Track review, feasibility and cloud addendum (combined)", "review",
-     "The analysis behind the track structure: recruiter demand, 340-hour feasibility, Azure and AWS scope."),
+     "The analysis behind the track structure: recruiter demand, 290-hour feasibility, Azure and AWS scope."),
     ("LPU_Track_Review.pdf", "Track review", "review", "Evaluation of the proposed tracks against placement and recruiter demand."),
-    ("LPU_340h_Feasibility_Review.pdf", "340-hour feasibility review", "review", "Whether each track fits 200 + 140 hours, and what changed."),
+    ("LPU_290h_Feasibility_Review.pdf", "290-hour feasibility review", "review", "Whether each track fits LPU's revised 170 + 120 hours at 5 hours a day, and what changed."),
     ("LPU_Cloud_Deployment_Addendum.pdf", "Cloud deployment addendum", "review", "Deployment-focused cloud scope on Azure or AWS."),
 ]
 
@@ -104,9 +104,9 @@ REQ = [
       ("textarea", "message", "Message", "Markdown is supported.", True)]),
     ("query", "Question", "Anything else: content, process, tools.",
      "[Question] ", ["track", ("textarea", "details", "Question", "", True)]),
-    ("evaluation", "Phase evaluation summary", "Bucket counts for one batch after the phase gate, the week-6 re-check or Phase 2. Counts only.",
+    ("evaluation", "Phase evaluation summary", "Bucket counts for one batch after the phase gate, the day-12 re-check in Phase 2 or the end of Phase 2. Counts only.",
      "[Evaluation] ", ["track", "lane", "batch",
-      ("dropdown", "round", "Evaluation round", ["Phase 1 (phase gate)", "Week-6 re-check (Phase 2)", "Phase 2 (before the drives)"], True),
+      ("dropdown", "round", "Evaluation round", ["Phase 1 (phase gate)", "Day-12 re-check (Phase 2)", "Phase 2 (before the drives)"], True),
       ("input", "date", "Date", "YYYY-MM-DD: the day the results were final", True),
       ("input", "evaluated", "Students evaluated", "number only", True),
       ("input", "higher", "Higher bucket (A)", "number only", True),
@@ -126,7 +126,7 @@ def field(f, tracks):
         "batch": ("input", "batch", "Batch", "Batch name or section code, for example T1-B2", True),
         "date": ("input", "date", "Date", "YYYY-MM-DD", True),
         "phase": ("dropdown", "phase", "Phase", ["Phase 1", "Phase 2"], True),
-        "seq": ("input", "seq", "Day or session number", "Phase 1 day 1–40, or Phase 2 session 1–70 (shown on the hub's daily plan)", False),
+        "seq": ("input", "seq", "Day number", "Phase 1 day 1–34, or Phase 2 day 1–24 (shown on the hub's daily plan)", False),
     }
     kind, fid, label, extra, req = common[f] if isinstance(f, str) else f
     attrs = {"label": label}
@@ -213,8 +213,8 @@ def main():
         data = dict(
             code=t["code"],
             plan=dict(p1=modules(t["p1"]), p2={ln: modules(m) for ln, m in cp.lanes_of(t).items()}),
-            weekly=dict(p1=[[compact_item(x) for x in wk] for wk in p1w],
-                        p2={ln: [[compact_item(x) for x in wk] for wk in w] for ln, w in p2w.items()}),
+            weekly=dict(p1=[dict(d=list(wk["days"]), x=[compact_item(x) for x in wk["items"]]) for wk in p1w],
+                        p2={ln: [dict(d=list(wk["days"]), x=[compact_item(x) for x in wk["items"]]) for wk in w] for ln, w in p2w.items()}),
             daily=daily,
             rubric=rubric_json(rubrics[t["code"]]),
         )

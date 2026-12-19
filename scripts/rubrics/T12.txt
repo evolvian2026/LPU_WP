@@ -39,7 +39,7 @@ b2: A second simulated engagement as a supporting engineer, the RAG and agent pr
 2: One part works; fragile.
 1: Not working.
 
-@ p2 pr 10 | Simulated customer engagement | Two-week simulated engagement reviewed: discovery, demo, handover
+@ p2 pr 10 | Simulated customer engagement | Three-day simulated engagement reviewed: discovery, demo, handover
 4: Discovery notes turn a vague ask into a scoped problem with success measures; regular updates; a demo the 'customer' accepts; a clean handover with a runbook.
 3: Sound engagement; communication or scoping uneven.
 2: Builds without real discovery; demo unclear.

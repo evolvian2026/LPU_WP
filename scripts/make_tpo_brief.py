@@ -151,12 +151,12 @@ page(f'''<div class="stripe"><i style="background:#D42A1E"></i><i style="backgro
 <h2 style="font-size:16px">At a glance</h2>
 <div class="glance">
 <div class="gl"><p class="k">Tracks</p><p class="b">10, by technology stack</p><p class="a">1 Core + 12, by job lane</p></div>
-<div class="gl"><p class="k">Fit in 340 hours</p><p class="b">2 of 10 tracks</p><p class="a">12 of 12 tracks</p></div>
+<div class="gl"><p class="k">Fit in LPU's 290 hours</p><p class="b">0 of 10 tracks</p><p class="a">12 of 12 tracks</p></div>
 <div class="gl"><p class="k">DSA, aptitude, SQL</p><p class="b">Optional or missing</p><p class="a">Mandatory for every student</p></div>
 <div class="gl"><p class="k">AI skills</p><p class="b">One specialist track</p><p class="a">30 h in all 12 tracks</p></div>
 </div>
 <div class="sec"><h2 style="font-size:16px">The finalised structure</h2>
-<p class="mute" style="font-size:11px;margin-bottom:8px">Every student takes the Placement Core, then one track. Each track is 340 hours: 200 in Phase 1 and 140 in Phase 2.</p>
+<p class="mute" style="font-size:11px;margin-bottom:8px">Every student takes the Placement Core, then one track. Each track is 290 hours, at LPU's revised 5 hours a day: 170 in Phase 1 (34 days) and 120 in Phase 2 (24 days).</p>
 {tiers}</div>
 <div class="sec"><h2 style="font-size:16px">What it changes for placements</h2>
 <div class="pts">
@@ -191,10 +191,10 @@ page(f'''<p class="eb">Proposed vs finalised</p><h2>Where each proposed track go
 # ---------- P3 design comparison
 C=[('How tracks are organised','By technology stack','By job lane, in three tiers','Recruiters hire for roles. Each track now names the roles and recruiters it prepares students for.'),
 ('DSA, aptitude and SQL','An option in #1 and #2 ("DSA / Cloud"); missing elsewhere','70 h Placement Core for every student','They are the first filter in almost every campus drive. No student should reach a drive without them.'),
-('Cloud computing','Added to five tracks, with no limit on scope','One 30 h deployment module on Azure or AWS, only where the job needs it','Frees hours for core skills, and every capstone is deployed live as proof of work.'),
+('Cloud computing','Added to five tracks, with no limit on scope','One 25 h deployment module on Azure or AWS, only where the job needs it','Frees hours for core skills, and every capstone is deployed live as proof of work.'),
 ('"API Lifecycle"','A separate subject in three tracks','API design, testing and integration inside each development track','Freshers are screened on building and testing REST APIs, not on lifecycle governance.'),
 ('AI skills','One specialist track','30 h module in all 12 tracks, plus the GenAI and FDE tracks','Employers now rank AI fluency among the top skills for freshers.<sup>7</sup> Coding tests stay AI-off, as campus tests are.'),
-('Fit in 340 hours','2 of 10 tracks fit','12 of 12, on one 200 + 140 h template','No track runs out of time before DSA, the capstone or interview preparation.'),
+('Fit in 290 hours','0 of 10 fit (2 fitted the earlier 340 h)','12 of 12, on one 170 + 120 h template','No track runs out of time before DSA, the capstone or interview preparation.'),
 ('Entry','Open to all','Premium tracks (T10, T11, T12) by assessment: T10 about 6%, T11 and T12 about 3% each','Advanced tracks keep the pace that product companies and GCCs test at.'),
 ('Proof of work','Not specified','A deployed capstone on GitHub and one industry certification per track','Only 4.3% of tech postings are tagged entry-level;<sup>4</sup> visible work sets candidates apart.'),
 ('Hiring lanes covered','No .NET or enterprise-platform lane','.NET Full Stack and Enterprise Platforms added','Both are large fresher intakes at LPU\'s mass recruiters.'),
@@ -252,68 +252,68 @@ page(f'''<p class="eb">The evidence · 2 of 2</p><h2>Where LPU's offers come fro
 <p class="mute" style="font-size:11px">Most of LPU's offers come from segment A, where the premium bands test strong full stack plus medium DSA. In the proposal, DSA was optional in the two largest-volume tracks, and cloud and API add-ons took the hours that DSA, the capstone and interview preparation need. The next page shows the effect on hours.</p></div>''')
 
 # ---------- P6 hours
-HR=[('1 · Java Full Stack + (DSA / Cloud)',405,'over'),('2 · Python Full Stack + (DSA / Cloud)',365,'tight'),('3 · DSA + DevOps + Cloud + API',390,'no'),('4 · MERN + DevOps + Cloud + API',440,'over'),('5 · QA Automation & SDET using AI',330,'fit'),('6 · Adv. DSA + Sys. Design + Cloud/API',410,'over'),('7 · Applied GenAI & Agentic AI',350,'tight'),('8 · Forward Deployed & Solutions',400,'no'),('9 · Cybersecurity & Secure Cloud',330,'fit'),('10 · Data Engineering & Analytics',390,'over')]
+HR=[('1 · Java Full Stack + (DSA / Cloud)',405,'over'),('2 · Python Full Stack + (DSA / Cloud)',365,'over'),('3 · DSA + DevOps + Cloud + API',390,'no'),('4 · MERN + DevOps + Cloud + API',440,'over'),('5 · QA Automation & SDET using AI',330,'tight'),('6 · Adv. DSA + Sys. Design + Cloud/API',410,'over'),('7 · Applied GenAI & Agentic AI',350,'over'),('8 · Forward Deployed & Solutions',400,'no'),('9 · Cybersecurity & Secure Cloud',330,'tight'),('10 · Data Engineering & Analytics',390,'over')]
 COL={'over':'#D42A1E','tight':'#B87D00','no':'#8E1B12','fit':'#00804A'}
-W={'over':'over','tight':'tight','no':'not viable','fit':'fits'}
-hb=''.join(f'<div class="br" style="--lw:210px;--vw:150px"><span class="l">{E(n)}</span><div class="tk"><div class="fl" style="width:{h/460*100:.1f}%;background:{COL[s]}"></div><div class="mk" style="left:{340/460*100:.1f}%"></div></div><span class="v">~{h} h · {round(h/340*100)}% · {W[s]}</span></div>' for n,h,s in HR)
+W={'over':'over','tight':'over (fitted 340)','no':'not viable','fit':'fits'}
+hb=''.join(f'<div class="br" style="--lw:210px;--vw:150px"><span class="l">{E(n)}</span><div class="tk"><div class="fl" style="width:{h/460*100:.1f}%;background:{COL[s]}"></div><div class="mk" style="left:{290/460*100:.1f}%"></div></div><span class="v">~{h} h · {round(h/290*100)}% · {W[s]}</span></div>' for n,h,s in HR)
 def sg(x,c): return f'<div class="sg {c}" style="flex:{x}">{x}</div>'
-page(f'''<p class="eb">Feasibility</p><h2>Only 2 of the 10 proposed tracks fit 340 hours; all 12 finalised tracks do</h2>
-<p class="lede">Hours each proposed track needs to make a typical pre-final-year student job-ready, including DSA and about 45 hours of capstone and interview preparation. Hitbullseye planning estimates.</p>
-<div class="ch"><div class="lgd"><span><i class="sw" style="background:#00804A"></i>Fits</span><span><i class="sw" style="background:#B87D00"></i>Tight</span><span><i class="sw" style="background:#D42A1E"></i>Over</span><span><i class="sw" style="background:#8E1B12"></i>Not viable as written</span><span><i class="sw" style="background:#14161B;width:3px"></i>340-hour budget</span></div>{hb}</div>
+page(f'''<p class="eb">Feasibility</p><h2>None of the 10 proposed tracks fits LPU's 290 hours; all 12 finalised tracks do</h2>
+<p class="lede">Hours each proposed track needs to make a typical pre-final-year student job-ready, including DSA and about 45 hours of capstone and interview preparation, against LPU's revised 290 hours (170 + 120, at 5 hours a day). Two tracks that fitted the earlier 340 hours are now about 14% over. Hitbullseye planning estimates.</p>
+<div class="ch"><div class="lgd"><span><i class="sw" style="background:#00804A"></i>Fits</span><span><i class="sw" style="background:#B87D00"></i>Over, fitted 340 h</span><span><i class="sw" style="background:#D42A1E"></i>Over</span><span><i class="sw" style="background:#8E1B12"></i>Not viable as written</span><span><i class="sw" style="background:#14161B;width:3px"></i>290-hour budget</span></div>{hb}</div>
 <div class="sec"><h3 style="font-size:14px">Why most proposed tracks run over</h3>
 <table><colgroup><col style="width:34%"><col style="width:66%"></colgroup>
 <tr><td class="d">Add-ons on top of a full stack</td><td>Cloud, DevOps and API Lifecycle sit on top of a complete stack in #1, #3, #4 and #6, so DSA or the capstone gets squeezed.</td></tr>
 <tr><td class="d">DSA dropped to make room</td><td>Where DSA is an option, students who skip it fail the coding screen that opens most drives.</td></tr>
 <tr><td class="d">#3 and #8 not viable as written</td><td>#3 packs four subjects into one track. #8 asks for full stack, GenAI and solutioning in one track; as T12 it fits by sharing its AI content with T11.</td></tr></table></div>
-<div class="sec"><h3 style="font-size:14px">The finalised tracks: one 340-hour template for all 12</h3>
-<div class="tpl"><div class="phl"><p style="flex:200">Phase 1 · 200 h</p><p style="flex:140">Phase 2 · 140 h</p></div>
-<div class="tb"><div class="tph" style="flex:200">{sg(70,'s-core')}{sg(15,'s-ai')}{sg(115,'s-fnd')}</div><div class="tph" style="flex:140">{sg(80,'s-spc')}{sg(15,'s-ai')}{sg(30,'s-cap')}{sg(15,'s-int')}</div></div>
-<div class="tlg"><p><i class="sw s-core"></i>Placement Core 70: DSA 45, SQL 15, CS/Git/Linux 10</p><p><i class="sw s-ai"></i>AI module 15 + 15</p><p><i class="sw s-fnd"></i>Track foundation 115</p>
-<p><i class="sw s-spc"></i>Specialisation 80 (includes cloud where used)</p><p><i class="sw s-cap"></i>Deployed capstone 30</p><p><i class="sw s-int"></i>Interview preparation 15</p></div></div>
-<p class="small" style="margin-top:8px">Aptitude and soft skills run alongside, outside the 340 hours. A gate test between the phases confirms each student's track and places them in a Higher or Lower performance bucket; the Lower bucket gets an improvement plan and a re-check.</p></div>''')
+<div class="sec"><h3 style="font-size:14px">The finalised tracks: one 290-hour template for all 12</h3>
+<div class="tpl"><div class="phl"><p style="flex:170">Phase 1 · 170 h · 34 days</p><p style="flex:120">Phase 2 · 120 h · 24 days</p></div>
+<div class="tb"><div class="tph" style="flex:170">{sg(60,'s-core')}{sg(15,'s-ai')}{sg(95,'s-fnd')}</div><div class="tph" style="flex:120">{sg(65,'s-spc')}{sg(15,'s-ai')}{sg(25,'s-cap')}{sg(15,'s-int')}</div></div>
+<div class="tlg"><p><i class="sw s-core"></i>Placement Core 60: DSA 40, SQL 12, CS/Git/Linux 8</p><p><i class="sw s-ai"></i>AI module 15 + 15</p><p><i class="sw s-fnd"></i>Track foundation 95</p>
+<p><i class="sw s-spc"></i>Specialisation 65 (includes cloud where used)</p><p><i class="sw s-cap"></i>Deployed capstone 25</p><p><i class="sw s-int"></i>Interview preparation 15</p></div></div>
+<p class="small" style="margin-top:8px">Aptitude and soft skills run alongside, outside the 290 hours. A gate test between the phases confirms each student's track and places them in a Higher or Lower performance bucket; the Lower bucket gets an improvement plan and a re-check.</p></div>''')
 
 # ---------- P7-9 cards
-K=[('T1','Java Full Stack',1,'From #1 · kept',16,'Azure · 30 h',
+K=[('T1','Java Full Stack',1,'From #1 · kept',16,'Azure · 25 h',
 'Java / full-stack developer trainee (GenC, ASE, SE and their premium bands)','Cognizant, Capgemini, Accenture, Infosys, TCS, Wipro, HCLTech, LTIMindtree',
 'Mass recruiters give LPU its largest offer volume, and full stack plus DSA is what their premium bands test. GenC to GenC Next roughly doubles the offer.<sup>9,10</sup>',
-'DSA is no longer an option; it sits in the Core for everyone. Adds a React front end, REST, JPA, JUnit and Docker. Cloud is limited to 30 h of deployment.',
+'DSA is no longer an option; it sits in the Core for everyone. Adds a React front end, REST, JPA, JUnit and Docker. Cloud is limited to 25 h of deployment.',
 'Deployed full-stack capstone on GitHub · AZ-900 or AWS Cloud Practitioner'),
-('T2','.NET Full Stack',1,'New track',6,'AWS · 30 h',
+('T2','.NET Full Stack',1,'New track',6,'AWS · 25 h',
 '.NET developer trainee, associate software engineer (.NET), full stack (.NET + Angular)','Microsoft practices of Capgemini, Accenture, Cognizant, Infosys, TCS, Wipro, HCLTech, LTIMindtree; .NET-based BFSI GCCs',
 'These practices hire C#/.NET freshers in volume, and Java training only partly fits their rounds. The proposal had no lane for them.',
 'Not in the proposal. C#, ASP.NET Core, Angular and SQL, deployed on AWS.',
 'Deployed .NET capstone · deployment practical · AWS Cloud Practitioner (optional)'),
-('T3','JavaScript Full Stack',1,'From #4 · refocused',8,'Azure · 30 h',
+('T3','JavaScript Full Stack',1,'From #4 · refocused',8,'Azure · 25 h',
 'Front-end, React and MERN full-stack developer trainee','Digital practices of services firms, product start-ups, GCC web teams',
 'A medium-volume lane in services firms\' digital practices and start-ups. React is also T1\'s front end, so the skills carry across. As proposed, #4 needed ~440 h, 29% over budget.',
 'DevOps, Cloud and "API Lifecycle" add-ons removed. Adds TypeScript, Next.js, testing and basic CI.',
 'Deployed full-stack capstone · AZ-900 or AWS Cloud Practitioner'),
-('T4','Software Testing &amp; SDET with AI',1,'From #5 · kept',10,'Azure · 15 h',
+('T4','Software Testing &amp; SDET with AI',1,'From #5 · kept',10,'Azure · 12 h',
 'SDET, QA automation engineer, test engineer trainee','Testing practices of services firms; product companies and GCCs',
-'High, steady fresher demand, and the track already fitted 340 h. Automation and AI-assisted test generation set students apart from manual-QA applicants.',
+'High, steady fresher demand, and the track came closest to the budget (it fitted the earlier 340 h). Automation and AI-assisted test generation set students apart from manual-QA applicants.',
 'Positioned as SDET, not manual QA: Selenium/Playwright, API testing with Postman/RestAssured, tests run in CI.',
 'Automation framework on GitHub · ISTQB Foundation'),
-('T5','Data Analytics &amp; Engineering',1,'From #10 · two lanes',14,'Engineer lane: Azure · 10 h',
+('T5','Data Analytics &amp; Engineering',1,'From #10 · two lanes',14,'Engineer lane: Azure · 8 h',
 'Business / data analyst, BI developer, data engineer trainee','Mu Sigma, Fractal, Tiger Analytics, LatentView, ZS; Big 4 and GCC data teams',
 'Python (28.2%) and SQL (21.6%) are the most requested skills, and data engineering\'s share of postings nearly doubled, from 4.3% to 7.7%.<sup>4</sup>',
-'Split into an analyst lane (SQL, Excel, Power BI, Python, statistics; open to non-CSE students) and an engineer lane (Spark, Databricks, Airflow, dbt). ~390 h brought to 340.',
+'Split into an analyst lane (SQL, Excel, Power BI, Python, statistics; open to non-CSE students) and an engineer lane (Spark, Databricks, Airflow, dbt). ~390 h brought to 290.',
 'Dashboard or pipeline capstone · PL-300 or Databricks Data Engineer Associate'),
 ('T6','Enterprise Platforms',1,'New track',10,'No cloud module',
 'Salesforce / ServiceNow developer or admin, SAP associate consultant, implementation engineer','Platform practices of Accenture, Deloitte, Capgemini, Infosys, Cognizant and the Big 4',
 'A large fresher intake the proposal did not reach. Its lower coding barrier opens it to BCA and B.Sc students, so it adds offers instead of moving them between tracks.',
 'Not in the proposal. Takes over the solutions-engineering aim of #8 and points it at roles that hire in volume.',
 'Platform capstone · Salesforce Admin/PD1 or ServiceNow CSA'),
-('T7','DSA, DevOps &amp; Cloud',2,'From #3 · rescoped',10,'AWS · ~65 h',
+('T7','DSA, DevOps &amp; Cloud',2,'From #3 · rescoped',10,'AWS · ~53 h',
 'DevOps / cloud engineer trainee, build &amp; release engineer','Product companies, GCCs and services firms\' cloud practices',
 'Employers rank cloud and DevOps among the top skills,<sup>7</sup> and these roles\' coding rounds are DSA-heavy. As proposed, #3 packed four subjects into ~390 h.',
-'"API Lifecycle" removed and cloud limited to deployment and hosting. DSA kept at depth (95 h) alongside CI/CD, containers and monitoring.',
+'"API Lifecycle" removed and cloud limited to deployment and hosting. DSA kept at depth (84 h) alongside CI/CD, containers and monitoring.',
 'Automated deployment pipeline capstone · AZ-900 or AWS Cloud Practitioner'),
-('T8','Cybersecurity &amp; Secure Cloud',2,'From #9 · kept',7,'Azure or AWS · 25 h',
+('T8','Cybersecurity &amp; Secure Cloud',2,'From #9 · kept',7,'Azure or AWS · 21 h',
 'SOC analyst, VAPT associate, GRC analyst, cloud security trainee','Big 4 (Deloitte, PwC, EY, KPMG), managed security providers, security product firms',
-'AI, cloud and cybersecurity are driving IT job demand,<sup>8</sup> and employers rank cyber awareness among the top skills.<sup>7</sup> It fitted 340 h as proposed.',
-'Built around named roles and lab work on a cyber range. Cloud content is 25 h on securing deployments.',
+'AI, cloud and cybersecurity are driving IT job demand,<sup>8</sup> and employers rank cyber awareness among the top skills.<sup>7</sup> It fitted the earlier 340 h as proposed; trimmed to 290.',
+'Built around named roles and lab work on a cyber range. Cloud content is 21 h on securing deployments.',
 'Lab portfolio and incident write-ups · CompTIA Security+'),
-('T9','Python Backend &amp; AI Apps',2,'From #2 · restructured',7,'AWS · 30 h',
+('T9','Python Backend &amp; AI Apps',2,'From #2 · restructured',7,'AWS · 25 h',
 'Python backend developer, AI application developer trainee','GCCs, product firms and analytics firms building data and AI features',
 'Python is the most requested skill (28.2%),<sup>4</sup> but that demand comes from data and AI work, not Django full stack, which has thin campus demand.',
 'Python full stack (Django) replaced by backend APIs (FastAPI/Django), SQL and LLM API integration. Feeds T5, T11 and T12.',
@@ -321,17 +321,17 @@ K=[('T1','Java Full Stack',1,'From #1 · kept',16,'Azure · 30 h',
 ('T10','Product Engineering',3,'From #6 · by assessment',6,'No cloud module',
 'SDE / SDE intern / engineer trainee','Amazon, Microsoft, Google, Bosch, Zscaler, other GCCs and product firms',
 'Few offers but the highest CTCs, and they shape LPU\'s brand. GCCs\' share of fresher hiring rose from 8% to 11%;<sup>3</sup> their rounds test medium–hard DSA and CS fundamentals.',
-'Cloud and API add-ons removed (~410 h to 340). Adds OS, DBMS, networks, low-level design and mock interviews. Entry by assessment, top ~5–8%.',
+'Cloud and API add-ons removed (~410 h to 290). Adds OS, DBMS, networks, low-level design and mock interviews. Entry by assessment, top ~5–8%.',
 'Competitive programming record · system-design project'),
-('T11','Applied GenAI &amp; Agentic AI Engineering',3,'From #7 · kept · by assessment',3,'AWS · 10 h',
+('T11','Applied GenAI &amp; Agentic AI Engineering',3,'From #7 · kept · by assessment',3,'AWS · 8 h',
 'AI application engineer trainee (RAG, agents, evaluation, LLMOps)','GCCs and product firms with AI teams; services firms\' AI practices',
 'Agentic AI is the fastest-rising demand,<sup>6</sup> and about two-thirds of GCC hiring asks for AI, data or automation skills.<sup>3</sup> Fresher seats are few, so entry is by assessment.',
 'Python and ML basics required at entry. Adds fine-tuning, open-weight models and LLMOps. Shares about three-quarters of its content with T12.',
 'Deployed RAG or agent capstone with evaluations'),
-('T12','Forward Deployed Engineering (FDE)',3,'From #8 · kept separate · by assessment',3,'AWS · 10 h',
+('T12','Forward Deployed Engineering (FDE)',3,'From #8 · kept separate · by assessment',3,'AWS · 8 h',
 'Forward-deployed engineer, AI deployment / solutions engineer, customer engineer trainee','AI product companies and start-ups with forward-deployed roles; GCC AI-enablement teams; services firms\' AI and consulting practices',
 'Kept as its own track at LPU\'s request. Firms rolling out AI need engineers who can build on a customer\'s data and systems and explain the result. The title is still rare in campus hiring, so batches stay small and entry is by assessment.',
-'Rescoped from ~400 h to 340 by sharing about three-quarters of its content with T11. Adds web front ends, data integration, customer discovery and deployment into a customer\'s cloud. Volume solutions roles stay with T6.',
+'Rescoped from ~400 h to 290 by sharing about three-quarters of its content with T11. Adds web front ends, data integration, customer discovery and deployment into a customer\'s cloud. Volume solutions roles stay with T6.',
 'Partner-organisation capstone, deployed and measured · customer-case interview')]
 def card(k):
     c,n,t,o,s,cl,ro,re_,why,ch,pf=k
@@ -386,7 +386,7 @@ page(f'''<p class="eb">Sources and caveats</p><h2>Sources</h2>
 <p class="mute" style="font-size:11px;margin-top:6px">• Market figures come from 2026 press coverage of foundit, PrepNPlaced and TeamLease EdTech reports. Their samples differ, so read them as direction rather than precise measures.</p>
 <p class="mute" style="font-size:11px;margin-top:6px">• LPU figures come from public and aggregator sources, which don't always agree. Recruiter-segment weights and the cohort mix are working assumptions until DCS drive data confirms them.</p>
 <p class="mute" style="font-size:11px;margin-top:6px">• Hour estimates for the proposed tracks are Hitbullseye planning estimates for a typical pre-final-year student, to be recalibrated after the Phase 1 diagnostic.</p>
-<p class="mute" style="font-size:11px;margin-top:6px">• Full detail is in the three supporting documents: the Track Review, the 340-hour Feasibility Review and the Cloud Scope Addendum.</p></div>''')
+<p class="mute" style="font-size:11px;margin-top:6px">• Full detail is in the three supporting documents: the Track Review, the 290-hour Feasibility Review and the Cloud Scope Addendum.</p></div>''')
 
 N=len(pages)
 FT='Technical training tracks: proposed vs finalised · Hitbullseye for LPU · December 2026'
