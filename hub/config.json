@@ -12,8 +12,8 @@
     "p2Pattern": "0000001",
     "p2Days": 24,
     "_pattern": "Seven digits, Monday to Sunday; 1 = no class. 0000001 = Monday to Saturday; 0000011 = Monday to Friday.",
-    "holidays": [],
-    "_holidays": "Dates with no class, for example \"2026-01-26\". Every later session moves to the next working day, in every track, exactly as in the Excel plan."
+    "holidays": ["2026-01-26", "2026-03-04"],
+    "_holidays": "Dates with no class: Republic Day (2026-01-26) and Holi (2026-03-04) are set. Add LPU holidays or exam days the same way. Every later teaching day moves to the next working day, in every track, exactly as in the Excel plan."
   },
   "contacts": [
     {"role": "Programme lead", "org": "Hitbullseye", "name": "To be assigned", "email": "", "owns": "Overall delivery, scope, quality and escalations at level 3."},

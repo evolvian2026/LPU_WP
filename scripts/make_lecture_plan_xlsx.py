@@ -32,6 +32,7 @@ P1_H, P2_H = P1_DAYS * P1_HPD, P2_DAYS * P2_HPD  # 170, 120
 P1_SLOTS = ["09:00–10:00", "10:00–11:00", "11:15–12:15", "12:15–13:15", "14:00–15:00"]
 P2_SLOTS = list(P1_SLOTS)
 HOLIDAY_ROWS = 20
+HOLIDAYS = [(dt.date(2026, 1, 26), "Republic Day (Phase 1)"), (dt.date(2026, 3, 4), "Holi (Phase 2)")]
 
 SHEET = {"T1": "T1 Java", "T2": "T2 .NET", "T3": "T3 JavaScript", "T4": "T4 SDET", "T5": "T5 Data", "T6": "T6 Enterprise Platforms",
          "T7": "T7 DSA DevOps Cloud", "T8": "T8 Cybersecurity", "T9": "T9 Python & AI", "T10": "T10 Product Eng", "T11": "T11 GenAI", "T12": "T12 FDE"}
@@ -192,18 +193,22 @@ def settings_sheet(wb):
 
     ws["A18"] = "Holidays (no class on these dates)"
     ws["A18"].font = F(bold=True, size=11)
-    ws["A19"], ws["B19"] = "#", "Date"
-    for c in ("A19", "B19"):
+    ws["A19"], ws["B19"], ws["C19"] = "#", "Date", "Holiday"
+    for c in ("A19", "B19", "C19"):
         ws[c].font = F(bold=True)
     for i in range(HOLIDAY_ROWS):
         ws.cell(row=20 + i, column=1, value=i + 1).font = F(color="4A5160")
         c = ws.cell(row=20 + i, column=2)
         c.fill, c.font, c.number_format = INPUT_FILL, F(color=BLUE), "dd-mmm-yyyy"
-    ws["C20"] = ("Empty by default, so Phase 1 ends on Fri 13 Feb 2026. Add Republic Day (Mon 26 Jan, Phase 1), Holi (Wed 4 Mar, Phase 2) and any LPU holidays or exam days here: "
-                 "each later class moves to the next working day and the end dates above update.")
-    ws["C20"].font = F(color="B87D00")
-    ws["C20"].alignment = WRAP
-    ws.merge_cells("C20:G24")
+        n = ws.cell(row=20 + i, column=3)
+        n.fill, n.font = INPUT_FILL, F(color=BLUE)
+        if i < len(HOLIDAYS):
+            c.value, n.value = HOLIDAYS[i]
+    ws["C18"] = ("Republic Day (Mon 26 Jan) and Holi (Wed 4 Mar) are set, so Phase 1 ends on Sat 14 Feb and Phase 2 on Mon 16 Mar 2026. "
+                 "Add LPU holidays or exam days in the empty rows: each later class moves to the next working day and the end dates above update.")
+    ws["C18"].font = F(color="B87D00")
+    ws["C18"].alignment = WRAP
+    ws.row_dimensions[18].height = 46
     for col, w in zip("ABCDEFG", [30, 16, 60, 2, 10, 6, 14]):
         ws.column_dimensions[col].width = w
     return ws
@@ -363,8 +368,8 @@ def readme_sheet(wb):
     lines = [
         ("What this is", "An hour-by-hour lecture plan for each of the 12 finalised tracks: every lecture has a date, time, module, topic, activity "
                          "and any test that falls due. The topics and hours are those of the Detailed Course Plans."),
-        ("Calendar", "LPU's revised hours. Phase 1: 170 h as 34 teaching days of 5 lectures, Monday to Saturday, from Tue 6 Jan 2026 (ends Fri 13 Feb "
-                     "with no holidays). Phase 2: 120 h as 24 teaching days of 5 lectures, Monday to Saturday, from Mon 16 Feb 2026 (ends Sat 14 Mar): the same students, straight after Phase 1."),
+        ("Calendar", "LPU's revised hours. Phase 1: 170 h as 34 teaching days of 5 lectures, Monday to Saturday, from Tue 6 Jan 2026 (ends Sat 14 Feb "
+                     "with Republic Day off). Phase 2: 120 h as 24 teaching days of 5 lectures, Monday to Saturday, from Mon 16 Feb 2026 (ends Mon 16 Mar with Holi off): the same students, straight after Phase 1."),
         ("Sheets", "Overview: hours check per track. Settings: start dates, working days, lecture times, holidays (inputs). Calendar: the teaching days. "
                    "T1 to T12: one plan per track. T5 and T6 have two Phase 2 lanes, listed one after the other (filter the Lane column)."),
         ("Each row", "One 1-hour lecture. 'Lecture' shows its place in the topic (for example 3 of 8). Grey-bordered groups are one teaching day. "
@@ -374,12 +379,12 @@ def readme_sheet(wb):
         ("Inputs to fill", "Yellow columns in the track sheets: Trainer (name), Status (Planned, Delivered, Rescheduled, Cancelled) and Remarks. "
                            "Example: Trainer 'A. Sharma' · Status 'Delivered' · Remarks 'Covered with an extra practice set'."),
         ("Colours", "Blue text = an input you can change. Green text = a value calculated from another sheet. Block column tints match the course-plan colours."),
-        ("Phase order", "Phase 2 is for the same students, so it starts after Phase 1: the phase gate is on Phase 1 day 34 (Fri 13 Feb), buckets are set "
-                        "on Sat 14 Feb, and Phase 2 starts Mon 16 Feb. Settings row 16 shows Clash if holidays push Phase 1 past the Phase 2 start date; "
-                        "move the Phase 2 start date if so. One holiday in Phase 1 (such as Republic Day) still leaves room."),
+        ("Phase order", "Phase 2 is for the same students, so it starts after Phase 1: the phase gate is on Phase 1 day 34 (Sat 14 Feb), buckets are set "
+                        "before Phase 2 starts on Mon 16 Feb. Settings row 16 shows Clash if holidays push Phase 1 past the Phase 2 start date; "
+                        "move the Phase 2 start date if so. With Republic Day set there is no spare day: one more Phase 1 holiday means moving Phase 2."),
         ("Check before use: year", "The dates are in 2026 as given. If the plan is for January 2027, change the two start dates in Settings."),
-        ("Check before use: holidays", "No holidays are applied. Republic Day (Mon 26 Jan) falls in Phase 1 and Holi (Wed 4 Mar) in Phase 2: add them and any LPU "
-                                       "holidays in Settings and the end dates move."),
+        ("Check before use: holidays", "Republic Day (Mon 26 Jan, Phase 1) and Holi (Wed 4 Mar, Phase 2) are applied. Add LPU's own holidays and exam days "
+                                       "in Settings and the end dates move."),
         ("Rhythm", "Phase 1, each day: Placement Core / DSA first (1–2 h; 3–4 h in T7 and T10), then the track foundation, then AI Literacy "
                    "(1 h on days 5–19). Phase 2: specialisation and cloud on days 1–14, the AI module on days 11–19, the capstone on days 15–23 and "
                    "interview readiness on days 20–24; the Lower-bucket re-check is on day 12. DSA practice and coding tests stay AI-off."),
