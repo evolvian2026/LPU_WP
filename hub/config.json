@@ -13,6 +13,8 @@
     "p2Days": 24,
     "_pattern": "Seven digits, Monday to Sunday; 1 = no class. 0000001 = Monday to Saturday; 0000011 = Monday to Friday.",
     "holidays": ["2026-01-26", "2026-03-04"],
+    "dayNames": {"2026-01-26": "Republic Day", "2026-03-04": "Holi", "2026-02-16": "Bucket day: performance buckets are set after the phase gate (no class)"},
+    "_dayNames": "Optional names for holidays and other no-class days, shown on the calendar, the Today page and the home page. A name alone does not cancel a class: add the date to holidays for that.",
     "_holidays": "Dates with no class: Republic Day (2026-01-26) and Holi (2026-03-04) are set. Add LPU holidays or exam days the same way. Every later teaching day moves to the next working day, in every track, exactly as in the Excel plan."
   },
   "contacts": [

@@ -52,7 +52,7 @@ function buildCal() {
   const p = S.cfg.programme, hol = new Set(p.holidays || []);
   const p1 = series(p.p1Start, p.p1Pattern, p.p1Days, hol), p2 = series(p.p2Start, p.p2Pattern, p.p2Days ?? p.p2Sessions, hol);
   S.cal = {
-    p1, p2, hol, i1: new Map(p1.map((d, i) => [d, i + 1])), i2: new Map(p2.map((d, i) => [d, i + 1])),
+    p1, p2, hol, names: p.dayNames || {}, i1: new Map(p1.map((d, i) => [d, i + 1])), i2: new Map(p2.map((d, i) => [d, i + 1])),
     start: [p1[0], p2[0]].sort()[0], end: [p1.at(-1), p2.at(-1)].sort()[1],
   };
 }
@@ -68,8 +68,8 @@ function dayStatus(d) {
   }
   if (d < c.start) return `Before the programme: starts in ${D.diff(d, c.start)} days`;
   if (d > c.end) return `Programme complete: ended ${D.fmt(c.end)}`;
-  if (c.hol.has(d)) return 'Holiday: no class';
-  return 'No class today';
+  if (c.hol.has(d)) return c.names[d] ? `Holiday: ${c.names[d]}` : 'Holiday: no class';
+  return c.names[d] || 'No class today';
 }
 function slotTime(ph, slot) { return (ph === '1' ? S.cat.slots.p1 : S.cat.slots.p2)[slot - 1] || ''; }
 
@@ -481,15 +481,15 @@ async function calendar(_, q) {
     const d = D.add(start, i);
     if (i >= 35 && d.slice(0, 7) !== m) break;
     const a = S.cal.i1.get(d), b = S.cal.i2.get(d), e = byDate[d] || [];
-    cells += `<a class="c ${d.slice(0, 7) !== m ? 'out' : ''} ${S.cal.hol.has(d) ? 'hol' : ''} ${d === S.asOf ? 'ref' : ''}" href="#/today?d=${d}" title="${esc(dayStatus(d))}">
-      <span class="n">${Number(d.slice(8))}</span>${a ? `<span class="tag p1">P1 · D${a}</span>` : ''}${b ? `<span class="tag p2">P2 · S${b}</span>` : ''}${S.cal.hol.has(d) ? '<span class="small mute">Holiday</span>' : ''}
+    cells += `<a class="c ${d.slice(0, 7) !== m ? 'out' : ''} ${S.cal.hol.has(d) || (!a && !b && S.cal.names[d]) ? 'hol' : ''} ${d === S.asOf ? 'ref' : ''}" href="#/today?d=${d}" title="${esc(dayStatus(d))}">
+      <span class="n">${Number(d.slice(8))}</span>${a ? `<span class="tag p1">P1 · D${a}</span>` : ''}${b ? `<span class="tag p2">P2 · D${b}</span>` : ''}${S.cal.hol.has(d) ? `<span class="small mute">${esc(S.cal.names[d] || 'Holiday')}</span>` : (!a && !b && S.cal.names[d] ? `<span class="small mute">${esc(S.cal.names[d].split(':')[0])}</span>` : '')}
       ${e.length ? `<span class="msx">${ic('flag', 12)}${e.length} milestone${e.length > 1 ? 's' : ''}</span>` : ''}</a>`;
   }
   const monthMs = ms.filter(e => e.date.startsWith(m));
   main().innerHTML = `
   ${pageHead(`${ic('calendar', 14)}Calendar`, new Date(D.p(first)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }), `Teaching days for all tracks: both phases run 5 hours a day, Monday to Saturday. Click a day for its sessions. Holidays and start dates are set in <a href="#/help#dates">config.json</a>.`,
     `<div class="seg"><button onclick="location.hash='#/calendar?m=${prevM}'" aria-label="Previous month">${ic('left', 16)}</button><button onclick="location.hash='#/calendar?m=${S.asOf.slice(0, 7)}'">As-of month</button><button onclick="location.hash='#/calendar?m=${nextM}'" aria-label="Next month">${ic('right', 16)}</button></div>`)}
-  <div class="filters"><span class="legend" style="margin:0"><span><span class="tag p1">P1</span> Phase 1 day</span><span><span class="tag p2">P2</span> Phase 2 day</span><span style="color:var(--red)">${ic('flag', 13)} milestone</span><span><span class="dot" style="background:var(--accent)"></span> as-of date</span></span></div>
+  <div class="filters"><span class="legend" style="margin:0"><span><span class="tag p1">P1</span> Phase 1 day</span><span><span class="tag p2">P2</span> Phase 2 day</span><span style="color:var(--red)">${ic('flag', 13)} milestone</span><span><span class="dot" style="background:var(--accent)"></span> as-of date</span><span><span class="dot" style="background:var(--banner-bg);box-shadow:0 0 0 1px var(--line)"></span> holiday or no-class day</span></span></div>
   <div class="cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div class="dh">${x}</div>`).join('')}${cells}</div>
   <div class="sec"><div class="sec-h"><h2>Milestones this month</h2><a class="more" href="#/milestones">All milestones ${ic('arrow', 14)}</a></div><div class="card">${timeline(monthMs)}</div></div>`;
 }
@@ -966,7 +966,9 @@ function help() {
     <p>Open <a href="${esc(editUrl)}" target="_blank" rel="noopener">hub/config.json on GitHub</a>, edit and commit. The site redeploys in about a minute and every date in every track moves, by the same rule as the Excel plan.</p>
     <ul class="tick"><li><code>p1Start</code> / <code>p2Start</code>: first teaching day of each phase (YYYY-MM-DD). Current: ${esc(c.programme.p1Start)} and ${esc(c.programme.p2Start)}.</li>
     <li><code>p1Pattern</code> / <code>p2Pattern</code>: seven digits Monday to Sunday, 1 = no class.</li>
-    <li><code>holidays</code>: for example <code>["2026-01-26", "2026-03-04"]</code>. Each later teaching day moves to the next working day. Both phases run 34 + 24 days of 5 hours (<code>p1Days</code> / <code>p2Days</code>); if Phase 2 is for the same students as Phase 1, set <code>p2Start</code> after Phase 1 ends.</li></ul>
+    <li><code>holidays</code>: for example <code>["2026-01-26", "2026-03-04"]</code>. Each later teaching day moves to the next working day.</li>
+    <li><code>dayNames</code>: names shown for holidays and other no-class days, for example <code>{"2026-01-26": "Republic Day"}</code>.</li>
+    <li>Both phases run 34 + 24 days of 5 hours (<code>p1Days</code> / <code>p2Days</code>); Phase 2 is for the same students, so keep <code>p2Start</code> after Phase 1 ends. If holidays push Phase 1 later, move <code>p2Start</code> and the bucket day in <code>dayNames</code> with it, and do the same in the Excel Settings sheet.</li></ul>
     <p class="small mute">The <b>As of</b> date at the top lets anyone look at the programme as on another day, for example to plan next week. It does not change anything for others.</p></div>
   <div class="grid g2 sec">
     <div class="card"><h3>Raising and handling requests</h3><ul class="tick"><li>Anyone with a free GitHub account can raise a request; give the operations team "triage" or "write" access to label and close.</li><li>Watch the repository on GitHub (Watch → Custom → Issues) to get email for every new request.</li><li>The desk and notice board refresh automatically about a minute after any change on GitHub. "Refresh from GitHub" reads live, limited to 60 times an hour per network.</li></ul></div>
