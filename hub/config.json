@@ -8,7 +8,7 @@
     "p1Start": "2026-01-06",
     "p1Pattern": "0000001",
     "p1Days": 34,
-    "p2Start": "2026-01-22",
+    "p2Start": "2026-02-16",
     "p2Pattern": "0000001",
     "p2Days": 24,
     "_pattern": "Seven digits, Monday to Sunday; 1 = no class. 0000001 = Monday to Saturday; 0000011 = Monday to Friday.",

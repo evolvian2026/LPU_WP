@@ -2,7 +2,7 @@
 
 Calendar (LPU's revised hours):
   Phase 1: 170 h at 5 hours a day, 6 days a week (Mon-Sat): 34 teaching days, from 6 Jan 2026.
-  Phase 2: 120 h at 5 hours a day, 6 days a week (Mon-Sat): 24 teaching days, from 22 Jan 2026.
+  Phase 2: 120 h at 5 hours a day, 6 days a week (Mon-Sat): 24 teaching days, from 16 Feb 2026, after Phase 1 (same students).
 
 Topic order and hours come from the course plans (scripts/make_course_plans.py), laid into the same
 5-hour days as the weekly schedules (scripts/make_schedules.py). Dates are Excel formulas driven by the
@@ -27,7 +27,7 @@ import make_schedules as ms  # noqa: E402
 OUT = os.path.join(cp.ROOT, "LPU_Daily_Lecture_Plans.xlsx")
 
 P1_START, P1_DAYS, P1_HPD = dt.date(2026, 1, 6), ms.P1_DAYS, ms.HPD
-P2_START, P2_DAYS, P2_HPD = dt.date(2026, 1, 22), ms.P2_DAYS, ms.HPD
+P2_START, P2_DAYS, P2_HPD = dt.date(2026, 2, 16), ms.P2_DAYS, ms.HPD
 P1_H, P2_H = P1_DAYS * P1_HPD, P2_DAYS * P2_HPD  # 170, 120
 P1_SLOTS = ["09:00–10:00", "10:00–11:00", "11:15–12:15", "12:15–13:15", "14:00–15:00"]
 P2_SLOTS = list(P1_SLOTS)
@@ -145,7 +145,7 @@ def settings_sheet(wb):
         (5, "Phase 1 working-day pattern", "0000001", "@", "Seven digits, Monday to Sunday; 1 = no class. 0000001 = Monday to Saturday."),
         (6, "Phase 1 hours per day", P1_HPD, "0", "Fixed by LPU's revised plan (5 one-hour lectures). Changing it does not re-slot the topics."),
         (7, "Phase 1 teaching days", P1_DAYS, "0", f"Fixed by the plan: {P1_DAYS} days x {P1_HPD} h = {P1_H} h."),
-        (9, "Phase 2 start date", P2_START, "dd-mmm-yyyy", "22 Jan 2026, as in the earlier plan. Change it if Phase 2 follows Phase 1 for the same students."),
+        (9, "Phase 2 start date", P2_START, "dd-mmm-yyyy", "Mon 16 Feb 2026: the first Monday after Phase 1 ends, for the same students. Keep it after the Phase 1 end date (row 14)."),
         (10, "Phase 2 working-day pattern", "0000001", "@", "0000001 = Monday to Saturday, as Phase 1. 0000011 = Monday to Friday."),
         (11, "Phase 2 hours per day", P2_HPD, "0", "Fixed by LPU's revised plan (5 one-hour lectures)."),
         (12, "Phase 2 teaching days", P2_DAYS, "0", f"Fixed by the plan: {P2_DAYS} days x {P2_HPD} h = {P2_H} h."),
@@ -166,6 +166,13 @@ def settings_sheet(wb):
         ws.cell(row=r, column=2).number_format = "ddd dd-mmm-yyyy"
         ws.cell(row=r, column=2).font = F(color=GREEN)
         ws.cell(row=r, column=3).font = F(color="4A5160")
+    ws["A16"] = "Phase order check"
+    ws["A16"].font = F(bold=True)
+    ws["B16"] = '=IF(B9>B14,"OK","Clash")'
+    ws["B16"].font = F(bold=True)
+    ws["C16"] = ("OK when Phase 2 starts after Phase 1 ends (same students). If holidays push Phase 1 later and this shows Clash, "
+                 "move the Phase 2 start date.")
+    ws["C16"].font = F(color="4A5160")
 
     ws["E3"] = "Lecture times"
     ws["E3"].font = F(bold=True, size=11)
@@ -180,7 +187,7 @@ def settings_sheet(wb):
             c = ws.cell(row=r, column=7, value=tm)
             c.font, c.fill = F(color=BLUE), INPUT_FILL
             r += 1
-    ws["E16"] = "Times are suggestions. Both phases run 5 lectures a day; if they overlap, they are for different cohorts. Edit freely."
+    ws["E16"] = "Times are suggestions. Both phases run 5 lectures a day. Edit freely."
     ws["E16"].font = F(color="4A5160", italic=True)
 
     ws["A18"] = "Holidays (no class on these dates)"
@@ -192,7 +199,7 @@ def settings_sheet(wb):
         ws.cell(row=20 + i, column=1, value=i + 1).font = F(color="4A5160")
         c = ws.cell(row=20 + i, column=2)
         c.fill, c.font, c.number_format = INPUT_FILL, F(color=BLUE), "dd-mmm-yyyy"
-    ws["C20"] = ("Empty by default, so Phase 1 ends on Fri 13 Feb 2026. Add Republic Day (26 Jan) and any LPU holidays or exam days here: "
+    ws["C20"] = ("Empty by default, so Phase 1 ends on Fri 13 Feb 2026. Add Republic Day (Mon 26 Jan, Phase 1), Holi (Wed 4 Mar, Phase 2) and any LPU holidays or exam days here: "
                  "each later class moves to the next working day and the end dates above update.")
     ws["C20"].font = F(color="B87D00")
     ws["C20"].alignment = WRAP
@@ -357,7 +364,7 @@ def readme_sheet(wb):
         ("What this is", "An hour-by-hour lecture plan for each of the 12 finalised tracks: every lecture has a date, time, module, topic, activity "
                          "and any test that falls due. The topics and hours are those of the Detailed Course Plans."),
         ("Calendar", "LPU's revised hours. Phase 1: 170 h as 34 teaching days of 5 lectures, Monday to Saturday, from Tue 6 Jan 2026 (ends Fri 13 Feb "
-                     "with no holidays). Phase 2: 120 h as 24 teaching days of 5 lectures, Monday to Saturday, from Thu 22 Jan 2026 (ends Wed 18 Feb)."),
+                     "with no holidays). Phase 2: 120 h as 24 teaching days of 5 lectures, Monday to Saturday, from Mon 16 Feb 2026 (ends Sat 14 Mar): the same students, straight after Phase 1."),
         ("Sheets", "Overview: hours check per track. Settings: start dates, working days, lecture times, holidays (inputs). Calendar: the teaching days. "
                    "T1 to T12: one plan per track. T5 and T6 have two Phase 2 lanes, listed one after the other (filter the Lane column)."),
         ("Each row", "One 1-hour lecture. 'Lecture' shows its place in the topic (for example 3 of 8). Grey-bordered groups are one teaching day. "
@@ -367,11 +374,11 @@ def readme_sheet(wb):
         ("Inputs to fill", "Yellow columns in the track sheets: Trainer (name), Status (Planned, Delivered, Rescheduled, Cancelled) and Remarks. "
                            "Example: Trainer 'A. Sharma' · Status 'Delivered' · Remarks 'Covered with an extra practice set'."),
         ("Colours", "Blue text = an input you can change. Green text = a value calculated from another sheet. Block column tints match the course-plan colours."),
-        ("Check before use: overlap", "Phase 2 keeps the earlier start date (22 Jan), so it runs while Phase 1 does (to 13 Feb). At 5 hours a day each, "
-                                      "that only works if the phases are for different cohorts (pre-final and final year). For the same students, set the "
-                                      "Phase 2 start date after the Phase 1 gate and buckets: for example Mon 16 Feb 2026 gives an end date of Sat 14 Mar."),
+        ("Phase order", "Phase 2 is for the same students, so it starts after Phase 1: the phase gate is on Phase 1 day 34 (Fri 13 Feb), buckets are set "
+                        "on Sat 14 Feb, and Phase 2 starts Mon 16 Feb. Settings row 16 shows Clash if holidays push Phase 1 past the Phase 2 start date; "
+                        "move the Phase 2 start date if so. One holiday in Phase 1 (such as Republic Day) still leaves room."),
         ("Check before use: year", "The dates are in 2026 as given. If the plan is for January 2027, change the two start dates in Settings."),
-        ("Check before use: holidays", "No holidays are applied. Republic Day (26 Jan) falls on a teaching day in both phases: add it and any LPU "
+        ("Check before use: holidays", "No holidays are applied. Republic Day (Mon 26 Jan) falls in Phase 1 and Holi (Wed 4 Mar) in Phase 2: add them and any LPU "
                                        "holidays in Settings and the end dates move."),
         ("Rhythm", "Phase 1, each day: Placement Core / DSA first (1–2 h; 3–4 h in T7 and T10), then the track foundation, then AI Literacy "
                    "(1 h on days 5–19). Phase 2: specialisation and cloud on days 1–14, the AI module on days 11–19, the capstone on days 15–23 and "

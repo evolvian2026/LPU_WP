@@ -453,7 +453,7 @@ async function today(_, q) {
       ${Object.entries(groups).map(([g, rs]) => `<div class="ph">${ic(g.startsWith('Phase 1') ? 'clock' : 'layers', 13)}${esc(g)}</div><table>${rs.map(r => `<tr><td class="time">${esc(r.time)}</td><td>${kindDot(r.kind)} ${esc(r.topic)} <span class="small mute">(${esc(r.part)})</span><div class="small mute">${esc(r.module)} · ${esc(r.act)}</div>${r.ms ? `<div class="ms">${ic('flag', 13)}${esc(r.ms)}</div>` : ''}</td></tr>`).join('')}</table>`).join('')}</div>`;
   }
   main().innerHTML = `
-  ${pageHead(`${ic('clock', 14)}Today`, esc(D.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), `${esc(dayStatus(d))}. Times are IST. Both phases run 5 lectures a day; where their dates overlap, they are different cohorts.`, '<button class="btn" onclick="print()">' + ic('printer', 15) + 'Print</button>')}
+  ${pageHead(`${ic('clock', 14)}Today`, esc(D.fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })), `${esc(dayStatus(d))}. Times are IST. Both phases run 5 lectures a day; Phase 2 follows Phase 1 for the same students.`, '<button class="btn" onclick="print()">' + ic('printer', 15) + 'Print</button>')}
   <div class="filters no-print">
     ${prev ? `<a class="btn sm" href="#/today?d=${prev}${tf ? '&t=' + tf : ''}">${ic('left', 15)}${esc(D.short(prev))}</a>` : ''}
     <input type="date" id="dPick" value="${d}">
